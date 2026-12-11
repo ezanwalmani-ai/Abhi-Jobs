@@ -3,14 +3,14 @@ import { motion, AnimatePresence } from 'motion/react';
 
 export const INTRO_SESSION_KEY = 'abhijobs_cinematic_intro_seen';
 
-const TOTAL_DURATION_MS = 13800;
+const TOTAL_DURATION_MS = 6800;
 
-// Scene boundaries in milliseconds
-const SCENE_1_END = 2800; // "Your Future. Your Opportunity."
-const SCENE_2_END = 5600; // "Meet ABHI JOBS."
-const SCENE_3_END = 8400; // "Connecting Talent with Opportunity."
-const SCENE_4_END = 10900; // "Discover. Apply. Grow." (Light scene)
-// Scene 5: 10900 -> 13800: Approved abhi Jobs Logo Reveal
+// Scene boundaries in milliseconds (~6.8s smooth complete brand flow)
+const SCENE_1_END = 1250; // "Your Future. Your Opportunity."
+const SCENE_2_END = 2550; // "Meet ABHI JOBS."
+const SCENE_3_END = 3850; // "Connecting Talent with Opportunity."
+const SCENE_4_END = 5100; // "Discover. Apply. Grow." (Light scene)
+// Scene 5: 5100 -> 6800: Approved abhi Jobs Logo Reveal
 
 const EASE_CINEMA: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -58,12 +58,12 @@ const AnimatedAbhiJobsReveal: React.FC<{ reducedMotion: boolean }> = ({ reducedM
   const gradId = `intro-abhi-fire-${uid}`;
   const glowId = `intro-abhi-glow-${uid}`;
 
-  const strokeTransition = (delay: number, duration = 0.72) =>
+  const strokeTransition = (delay: number, duration = 0.36) =>
     reducedMotion
-      ? { duration: 0.25 }
+      ? { duration: 0.18 }
       : {
           pathLength: { duration, delay, ease: EASE_CINEMA },
-          opacity: { duration: 0.25, delay },
+          opacity: { duration: 0.16, delay },
         };
 
   return (
@@ -111,19 +111,19 @@ const AnimatedAbhiJobsReveal: React.FC<{ reducedMotion: boolean }> = ({ reducedM
             r="30"
             initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.18, 0.7)}
+            transition={strokeTransition(0.06, 0.34)}
           />
           <motion.path
             d="M70 60V120"
             initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.28, 0.5)}
+            transition={strokeTransition(0.11, 0.26)}
           />
           <motion.path
             d="M105 20V120"
             initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.32, 0.58)}
+            transition={strokeTransition(0.14, 0.28)}
           />
           <motion.circle
             cx="135"
@@ -131,25 +131,25 @@ const AnimatedAbhiJobsReveal: React.FC<{ reducedMotion: boolean }> = ({ reducedM
             r="30"
             initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.4, 0.68)}
+            transition={strokeTransition(0.18, 0.34)}
           />
           <motion.path
             d="M185 20V120"
             initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.46, 0.56)}
+            transition={strokeTransition(0.22, 0.28)}
           />
           <motion.path
             d="M185 88C185 50 245 50 245 88V120"
             initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.54, 0.65)}
+            transition={strokeTransition(0.26, 0.32)}
           />
           <motion.path
             d="M285 60V120"
             initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.62, 0.48)}
+            transition={strokeTransition(0.3, 0.26)}
           />
         </g>
 
@@ -159,7 +159,7 @@ const AnimatedAbhiJobsReveal: React.FC<{ reducedMotion: boolean }> = ({ reducedM
             d="M380 20V88C380 118 345 126 332 104"
             initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.7, 0.72)}
+            transition={strokeTransition(0.35, 0.36)}
           />
           <motion.circle
             cx="440"
@@ -167,13 +167,13 @@ const AnimatedAbhiJobsReveal: React.FC<{ reducedMotion: boolean }> = ({ reducedM
             r="30"
             initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.8, 0.68)}
+            transition={strokeTransition(0.41, 0.34)}
           />
           <motion.path
             d="M480 20V120"
             initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.88, 0.55)}
+            transition={strokeTransition(0.46, 0.28)}
           />
           <motion.circle
             cx="510"
@@ -181,13 +181,13 @@ const AnimatedAbhiJobsReveal: React.FC<{ reducedMotion: boolean }> = ({ reducedM
             r="30"
             initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.95, 0.66)}
+            transition={strokeTransition(0.5, 0.34)}
           />
           <motion.path
             d="M612 74C602 52 568 56 568 76C568 96 615 86 615 108C615 130 575 130 564 108"
             initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(1.04, 0.78)}
+            transition={strokeTransition(0.56, 0.38)}
           />
         </g>
       </g>
@@ -201,8 +201,8 @@ const AnimatedAbhiJobsReveal: React.FC<{ reducedMotion: boolean }> = ({ reducedM
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{
-          duration: 0.4,
-          delay: reducedMotion ? 0.1 : 0.76,
+          duration: 0.24,
+          delay: reducedMotion ? 0.08 : 0.38,
           ease: EASE_CINEMA,
         }}
         style={{ transformOrigin: '285px 26px' }}
@@ -571,8 +571,8 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.015 }}
-          transition={{ duration: 0.65, ease: EASE_CINEMA }}
-          className={`fixed inset-0 z-[100] overflow-hidden select-none transition-colors duration-500 ${
+          transition={{ duration: 0.42, ease: EASE_CINEMA }}
+          className={`fixed inset-0 z-[100] overflow-hidden select-none transition-colors duration-300 ${
             isLightScene
               ? 'bg-[#FFFDF9] text-[#102B4E]'
               : scene === 5
@@ -619,11 +619,11 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                   key="scene-1"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.5, ease: EASE_CINEMA }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.22, ease: EASE_CINEMA }}
                   className="relative w-full h-full flex flex-col items-center justify-center text-center"
                 >
-                  {/* Symmetrical Top & Bottom Vertical Hairlines + Curved Light Arcs (Reference 00:00-00:01) */}
+                  {/* Symmetrical Top & Bottom Vertical Hairlines + Curved Light Arcs */}
                   <svg
                     viewBox="0 0 400 720"
                     aria-hidden="true"
@@ -645,7 +645,7 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       fill="none"
                       initial={{ pathLength: 0 }}
                       animate={{ pathLength: 1 }}
-                      transition={{ duration: 1.05, ease: EASE_CINEMA }}
+                      transition={{ duration: 0.55, ease: EASE_CINEMA }}
                     />
                     <motion.path
                       d="M200 18 C275 45 275 155 208 218"
@@ -654,7 +654,7 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       fill="none"
                       initial={{ pathLength: 0 }}
                       animate={{ pathLength: 1 }}
-                      transition={{ duration: 1.25, delay: 0.15, ease: EASE_CINEMA }}
+                      transition={{ duration: 0.65, delay: 0.08, ease: EASE_CINEMA }}
                     />
                     <motion.circle
                       cx="200"
@@ -663,7 +663,7 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       fill="#FFFFFF"
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.45, delay: 0.65 }}
+                      transition={{ duration: 0.28, delay: 0.32 }}
                     />
                     <motion.circle
                       cx="214"
@@ -672,7 +672,7 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       fill="#FFB400"
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.45, delay: 0.85 }}
+                      transition={{ duration: 0.28, delay: 0.42 }}
                     />
 
                     {/* Bottom mirrored vertical axis & sweeping arc */}
@@ -683,7 +683,7 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       fill="none"
                       initial={{ pathLength: 0 }}
                       animate={{ pathLength: 1 }}
-                      transition={{ duration: 1.05, ease: EASE_CINEMA }}
+                      transition={{ duration: 0.55, ease: EASE_CINEMA }}
                     />
                     <motion.path
                       d="M200 702 C125 675 125 565 192 502"
@@ -692,7 +692,7 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       fill="none"
                       initial={{ pathLength: 0 }}
                       animate={{ pathLength: 1 }}
-                      transition={{ duration: 1.25, delay: 0.15, ease: EASE_CINEMA }}
+                      transition={{ duration: 0.65, delay: 0.08, ease: EASE_CINEMA }}
                     />
                     <motion.circle
                       cx="200"
@@ -701,7 +701,7 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       fill="#FFFFFF"
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.45, delay: 0.65 }}
+                      transition={{ duration: 0.28, delay: 0.32 }}
                     />
                     <motion.circle
                       cx="186"
@@ -710,16 +710,16 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       fill="#FFB400"
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.45, delay: 0.85 }}
+                      transition={{ duration: 0.28, delay: 0.42 }}
                     />
                   </svg>
 
                   {/* Scene 1 Typography */}
                   <div className="relative z-10 max-w-3xl px-4">
                     <motion.h1
-                      initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+                      initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
                       animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                      transition={{ duration: 0.9, delay: 0.35, ease: EASE_CINEMA }}
+                      transition={{ duration: 0.45, delay: 0.12, ease: EASE_CINEMA }}
                       className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white text-balance leading-[1.15]"
                       style={{ textShadow: '0 0 42px rgba(244, 122, 36, 0.35)' }}
                     >
@@ -738,8 +738,8 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                   key="scene-2"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, scale: 1.04 }}
-                  transition={{ duration: 0.48, ease: EASE_CINEMA }}
+                  exit={{ opacity: 0, scale: 1.03 }}
+                  transition={{ duration: 0.22, ease: EASE_CINEMA }}
                   className="relative flex flex-col items-center justify-center text-center w-full max-w-3xl"
                 >
                   {/* Luminous Orbital Ring & Infinity Ribbon SVG */}
@@ -772,9 +772,9 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       stroke="url(#s2-amber)"
                       strokeWidth="2.5"
                       filter="url(#s2-glow)"
-                      initial={{ scale: 0.65, opacity: 0, rotate: -45 }}
+                      initial={{ scale: 0.72, opacity: 0, rotate: -35 }}
                       animate={{ scale: 1, opacity: 0.92, rotate: 0 }}
-                      transition={{ duration: 1.05, ease: EASE_CINEMA }}
+                      transition={{ duration: 0.55, ease: EASE_CINEMA }}
                       style={{ transformOrigin: '280px 180px' }}
                     />
 
@@ -787,7 +787,7 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       strokeOpacity="0.65"
                       initial={{ pathLength: 0, opacity: 0 }}
                       animate={{ pathLength: 1, opacity: 0.78 }}
-                      transition={{ duration: 1.65, delay: 0.4, ease: EASE_CINEMA }}
+                      transition={{ duration: 0.78, delay: 0.16, ease: EASE_CINEMA }}
                     />
 
                     {/* Four Orbital Light Sparks around the ring */}
@@ -805,7 +805,7 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                           filter="url(#s2-glow)"
                           initial={{ scale: 0, opacity: 0 }}
                           animate={{ scale: [0, 1.35, 1], opacity: [0, 1, 0.9] }}
-                          transition={{ duration: 0.6, delay: 0.25 + idx * 0.1 }}
+                          transition={{ duration: 0.35, delay: 0.12 + idx * 0.05 }}
                         />
                       );
                     })}
@@ -814,9 +814,9 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                   {/* Centered Statement inside the orbital eclipse */}
                   <div className="absolute inset-0 flex flex-col items-center justify-center px-6">
                     <motion.h2
-                      initial={{ opacity: 0, scale: 0.92, y: 8 }}
+                      initial={{ opacity: 0, scale: 0.94, y: 6 }}
                       animate={{ opacity: 1, scale: 1, y: 0 }}
-                      transition={{ duration: 0.8, delay: 0.28, ease: EASE_CINEMA }}
+                      transition={{ duration: 0.42, delay: 0.12, ease: EASE_CINEMA }}
                       className="text-3xl sm:text-5xl md:text-[3.5rem] font-semibold tracking-tight text-white"
                       style={{ textShadow: '0 2px 32px rgba(244, 122, 36, 0.3)' }}
                     >
@@ -829,14 +829,14 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                 </motion.div>
               )}
 
-              {/* ACT 3: "Connecting Talent with Opportunity." — 5 Nodes, Arc Leaps & Rising Stems (Reference 00:09-00:13) */}
+              {/* ACT 3: "Connecting Talent with Opportunity." — 5 Nodes, Arc Leaps & Rising Stems */}
               {scene === 3 && (
                 <motion.div
                   key="scene-3"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35 }}
+                  transition={{ duration: 0.2 }}
                   className="relative flex flex-col items-center justify-center w-full max-w-3xl text-center space-y-10"
                 >
                   {/* 5 Illuminated Nodes + Vaulting Orange Arc + Rising Career Trajectory Stems */}
@@ -872,11 +872,11 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                         initial={{ pathLength: 0, opacity: 0 }}
                         animate={{
                           pathLength: [0, 1, 1],
-                          opacity: [0, 1, 0.25],
+                          opacity: [0, 1, 0.28],
                         }}
                         transition={{
-                          duration: 0.52,
-                          delay: 0.2 + i * 0.28,
+                          duration: 0.3,
+                          delay: 0.08 + i * 0.12,
                           ease: EASE_CINEMA,
                         }}
                       />
@@ -898,8 +898,8 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                             initial={{ pathLength: 0, opacity: 0 }}
                             animate={{ pathLength: 1, opacity: 0.85 }}
                             transition={{
-                              duration: 0.65,
-                              delay: 1.25 + idx * 0.08,
+                              duration: 0.36,
+                              delay: 0.52 + idx * 0.04,
                               ease: EASE_CINEMA,
                             }}
                           />
@@ -917,9 +917,9 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                               y: reducedMotion ? 0 : targetY - 125,
                             }}
                             transition={{
-                              scale: { duration: 0.35, delay: 0.15 + idx * 0.25 },
-                              opacity: { duration: 0.35, delay: 0.15 + idx * 0.25 },
-                              y: { duration: 0.75, delay: 1.25 + idx * 0.08, ease: EASE_CINEMA },
+                              scale: { duration: 0.22, delay: 0.06 + idx * 0.1 },
+                              opacity: { duration: 0.22, delay: 0.06 + idx * 0.1 },
+                              y: { duration: 0.4, delay: 0.52 + idx * 0.04, ease: EASE_CINEMA },
                             }}
                           />
                           {/* Crisp pearl-white core dot */}
@@ -935,9 +935,9 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                               y: reducedMotion ? 0 : targetY - 125,
                             }}
                             transition={{
-                              scale: { duration: 0.3, delay: 0.05 + idx * 0.08 },
-                              opacity: { duration: 0.3, delay: 0.05 + idx * 0.08 },
-                              y: { duration: 0.75, delay: 1.25 + idx * 0.08, ease: EASE_CINEMA },
+                              scale: { duration: 0.2, delay: 0.03 + idx * 0.04 },
+                              opacity: { duration: 0.2, delay: 0.03 + idx * 0.04 },
+                              y: { duration: 0.4, delay: 0.52 + idx * 0.04, ease: EASE_CINEMA },
                             }}
                           />
                         </g>
@@ -947,9 +947,9 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
 
                   {/* Scene 3 Statement */}
                   <motion.h2
-                    initial={{ opacity: 0, y: 14 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.3, ease: EASE_CINEMA }}
+                    transition={{ duration: 0.42, delay: 0.12, ease: EASE_CINEMA }}
                     className="text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-white/95 text-balance px-2"
                   >
                     Connecting Talent with{' '}
@@ -960,14 +960,14 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                 </motion.div>
               )}
 
-              {/* ACT 4: "Discover. Apply. Grow." — Radiant Light Scene with Flowing Amber Threads (Reference 00:15-00:21) */}
+              {/* ACT 4: "Discover. Apply. Grow." — Radiant Light Scene with Flowing Amber Threads */}
               {scene === 4 && (
                 <motion.div
                   key="scene-4"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.4 }}
+                  transition={{ duration: 0.2 }}
                   className="relative flex flex-col items-center justify-center text-center w-full max-w-4xl py-10"
                 >
                   {/* Delicate orbital thread curves with orange tracer nodes */}
@@ -985,7 +985,7 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       strokeOpacity="0.55"
                       initial={{ pathLength: 0 }}
                       animate={{ pathLength: 1 }}
-                      transition={{ duration: 1.5, ease: EASE_CINEMA }}
+                      transition={{ duration: 0.72, ease: EASE_CINEMA }}
                     />
                     <motion.path
                       d="M 60 52 C 180 210, 390 250, 575 190"
@@ -995,7 +995,7 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       strokeOpacity="0.22"
                       initial={{ pathLength: 0 }}
                       animate={{ pathLength: 1 }}
-                      transition={{ duration: 1.5, delay: 0.2, ease: EASE_CINEMA }}
+                      transition={{ duration: 0.72, delay: 0.1, ease: EASE_CINEMA }}
                     />
                     <motion.circle
                       cx="340"
@@ -1004,7 +1004,7 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       fill="#F47A24"
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
-                      transition={{ duration: 0.4, delay: 0.65 }}
+                      transition={{ duration: 0.24, delay: 0.3 }}
                     />
                     <motion.circle
                       cx="575"
@@ -1013,24 +1013,24 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                       fill="#102B4E"
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
-                      transition={{ duration: 0.4, delay: 0.95 }}
+                      transition={{ duration: 0.24, delay: 0.45 }}
                     />
                   </svg>
 
                   {/* Three-Beat Staggered Editorial Reveal */}
                   <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-7">
                     {[
-                      { word: 'Discover.', color: 'text-[#102B4E]', delay: 0.15 },
-                      { word: 'Apply.', color: 'text-[#102B4E]', delay: 0.62 },
-                      { word: 'Grow.', color: 'text-[#F47A24]', delay: 1.08 },
+                      { word: 'Discover.', color: 'text-[#102B4E]', delay: 0.08 },
+                      { word: 'Apply.', color: 'text-[#102B4E]', delay: 0.32 },
+                      { word: 'Grow.', color: 'text-[#F47A24]', delay: 0.56 },
                     ].map((item) => (
                       <motion.span
                         key={item.word}
-                        initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+                        initial={{ opacity: 0, y: 16, filter: 'blur(5px)' }}
                         animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                         transition={{
-                          duration: 0.65,
-                          delay: reducedMotion ? 0.1 : item.delay,
+                          duration: 0.36,
+                          delay: reducedMotion ? 0.05 : item.delay,
                           ease: EASE_CINEMA,
                         }}
                         className={`text-4xl sm:text-6xl md:text-[4.25rem] font-bold tracking-tight ${item.color}`}
@@ -1044,7 +1044,7 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                   <motion.div
                     initial={{ scaleX: 0, opacity: 0 }}
                     animate={{ scaleX: 1, opacity: 1 }}
-                    transition={{ duration: 0.9, delay: 1.25, ease: EASE_CINEMA }}
+                    transition={{ duration: 0.42, delay: 0.65, ease: EASE_CINEMA }}
                     className="mt-6 h-[2px] w-36 sm:w-52 rounded-full bg-gradient-to-r from-transparent via-[#F47A24] to-transparent"
                   />
                 </motion.div>
@@ -1057,25 +1057,25 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.55, ease: EASE_CINEMA }}
+                  transition={{ duration: 0.26, ease: EASE_CINEMA }}
                   className="relative flex flex-col items-center justify-center text-center space-y-6 px-4"
                 >
                   {/* Exact Approved abhi Jobs SVG with Cinematic Path-Draw Reveal */}
                   <motion.div
-                    initial={{ scale: 0.94 }}
+                    initial={{ scale: 0.95 }}
                     animate={{ scale: 1 }}
-                    transition={{ duration: 1.4, ease: EASE_CINEMA }}
+                    transition={{ duration: 0.72, ease: EASE_CINEMA }}
                   >
                     <AnimatedAbhiJobsReveal reducedMotion={reducedMotion} />
                   </motion.div>
 
                   {/* Tagline beneath the revealed logo */}
                   <motion.p
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      duration: 0.75,
-                      delay: reducedMotion ? 0.15 : 1.15,
+                      duration: 0.42,
+                      delay: reducedMotion ? 0.1 : 0.68,
                       ease: EASE_CINEMA,
                     }}
                     className="text-sm sm:text-base md:text-lg font-medium tracking-[0.26em] text-slate-300/90 uppercase"
@@ -1087,16 +1087,8 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
             </AnimatePresence>
           </div>
 
-          {/* Bottom Cinematic Progress Bar & Quiet Scene Counter */}
-          <div className="absolute bottom-0 inset-x-0 z-20 px-4 sm:px-8 pb-5 sm:pb-6 flex items-center justify-between pointer-events-none">
-            <span
-              className={`font-mono tabular-nums text-[11px] tracking-widest transition-colors duration-300 ${
-                isLightScene ? 'text-[#102B4E]/50' : 'text-white/40'
-              }`}
-            >
-              0{scene} / 05
-            </span>
-
+          {/* Bottom Skip Hint */}
+          <div className="absolute bottom-0 inset-x-0 z-20 px-4 sm:px-8 pb-5 sm:pb-6 flex items-center justify-end pointer-events-none">
             <span
               className={`text-[11px] tracking-wide transition-colors duration-300 ${
                 isLightScene ? 'text-[#102B4E]/45' : 'text-white/35'
