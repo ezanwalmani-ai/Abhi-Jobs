@@ -164,12 +164,6 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
                 <Mail className="w-[18px] h-[18px]" aria-hidden="true" />
               </a>
             </div>
-            <a
-              href="mailto:enquireabhijobs@gmail.com"
-              className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white transition-colors break-all"
-            >
-              <span>enquireabhijobs@gmail.com</span>
-            </a>
           </div>
         </div>
 

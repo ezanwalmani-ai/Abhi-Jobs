@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import { EASE_PREMIUM } from '../../lib/motion';
-import heroWorkspaceImg from '../../assets/images/learn_abhi_hero_workspace_1795266025484.jpg';
 
 interface LearnHeroSectionProps {
   onExploreCourses: () => void;
@@ -10,21 +9,46 @@ interface LearnHeroSectionProps {
   candidateFirstName?: string | null;
 }
 
-const HERO_IMAGE_SRC = heroWorkspaceImg;
+const HERO_ANIMATION_SRC =
+  '/assets/aistudio/Learn_with_ABHI___Hero_Animation_v2_a58de141.html?v=2';
+const HERO_POSTER_SRC = '/assets/videos/learn-with-abhi-hero-poster.jpg';
 
 export const LearnHeroSection: React.FC<LearnHeroSectionProps> = ({
   onExploreCourses,
   onTakeAssessment,
   candidateFirstName,
 }) => {
-  const [imageError, setImageError] = useState(false);
+  const [posterError, setPosterError] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return false;
+    }
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return;
+    }
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleChange = (event: MediaQueryListEvent) => {
+      setPrefersReducedMotion(event.matches);
+    };
+    setPrefersReducedMotion(mediaQuery.matches);
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', handleChange);
+      return () => mediaQuery.removeEventListener('change', handleChange);
+    }
+    mediaQuery.addListener(handleChange);
+    return () => mediaQuery.removeListener(handleChange);
+  }, []);
 
   return (
     <section className="bg-white border-b border-[#E5EAF0]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Editorial Headline, Copy & Primary Actions */}
-          <div className="lg:col-span-7 flex flex-col justify-center space-y-4 sm:space-y-5">
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-4 sm:space-y-5">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -83,36 +107,31 @@ export const LearnHeroSection: React.FC<LearnHeroSectionProps> = ({
                 Take Your Career Assessment
               </button>
             </motion.div>
-
-            {/* Quiet structural summary line — unboxed typography */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.22, ease: EASE_PREMIUM }}
-              className="pt-3 border-t border-[#E5EAF0] flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs sm:text-[13px] text-[#778397]"
-            >
-              <span>6 Career Categories</span>
-              <span aria-hidden="true">·</span>
-              <span>Self-Paced Format</span>
-              <span aria-hidden="true">·</span>
-              <span>No Separate Login Required</span>
-            </motion.div>
           </div>
 
-          {/* Right Column: Subtle Professional Editorial Visual */}
+          {/* Right Column: Learn with ABHI 16:9 Looping Hero Animation */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.48, delay: 0.08, ease: EASE_PREMIUM }}
-            className="lg:col-span-5 flex"
+            className="lg:col-span-6 flex items-center"
           >
-            <div className="relative w-full min-h-[220px] sm:min-h-[280px] lg:min-h-0 rounded-xl overflow-hidden border border-[#E5EAF0] bg-[#F6F8FB]">
-              {!imageError ? (
+            <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-[#E5EAF0] bg-[#0b1b33] shadow-[0_8px_24px_-12px_rgba(16,43,78,0.18)]">
+              {!prefersReducedMotion ? (
+                <iframe
+                  src={HERO_ANIMATION_SRC}
+                  title="Learn with ABHI hero animation showcasing courses, quizzes, progress tracking, and certificates"
+                  loading="eager"
+                  scrolling="no"
+                  tabIndex={-1}
+                  className="w-full h-full border-0 block pointer-events-none"
+                />
+              ) : !posterError ? (
                 <img
-                  src={HERO_IMAGE_SRC}
-                  alt="Calm sunlit workspace with a laptop showing structured career learning modules alongside a navy notebook"
+                  src={HERO_POSTER_SRC}
+                  alt="Learn with ABHI career learning preview"
                   referrerPolicy="no-referrer"
-                  onError={() => setImageError(true)}
+                  onError={() => setPosterError(true)}
                   className="w-full h-full object-cover object-center"
                 />
               ) : (
@@ -128,10 +147,6 @@ export const LearnHeroSection: React.FC<LearnHeroSectionProps> = ({
                   </p>
                 </div>
               )}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102B4E]/15 via-transparent to-transparent"
-              />
             </div>
           </motion.div>
         </div>
