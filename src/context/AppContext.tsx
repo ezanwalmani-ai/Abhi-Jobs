@@ -16,19 +16,6 @@ import {
   HiringEnquiry,
   CourseEnquiry,
 } from '../types';
-import {
-  INITIAL_USERS,
-  INITIAL_CANDIDATES,
-  INITIAL_COMPANIES,
-  INITIAL_JOBS,
-  INITIAL_COURSES,
-  INITIAL_HIRING_ENQUIRIES,
-  INITIAL_APPLICATIONS,
-  INITIAL_INTERVIEWS,
-  INITIAL_NOTIFICATIONS,
-  INITIAL_SUPPORT_TICKETS,
-  INITIAL_ANALYTICS,
-} from '../data/mockData';
 import confetti from 'canvas-confetti';
 import {
   auth as firebaseAuth,
@@ -76,6 +63,14 @@ import {
   updateHiringEnquiryAdminInFirestore,
   createCourseEnquiryInFirestore,
   setUserAccountStatusInFirestore,
+  updateUserProfileInFirestore,
+  updateEmployerProfileInFirestore,
+  deleteJobInFirestore,
+  markAllUserNotificationsReadInFirestore,
+  deleteUserNotificationInFirestore,
+  clearAllUserNotificationsInFirestore,
+  createSupportTicketInFirestore,
+  updateSupportTicketAdminInFirestore,
 } from '../services/recruitmentFirestoreService';
 import {
   buildSafeCsvFilename,
@@ -263,150 +258,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [adminSession, setAdminSession] = useState<ResolvedAdminSession | null>(null);
   const [firebaseEmailVerified, setFirebaseEmailVerified] = useState<boolean>(false);
 
-  const [users, setUsers] = useState<User[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_users') || localStorage.getItem('hunar_users');
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        return parsed.map((u: any) => (u.role === 'candidate' ? { ...u, role: 'job_seeker' } : u));
-      }
-    } catch {}
-    return INITIAL_USERS;
-  });
-
-  const [candidates, setCandidates] = useState<CandidateProfile[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_candidates') || localStorage.getItem('hunar_candidates');
-      if (stored) {
-        const list: CandidateProfile[] = JSON.parse(stored);
-        return list.filter((c) => !['cand-1', 'cand-2', 'cand-3', 'cand-4', 'cand-5', 'cand-aarav'].includes(c.id));
-      }
-    } catch {}
-    return INITIAL_CANDIDATES;
-  });
-
-  const [companies, setCompanies] = useState<EmployerProfile[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_companies') || localStorage.getItem('hunar_companies');
-      if (stored) {
-        const list = JSON.parse(stored);
-        const filtered = list.filter((c: any) => !['emp-1', 'emp-2', 'emp-3', 'emp-4', 'emp-5'].includes(c.id));
-        return filtered.map((c: any) => ({
-          ...c,
-          name: c.companyName || c.name || '',
-          companyName: c.companyName || c.name || '',
-          size: c.companySize || c.size || '',
-          companySize: c.companySize || c.size || '',
-          description: c.about || c.description || '',
-          about: c.about || c.description || '',
-          verified: c.verificationStatus === 'verified' || c.verified,
-        }));
-      }
-    } catch {}
-    return INITIAL_COMPANIES;
-  });
-
-  const [jobs, setJobs] = useState<Job[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_jobs') || localStorage.getItem('hunar_jobs');
-      if (stored) {
-        const list: Job[] = JSON.parse(stored);
-        return list.filter((j) => !['job-1', 'job-2', 'job-3', 'job-4', 'job-5'].includes(j.id));
-      }
-    } catch {}
-    return INITIAL_JOBS;
-  });
-
-  const [courses, setCourses] = useState<Course[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_courses') || localStorage.getItem('hunar_courses');
-      if (stored) {
-        const list: Course[] = JSON.parse(stored);
-        return list.filter((c) => !['course-demo-1', 'course-demo-2', 'course-demo-3'].includes(c.id));
-      }
-    } catch {}
-    return INITIAL_COURSES;
-  });
-
-  const [applications, setApplications] = useState<Application[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_applications') || localStorage.getItem('hunar_applications');
-      if (stored) {
-        const list: Application[] = JSON.parse(stored);
-        return list.filter((a) => !['app-1', 'app-2', 'app-3', 'app-4'].includes(a.id));
-      }
-    } catch {}
-    return INITIAL_APPLICATIONS;
-  });
-
-  const [interviews, setInterviews] = useState<Interview[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_interviews') || localStorage.getItem('hunar_interviews');
-      if (stored) {
-        const list: Interview[] = JSON.parse(stored);
-        return list.filter((i) => !['int-1', 'int-2', 'int-3'].includes(i.id));
-      }
-    } catch {}
-    return INITIAL_INTERVIEWS;
-  });
-
-  const [notifications, setNotifications] = useState<NotificationItem[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_notifications') || localStorage.getItem('hunar_notifications');
-      return stored ? JSON.parse(stored) : INITIAL_NOTIFICATIONS;
-    } catch {
-      return INITIAL_NOTIFICATIONS;
-    }
-  });
-
-  const [supportTickets, setSupportTickets] = useState<SupportTicket[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_supportTickets') || localStorage.getItem('hunar_supportTickets');
-      return stored ? JSON.parse(stored) : INITIAL_SUPPORT_TICKETS;
-    } catch {
-      return INITIAL_SUPPORT_TICKETS;
-    }
-  });
-
-  const [analyticsEvents, setAnalyticsEvents] = useState<AnalyticsEvent[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_analytics') || localStorage.getItem('hunar_analytics');
-      return stored ? JSON.parse(stored) : INITIAL_ANALYTICS;
-    } catch {
-      return INITIAL_ANALYTICS;
-    }
-  });
-
-  const [hiringEnquiries, setHiringEnquiries] = useState<HiringEnquiry[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_hiringEnquiries');
-      return stored ? JSON.parse(stored) : INITIAL_HIRING_ENQUIRIES;
-    } catch {
-      return INITIAL_HIRING_ENQUIRIES;
-    }
-  });
-
-  const [courseEnquiries, setCourseEnquiries] = useState<CourseEnquiry[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_courseEnquiries');
-      return stored ? JSON.parse(stored) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  const [savedJobIds, setSavedJobIds] = useState<string[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_savedJobs') || localStorage.getItem('hunar_savedJobs');
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        return Array.isArray(parsed)
-          ? parsed.filter((id) => !['job-1', 'job-2', 'job-3', 'job-4', 'job-5'].includes(id))
-          : [];
-      }
-    } catch {}
-    return [];
-  });
+  const [users, setUsers] = useState<User[]>([]);
+  const [candidates, setCandidates] = useState<CandidateProfile[]>([]);
+  const [companies, setCompanies] = useState<EmployerProfile[]>([]);
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [applications, setApplications] = useState<Application[]>([]);
+  const [interviews, setInterviews] = useState<Interview[]>([]);
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [supportTickets, setSupportTickets] = useState<SupportTicket[]>([]);
+  const [analyticsEvents, setAnalyticsEvents] = useState<AnalyticsEvent[]>([]);
+  const [hiringEnquiries, setHiringEnquiries] = useState<HiringEnquiry[]>([]);
+  const [courseEnquiries, setCourseEnquiries] = useState<CourseEnquiry[]>([]);
+  const [savedJobIds, setSavedJobIds] = useState<string[]>([]);
 
   const [recentlyViewedJobIds, setRecentlyViewedJobIds] = useState<string[]>(() => {
     try {
@@ -449,20 +313,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       listVerifiedEmployersFromFirestore(100).catch(() => []),
     ]).then(([cloudJobs, cloudEmployers]) => {
       if (!active) return;
-      if (cloudJobs.length > 0) {
-        setJobs((prev) => {
-          const map = new Map(prev.map((j) => [j.id, j]));
-          cloudJobs.forEach((j) => map.set(j.id, j));
-          return Array.from(map.values());
-        });
-      }
-      if (cloudEmployers.length > 0) {
-        setCompanies((prev) => {
-          const map = new Map(prev.map((c) => [c.id, c]));
-          cloudEmployers.forEach((c) => map.set(c.id, c));
-          return Array.from(map.values());
-        });
-      }
+      setJobs(cloudJobs);
+      setCompanies(cloudEmployers);
     });
 
     // Authoritative Firebase Auth session listener (replaces localStorage & Supabase auth listeners)
@@ -665,75 +517,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, []);
 
-  // Sync non-authoritative local UI cache for offline continuity
-  useEffect(() => {
-    try {
-      localStorage.setItem('abhijobs_candidates', JSON.stringify(candidates));
-    } catch {}
-  }, [candidates]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('abhijobs_companies', JSON.stringify(companies));
-    } catch {}
-  }, [companies]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('abhijobs_jobs', JSON.stringify(jobs));
-    } catch {}
-  }, [jobs]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('abhijobs_courses', JSON.stringify(courses));
-    } catch {}
-  }, [courses]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('abhijobs_applications', JSON.stringify(applications));
-    } catch {}
-  }, [applications]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('abhijobs_interviews', JSON.stringify(interviews));
-    } catch {}
-  }, [interviews]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('abhijobs_savedJobs', JSON.stringify(savedJobIds));
-      if (currentUser?.id) {
-        localStorage.setItem(`abhijobs_savedJobs_${currentUser.id}`, JSON.stringify(savedJobIds));
-      }
-    } catch {}
-  }, [savedJobIds, currentUser?.id]);
-
+  // Keep only lightweight recently-viewed UI history in localStorage (all business data lives in Firestore)
   useEffect(() => {
     try {
       localStorage.setItem('abhijobs_recently_viewed', JSON.stringify(recentlyViewedJobIds));
     } catch {}
   }, [recentlyViewedJobIds]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('abhijobs_notifications', JSON.stringify(notifications));
-    } catch {}
-  }, [notifications]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('abhijobs_hiringEnquiries', JSON.stringify(hiringEnquiries));
-    } catch {}
-  }, [hiringEnquiries]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('abhijobs_courseEnquiries', JSON.stringify(courseEnquiries));
-    } catch {}
-  }, [courseEnquiries]);
 
   const currentCandidate =
     (currentUser
@@ -1230,12 +1019,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       localStorage.removeItem('abhijobs_currentUser');
       localStorage.removeItem('hunar_currentUser');
+      localStorage.removeItem('abhijobs_recently_viewed');
     } catch {}
     setCurrentUser(null);
     setCurrentRole('job_seeker');
     setAdminSession(null);
     setFirebaseEmailVerified(false);
     setSavedJobIds([]);
+    setRecentlyViewedJobIds([]);
+    setApplications([]);
+    setInterviews([]);
+    setNotifications([]);
     showToast('info', 'Signed Out', 'You have been signed out successfully.');
   };
 
@@ -1255,7 +1049,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCurrentUser(updatedUser);
     setUsers((prev) => prev.map((u) => (u.id === currentUser.id ? { ...u, ...updates } : u)));
 
+    if (firebaseAuth.currentUser && (updates.name || updates.avatar)) {
+      updateUserProfileInFirestore(firebaseAuth.currentUser.uid, {
+        name: updates.name,
+        avatar: updates.avatar,
+      }).catch((err) => console.warn('Firestore user profile update notice:', err));
+    }
+
     if (updates.name || updates.email) {
+      const matchedCandidate = candidates.find(
+        (c) => c.userId === currentUser.id || c.email.toLowerCase() === currentUser.email.toLowerCase()
+      );
       setCandidates((prev) =>
         prev.map((c) =>
           c.userId === currentUser.id || c.email.toLowerCase() === currentUser.email.toLowerCase()
@@ -1267,6 +1071,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             : c
         )
       );
+      if (matchedCandidate && firebaseAuth.currentUser?.emailVerified && updates.name) {
+        saveCandidateProfileToFirestore(firebaseAuth.currentUser.uid, {
+          ...matchedCandidate,
+          name: updates.name,
+        }).catch(() => {});
+      }
     }
     showToast('success', 'Settings Saved', 'Your account settings have been updated.');
   };
@@ -1597,21 +1407,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateJob = (jobId: string, updates: Partial<Job>) => {
-    let mergedJob: Job | null = null;
+    const existingJob = jobs.find((j) => j.id === jobId);
+    const mergedJob: Job | null = existingJob ? { ...existingJob, ...updates } : null;
+
     setJobs((prev) =>
-      prev.map((j) => {
-        if (j.id === jobId) {
-          mergedJob = { ...j, ...updates };
-          return mergedJob;
-        }
-        return j;
-      })
+      prev.map((j) => (j.id === jobId ? { ...j, ...updates } : j))
     );
+
     if (firebaseAuth.currentUser?.emailVerified && mergedJob) {
       saveJobToFirestore({
         job: mergedJob,
-        employerOwnerUid: currentEmployer?.userId || firebaseAuth.currentUser.uid,
-      }).catch(() => {});
+        employerOwnerUid:
+          mergedJob.employerOwnerUid || currentEmployer?.userId || firebaseAuth.currentUser.uid,
+      }).catch((err) => console.warn('Firestore job update notice:', err));
     }
     showToast('info', 'Job Updated', 'Job posting details have been refreshed.');
   };
@@ -1619,6 +1427,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const deleteJob = (jobId: string) => {
     setJobs((prev) => prev.filter((j) => j.id !== jobId));
     setSavedJobIds((prev) => prev.filter((id) => id !== jobId));
+    if (firebaseAuth.currentUser?.emailVerified) {
+      if (adminSession?.permissions?.canManageJobs) {
+        deleteJobInFirestore(jobId).catch((err) =>
+          console.warn('Firestore job delete notice:', err)
+        );
+      } else {
+        updateJobModerationInFirestore(jobId, { status: 'archived' }).catch((err) =>
+          console.warn('Firestore job archive notice:', err)
+        );
+      }
+    }
     showToast('info', 'Job Deleted', 'The job opening has been removed.');
   };
 
@@ -1663,6 +1482,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCompanies((prev) =>
       prev.map((c) => (c.id === currentEmployer.id ? { ...c, ...safeUpdates } : c))
     );
+    if (firebaseAuth.currentUser?.emailVerified) {
+      updateEmployerProfileInFirestore(currentEmployer.id, safeUpdates).catch((err) =>
+        console.warn('Firestore employer profile update notice:', err)
+      );
+    }
     showToast('success', 'Company Profile Saved', 'Your employer details have been updated.');
   };
 
@@ -1672,19 +1496,27 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     note?: string
   ) => {
     const today = new Date().toISOString().substring(0, 10);
-    let nextTimeline: ApplicationTimelineEvent[] = [];
+    const targetApp = applications.find((app) => app.id === applicationId);
+    const nextTimeline: ApplicationTimelineEvent[] = targetApp
+      ? [
+          ...(Array.isArray(targetApp.timeline) ? targetApp.timeline : []),
+          { status, date: today, note: note || `Status changed to ${status}` },
+        ]
+      : [{ status, date: today, note: note || `Status changed to ${status}` }];
 
     setApplications((prev) =>
-      prev.map((app) => {
-        if (app.id === applicationId) {
-          nextTimeline = [
-            ...app.timeline,
-            { status, date: today, note: note || `Status changed to ${status}` },
-          ];
-          return { ...app, status, timeline: nextTimeline };
-        }
-        return app;
-      })
+      prev.map((app) =>
+        app.id === applicationId
+          ? {
+              ...app,
+              status,
+              timeline: [
+                ...(Array.isArray(app.timeline) ? app.timeline : []),
+                { status, date: today, note: note || `Status changed to ${status}` },
+              ],
+            }
+          : app
+      )
     );
 
     if (firebaseAuth.currentUser?.emailVerified && nextTimeline.length > 0) {
@@ -1692,7 +1524,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         applicationId,
         status,
         timeline: nextTimeline,
-      }).catch(() => {});
+      }).catch((err) => console.warn('Firestore application status update notice:', err));
     }
 
     showToast('success', 'Application Status Updated', `Application moved to "${status}".`);
@@ -1788,6 +1620,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const moderateJob = (jobId: string, action: 'approve' | 'pause' | 'delete') => {
     if (action === 'delete') {
       setJobs((prev) => prev.filter((j) => j.id !== jobId));
+      setSavedJobIds((prev) => prev.filter((id) => id !== jobId));
+      if (firebaseAuth.currentUser?.emailVerified && adminSession?.permissions?.canManageJobs) {
+        deleteJobInFirestore(jobId).catch((err) =>
+          console.warn('Firestore admin job delete notice:', err)
+        );
+      }
       showToast('warning', 'Job Removed', 'Job listing removed by administrator.');
     } else {
       const status: Job['status'] = action === 'approve' ? 'published' : 'paused';
@@ -1821,17 +1659,41 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const submitSupportTicket = (ticket: Omit<SupportTicket, 'id' | 'createdAt'>) => {
-    const newTicket: SupportTicket = {
+    const tempId = 'tkt-' + Date.now();
+    const optimistic: SupportTicket = {
       ...ticket,
-      id: 'tkt-' + Date.now(),
+      id: tempId,
+      status: 'Open',
       createdAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
     };
-    setSupportTickets((prev) => [newTicket, ...prev]);
-    showToast('success', 'Ticket Submitted', 'Our support team will follow up within 24 business hours.');
+    setSupportTickets((prev) => [optimistic, ...prev]);
+
+    createSupportTicketInFirestore({
+      userId: ticket.userId || currentUser?.id || 'guest',
+      userName: ticket.userName,
+      userEmail: ticket.userEmail,
+      category: ticket.category,
+      subject: ticket.subject,
+      description: ticket.description,
+      priority: ticket.priority || 'Medium',
+      submittedByUid: currentUser?.id,
+    })
+      .then((saved) => {
+        setSupportTickets((prev) => prev.map((t) => (t.id === tempId ? saved : t)));
+        showToast('success', 'Ticket Submitted', 'Our support team has received your message and will follow up within 24 business hours.');
+      })
+      .catch((err) => {
+        setSupportTickets((prev) => prev.filter((t) => t.id !== tempId));
+        console.warn('Firestore support ticket error:', err);
+        showToast('error', 'Submission Failed', 'Could not save your support ticket right now. Please try again.');
+      });
   };
 
   const updateSupportTicketStatus = (ticketId: string, status: SupportTicket['status']) => {
     setSupportTickets((prev) => prev.map((t) => (t.id === ticketId ? { ...t, status } : t)));
+    updateSupportTicketAdminInFirestore(ticketId, { status }).catch((err) => {
+      console.warn('Firestore support ticket update notice:', err);
+    });
     showToast('info', 'Support Ticket Updated', `Ticket status set to ${status}.`);
   };
 
@@ -1957,17 +1819,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const markAllNotificationsAsRead = () => {
+    const unreadIds = notifications.filter((n) => !n.read).map((n) => n.id);
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    if (firebaseAuth.currentUser?.emailVerified && unreadIds.length > 0) {
+      markAllUserNotificationsReadInFirestore(firebaseAuth.currentUser.uid, unreadIds).catch(
+        () => {}
+      );
+    }
     showToast('info', 'Notifications Updated', 'All notifications marked as read.');
   };
 
   const clearAllNotifications = () => {
+    const allIds = notifications.map((n) => n.id);
     setNotifications([]);
+    if (firebaseAuth.currentUser?.emailVerified && allIds.length > 0) {
+      clearAllUserNotificationsInFirestore(firebaseAuth.currentUser.uid, allIds).catch(() => {});
+    }
     showToast('info', 'Notifications Cleared', 'All notifications have been removed.');
   };
 
   const deleteNotification = (notificationId: string) => {
     setNotifications((prev) => prev.filter((n) => n.id !== notificationId));
+    if (firebaseAuth.currentUser?.emailVerified) {
+      deleteUserNotificationInFirestore(firebaseAuth.currentUser.uid, notificationId).catch(
+        () => {}
+      );
+    }
   };
 
   const recordApplicationView = (applicationId: string) => {

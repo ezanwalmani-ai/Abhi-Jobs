@@ -18,6 +18,7 @@ import { useApp } from '../../context/AppContext';
 import { GoogleAuthModal } from '../../components/GoogleAuthModal';
 import { AbhiJobsLogo } from '../../components/AbhiJobsLogo';
 import { ScrollReveal, EASE_PREMIUM } from '../../lib/motion';
+import { FIREBASE_PROJECT_ID } from '../../lib/firebase';
 
 interface LoginPageProps {
   navigate: (route: string) => void;
@@ -293,7 +294,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
                 <div className="flex flex-col sm:flex-row gap-2 pt-1">
                   <a
-                    href="https://console.firebase.google.com/project/geometric-centaur-c6pck/authentication/settings"
+                    href={`https://console.firebase.google.com/project/${encodeURIComponent(FIREBASE_PROJECT_ID || 'geometric-centaur-c6pck')}/authentication/settings`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs transition-colors shadow-2xs min-h-[44px]"
@@ -421,12 +422,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 </motion.button>
               </div>
 
-              {/* Error message under the form */}
-              {error && (
-                <p className="text-xs text-red-600 text-center font-medium mt-2">
-                  {error}
-                </p>
-              )}
               <div className="flex items-center justify-end">
                 <button
                   type="button"

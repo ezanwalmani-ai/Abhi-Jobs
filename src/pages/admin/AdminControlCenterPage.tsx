@@ -40,6 +40,7 @@ import {
   listInterviewsAdminFromFirestore,
   listHiringEnquiriesAdminFromFirestore,
   listCourseEnquiriesAdminFromFirestore,
+  listSupportTicketsAdminFromFirestore,
   listAdminActivityLogs,
   subscribeAdminLiveData,
   type AdminUserRecord,
@@ -58,6 +59,7 @@ import type {
   HiringEnquiry,
   Interview,
   Job,
+  SupportTicket,
 } from '../../types';
 import type { AdminCsvDataset } from '../../utils/csvExport';
 
@@ -202,6 +204,9 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
   const [courseEnquiries, setCourseEnquiries] = useState<
     (CourseEnquiry & { status: 'New' | 'Contacted' | 'Enrolled' | 'Closed'; internalNotes?: string })[]
   >([]);
+  const [liveSupportTickets, setLiveSupportTickets] = useState<
+    (SupportTicket & { internalNotes?: string; assignedToUid?: string; updatedAt?: string })[]
+  >([]);
   const [enrolments, setEnrolments] = useState<AdminCourseEnrolmentRecord[]>([]);
   const [attempts, setAttempts] = useState<AdminAssessmentAttemptRecord[]>([]);
   const [issuedCerts, setIssuedCerts] = useState<AdminIssuedCertificateRecord[]>([]);
@@ -272,6 +277,7 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
         interviewsRes,
         hiringRes,
         courseRes,
+        ticketsRes,
         logsRes,
       ] = await Promise.allSettled([
         fetchOverviewKpiMetrics(),
@@ -283,6 +289,7 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
         listInterviewsAdminFromFirestore(150),
         listHiringEnquiriesAdminFromFirestore(150),
         listCourseEnquiriesAdminFromFirestore(150),
+        listSupportTicketsAdminFromFirestore(150),
         adminSession.permissions?.canViewAuditLogs
           ? listAdminActivityLogs(50)
           : Promise.resolve([]),
@@ -320,6 +327,10 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
       if (courseRes.status === 'fulfilled') {
         setCourseEnquiries(courseRes.value);
         clearSyncError('course_enquiries');
+      }
+      if (ticketsRes.status === 'fulfilled') {
+        setLiveSupportTickets(ticketsRes.value);
+        clearSyncError('support_tickets');
       }
       if (logsRes.status === 'fulfilled') setActivityLogs(logsRes.value);
       setLastSyncedAt(new Date().toISOString());
@@ -368,6 +379,10 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
         setCourseEnquiries(rows);
         clearSyncError('course_enquiries');
       },
+      onSupportTickets: (rows) => {
+        setLiveSupportTickets(rows);
+        clearSyncError('support_tickets');
+      },
       onEnrolments: (rows) => {
         setEnrolments(rows);
         clearSyncError('course_enrolments');
@@ -405,9 +420,9 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
       jobs: jobs.length,
       applications: Math.max(applications.length, kpis?.totalApplications ?? 0),
       enrolments: Math.max(enrolments.length, kpis?.totalCourseEnrolments ?? 0),
-      enquiries: hiringEnquiries.length + courseEnquiries.length,
+      enquiries: hiringEnquiries.length + courseEnquiries.length + liveSupportTickets.filter((t) => t.status === 'Open' || t.status === 'In Progress').length,
     }),
-    [users.length, kpis, jobs.length, applications.length, enrolments.length, hiringEnquiries.length, courseEnquiries.length]
+    [users.length, kpis, jobs.length, applications.length, enrolments.length, hiringEnquiries.length, courseEnquiries.length, liveSupportTickets]
   );
 
   // Strict auth gate: zero flash of protected UI before verified Firebase + RBAC authorization
@@ -524,7 +539,11 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
             issuedCerts={issuedCerts}
             certRequests={certRequests}
             activityLogs={activityLogs}
-            localSupportTicketsCount={supportTickets.filter((t) => t.status !== 'resolved').length}
+            localSupportTicketsCount={
+              liveSupportTickets.length > 0
+                ? liveSupportTickets.filter((t) => t.status === 'Open' || t.status === 'In Progress').length
+                : supportTickets.filter((t) => t.status === 'Open' || t.status === 'In Progress').length
+            }
             loading={loadingData}
             onRefresh={loadAllFirestoreData}
             onNavigateModule={handleSelectModule}
@@ -599,10 +618,15 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
             users={users}
             hiringEnquiries={hiringEnquiries}
             courseEnquiries={courseEnquiries}
-            localSupportTickets={supportTickets}
+            localSupportTickets={liveSupportTickets}
             loading={loadingData}
             onRefresh={loadAllFirestoreData}
-            onUpdateLocalTicketStatus={updateSupportTicketStatus}
+            onUpdateLocalTicketStatus={(ticketId, status) => {
+              setLiveSupportTickets((prev) =>
+                prev.map((t) => (t.id === ticketId ? { ...t, status } : t))
+              );
+              updateSupportTicketStatus(ticketId, status);
+            }}
             onNotify={addToast}
             onInspectRecord={handleInspectRecord}
           />

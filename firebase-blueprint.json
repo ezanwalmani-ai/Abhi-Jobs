@@ -1063,6 +1063,54 @@
         "updatedAt"
       ]
     },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Contact inquiries and support tickets submitted by visitors, candidates, or employers. Public create-only with status forced to 'Open'; readable and manageable strictly by support_admin and super_admin (or owning signed-in submitter).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique support ticket document ID", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "description": "User UID or 'guest' for anonymous submissions", "maxLength": 128 },
+        "userName": { "type": "string", "description": "Submitter display name", "maxLength": 120 },
+        "userEmail": { "type": "string", "description": "Submitter contact email", "maxLength": 150 },
+        "category": { "type": "string", "description": "Ticket category", "enum": ["Candidate Help", "Employer Help", "Verification", "Job Posting", "Billing", "General"] },
+        "subject": { "type": "string", "description": "Short ticket headline", "maxLength": 200 },
+        "description": { "type": "string", "description": "Detailed message body", "maxLength": 4000 },
+        "priority": { "type": "string", "description": "Urgency level", "enum": ["Low", "Medium", "High", "Urgent"] },
+        "status": { "type": "string", "description": "Resolution workflow status", "enum": ["Open", "In Progress", "Resolved", "Closed"] },
+        "submittedByUid": { "type": "string", "description": "Authenticated Firebase Auth UID if signed in", "maxLength": 128 },
+        "assignedToUid": { "type": "string", "description": "Admin UID handling the ticket", "maxLength": 128 },
+        "internalNotes": { "type": "string", "description": "Admin-only resolution notes", "maxLength": 2000 },
+        "createdAt": { "type": "string", "description": "Server timestamp of creation" },
+        "updatedAt": { "type": "string", "description": "Server timestamp of last update" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "userName",
+        "userEmail",
+        "category",
+        "subject",
+        "description",
+        "priority",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Owner-only notification and job discovery preferences persisted across devices.",
+      "type": "object",
+      "properties": {
+        "prefId": { "type": "string", "description": "Preference document key ('default')", "maxLength": 64 },
+        "userId": { "type": "string", "description": "Owning Firebase Auth UID", "maxLength": 128 },
+        "preferredJobTypes": { "type": "array", "description": "Preferred job types (max 15)" },
+        "preferredWorkModes": { "type": "array", "description": "Preferred work modes (max 10)" },
+        "notifications": { "type": "object", "description": "Per-channel notification toggle booleans" },
+        "updatedAt": { "type": "string", "description": "Server timestamp of last update" }
+      },
+      "required": ["prefId", "userId", "updatedAt"]
+    },
     "CertificateApprovalRequest": {
       "title": "CertificateApprovalRequest",
       "description": "Interim Starter-tier Admin-Approved Certificate Issuance request queue. Verified enrolled students submit pending requests; only course_admin or super_admin may approve or reject.",
@@ -1347,6 +1395,14 @@
     "/course_enquiries/{enquiryId}": {
       "schema": "CourseEnquiry",
       "description": "Learn with ABHI course enquiries (public create-only with status == 'New'; admin read/manage only)"
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": "SupportTicket",
+      "description": "Contact inquiries and support tickets (public create-only with status == 'Open'; owner read or support_admin/super_admin manage)"
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": "UserPreferences",
+      "description": "Owner-only job and notification preferences synchronized across devices"
     }
   }
 }

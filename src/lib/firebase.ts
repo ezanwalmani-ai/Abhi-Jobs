@@ -13,6 +13,10 @@ import {
   sendEmailVerification,
   sendPasswordResetEmail,
   updateProfile,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
+  updatePassword,
+  verifyBeforeUpdateEmail,
   signOut as firebaseSignOut,
   onAuthStateChanged,
   User as FirebaseUser,
@@ -289,6 +293,39 @@ export async function resendFirebaseEmailVerification(): Promise<boolean> {
   if (!auth.currentUser || auth.currentUser.emailVerified) return false;
   await sendEmailVerification(auth.currentUser);
   return true;
+}
+
+export function getFirebaseAuthProviderIds(): string[] {
+  if (!auth.currentUser) return [];
+  return (auth.currentUser.providerData || [])
+    .map((p) => p.providerId)
+    .filter((id): id is string => Boolean(id));
+}
+
+export async function changeFirebasePassword(
+  currentPassword: string,
+  newPassword: string
+): Promise<void> {
+  const user = auth.currentUser;
+  if (!user || !user.email) {
+    throw new Error('Please sign in again before changing your password.');
+  }
+  const credential = EmailAuthProvider.credential(user.email, currentPassword);
+  await reauthenticateWithCredential(user, credential);
+  await updatePassword(user, newPassword);
+}
+
+export async function requestFirebaseEmailChange(
+  currentPassword: string,
+  newEmail: string
+): Promise<void> {
+  const user = auth.currentUser;
+  if (!user || !user.email) {
+    throw new Error('Please sign in again before updating your email address.');
+  }
+  const credential = EmailAuthProvider.credential(user.email, currentPassword);
+  await reauthenticateWithCredential(user, credential);
+  await verifyBeforeUpdateEmail(user, newEmail.trim());
 }
 
 export {

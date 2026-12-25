@@ -45,24 +45,57 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
   const [selectedAppForSchedule, setSelectedAppForSchedule] = useState<Application | null>(null);
   const [selectedCandidateForProfile, setSelectedCandidateForProfile] = useState<CandidateProfile | null>(null);
 
+  const employerJobs = jobs.filter((j) => {
+    if (currentRole === 'admin') return true;
+    const empId = currentEmployer?.id;
+    const uid = currentUser?.id;
+    return Boolean(
+      (empId && j.employerId === empId) ||
+        (uid && (j.employerOwnerUid === uid || j.employerId === uid))
+    );
+  });
+
+  const employerJobIds = new Set(employerJobs.map((j) => j.id));
+  const employerApplications = applications.filter((app) => {
+    if (currentRole === 'admin') return true;
+    return employerJobIds.has(app.jobId);
+  });
+
+  const employerInterviews = interviews.filter((iv) => {
+    if (currentRole === 'admin') return true;
+    return (
+      employerJobIds.has(iv.jobId) ||
+      (currentEmployer?.id && iv.employerId === currentEmployer.id) ||
+      (currentUser?.id && iv.employerId === currentUser.id)
+    );
+  });
+
+  const avgMatchScore = (() => {
+    const scored = employerApplications.filter(
+      (a) => typeof a.matchScore === 'number' && !Number.isNaN(a.matchScore)
+    );
+    if (scored.length === 0) return 0;
+    const sum = scored.reduce((acc, a) => acc + (a.matchScore || 0), 0);
+    return Math.round(sum / scored.length);
+  })();
+
   // Filtered applications
-  const filteredApps = applications.filter((app) => {
+  const filteredApps = employerApplications.filter((app) => {
     if (filterJobId !== 'All' && app.jobId !== filterJobId) return false;
     if (filterStatus !== 'All' && app.status !== filterStatus) return false;
     return true;
   });
 
-  const employerJobs = jobs; // Filtered to current organization
   const orgName = currentEmployer?.companyName || currentEmployer?.name || currentUser?.name || 'Partner Organization';
 
   const statusOptions = [
     { value: 'All', label: 'All Statuses' },
-    { value: 'applied', label: 'Applied' },
-    { value: 'under_review', label: 'Under Review' },
-    { value: 'shortlisted', label: 'Shortlisted' },
-    { value: 'interview_scheduled', label: 'Interview Scheduled' },
-    { value: 'hired', label: 'Hired' },
-    { value: 'rejected', label: 'Rejected' },
+    { value: 'Applied', label: 'Applied' },
+    { value: 'Under Review', label: 'Under Review' },
+    { value: 'Shortlisted', label: 'Shortlisted' },
+    { value: 'Interview Scheduled', label: 'Interview Scheduled' },
+    { value: 'Selected', label: 'Selected / Hired' },
+    { value: 'Rejected', label: 'Rejected' },
   ];
 
   return (
@@ -128,7 +161,7 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
                 <Users className="w-4 h-4 text-blue-700" />
               </div>
               <div className="text-2xl font-extrabold text-slate-900 mt-2 font-mono">
-                <CountUpNumber target={applications.length} duration={800} />
+                <CountUpNumber target={employerApplications.length} duration={800} />
               </div>
               <div className="text-[11px] text-blue-700 mt-1 font-medium">Verified candidate profiles</div>
             </motion.div>
@@ -144,9 +177,9 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
                 <Calendar className="w-4 h-4 text-[#F47A24]" />
               </div>
               <div className="text-2xl font-extrabold text-slate-900 mt-2 font-mono">
-                <CountUpNumber target={interviews.length} duration={800} />
+                <CountUpNumber target={employerInterviews.length} duration={800} />
               </div>
-              <div className="text-[11px] text-[#F47A24] mt-1 font-medium">Synced with Google Meet</div>
+              <div className="text-[11px] text-[#F47A24] mt-1 font-medium">Upcoming interview sessions</div>
             </motion.div>
           </StaggerItem>
 
@@ -160,9 +193,11 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
                 <Sparkles className="w-4 h-4 text-amber-600" />
               </div>
               <div className="text-2xl font-extrabold text-slate-900 mt-2 font-mono">
-                <CountUpNumber target={92} suffix="%" duration={900} />
+                <CountUpNumber target={avgMatchScore} suffix="%" duration={900} />
               </div>
-              <div className="text-[11px] text-amber-700 mt-1 font-medium">Skill-qualified talent</div>
+              <div className="text-[11px] text-amber-700 mt-1 font-medium">
+                {employerApplications.length > 0 ? 'Skill-qualified talent' : 'Awaiting applicants'}
+              </div>
             </motion.div>
           </StaggerItem>
         </StaggerGroup>
@@ -177,7 +212,7 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
                 : 'text-[#566479] hover:text-[#102B4E] hover:bg-white'
             }`}
           >
-            Candidate Applications ({applications.length})
+            Candidate Applications ({employerApplications.length})
           </button>
           <button
             onClick={() => setActiveTab('jobs')}
@@ -197,7 +232,7 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
                 : 'text-[#566479] hover:text-[#102B4E] hover:bg-white'
             }`}
           >
-            Interview Calendar ({interviews.length})
+            Interview Calendar ({employerInterviews.length})
           </button>
         </div>
 
@@ -315,14 +350,15 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
                         <select
                           value={app.status}
                           onChange={(e) => updateApplicationStatus(app.id, e.target.value as any)}
-                          className="text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-hidden cursor-pointer"
+                          className="text-xs font-bold px-3 py-1.5 min-h-[36px] rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-hidden cursor-pointer"
                         >
-                          <option value="applied">Applied</option>
-                          <option value="under_review">Under Review</option>
-                          <option value="shortlisted">Shortlisted</option>
-                          <option value="interview_scheduled">Interview Scheduled</option>
-                          <option value="hired">Hired</option>
-                          <option value="rejected">Rejected</option>
+                          <option value="Applied">Applied</option>
+                          <option value="Under Review">Under Review</option>
+                          <option value="Shortlisted">Shortlisted</option>
+                          <option value="Interview">Interview</option>
+                          <option value="Interview Scheduled">Interview Scheduled</option>
+                          <option value="Selected">Selected / Hired</option>
+                          <option value="Rejected">Rejected</option>
                         </select>
                       </div>
                     </div>
@@ -391,43 +427,49 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
         {activeTab === 'interviews' && (
           <div className="bg-white rounded-xl p-5 sm:p-6 border border-[#E5EAF0] shadow-xs space-y-4">
             <h3 className="text-base font-bold text-slate-900">Upcoming Candidate Interviews</h3>
-            {interviews.length === 0 ? (
+            {employerInterviews.length === 0 ? (
               <p className="text-xs text-slate-400 py-6 text-center">No interviews currently scheduled.</p>
             ) : (
               <div className="space-y-3">
-                {interviews.map((iv) => (
-                  <div
-                    key={iv.id}
-                    className="p-4 rounded-2xl border border-[#F47A24]/30 bg-[#FFF4EC]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h4 className="text-sm font-bold text-slate-900">{iv.candidateName}</h4>
-                        <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-[#FFF4EC] text-[#102B4E]">
-                          {iv.type}
-                        </span>
+                {employerInterviews.map((iv) => {
+                  const safeMeetingUrl =
+                    iv.meetingLink && /^https?:\/\//i.test(iv.meetingLink.trim())
+                      ? iv.meetingLink.trim()
+                      : null;
+                  return (
+                    <div
+                      key={iv.id}
+                      className="p-4 rounded-2xl border border-[#F47A24]/30 bg-[#FFF4EC]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    >
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h4 className="text-sm font-bold text-slate-900">{iv.candidateName}</h4>
+                          <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-[#FFF4EC] text-[#102B4E]">
+                            {iv.type}
+                          </span>
+                        </div>
+                        <div className="text-xs text-slate-600 mt-0.5">{iv.jobTitle}</div>
+                        <div className="text-xs text-[#102B4E] font-semibold mt-1">
+                          {iv.date || 'Date TBD'} at {iv.time || 'Time TBD'}
+                        </div>
                       </div>
-                      <div className="text-xs text-slate-600 mt-0.5">{iv.jobTitle}</div>
-                      <div className="text-xs text-[#102B4E] font-semibold mt-1">
-                        {iv.scheduledDate} at {iv.scheduledTime}
-                      </div>
-                    </div>
 
-                    <div className="flex items-center gap-2">
-                      {iv.meetingLink && (
-                        <a
-                          href={iv.meetingLink}
-                          target="_blank"
+                      <div className="flex items-center gap-2">
+                        {safeMeetingUrl && (
+                          <a
+                            href={safeMeetingUrl}
+                            target="_blank"
                           rel="noopener noreferrer"
                           className="px-4 py-2 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
                         >
                           <Video className="w-3.5 h-3.5" />
                           <span>Join Meeting</span>
                         </a>
-                      )}
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>

@@ -29,12 +29,16 @@ interface JobDetailPageProps {
 
 export const JobDetailPage: React.FC<JobDetailPageProps> = ({ jobId, navigate }) => {
   const { jobs, savedJobIds, saveJob, unsaveJob, currentCandidate, applications, showToast, recordJobView } = useApp();
-  const [applyModalOpen, setApplyModalOpen] = useState(false);
+  const [applyTargetJob, setApplyTargetJob] = useState<(typeof jobs)[number] | null>(null);
   const [logoError, setLogoError] = useState(false);
 
   const job = jobs.find((j) => j.id === jobId);
 
-  // Automatically record view in recently_viewed_jobs in Supabase backend
+  useEffect(() => {
+    setLogoError(false);
+  }, [jobId]);
+
+  // Automatically record view in recently_viewed_jobs
   useEffect(() => {
     if (job?.id) {
       recordJobView(job.id);
@@ -130,9 +134,18 @@ export const JobDetailPage: React.FC<JobDetailPageProps> = ({ jobId, navigate })
     .slice(0, 3);
 
   const handleShare = () => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
-      showToast('info', 'Link Copied', 'Job opening link copied to clipboard.');
+    const shareUrl = `${window.location.origin}/jobs/${encodeURIComponent(job.id)}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard
+        .writeText(shareUrl)
+        .then(() => {
+          showToast('info', 'Link Copied', 'Job opening link copied to clipboard.');
+        })
+        .catch(() => {
+          showToast('info', 'Share Link', shareUrl);
+        });
+    } else {
+      showToast('info', 'Share Link', shareUrl);
     }
   };
 
@@ -245,7 +258,7 @@ export const JobDetailPage: React.FC<JobDetailPageProps> = ({ jobId, navigate })
                   </span>
                 ) : (
                   <button
-                    onClick={() => setApplyModalOpen(true)}
+                    onClick={() => setApplyTargetJob(job)}
                     className="px-5 py-2.5 min-h-[42px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold shadow-xs transition-all flex items-center gap-2 cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
@@ -417,7 +430,7 @@ export const JobDetailPage: React.FC<JobDetailPageProps> = ({ jobId, navigate })
                   </div>
                 ) : (
                   <button
-                    onClick={() => setApplyModalOpen(true)}
+                    onClick={() => setApplyTargetJob(job)}
                     className="w-full py-2.5 min-h-[42px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
@@ -474,8 +487,8 @@ export const JobDetailPage: React.FC<JobDetailPageProps> = ({ jobId, navigate })
                   <StaggerItem key={sj.id}>
                     <JobCard
                       job={sj}
-                      onApply={() => {
-                        setApplyModalOpen(true);
+                      onApply={(clickedJob) => {
+                        setApplyTargetJob(clickedJob);
                       }}
                       onViewDetails={(id) => navigate(`/jobs/${id}`)}
                     />
@@ -489,9 +502,9 @@ export const JobDetailPage: React.FC<JobDetailPageProps> = ({ jobId, navigate })
 
       {/* Apply Modal */}
       <ApplyModal
-        job={job}
-        isOpen={applyModalOpen}
-        onClose={() => setApplyModalOpen(false)}
+        job={applyTargetJob}
+        isOpen={Boolean(applyTargetJob)}
+        onClose={() => setApplyTargetJob(null)}
         navigate={navigate}
       />
     </div>

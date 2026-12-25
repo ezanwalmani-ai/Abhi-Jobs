@@ -1623,7 +1623,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                     <span>Update My Profile</span>
                   </button>
                   <button
-                    onClick={() => navigate('/job-seeker/upskill')}
+                    onClick={() => navigate('/learning')}
                     className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#D4DCE6] hover:bg-[#F7F8FA] text-[#101828] text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
                   >
                     <BookOpen className="w-4 h-4 text-[#102B4E]" />

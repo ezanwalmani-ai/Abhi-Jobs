@@ -3,68 +3,281 @@ import { motion, AnimatePresence } from 'motion/react';
 
 export const INTRO_SESSION_KEY = 'abhijobs_cinematic_intro_seen';
 
-const TOTAL_DURATION_MS = 6800;
+const TOTAL_DURATION_MS = 8200;
 
-// Scene boundaries in milliseconds (~6.8s smooth complete brand flow)
-const SCENE_1_END = 1250; // "Your Future. Your Opportunity."
-const SCENE_2_END = 2550; // "Meet ABHI JOBS."
-const SCENE_3_END = 3850; // "Connecting Talent with Opportunity."
-const SCENE_4_END = 5100; // "Discover. Apply. Grow." (Light scene)
-// Scene 5: 5100 -> 6800: Approved abhi Jobs Logo Reveal
+// Exact choreography beats (ms) — unbroken, fluid motion from first bounce to final lockup
+const T_HOP1_HIT = 380; // Hits DISCOVER. -> flips to BLUE
+const T_IMPACT1_END = 460;
+const T_HOP2_HIT = 900; // Hits APPLY. -> flips to WHITE
+const T_IMPACT2_END = 980;
+const T_HOP3_HIT = 1420; // Hits GROW. -> flips to BLUE
+const T_IMPACT3_END = 1500;
+const T_CATCH_HIT = 1920; // Flips to WHITE & arcs smoothly over APPLY. with continuous motion
+const T_DROP_PEAK = 2220; // Smooth elastic anticipation lift (zero freeze frame!)
+const T_DROP_EXPAND = 2400; // Plunges straight to exact screen center & bursts into blue circle
+const T_BLUE_FULL = 2820; // Full electric blue viewport
 
-const EASE_CINEMA: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const T_FLICK_START = 2700; // White kinetic flick enters continuously as flood completes
+const T_WORDMARK_START = 2860; // Official "abhi Jobs" sequential rounded stroke draw-on
+const T_WORDMARK_END = 4460;
+
+const T_RETURN_ARC_START = 4440; // Spark launches UP from 's', arcs LEFT overhead
+const T_JOBS_IGNITE_START = 4760; // As arc crosses overhead, "Jobs" ignites orange-amber
+const T_JOBS_IGNITE_END = 5240;
+const T_AJ_DRAW_START = 4920; // Spark lands on left & draws compact white "aJ" emblem
+const T_AJ_DRAW_END = 5620;
+const T_LOCKUP_GLIDE_START = 4840; // Wordmark glides smoothly right so [aJ] + abhi Jobs stays centered
+const T_LOCKUP_GLIDE_END = 5540;
+const T_RETURN_ARC_END = 5720;
+
+const T_IRIS_START = 5720; // Giant blue circle shrinks directly onto the circular aJ badge
+const T_IRIS_END = 6680;
+const T_ORBIT_START = 6560; // Crisp orange micro-spark orbits badge rim as it clicks shut
+const T_ORBIT_END = 7180;
+const T_TUCK_START = 6660; // Magnetic subtle tightening of badge <-> wordmark gap
+const T_TUCK_END = 7060;
+const T_TAGLINE_IN = 6800;
+
+const ELECTRIC_BLUE = '#0B43E6';
+const BRAND_NAVY = '#0A2A73';
+const TAGLINE_WORDS = ['DISCOVER.', 'APPLY.', 'GROW.'] as const;
+
+// Easing utilities
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+const easeInCubic = (t: number) => t * t * t;
+const easeInOutCubic = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
+const easeInOutQuart = (t: number) =>
+  t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+const easeOutBack = (t: number) => {
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+};
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const rangeP = (ms: number, start: number, end: number) =>
+  clamp01((ms - start) / Math.max(1, end - start));
 
 interface CinematicBrandIntroProps {
   isOpen: boolean;
   onComplete: () => void;
 }
 
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  radius: number;
-  alpha: number;
-  phase: number;
-  speed: number;
-  warm: boolean;
+interface StrokeSpec {
+  key: string;
+  kind: 'circle' | 'path';
+  cx?: number;
+  cy?: number;
+  r?: number;
+  d?: string;
+  start: number;
+  end: number;
+  group: 'abhi' | 'jobs';
 }
 
-interface LightStreak {
-  x: number;
-  y: number;
-  len: number;
-  width: number;
-  angle: number;
-  speed: number;
-  alpha: number;
-  offset: number;
+// Exact official "abhi Jobs" rounded-stroke paths from AbhiJobsLogo.tsx
+const WORDMARK_STROKES: StrokeSpec[] = [
+  { key: 'a-c', kind: 'circle', cx: 40, cy: 90, r: 30, start: 0.0, end: 0.22, group: 'abhi' },
+  { key: 'a-s', kind: 'path', d: 'M70 60V120', start: 0.13, end: 0.27, group: 'abhi' },
+  { key: 'b-s', kind: 'path', d: 'M105 20V120', start: 0.18, end: 0.34, group: 'abhi' },
+  { key: 'b-c', kind: 'circle', cx: 135, cy: 90, r: 30, start: 0.25, end: 0.44, group: 'abhi' },
+  { key: 'h-s', kind: 'path', d: 'M185 20V120', start: 0.32, end: 0.48, group: 'abhi' },
+  {
+    key: 'h-a',
+    kind: 'path',
+    d: 'M185 88C185 50 245 50 245 88V120',
+    start: 0.4,
+    end: 0.57,
+    group: 'abhi',
+  },
+  { key: 'i-s', kind: 'path', d: 'M285 60V120', start: 0.47, end: 0.61, group: 'abhi' },
+  {
+    key: 'J',
+    kind: 'path',
+    d: 'M380 20V88C380 118 345 126 332 104',
+    start: 0.52,
+    end: 0.71,
+    group: 'jobs',
+  },
+  { key: 'o', kind: 'circle', cx: 440, cy: 90, r: 30, start: 0.61, end: 0.79, group: 'jobs' },
+  { key: 'b2-s', kind: 'path', d: 'M480 20V120', start: 0.68, end: 0.82, group: 'jobs' },
+  { key: 'b2-c', kind: 'circle', cx: 510, cy: 90, r: 30, start: 0.74, end: 0.9, group: 'jobs' },
+  {
+    key: 's',
+    kind: 'path',
+    d: 'M612 74C602 52 568 56 568 76C568 96 615 86 615 108C615 130 575 130 564 108',
+    start: 0.79,
+    end: 1.0,
+    group: 'jobs',
+  },
+];
+
+interface WordPoints {
+  xs: [number, number, number];
+  baselineY: number;
+  centerX: number;
 }
 
-const getSceneIndex = (ms: number): 1 | 2 | 3 | 4 | 5 => {
-  if (ms < SCENE_1_END) return 1;
-  if (ms < SCENE_2_END) return 2;
-  if (ms < SCENE_3_END) return 3;
-  if (ms < SCENE_4_END) return 4;
-  return 5;
-};
+interface BallKinematics {
+  x: number;
+  y: number;
+  angleDeg: number;
+  scaleX: number;
+  scaleY: number;
+  borderRadiusPct: number;
+}
 
 /**
- * Animated Stroke-Draw Reveal of the EXACT approved "abhi Jobs" SVG wordmark.
+ * Exact crisp Swiss-vector gravity ball physics inspired by the reference frames:
+ * - True constant horizontal velocity + parabolic gravity arc y = -4H*u*(1-u)
+ * - Tilted capsule stretched along travel direction on takeoff & landing
+ * - Crisp circle at peak apex (zero weird sideways stretch!)
+ * - Snappy tactile squash right on word contact
  */
-const AnimatedAbhiJobsReveal: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion }) => {
-  const uid = useId().replace(/:/g, '');
-  const gradId = `intro-abhi-fire-${uid}`;
-  const glowId = `intro-abhi-glow-${uid}`;
+function sampleOpeningBall(
+  ms: number,
+  pts: WordPoints,
+  viewportW: number,
+  viewportH: number
+): BallKinematics {
+  const [x0, x1, x2] = pts.xs;
+  const cx = pts.centerX;
+  const hopH = Math.min(126, Math.max(76, viewportH * 0.14));
+  const hoverY = pts.baselineY - Math.min(44, Math.max(30, viewportH * 0.055));
 
-  const strokeTransition = (delay: number, duration = 0.36) =>
-    reducedMotion
-      ? { duration: 0.18 }
-      : {
-          pathLength: { duration, delay, ease: EASE_CINEMA },
-          opacity: { duration: 0.16, delay },
-        };
+  const arcSample = (
+    fromX: number,
+    toX: number,
+    uRaw: number,
+    peakH: number,
+    fromYOffset = 0,
+    toYOffset = 0
+  ): BallKinematics => {
+    const u = clamp01(uRaw);
+    const x = lerp(fromX, toX, u);
+    const baseLine = lerp(pts.baselineY + fromYOffset, pts.baselineY + toYOffset, u);
+    const arc = 4 * u * (1 - u);
+    const y = baseLine - arc * peakH;
+
+    // Velocity tangent -> crisp tilt along motion arc
+    const vx = toX - fromX;
+    const vy = toYOffset - fromYOffset - 4 * peakH * (1 - 2 * u);
+    const rawAngle = (Math.atan2(vy, vx) * 180) / Math.PI;
+    const speedMag = Math.hypot(vx * 0.35, vy);
+    const speedNorm = clamp01(speedMag / Math.max(1, peakH * 3.8));
+
+    return {
+      x,
+      y,
+      angleDeg: rawAngle,
+      scaleX: 1 + speedNorm * 0.56,
+      scaleY: 1 - speedNorm * 0.14,
+      borderRadiusPct: 999,
+    };
+  };
+
+  const impactSample = (x: number, uRaw: number): BallKinematics => {
+    const u = clamp01(uRaw);
+    const s = Math.sin(u * Math.PI);
+    return {
+      x,
+      y: pts.baselineY + s * 4,
+      angleDeg: 0,
+      scaleX: 1 + s * 0.42,
+      scaleY: 1 - s * 0.32,
+      borderRadiusPct: 999,
+    };
+  };
+
+  // Entrance fall from top-left toward DISCOVER.
+  if (ms < T_HOP1_HIT) {
+    const startX = Math.max(24, x0 - Math.min(180, viewportW * 0.3));
+    return arcSample(startX, x0, ms / T_HOP1_HIT, hopH * 0.45, -hopH * 1.15, 0);
+  }
+  if (ms < T_IMPACT1_END) {
+    return impactSample(x0, (ms - T_HOP1_HIT) / (T_IMPACT1_END - T_HOP1_HIT));
+  }
+
+  // Hop 2: DISCOVER. -> APPLY.
+  if (ms < T_HOP2_HIT) {
+    return arcSample(x0, x1, (ms - T_IMPACT1_END) / (T_HOP2_HIT - T_IMPACT1_END), hopH * 0.96);
+  }
+  if (ms < T_IMPACT2_END) {
+    return impactSample(x1, (ms - T_HOP2_HIT) / (T_IMPACT2_END - T_HOP2_HIT));
+  }
+
+  // Hop 3: APPLY. -> GROW.
+  if (ms < T_HOP3_HIT) {
+    return arcSample(x1, x2, (ms - T_IMPACT2_END) / (T_HOP3_HIT - T_IMPACT2_END), hopH * 1.08);
+  }
+  if (ms < T_IMPACT3_END) {
+    return impactSample(x2, (ms - T_HOP3_HIT) / (T_IMPACT3_END - T_HOP3_HIT));
+  }
+
+  // Smooth continuous catch arc back to exact horizontal viewport center above APPLY.
+  const targetCenterX = viewportW * 0.5;
+  if (ms < T_CATCH_HIT) {
+    const u = (ms - T_IMPACT3_END) / (T_CATCH_HIT - T_IMPACT3_END);
+    const s = arcSample(x2, targetCenterX, u, hopH * 0.9, 0, hoverY - pts.baselineY);
+    if (u > 0.6) {
+      const k = easeInOutCubic((u - 0.6) / 0.4);
+      s.angleDeg = lerp(s.angleDeg, 0, k);
+      s.scaleX = lerp(s.scaleX, 0.94, k);
+      s.scaleY = lerp(s.scaleY, 1.38, k);
+    }
+    return s;
+  }
+
+  // Seamless elastic rise + pill coil -> straight into vertical anticipation peak (ZERO dead pause!)
+  if (ms < T_DROP_PEAK) {
+    const u = rangeP(ms, T_CATCH_HIT, T_DROP_PEAK);
+    const rise = easeOutCubic(u);
+    // Pill squashes briefly on entry then stretches cleanly into a round spring-loaded orb at apex
+    const squashDip = Math.sin(clamp01(u / 0.48) * Math.PI) * 0.24;
+    return {
+      x: targetCenterX,
+      y: lerp(hoverY, hoverY - 22, rise),
+      angleDeg: 0,
+      scaleX: lerp(0.94, 0.96, rise) + squashDip,
+      scaleY: lerp(1.38, 0.96, rise) - squashDip * 0.7,
+      borderRadiusPct: 999,
+    };
+  }
+
+  // Gravity plunge straight into exact viewport center with natural droplet elongation
+  const u = easeInCubic(rangeP(ms, T_DROP_PEAK, T_DROP_EXPAND));
+  const dropletStretch = Math.sin(u * Math.PI * 0.75) * 0.34;
+  return {
+    x: targetCenterX,
+    y: lerp(hoverY - 22, viewportH * 0.5, u),
+    angleDeg: 0,
+    scaleX: lerp(0.96, 1.0, u) - dropletStretch * 0.45,
+    scaleY: lerp(0.96, 1.0, u) + dropletStretch,
+    borderRadiusPct: 999,
+  };
+}
+
+/**
+ * Exact official "abhi Jobs" rounded geometric wordmark with deterministic stroke write-on
+ * and directional left-to-right orange-amber ignition across "Jobs".
+ */
+const KineticAbhiWordmark: React.FC<{
+  drawProgress: number;
+  abhiColor: string;
+  jobsIgniteProgress: number; // 0 = white, 1 = full orange-amber gradient left->right
+  forceJobsGradient?: boolean;
+  className?: string;
+}> = ({ drawProgress, abhiColor, jobsIgniteProgress, forceJobsGradient = false, className = '' }) => {
+  const uid = useId().replace(/:/g, '');
+  const gradId = `intro-abhi-grad-${uid}`;
+  const clipId = `intro-jobs-clip-${uid}`;
+  const dotP = clamp01((drawProgress - 0.55) / 0.14);
+  const dotScale = dotP <= 0 ? 0 : Math.max(0, easeOutBack(dotP));
+
+  // Sweeping left-to-right clip box across "Jobs" (x: 315 -> 640)
+  const wipeRightX = forceJobsGradient ? 640 : lerp(315, 640, jobsIgniteProgress);
 
   return (
     <svg
@@ -72,7 +285,7 @@ const AnimatedAbhiJobsReveal: React.FC<{ reducedMotion: boolean }> = ({ reducedM
       viewBox="0 5 632 136"
       role="img"
       aria-label="abhi Jobs"
-      className="w-[min(80vw,460px)] h-auto overflow-visible select-none"
+      className={`block shrink-0 overflow-visible select-none ${className}`}
     >
       <defs>
         <linearGradient
@@ -84,129 +297,177 @@ const AnimatedAbhiJobsReveal: React.FC<{ reducedMotion: boolean }> = ({ reducedM
           y2="10"
         >
           <stop offset="0" stopColor="#FF4D00" />
-          <stop offset="0.55" stopColor="#F47A24" />
           <stop offset="1" stopColor="#FFB400" />
         </linearGradient>
-        <filter id={glowId} x="-15%" y="-25%" width="130%" height="150%">
-          <feGaussianBlur stdDeviation="6" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
+        <clipPath id={clipId}>
+          <rect x="315" y="0" width={Math.max(0, wipeRightX - 315)} height="150" />
+        </clipPath>
       </defs>
 
-      {/* Subtle warm ambient glow behind Jobs */}
-      <g
-        fill="none"
-        strokeWidth="21"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {/* "abhi" in crisp luminous white */}
-        <g stroke="#FFFFFF">
-          <motion.circle
-            cx="40"
-            cy="90"
-            r="30"
-            initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.06, 0.34)}
-          />
-          <motion.path
-            d="M70 60V120"
-            initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.11, 0.26)}
-          />
-          <motion.path
-            d="M105 20V120"
-            initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.14, 0.28)}
-          />
-          <motion.circle
-            cx="135"
-            cy="90"
-            r="30"
-            initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.18, 0.34)}
-          />
-          <motion.path
-            d="M185 20V120"
-            initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.22, 0.28)}
-          />
-          <motion.path
-            d="M185 88C185 50 245 50 245 88V120"
-            initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.26, 0.32)}
-          />
-          <motion.path
-            d="M285 60V120"
-            initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.3, 0.26)}
-          />
-        </g>
+      <g fill="none" strokeWidth="21" strokeLinecap="round" strokeLinejoin="round">
+        {/* "abhi" */}
+        {WORDMARK_STROKES.filter((s) => s.group === 'abhi').map((s) => {
+          const localP = clamp01((drawProgress - s.start) / (s.end - s.start));
+          const len = easeOutCubic(localP);
+          if (len <= 0.001) return null;
+          const opacity = Math.min(1, localP * 5);
+          return s.kind === 'circle' ? (
+            <circle
+              key={s.key}
+              cx={s.cx}
+              cy={s.cy}
+              r={s.r}
+              stroke={abhiColor}
+              strokeOpacity={opacity}
+              pathLength={1}
+              strokeDasharray="1 1"
+              strokeDashoffset={1 - len}
+            />
+          ) : (
+            <path
+              key={s.key}
+              d={s.d}
+              stroke={abhiColor}
+              strokeOpacity={opacity}
+              pathLength={1}
+              strokeDasharray="1 1"
+              strokeDashoffset={1 - len}
+            />
+          );
+        })}
 
-        {/* "Jobs" in glowing fire orange-amber gradient */}
-        <g stroke={`url(#${gradId})`} filter={`url(#${glowId})`}>
-          <motion.path
-            d="M380 20V88C380 118 345 126 332 104"
-            initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.35, 0.36)}
-          />
-          <motion.circle
-            cx="440"
-            cy="90"
-            r="30"
-            initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.41, 0.34)}
-          />
-          <motion.path
-            d="M480 20V120"
-            initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.46, 0.28)}
-          />
-          <motion.circle
-            cx="510"
-            cy="90"
-            r="30"
-            initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.5, 0.34)}
-          />
-          <motion.path
-            d="M612 74C602 52 568 56 568 76C568 96 615 86 615 108C615 130 575 130 564 108"
-            initial={reducedMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 1 }}
-            transition={strokeTransition(0.56, 0.38)}
-          />
-        </g>
+        {/* "Jobs" white base (when not fully ignited) */}
+        {!forceJobsGradient &&
+          WORDMARK_STROKES.filter((s) => s.group === 'jobs').map((s) => {
+            const localP = clamp01((drawProgress - s.start) / (s.end - s.start));
+            const len = easeOutCubic(localP);
+            if (len <= 0.001) return null;
+            const opacity = Math.min(1, localP * 5);
+            return s.kind === 'circle' ? (
+              <circle
+                key={`${s.key}-w`}
+                cx={s.cx}
+                cy={s.cy}
+                r={s.r}
+                stroke="#FFFFFF"
+                strokeOpacity={opacity}
+                pathLength={1}
+                strokeDasharray="1 1"
+                strokeDashoffset={1 - len}
+              />
+            ) : (
+              <path
+                key={`${s.key}-w`}
+                d={s.d}
+                stroke="#FFFFFF"
+                strokeOpacity={opacity}
+                pathLength={1}
+                strokeDasharray="1 1"
+                strokeDashoffset={1 - len}
+              />
+            );
+          })}
+
+        {/* "Jobs" vivid Fire Orange-to-Amber sweep */}
+        {(forceJobsGradient || jobsIgniteProgress > 0.005) && (
+          <g clipPath={`url(#${clipId})`}>
+            {WORDMARK_STROKES.filter((s) => s.group === 'jobs').map((s) => {
+              const localP = clamp01((drawProgress - s.start) / (s.end - s.start));
+              const len = easeOutCubic(localP);
+              if (len <= 0.001) return null;
+              const opacity = Math.min(1, localP * 5);
+              return s.kind === 'circle' ? (
+                <circle
+                  key={`${s.key}-g`}
+                  cx={s.cx}
+                  cy={s.cy}
+                  r={s.r}
+                  stroke={`url(#${gradId})`}
+                  strokeOpacity={opacity}
+                  pathLength={1}
+                  strokeDasharray="1 1"
+                  strokeDashoffset={1 - len}
+                />
+              ) : (
+                <path
+                  key={`${s.key}-g`}
+                  d={s.d}
+                  stroke={`url(#${gradId})`}
+                  strokeOpacity={opacity}
+                  pathLength={1}
+                  strokeDasharray="1 1"
+                  strokeDashoffset={1 - len}
+                />
+              );
+            })}
+          </g>
+        )}
       </g>
 
-      {/* Dot of "i" pops in with warm flash */}
-      <motion.circle
-        cx="285"
-        cy="26"
-        r="13"
-        fill="#FFFFFF"
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{
-          duration: 0.24,
-          delay: reducedMotion ? 0.08 : 0.38,
-          ease: EASE_CINEMA,
-        }}
-        style={{ transformOrigin: '285px 26px' }}
-      />
+      {/* Dot of "i" pops cleanly with elastic overshoot */}
+      {dotScale > 0.01 && (
+        <circle
+          cx="285"
+          cy="26"
+          r="13"
+          fill={abhiColor}
+          style={{
+            transformOrigin: '285px 26px',
+            transform: `scale(${dotScale})`,
+          }}
+        />
+      )}
+    </svg>
+  );
+};
+
+/**
+ * Compact "aJ" Brand Mark drawn stroke-by-stroke right when the overhead spark
+ * loops around to the left side of the wordmark (verbatim paths from AbhiJobsLogo.tsx).
+ */
+const KineticAbhiMark: React.FC<{ drawProgress: number; className?: string }> = ({
+  drawProgress,
+  className = '',
+}) => {
+  const aCircle = easeOutCubic(rangeP(drawProgress, 0.0, 0.48));
+  const aStem = easeOutCubic(rangeP(drawProgress, 0.34, 0.64));
+  const jHook = easeOutCubic(rangeP(drawProgress, 0.5, 1.0));
+
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 180 140"
+      aria-hidden="true"
+      className={`block shrink-0 select-none ${className}`}
+    >
+      <g fill="none" stroke="#FFFFFF" strokeWidth="21" strokeLinecap="round" strokeLinejoin="round">
+        {aCircle > 0.001 && (
+          <circle
+            cx="48"
+            cy="86"
+            r="30"
+            pathLength={1}
+            strokeDasharray="1 1"
+            strokeDashoffset={1 - aCircle}
+          />
+        )}
+        {aStem > 0.001 && (
+          <path
+            d="M78 56V116"
+            pathLength={1}
+            strokeDasharray="1 1"
+            strokeDashoffset={1 - aStem}
+          />
+        )}
+        {jHook > 0.001 && (
+          <path
+            d="M150 22V86C150 116 116 124 104 102"
+            pathLength={1}
+            strokeDasharray="1 1"
+            strokeDashoffset={1 - jHook}
+          />
+        )}
+      </g>
     </svg>
   );
 };
@@ -215,41 +476,96 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
   isOpen,
   onComplete,
 }) => {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const startTimeRef = useRef<number | null>(null);
-  const completedRef = useRef<boolean>(false);
+  const completedRef = useRef(false);
+
+  const badgeAnchorRef = useRef<HTMLDivElement | null>(null);
+  const wordRefs = useRef<(HTMLSpanElement | null)[]>([null, null, null]);
 
   const [elapsedMs, setElapsedMs] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [viewport, setViewport] = useState({ width: 1280, height: 720 });
+  const [wordPoints, setWordPoints] = useState<WordPoints>({
+    xs: [470, 640, 810],
+    baselineY: 340,
+    centerX: 640,
+  });
+  const [badgeRect, setBadgeRect] = useState<{ cx: number; cy: number; r: number }>({
+    cx: 410,
+    cy: 360,
+    r: 30,
+  });
 
-  const scene = getSceneIndex(elapsedMs);
-  const isLightScene = scene === 4;
-  const progressPct = Math.min(100, (elapsedMs / TOTAL_DURATION_MS) * 100);
-
-  // Detect prefers-reduced-motion
   useEffect(() => {
     try {
       const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
       setReducedMotion(mq.matches);
-      const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-      mq.addEventListener('change', handler);
-      return () => mq.removeEventListener('change', handler);
+      const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
     } catch {
       return undefined;
     }
   }, []);
+
+  const effectiveMs = reducedMotion ? TOTAL_DURATION_MS : elapsedMs;
+  const inOpening = effectiveMs < T_BLUE_FULL;
+  const inWordmarkStage = reducedMotion || effectiveMs >= T_BLUE_FULL - 40;
+
+  const measureGeometry = useCallback(() => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    setViewport({ width: w, height: h });
+
+    const rects = wordRefs.current.map((el) => el?.getBoundingClientRect() || null);
+    if (rects[0] && rects[1] && rects[2] && rects[0].width > 0) {
+      setWordPoints({
+        xs: [
+          rects[0].left + rects[0].width / 2,
+          rects[1].left + rects[1].width / 2,
+          rects[2].left + rects[2].width / 2,
+        ],
+        baselineY: rects[0].top - 14,
+        centerX: (rects[0].left + rects[2].right) / 2,
+      });
+    }
+
+    if (badgeAnchorRef.current) {
+      const r = badgeAnchorRef.current.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        setBadgeRect({
+          cx: r.left + r.width / 2,
+          cy: r.top + r.height / 2,
+          r: r.width / 2,
+        });
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    measureGeometry();
+    const id = requestAnimationFrame(measureGeometry);
+    window.addEventListener('resize', measureGeometry);
+    document.fonts?.ready?.then(measureGeometry).catch(() => {});
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener('resize', measureGeometry);
+    };
+  }, [isOpen, inOpening, inWordmarkStage, measureGeometry]);
 
   const finishIntro = useCallback(() => {
     if (completedRef.current) return;
     completedRef.current = true;
     try {
       sessionStorage.setItem(INTRO_SESSION_KEY, 'true');
-    } catch {}
+    } catch {
+      // Ignore storage restrictions
+    }
     onComplete();
   }, [onComplete]);
 
-  // Reset timeline whenever opened
   useEffect(() => {
     if (isOpen) {
       completedRef.current = false;
@@ -258,308 +574,123 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
     }
   }, [isOpen]);
 
-  // Lock body scroll while intro overlay is open & listen for Escape key
   useEffect(() => {
     if (!isOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        finishIntro();
-      }
+      if (e.key === 'Escape') finishIntro();
     };
     window.addEventListener('keydown', onKeyDown);
-
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen, finishIntro]);
 
-  // Master 60fps Animation Clock & Atmospheric Canvas Engine
   useEffect(() => {
     if (!isOpen) return;
-
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (canvas) {
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
-      }
-    };
-    resize();
-    window.addEventListener('resize', resize);
-
-    // Responsive particle count (lightweight on mobile, lush on desktop)
-    const particleCount = width < 640 ? 28 : 48;
-    const particles: Particle[] = Array.from({ length: particleCount }, (_, i) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.24 - 0.08,
-      radius: 0.9 + (i % 4) * 0.65,
-      alpha: 0.2 + Math.random() * 0.55,
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.0012 + Math.random() * 0.0022,
-      warm: i % 3 !== 0,
-    }));
-
-    // Sweeping light trails for the radiant Scene 4 light canvas
-    const lightStreaks: LightStreak[] = Array.from({ length: 7 }, (_, i) => ({
-      x: width * (0.12 + i * 0.14),
-      y: height * (0.1 + (i % 3) * 0.28),
-      len: Math.max(width, height) * (0.55 + (i % 3) * 0.18),
-      width: 22 + (i % 4) * 26,
-      angle: -Math.PI * 0.34,
-      speed: 0.045 + (i % 3) * 0.02,
-      alpha: 0.08 + (i % 3) * 0.045,
-      offset: i * 180,
-    }));
-
-    let lastReactSync = 0;
-
-    const drawFrame = (timestamp: number) => {
-      if (startTimeRef.current === null) {
-        startTimeRef.current = timestamp;
-      }
-      const elapsed = timestamp - startTimeRef.current;
-
-      // Sync React state at ~30fps to keep progress bar & scene transitions silky without excess re-renders
-      if (timestamp - lastReactSync > 32 || elapsed >= TOTAL_DURATION_MS) {
-        setElapsedMs(Math.min(elapsed, TOTAL_DURATION_MS));
-        lastReactSync = timestamp;
-      }
-
-      if (ctx && canvas) {
-        ctx.save();
-        ctx.scale(dpr, dpr);
-        ctx.clearRect(0, 0, width, height);
-
-        const cx = width * 0.5;
-        const cy = height * 0.5;
-        const minDim = Math.min(width, height);
-        const currentScene = getSceneIndex(elapsed);
-
-        if (currentScene === 1) {
-          // Scene 1: Deep obsidian canvas with warm amber horizon flares (top & bottom blooms like reference)
-          const p = Math.min(1, elapsed / SCENE_1_END);
-          const flareStrength = Math.sin(Math.min(1, p * 1.15) * Math.PI);
-
-          // Center warm glow
-          const centerGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, minDim * 0.62);
-          centerGrad.addColorStop(0, `rgba(244, 122, 36, ${0.22 * flareStrength})`);
-          centerGrad.addColorStop(0.45, `rgba(180, 82, 16, ${0.12 * flareStrength})`);
-          centerGrad.addColorStop(1, 'rgba(7, 5, 4, 0)');
-          ctx.fillStyle = centerGrad;
-          ctx.fillRect(0, 0, width, height);
-
-          // Symmetrical top & bottom amber light horizons
-          const horizonOffset = Math.max(88, height * 0.16);
-          [horizonOffset, height - horizonOffset].forEach((hy) => {
-            const hGrad = ctx.createRadialGradient(cx, hy, 2, cx, hy, minDim * 0.34);
-            hGrad.addColorStop(0, `rgba(255, 224, 150, ${0.42 * flareStrength})`);
-            hGrad.addColorStop(0.35, `rgba(244, 122, 36, ${0.24 * flareStrength})`);
-            hGrad.addColorStop(1, 'rgba(244, 122, 36, 0)');
-            ctx.fillStyle = hGrad;
-            ctx.beginPath();
-            ctx.ellipse(cx, hy, minDim * 0.34, minDim * 0.08, 0, 0, Math.PI * 2);
-            ctx.fill();
-          });
-        } else if (currentScene === 2) {
-          // Scene 2: Glowing amber orbital corona & luminous infinity ribbon trail
-          const p = (elapsed - SCENE_1_END) / (SCENE_2_END - SCENE_1_END);
-          const haloGrad = ctx.createRadialGradient(cx, cy, minDim * 0.12, cx, cy, minDim * 0.46);
-          haloGrad.addColorStop(0, 'rgba(255, 130, 30, 0.03)');
-          haloGrad.addColorStop(0.58, 'rgba(244, 122, 36, 0.2)');
-          haloGrad.addColorStop(0.75, 'rgba(255, 180, 0, 0.09)');
-          haloGrad.addColorStop(1, 'rgba(7, 10, 18, 0)');
-          ctx.fillStyle = haloGrad;
-          ctx.fillRect(0, 0, width, height);
-
-          // Orbiting fiery light trail along a figure-8 / infinity curve when p > 0.35
-          if (!reducedMotion) {
-            const infScaleX = Math.min(width * 0.34, 240);
-            const infScaleY = Math.min(height * 0.16, 105);
-            const trailSteps = 44;
-            const headAngle = p * Math.PI * 3.4;
-
-            for (let s = 0; s < trailSteps; s++) {
-              const t = headAngle - s * 0.065;
-              const denom = 1 + Math.sin(t) * Math.sin(t);
-              const ix = cx + (infScaleX * Math.cos(t)) / denom;
-              const iy = cy + (infScaleY * Math.sin(t) * Math.cos(t)) / denom;
-              const fade = 1 - s / trailSteps;
-
-              ctx.beginPath();
-              ctx.arc(ix, iy, 1.8 + fade * 3.6, 0, Math.PI * 2);
-              ctx.fillStyle = `rgba(255, ${Math.round(115 + fade * 105)}, ${Math.round(
-                20 + fade * 90
-              )}, ${fade * 0.55})`;
-              ctx.fill();
-            }
-          }
-        } else if (currentScene === 3) {
-          // Scene 3: Warm amber radial aura + solar iris transition into Scene 4
-          const p = (elapsed - SCENE_2_END) / (SCENE_3_END - SCENE_2_END);
-          const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, minDim * 0.55);
-          glow.addColorStop(0, `rgba(255, 155, 45, ${0.14 + p * 0.14})`);
-          glow.addColorStop(1, 'rgba(7, 10, 18, 0)');
-          ctx.fillStyle = glow;
-          ctx.fillRect(0, 0, width, height);
-
-          // Golden-white solar iris bloom in final 18% of Scene 3
-          if (p > 0.8) {
-            const irisP = (p - 0.8) / 0.2;
-            const eased = irisP * irisP * (3 - 2 * irisP);
-            const maxRadius = Math.hypot(width, height) * 0.72;
-            const r = Math.max(12, maxRadius * eased);
-
-            const irisGrad = ctx.createRadialGradient(cx, cy, r * 0.45, cx, cy, r * 1.15);
-            irisGrad.addColorStop(0, `rgba(255, 253, 248, ${0.98 * eased})`);
-            irisGrad.addColorStop(0.75, `rgba(255, 198, 72, ${0.9 * eased})`);
-            irisGrad.addColorStop(1, 'rgba(244, 122, 36, 0)');
-            ctx.fillStyle = irisGrad;
-            ctx.beginPath();
-            ctx.arc(cx, cy, r * 1.15, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        } else if (currentScene === 4) {
-          // Scene 4: Luminous Light Scene — Diagonal sweeping golden-amber silk light ribbons
-          const p = (elapsed - SCENE_3_END) / (SCENE_4_END - SCENE_3_END);
-
-          lightStreaks.forEach((streak) => {
-            ctx.save();
-            const drift = reducedMotion ? 0 : (elapsed * streak.speed) % (width + 300);
-            ctx.translate(
-              ((streak.x + drift) % (width + 260)) - 130,
-              streak.y
-            );
-            ctx.rotate(streak.angle);
-
-            const sg = ctx.createLinearGradient(0, -streak.len / 2, 0, streak.len / 2);
-            sg.addColorStop(0, 'rgba(255, 180, 0, 0)');
-            sg.addColorStop(0.45, `rgba(255, 165, 36, ${streak.alpha})`);
-            sg.addColorStop(0.55, `rgba(244, 122, 36, ${streak.alpha * 1.25})`);
-            sg.addColorStop(1, 'rgba(255, 180, 0, 0)');
-
-            ctx.fillStyle = sg;
-            ctx.fillRect(-streak.width / 2, -streak.len / 2, streak.width, streak.len);
-            ctx.restore();
-          });
-
-          // Smooth dark luminous sweep transitioning into Scene 5 in last 16% of Scene 4
-          if (p > 0.84) {
-            const sweepP = (p - 0.84) / 0.16;
-            const eased = sweepP * sweepP * (3 - 2 * sweepP);
-            ctx.fillStyle = `rgba(8, 20, 38, ${eased})`;
-            ctx.fillRect(0, 0, width, height);
-          }
-        } else {
-          // Scene 5: Deep Corporate Navy-Obsidian with converging golden-amber bokeh light orbs
-          const p = (elapsed - SCENE_4_END) / (TOTAL_DURATION_MS - SCENE_4_END);
-          const orbConvergence = Math.max(0, 1 - p * 1.7);
-
-          // Converging golden bokeh orbs (inspired by frames 00:25-00:29)
-          const orbConfigs = [
-            { angle: 0.4, dist: minDim * 0.24 * orbConvergence, r: minDim * 0.11, color: 'rgba(255, 180, 0, 0.34)' },
-            { angle: 2.5, dist: minDim * 0.22 * orbConvergence, r: minDim * 0.13, color: 'rgba(244, 122, 36, 0.32)' },
-            { angle: 4.6, dist: minDim * 0.2 * orbConvergence, r: minDim * 0.1, color: 'rgba(255, 110, 20, 0.28)' },
-          ];
-
-          orbConfigs.forEach((orb, idx) => {
-            const a = orb.angle + (reducedMotion ? 0 : p * (1.8 + idx * 0.4));
-            const ox = cx + Math.cos(a) * orb.dist;
-            const oy = cy + Math.sin(a) * orb.dist * 0.55;
-            const og = ctx.createRadialGradient(ox, oy, 2, ox, oy, orb.r);
-            og.addColorStop(0, orb.color);
-            og.addColorStop(1, 'rgba(244, 122, 36, 0)');
-            ctx.fillStyle = og;
-            ctx.beginPath();
-            ctx.arc(ox, oy, orb.r, 0, Math.PI * 2);
-            ctx.fill();
-          });
-
-          // Soft wide royal-navy & amber stage halo behind revealed logo
-          const stageGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, minDim * 0.52);
-          stageGrad.addColorStop(0, 'rgba(244, 122, 36, 0.16)');
-          stageGrad.addColorStop(0.5, 'rgba(16, 43, 78, 0.22)');
-          stageGrad.addColorStop(1, 'rgba(6, 17, 32, 0)');
-          ctx.fillStyle = stageGrad;
-          ctx.fillRect(0, 0, width, height);
-        }
-
-        // Draw floating illuminated particles across all scenes
-        particles.forEach((pt) => {
-          if (!reducedMotion) {
-            pt.x += pt.vx;
-            pt.y += pt.vy;
-            if (pt.x < -10) pt.x = width + 10;
-            if (pt.x > width + 10) pt.x = -10;
-            if (pt.y < -10) pt.y = height + 10;
-            if (pt.y > height + 10) pt.y = -10;
-          }
-
-          const pulse = 0.55 + 0.45 * Math.sin(timestamp * pt.speed + pt.phase);
-          const a = pt.alpha * pulse * (currentScene === 4 ? 0.55 : 0.9);
-
-          const fillRgb =
-            currentScene === 4
-              ? pt.warm
-                ? '244, 122, 36'
-                : '217, 130, 20'
-              : pt.warm
-                ? '255, 176, 66'
-                : '255, 248, 235';
-
-          // Soft halo around brighter particles
-          if (pt.radius > 1.8) {
-            const pg = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, pt.radius * 4.5);
-            pg.addColorStop(0, `rgba(${fillRgb}, ${a * 0.55})`);
-            pg.addColorStop(1, `rgba(${fillRgb}, 0)`);
-            ctx.fillStyle = pg;
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, pt.radius * 4.5, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, pt.radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${fillRgb}, ${a})`;
-          ctx.fill();
-        });
-
-        ctx.restore();
-      }
-
-      if (elapsed >= TOTAL_DURATION_MS) {
+    const totalMs = reducedMotion ? 1600 : TOTAL_DURATION_MS;
+    const tick = (now: number) => {
+      if (startTimeRef.current === null) startTimeRef.current = now;
+      const ms = now - startTimeRef.current;
+      setElapsedMs(Math.min(ms, totalMs));
+      if (ms >= totalMs) {
         finishIntro();
         return;
       }
-
-      rafRef.current = requestAnimationFrame(drawFrame);
+      rafRef.current = requestAnimationFrame(tick);
     };
-
-    rafRef.current = requestAnimationFrame(drawFrame);
-
+    rafRef.current = requestAnimationFrame(tick);
     return () => {
-      window.removeEventListener('resize', resize);
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-      }
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
   }, [isOpen, reducedMotion, finishIntro]);
+
+  // --- Phase 1 Exact Hard-Cut Background Flips (White -> Blue -> White -> Blue -> White) ---
+  const isOpeningBlue =
+    (effectiveMs >= T_HOP1_HIT && effectiveMs < T_HOP2_HIT) ||
+    (effectiveMs >= T_HOP3_HIT && effectiveMs < T_CATCH_HIT);
+
+  const openingBall = sampleOpeningBall(effectiveMs, wordPoints, viewport.width, viewport.height);
+  const ballPx = viewport.width < 480 ? 17 : viewport.width < 768 ? 20 : 22;
+
+  // Smooth magnetic exit of DISCOVER. APPLY. GROW. as the ball gathers energy at center
+  const wordHitTimes = [T_HOP1_HIT, T_HOP2_HIT, T_HOP3_HIT];
+  const taglineExitP = easeInOutCubic(rangeP(effectiveMs, T_CATCH_HIT - 60, T_DROP_EXPAND - 40));
+  const taglineOpacity = 1 - taglineExitP;
+  const taglineScale = lerp(1, 0.93, taglineExitP);
+  const taglineLiftY = lerp(0, -10, taglineExitP);
+
+  // Subtle inward-contracting energy ring while the ball coils before plunging
+  const coilRingP = rangeP(effectiveMs, T_CATCH_HIT - 20, T_DROP_PEAK + 40);
+  const coilRingRadius = lerp(ballPx * 2.8, ballPx * 0.52, easeInCubic(coilRingP));
+
+  // Expanding perfect blue circle + shockwave ring from EXACT viewport center (matching ball handoff!)
+  const maxCoverR = Math.hypot(viewport.width, viewport.height) * 1.15;
+  const expandCircleP = rangeP(effectiveMs, T_DROP_EXPAND, T_BLUE_FULL);
+  const expandCircleR = lerp(ballPx * 0.5, maxCoverR, easeInOutQuart(expandCircleP));
+  const shockRingP = rangeP(effectiveMs, T_DROP_EXPAND, T_DROP_EXPAND + 360);
+  const shockRingR = lerp(ballPx * 0.55, Math.min(viewport.width, viewport.height) * 0.65, easeOutCubic(shockRingP));
+
+  // --- Phase 3: Flick + Official "abhi Jobs" Wordmark + Overhead Spark + aJ Draw-On ---
+  const flickP = rangeP(effectiveMs, T_FLICK_START, T_WORDMARK_START + 220);
+  const wordmarkDrawP = rangeP(effectiveMs, T_WORDMARK_START, T_WORDMARK_END);
+
+  // Overhead white spark ribbon sweeping RIGHT ('s') -> UP -> LEFT -> UNDER ('aJ')
+  const returnArcP = rangeP(effectiveMs, T_RETURN_ARC_START, T_RETURN_ARC_END);
+  const jobsIgniteP = easeInOutCubic(rangeP(effectiveMs, T_JOBS_IGNITE_START, T_JOBS_IGNITE_END));
+  const ajDrawP = reducedMotion ? 1 : rangeP(effectiveMs, T_AJ_DRAW_START, T_AJ_DRAW_END);
+
+  // --- Phase 4: Smooth Glide + Giant Blue Circle Iris Collapsing Around aJ Emblem ---
+  const lockupGlideP = easeInOutCubic(rangeP(effectiveMs, T_LOCKUP_GLIDE_START, T_LOCKUP_GLIDE_END));
+  const gapPx = viewport.width < 640 ? 10 : viewport.width < 768 ? 12 : 16;
+  const badgeRadius = badgeRect.r;
+  const initialCenterShift = -(badgeRadius + gapPx * 0.5);
+  const sharedShiftX = reducedMotion ? 0 : lerp(initialCenterShift, 0, lockupGlideP);
+
+  // Magnetic final tuck once the blue circle snaps into badge size (frames 19->20 of ending.png!)
+  const tuckP = reducedMotion ? 0 : easeOutBack(rangeP(effectiveMs, T_TUCK_START, T_TUCK_END));
+  const tuckAmt = (viewport.width < 640 ? 2.5 : 4) * Math.max(0, Math.min(1.25, tuckP));
+
+  // Collapsing giant blue circle (sweeps from left-biased massive circle straight onto badgeRect!)
+  const irisP = reducedMotion ? 1 : rangeP(effectiveMs, T_IRIS_START, T_IRIS_END);
+  const irisEased = easeInOutQuart(irisP);
+  // Start slightly right of center so its sweeping right edge crosses 'Jobs' -> 'abhi' -> lands cleanly on 'aJ'!
+  const irisStartCx = viewport.width * 0.16;
+  const irisStartCy = viewport.height * 0.5;
+  const irisCx = lerp(irisStartCx, badgeRect.cx + tuckAmt * 0.5, irisEased);
+  const irisCy = lerp(irisStartCy, badgeRect.cy, irisEased);
+  const irisR = lerp(maxCoverR, badgeRect.r, irisEased);
+
+  // Final orbit accent spark + delicate halo ring right as the circular badge clicks shut
+  const orbitP = rangeP(effectiveMs, T_ORBIT_START, T_ORBIT_END);
+  const orbitAngle = -Math.PI * 0.75 + easeOutCubic(orbitP) * Math.PI * 2.1;
+  const orbitR = badgeRect.r + 3.5;
+  const haloP = rangeP(effectiveMs, T_IRIS_END - 90, T_IRIS_END + 520);
+
+  // Subtle tagline below completed final lockup
+  const finalTaglineP = reducedMotion
+    ? 1
+    : easeOutCubic(rangeP(effectiveMs, T_TAGLINE_IN, T_TAGLINE_IN + 420));
+
+  const progressPct = reducedMotion
+    ? Math.min(100, (elapsedMs / 1600) * 100)
+    : Math.min(100, (elapsedMs / TOTAL_DURATION_MS) * 100);
+
+  // Light chrome (Skip button / hint) matches the active background contrast
+  const isLightChrome =
+    (inOpening && !isOpeningBlue && expandCircleP < 0.45) ||
+    (inWordmarkStage && irisP > 0.5);
+
+  // Responsive fluid sizing across Mobile (320px) -> Desktop (1920px)
+  const badgeSizeClass = 'w-10 h-10 sm:w-[52px] sm:h-[52px] md:w-[60px] md:h-[60px]';
+  const wordmarkSizeClass = 'w-[min(60vw,310px)] sm:w-[min(54vw,390px)] md:w-[420px]';
+  const lockupGapClass = 'gap-2.5 sm:gap-3 md:gap-4';
+  const settledBadgeColor =
+    irisP > 0.8
+      ? `linear-gradient(140deg, ${ELECTRIC_BLUE} 0%, ${BRAND_NAVY} 100%)`
+      : ELECTRIC_BLUE;
 
   return (
     <AnimatePresence>
@@ -571,537 +702,355 @@ export const CinematicBrandIntro: React.FC<CinematicBrandIntroProps> = ({
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.015 }}
-          transition={{ duration: 0.42, ease: EASE_CINEMA }}
-          className={`fixed inset-0 z-[100] overflow-hidden select-none transition-colors duration-300 ${
-            isLightScene
-              ? 'bg-[#FFFDF9] text-[#102B4E]'
-              : scene === 5
-                ? 'bg-[#061120] text-white'
-                : 'bg-[#070606] text-white'
-          }`}
+          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[100] overflow-hidden select-none bg-white"
         >
-          {/* High-DPI Atmospheric Canvas Layer */}
-          <canvas
-            ref={canvasRef}
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full pointer-events-none"
-          />
-
-          {/* Top Bar: Minimal Brand Mark (left) + Accessible Skip Intro (right) */}
-          <div className="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-4 sm:px-8 pt-4 sm:pt-6">
+          {/* ================================================================
+              ACT 1 & 2: Hard-Cut Flipping Bounce on DISCOVER. APPLY. GROW.
+              + Anticipation Drop & Pure Circle Flood to Electric Blue
+              ================================================================ */}
+          {inOpening && (
             <div
-              className={`text-xs font-medium tracking-[0.22em] uppercase transition-colors duration-300 ${
-                isLightScene ? 'text-[#102B4E]/60' : 'text-white/45'
-              }`}
+              className="absolute inset-0 flex items-center justify-center overflow-hidden"
+              style={{ backgroundColor: isOpeningBlue ? ELECTRIC_BLUE : '#FFFFFF' }}
             >
-              ABHI JOBS
-            </div>
+              {/* Centered Official Tagline — snaps in on each impact, then pulls smoothly inward */}
+              <div
+                className="relative z-10 flex items-center justify-center gap-3 sm:gap-6 md:gap-8 px-4 max-w-full will-change-transform"
+                style={{
+                  opacity: taglineOpacity,
+                  transform: `translateY(${taglineLiftY}px) scale(${taglineScale})`,
+                }}
+              >
+                {TAGLINE_WORDS.map((word, idx) => {
+                  const hitAt = wordHitTimes[idx];
+                  const visible = effectiveMs >= hitAt - 12;
+                  const dipP = rangeP(effectiveMs, hitAt, hitAt + 220);
+                  const dipY =
+                    dipP > 0 && dipP < 1 ? Math.sin(dipP * Math.PI) * 5.5 : 0;
+                  const isGrow = idx === 2;
+                  const stem = isGrow ? 'GROW' : word.slice(0, -1);
 
+                  return (
+                    <span
+                      key={word}
+                      ref={(el) => {
+                        wordRefs.current[idx] = el;
+                      }}
+                      className="inline-block font-extrabold uppercase tracking-[0.06em] text-[clamp(1.05rem,4.6vw,2.15rem)] leading-none whitespace-nowrap will-change-transform"
+                      style={{
+                        opacity: visible ? 1 : 0,
+                        color: isOpeningBlue ? '#FFFFFF' : ELECTRIC_BLUE,
+                        transform: `translateY(${dipY}px)`,
+                      }}
+                    >
+                      {stem}
+                      <span
+                        style={{
+                          color: isGrow && isOpeningBlue ? '#FFB400' : isOpeningBlue ? '#FFFFFF' : ELECTRIC_BLUE,
+                        }}
+                      >
+                        .
+                      </span>
+                    </span>
+                  );
+                })}
+              </div>
+
+              {/* Inward-contracting energy ring pulling into the pill before the plunge */}
+              {coilRingP > 0 && coilRingP < 1 && (
+                <div
+                  aria-hidden="true"
+                  className="fixed z-10 rounded-full border-2 pointer-events-none"
+                  style={{
+                    left: `${openingBall.x}px`,
+                    top: `${openingBall.y}px`,
+                    width: `${coilRingRadius * 2}px`,
+                    height: `${coilRingRadius * 2}px`,
+                    borderColor: ELECTRIC_BLUE,
+                    opacity: Math.sin(coilRingP * Math.PI) * 0.42,
+                    transform: 'translate(-50%, -50%)',
+                  }}
+                />
+              )}
+
+              {/* Crisp Swiss-Vector Gravity Pill / Ball */}
+              {expandCircleP === 0 && (
+                <div
+                  className="fixed z-20 pointer-events-none will-change-transform"
+                  style={{
+                    left: `${openingBall.x}px`,
+                    top: `${openingBall.y}px`,
+                    width: `${ballPx}px`,
+                    height: `${ballPx}px`,
+                    borderRadius: `${openingBall.borderRadiusPct}px`,
+                    backgroundColor: isOpeningBlue ? '#FFFFFF' : ELECTRIC_BLUE,
+                    transform: `translate(-50%, -50%) rotate(${openingBall.angleDeg}deg) scale(${openingBall.scaleX}, ${openingBall.scaleY})`,
+                  }}
+                />
+              )}
+
+              {/* Expanding blue shockwave ring just ahead of the circle flood */}
+              {shockRingP > 0 && shockRingP < 1 && (
+                <div
+                  aria-hidden="true"
+                  className="fixed z-20 rounded-full border-2 pointer-events-none"
+                  style={{
+                    left: `${viewport.width * 0.5}px`,
+                    top: `${viewport.height * 0.5}px`,
+                    width: `${shockRingR * 2}px`,
+                    height: `${shockRingR * 2}px`,
+                    borderColor: ELECTRIC_BLUE,
+                    opacity: (1 - shockRingP) * 0.5,
+                    transform: 'translate(-50%, -50%)',
+                  }}
+                />
+              )}
+
+              {/* Seamless Expanding Blue Circle from EXACT drop coordinates */}
+              {expandCircleP > 0 && (
+                <div
+                  className="fixed inset-0 z-30 pointer-events-none"
+                  style={{
+                    backgroundColor: ELECTRIC_BLUE,
+                    clipPath: `circle(${expandCircleR}px at ${viewport.width * 0.5}px ${viewport.height * 0.5}px)`,
+                  }}
+                />
+              )}
+            </div>
+          )}
+
+          {/* ================================================================
+              ACT 3, 4 & 5: Sequential Draw-On -> Overhead Return Spark ->
+              aJ Emblem Write-On -> Giant Blue Circle Iris -> Dead-Center Lockup
+              ================================================================ */}
+          {inWordmarkStage && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-white overflow-hidden">
+              {/* Unshifted invisible mirror row for exact dead-center badge coordinates */}
+              <div
+                aria-hidden="true"
+                className="fixed inset-0 flex flex-col items-center justify-center px-4 w-full opacity-0 pointer-events-none"
+              >
+                <div className={`flex items-center justify-center ${lockupGapClass}`}>
+                  <div
+                    ref={badgeAnchorRef}
+                    className={`${badgeSizeClass} shrink-0 rounded-full`}
+                  />
+                  <div className={`${wordmarkSizeClass} aspect-[632/136] shrink-0`} />
+                </div>
+                <p className="mt-4 sm:mt-5 text-[11px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.26em]">
+                  Discover · Apply · Grow
+                </p>
+              </div>
+
+              {/* Layer A (White Canvas Base): Official Navy "abhi" + Orange-Amber "Jobs" */}
+              <div className="relative z-10 flex flex-col items-center justify-center px-4 w-full">
+                <div
+                  className={`flex items-center justify-center ${lockupGapClass} will-change-transform`}
+                  style={{
+                    transform: `translateX(${sharedShiftX - tuckAmt * 0.5}px)`,
+                  }}
+                >
+                  <div
+                    aria-hidden="true"
+                    className={`${badgeSizeClass} shrink-0 rounded-full opacity-0 pointer-events-none`}
+                  />
+                  <KineticAbhiWordmark
+                    drawProgress={reducedMotion ? 1 : wordmarkDrawP}
+                    abhiColor={BRAND_NAVY}
+                    jobsIgniteProgress={1}
+                    forceJobsGradient={true}
+                    className={wordmarkSizeClass}
+                  />
+                </div>
+
+                {/* Soft tagline beneath mathematically dead-center final lockup */}
+                <p
+                  className="mt-4 sm:mt-5 flex items-center gap-2 text-[11px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.26em] text-[#64748B] will-change-transform"
+                  style={{
+                    opacity: finalTaglineP,
+                    transform: `translateY(${(1 - finalTaglineP) * 8}px)`,
+                  }}
+                >
+                  <span>Discover</span>
+                  <span className="w-1 h-1 rounded-full bg-[#F47A24]" aria-hidden="true" />
+                  <span>Apply</span>
+                  <span className="w-1 h-1 rounded-full bg-[#F47A24]" aria-hidden="true" />
+                  <span>Grow</span>
+                </p>
+              </div>
+
+              {/* Expanding subtle blue halo ring right when circular badge locks */}
+              {haloP > 0 && haloP < 1 && (
+                <div
+                  aria-hidden="true"
+                  className="fixed z-10 rounded-full border-2 border-[#0B43E6] pointer-events-none"
+                  style={{
+                    left: `${badgeRect.cx + tuckAmt * 0.5}px`,
+                    top: `${badgeRect.cy}px`,
+                    width: `${badgeRect.r * 2}px`,
+                    height: `${badgeRect.r * 2}px`,
+                    opacity: (1 - haloP) * 0.42,
+                    transform: `translate(-50%, -50%) scale(${lerp(1, 1.85, easeOutCubic(haloP))})`,
+                  }}
+                />
+              )}
+
+              {/* Subtle Orange Orbiting Spark Dot kissing the badge rim on lock! */}
+              {orbitP > 0 && orbitP < 1 && (
+                <div
+                  aria-hidden="true"
+                  className="fixed z-30 rounded-full pointer-events-none"
+                  style={{
+                    left: `${badgeRect.cx + tuckAmt * 0.5 + Math.cos(orbitAngle) * orbitR}px`,
+                    top: `${badgeRect.cy + Math.sin(orbitAngle) * orbitR}px`,
+                    width: '6px',
+                    height: '6px',
+                    background: 'linear-gradient(135deg, #FF4D00, #FFB400)',
+                    opacity: Math.sin(orbitP * Math.PI),
+                    transform: 'translate(-50%, -50%)',
+                    boxShadow: '0 0 10px rgba(244, 122, 36, 0.65)',
+                  }}
+                />
+              )}
+
+              {/* Layer B (Overlay Clipped Inside Shrinking Blue Circle Iris!)
+                  Matches ending.png: white "abhi Jobs" + overhead spark + white "aJ" mark,
+                  collapsing straight around the aJ emblem so "abhi" slices cleanly white -> navy! */}
+              <div
+                aria-hidden="true"
+                className="fixed inset-0 z-20 flex flex-col items-center justify-center overflow-hidden pointer-events-none will-change-[clip-path]"
+                style={{
+                  background: settledBadgeColor,
+                  clipPath: `circle(${irisR}px at ${irisCx}px ${irisCy}px)`,
+                }}
+              >
+                {/* Opening White Kinetic Entry Flick bottom-left (middle.png top row!) */}
+                {!reducedMotion && flickP > 0 && flickP < 1 && (
+                  <svg
+                    viewBox="0 0 600 260"
+                    className="absolute w-[min(86vw,540px)] h-auto pointer-events-none"
+                    fill="none"
+                  >
+                    <path
+                      d="M110 198 C162 178, 198 130, 232 104"
+                      stroke="#FFFFFF"
+                      strokeWidth="12"
+                      strokeLinecap="round"
+                      pathLength={1}
+                      strokeDasharray="0.34 1"
+                      strokeDashoffset={1 - flickP * 1.4}
+                      strokeOpacity={1 - Math.max(0, (flickP - 0.65) / 0.35)}
+                    />
+                  </svg>
+                )}
+
+                {/* White Wordmark + Overhead Return Spark + aJ Draw-On (locked to Layer A coords!) */}
+                <div
+                  className="relative flex flex-col items-center justify-center px-4 w-full"
+                  style={{
+                    opacity: irisP < 0.88 ? 1 : Math.max(0, 1 - (irisP - 0.88) / 0.12),
+                  }}
+                >
+                  <div
+                    className={`relative flex items-center justify-center ${lockupGapClass} will-change-transform`}
+                    style={{
+                      transform: `translateX(${sharedShiftX - tuckAmt * 0.5}px)`,
+                    }}
+                  >
+                    {/* Left badge slot — holds the spark-drawn white "aJ" mark while iris > 0 */}
+                    <div
+                      className={`${badgeSizeClass} shrink-0 flex items-center justify-center`}
+                    >
+                      {ajDrawP > 0.01 && irisP === 0 && (
+                        <KineticAbhiMark
+                          drawProgress={ajDrawP}
+                          className="w-[64%] h-[64%]"
+                        />
+                      )}
+                    </div>
+
+                    <KineticAbhiWordmark
+                      drawProgress={reducedMotion ? 1 : wordmarkDrawP}
+                      abhiColor="#FFFFFF"
+                      jobsIgniteProgress={jobsIgniteP}
+                      className={wordmarkSizeClass}
+                    />
+
+                    {/* Overhead Return Spark Arc: launches from 's' (right) -> arcs high LEFT -> curls under 'aJ'! */}
+                    {!reducedMotion && returnArcP > 0 && returnArcP < 1 && (
+                      <svg
+                        viewBox="0 0 800 300"
+                        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[132%] h-auto overflow-visible pointer-events-none"
+                        fill="none"
+                      >
+                        <path
+                          d="M 702 152 C 745 58, 560 22, 390 26 C 210 30, 82 68, 72 156 C 64 218, 126 246, 174 202"
+                          stroke="#FFFFFF"
+                          strokeWidth="12"
+                          strokeLinecap="round"
+                          pathLength={1}
+                          strokeDasharray="0.16 1"
+                          strokeDashoffset={1 - returnArcP * 1.18}
+                          strokeOpacity={Math.sin(returnArcP * Math.PI)}
+                        />
+                      </svg>
+                    )}
+                  </div>
+
+                  {/* Spacer matching tagline height so vertical center stays mathematically locked */}
+                  <p className="mt-4 sm:mt-5 text-[11px] sm:text-xs md:text-sm opacity-0 select-none">
+                    Discover · Apply · Grow
+                  </p>
+                </div>
+
+                {/* Final Compact White "aJ" Mark anchored strictly inside the circular blue badge */}
+                {(irisP > 0 || reducedMotion) && (
+                  <div
+                    className="fixed flex items-center justify-center pointer-events-none will-change-transform"
+                    style={{
+                      left: `${badgeRect.cx + tuckAmt * 0.5}px`,
+                      top: `${badgeRect.cy}px`,
+                      width: `${badgeRect.r * 2}px`,
+                      height: `${badgeRect.r * 2}px`,
+                      transform: 'translate(-50%, -50%)',
+                    }}
+                  >
+                    <KineticAbhiMark drawProgress={1} className="w-[62%] h-[62%]" />
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Top-Right Accessible Skip Intro Control (44px+ touch target) */}
+          <div className="absolute top-0 inset-x-0 z-30 flex items-center justify-end px-4 sm:px-8 pt-4 sm:pt-6 pointer-events-none">
             <button
               type="button"
               onClick={finishIntro}
-              className={`min-h-[44px] px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F47A24] ${
-                isLightScene
-                  ? 'bg-[#102B4E]/8 hover:bg-[#102B4E]/14 text-[#102B4E] border border-[#102B4E]/15'
-                  : 'bg-white/8 hover:bg-white/15 text-white/90 border border-white/15 backdrop-blur-sm'
+              className={`pointer-events-auto min-h-[44px] px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F47A24] ${
+                isLightChrome
+                  ? 'bg-[#0A2A73]/8 hover:bg-[#0A2A73]/14 text-[#0A2A73] border border-[#0A2A73]/15'
+                  : 'bg-white/14 hover:bg-white/22 text-white border border-white/25 backdrop-blur-xs'
               }`}
             >
               Skip Intro
             </button>
           </div>
 
-          {/* Center Stage Choreography */}
-          <div className="relative z-10 w-full h-full flex items-center justify-center px-5 sm:px-10">
-            <AnimatePresence mode="wait">
-              {/* ACT 1: "Your Future. Your Opportunity." */}
-              {scene === 1 && (
-                <motion.div
-                  key="scene-1"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.22, ease: EASE_CINEMA }}
-                  className="relative w-full h-full flex flex-col items-center justify-center text-center"
-                >
-                  {/* Symmetrical Top & Bottom Vertical Hairlines + Curved Light Arcs */}
-                  <svg
-                    viewBox="0 0 400 720"
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full max-w-[520px] mx-auto pointer-events-none opacity-85"
-                    preserveAspectRatio="xMidYMid meet"
-                  >
-                    <defs>
-                      <linearGradient id="s1-line" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.85" />
-                        <stop offset="0.6" stopColor="#FFB400" stopOpacity="0.9" />
-                        <stop offset="1" stopColor="#FF5500" stopOpacity="0.2" />
-                      </linearGradient>
-                    </defs>
-                    {/* Top vertical axis & sweeping arc */}
-                    <motion.path
-                      d="M200 0 V245"
-                      stroke="url(#s1-line)"
-                      strokeWidth="1.2"
-                      fill="none"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.55, ease: EASE_CINEMA }}
-                    />
-                    <motion.path
-                      d="M200 18 C275 45 275 155 208 218"
-                      stroke="rgba(255,235,205,0.65)"
-                      strokeWidth="1.1"
-                      fill="none"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.65, delay: 0.08, ease: EASE_CINEMA }}
-                    />
-                    <motion.circle
-                      cx="200"
-                      cy="245"
-                      r="5.5"
-                      fill="#FFFFFF"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.28, delay: 0.32 }}
-                    />
-                    <motion.circle
-                      cx="214"
-                      cy="245"
-                      r="3"
-                      fill="#FFB400"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.28, delay: 0.42 }}
-                    />
-
-                    {/* Bottom mirrored vertical axis & sweeping arc */}
-                    <motion.path
-                      d="M200 720 V475"
-                      stroke="url(#s1-line)"
-                      strokeWidth="1.2"
-                      fill="none"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.55, ease: EASE_CINEMA }}
-                    />
-                    <motion.path
-                      d="M200 702 C125 675 125 565 192 502"
-                      stroke="rgba(255,235,205,0.65)"
-                      strokeWidth="1.1"
-                      fill="none"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.65, delay: 0.08, ease: EASE_CINEMA }}
-                    />
-                    <motion.circle
-                      cx="200"
-                      cy="475"
-                      r="5.5"
-                      fill="#FFFFFF"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.28, delay: 0.32 }}
-                    />
-                    <motion.circle
-                      cx="186"
-                      cy="475"
-                      r="3"
-                      fill="#FFB400"
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.28, delay: 0.42 }}
-                    />
-                  </svg>
-
-                  {/* Scene 1 Typography */}
-                  <div className="relative z-10 max-w-3xl px-4">
-                    <motion.h1
-                      initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
-                      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                      transition={{ duration: 0.45, delay: 0.12, ease: EASE_CINEMA }}
-                      className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white text-balance leading-[1.15]"
-                      style={{ textShadow: '0 0 42px rgba(244, 122, 36, 0.35)' }}
-                    >
-                      Your Future.{' '}
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFF1D6] via-[#FFB400] to-[#F47A24]">
-                        Your Opportunity.
-                      </span>
-                    </motion.h1>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* ACT 2: "Meet ABHI JOBS." — Glowing Orbital Ring & Infinity Geometry */}
-              {scene === 2 && (
-                <motion.div
-                  key="scene-2"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, scale: 1.03 }}
-                  transition={{ duration: 0.22, ease: EASE_CINEMA }}
-                  className="relative flex flex-col items-center justify-center text-center w-full max-w-3xl"
-                >
-                  {/* Luminous Orbital Ring & Infinity Ribbon SVG */}
-                  <svg
-                    viewBox="0 0 560 360"
-                    aria-hidden="true"
-                    className="w-[min(92vw,540px)] h-auto overflow-visible pointer-events-none"
-                  >
-                    <defs>
-                      <linearGradient id="s2-amber" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#FF5500" />
-                        <stop offset="50%" stopColor="#F47A24" />
-                        <stop offset="100%" stopColor="#FFB400" />
-                      </linearGradient>
-                      <filter id="s2-glow" x="-30%" y="-30%" width="160%" height="160%">
-                        <feGaussianBlur stdDeviation="8" result="blur" />
-                        <feMerge>
-                          <feMergeNode in="blur" />
-                          <feMergeNode in="SourceGraphic" />
-                        </feMerge>
-                      </filter>
-                    </defs>
-
-                    {/* Circular glowing eclipse halo */}
-                    <motion.circle
-                      cx="280"
-                      cy="180"
-                      r="138"
-                      fill="rgba(7,6,6,0.72)"
-                      stroke="url(#s2-amber)"
-                      strokeWidth="2.5"
-                      filter="url(#s2-glow)"
-                      initial={{ scale: 0.72, opacity: 0, rotate: -35 }}
-                      animate={{ scale: 1, opacity: 0.92, rotate: 0 }}
-                      transition={{ duration: 0.55, ease: EASE_CINEMA }}
-                      style={{ transformOrigin: '280px 180px' }}
-                    />
-
-                    {/* Subtle Infinity Loop traced across the orbital field */}
-                    <motion.path
-                      d="M 280 180 C 335 110, 445 110, 445 180 C 445 250, 335 250, 280 180 C 225 110, 115 110, 115 180 C 115 250, 225 250, 280 180 Z"
-                      fill="none"
-                      stroke="url(#s2-amber)"
-                      strokeWidth="2"
-                      strokeOpacity="0.65"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 0.78 }}
-                      transition={{ duration: 0.78, delay: 0.16, ease: EASE_CINEMA }}
-                    />
-
-                    {/* Four Orbital Light Sparks around the ring */}
-                    {[0, 90, 180, 270].map((deg, idx) => {
-                      const rad = (deg * Math.PI) / 180;
-                      const x = 280 + Math.cos(rad) * 138;
-                      const y = 180 + Math.sin(rad) * 138;
-                      return (
-                        <motion.circle
-                          key={deg}
-                          cx={x}
-                          cy={y}
-                          r="4"
-                          fill="#FFB400"
-                          filter="url(#s2-glow)"
-                          initial={{ scale: 0, opacity: 0 }}
-                          animate={{ scale: [0, 1.35, 1], opacity: [0, 1, 0.9] }}
-                          transition={{ duration: 0.35, delay: 0.12 + idx * 0.05 }}
-                        />
-                      );
-                    })}
-                  </svg>
-
-                  {/* Centered Statement inside the orbital eclipse */}
-                  <div className="absolute inset-0 flex flex-col items-center justify-center px-6">
-                    <motion.h2
-                      initial={{ opacity: 0, scale: 0.94, y: 6 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      transition={{ duration: 0.42, delay: 0.12, ease: EASE_CINEMA }}
-                      className="text-3xl sm:text-5xl md:text-[3.5rem] font-semibold tracking-tight text-white"
-                      style={{ textShadow: '0 2px 32px rgba(244, 122, 36, 0.3)' }}
-                    >
-                      Meet{' '}
-                      <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#FFD27D] to-[#F47A24]">
-                        ABHI JOBS.
-                      </span>
-                    </motion.h2>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* ACT 3: "Connecting Talent with Opportunity." — 5 Nodes, Arc Leaps & Rising Stems */}
-              {scene === 3 && (
-                <motion.div
-                  key="scene-3"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="relative flex flex-col items-center justify-center w-full max-w-3xl text-center space-y-10"
-                >
-                  {/* 5 Illuminated Nodes + Vaulting Orange Arc + Rising Career Trajectory Stems */}
-                  <svg
-                    viewBox="0 0 520 190"
-                    aria-hidden="true"
-                    className="w-[min(90vw,480px)] h-auto overflow-visible pointer-events-none"
-                  >
-                    <defs>
-                      <linearGradient id="s3-arc" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#FF4D00" />
-                        <stop offset="100%" stopColor="#FFB400" />
-                      </linearGradient>
-                      <filter id="s3-glow" x="-40%" y="-40%" width="180%" height="180%">
-                        <feGaussianBlur stdDeviation="5" result="blur" />
-                        <feMerge>
-                          <feMergeNode in="blur" />
-                          <feMergeNode in="SourceGraphic" />
-                        </feMerge>
-                      </filter>
-                    </defs>
-
-                    {/* Vaulting Orange Arcs connecting Talent -> Opportunity */}
-                    {[60, 160, 260, 360].map((startX, i) => (
-                      <motion.path
-                        key={startX}
-                        d={`M ${startX} 125 A 50 48 0 0 1 ${startX + 100} 125`}
-                        fill="none"
-                        stroke="url(#s3-arc)"
-                        strokeWidth="2.4"
-                        strokeLinecap="round"
-                        filter="url(#s3-glow)"
-                        initial={{ pathLength: 0, opacity: 0 }}
-                        animate={{
-                          pathLength: [0, 1, 1],
-                          opacity: [0, 1, 0.28],
-                        }}
-                        transition={{
-                          duration: 0.3,
-                          delay: 0.08 + i * 0.12,
-                          ease: EASE_CINEMA,
-                        }}
-                      />
-                    ))}
-
-                    {/* 5 Nodes with Rising Trajectory Stems */}
-                    {[60, 160, 260, 360, 460].map((nx, idx) => {
-                      const targetY = 125 - idx * 20;
-                      return (
-                        <g key={nx}>
-                          {/* Rising hairline stem */}
-                          <motion.line
-                            x1={nx}
-                            y1={175}
-                            x2={nx}
-                            y2={targetY}
-                            stroke="rgba(255, 210, 140, 0.5)"
-                            strokeWidth="1.2"
-                            initial={{ pathLength: 0, opacity: 0 }}
-                            animate={{ pathLength: 1, opacity: 0.85 }}
-                            transition={{
-                              duration: 0.36,
-                              delay: 0.52 + idx * 0.04,
-                              ease: EASE_CINEMA,
-                            }}
-                          />
-                          {/* Warm glow aura on node */}
-                          <motion.circle
-                            cx={nx}
-                            cy={125}
-                            r="14"
-                            fill="rgba(244, 122, 36, 0.35)"
-                            filter="url(#s3-glow)"
-                            initial={{ scale: 0, opacity: 0, y: 0 }}
-                            animate={{
-                              scale: 1,
-                              opacity: 0.9,
-                              y: reducedMotion ? 0 : targetY - 125,
-                            }}
-                            transition={{
-                              scale: { duration: 0.22, delay: 0.06 + idx * 0.1 },
-                              opacity: { duration: 0.22, delay: 0.06 + idx * 0.1 },
-                              y: { duration: 0.4, delay: 0.52 + idx * 0.04, ease: EASE_CINEMA },
-                            }}
-                          />
-                          {/* Crisp pearl-white core dot */}
-                          <motion.circle
-                            cx={nx}
-                            cy={125}
-                            r="5.5"
-                            fill="#FFFFFF"
-                            initial={{ scale: 0, opacity: 0, y: 0 }}
-                            animate={{
-                              scale: 1,
-                              opacity: 1,
-                              y: reducedMotion ? 0 : targetY - 125,
-                            }}
-                            transition={{
-                              scale: { duration: 0.2, delay: 0.03 + idx * 0.04 },
-                              opacity: { duration: 0.2, delay: 0.03 + idx * 0.04 },
-                              y: { duration: 0.4, delay: 0.52 + idx * 0.04, ease: EASE_CINEMA },
-                            }}
-                          />
-                        </g>
-                      );
-                    })}
-                  </svg>
-
-                  {/* Scene 3 Statement */}
-                  <motion.h2
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.42, delay: 0.12, ease: EASE_CINEMA }}
-                    className="text-2xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-white/95 text-balance px-2"
-                  >
-                    Connecting Talent with{' '}
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFB400] to-[#F47A24]">
-                      Opportunity.
-                    </span>
-                  </motion.h2>
-                </motion.div>
-              )}
-
-              {/* ACT 4: "Discover. Apply. Grow." — Radiant Light Scene with Flowing Amber Threads */}
-              {scene === 4 && (
-                <motion.div
-                  key="scene-4"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="relative flex flex-col items-center justify-center text-center w-full max-w-4xl py-10"
-                >
-                  {/* Delicate orbital thread curves with orange tracer nodes */}
-                  <svg
-                    viewBox="0 0 640 280"
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full pointer-events-none opacity-80"
-                    preserveAspectRatio="xMidYMid meet"
-                  >
-                    <motion.path
-                      d="M 40 245 C 145 140, 210 35, 340 48 C 460 60, 520 185, 600 62"
-                      fill="none"
-                      stroke="#F47A24"
-                      strokeWidth="1.25"
-                      strokeOpacity="0.55"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.72, ease: EASE_CINEMA }}
-                    />
-                    <motion.path
-                      d="M 60 52 C 180 210, 390 250, 575 190"
-                      fill="none"
-                      stroke="#102B4E"
-                      strokeWidth="1"
-                      strokeOpacity="0.22"
-                      initial={{ pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: 0.72, delay: 0.1, ease: EASE_CINEMA }}
-                    />
-                    <motion.circle
-                      cx="340"
-                      cy="48"
-                      r="5"
-                      fill="#F47A24"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ duration: 0.24, delay: 0.3 }}
-                    />
-                    <motion.circle
-                      cx="575"
-                      cy="190"
-                      r="4"
-                      fill="#102B4E"
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ duration: 0.24, delay: 0.45 }}
-                    />
-                  </svg>
-
-                  {/* Three-Beat Staggered Editorial Reveal */}
-                  <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-7">
-                    {[
-                      { word: 'Discover.', color: 'text-[#102B4E]', delay: 0.08 },
-                      { word: 'Apply.', color: 'text-[#102B4E]', delay: 0.32 },
-                      { word: 'Grow.', color: 'text-[#F47A24]', delay: 0.56 },
-                    ].map((item) => (
-                      <motion.span
-                        key={item.word}
-                        initial={{ opacity: 0, y: 16, filter: 'blur(5px)' }}
-                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        transition={{
-                          duration: 0.36,
-                          delay: reducedMotion ? 0.05 : item.delay,
-                          ease: EASE_CINEMA,
-                        }}
-                        className={`text-4xl sm:text-6xl md:text-[4.25rem] font-bold tracking-tight ${item.color}`}
-                      >
-                        {item.word}
-                      </motion.span>
-                    ))}
-                  </div>
-
-                  {/* Subtle Luminous Horizon Underline */}
-                  <motion.div
-                    initial={{ scaleX: 0, opacity: 0 }}
-                    animate={{ scaleX: 1, opacity: 1 }}
-                    transition={{ duration: 0.42, delay: 0.65, ease: EASE_CINEMA }}
-                    className="mt-6 h-[2px] w-36 sm:w-52 rounded-full bg-gradient-to-r from-transparent via-[#F47A24] to-transparent"
-                  />
-                </motion.div>
-              )}
-
-              {/* ACT 5: Official Approved ABHI JOBS Logo Reveal */}
-              {scene === 5 && (
-                <motion.div
-                  key="scene-5"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.26, ease: EASE_CINEMA }}
-                  className="relative flex flex-col items-center justify-center text-center space-y-6 px-4"
-                >
-                  {/* Exact Approved abhi Jobs SVG with Cinematic Path-Draw Reveal */}
-                  <motion.div
-                    initial={{ scale: 0.95 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 0.72, ease: EASE_CINEMA }}
-                  >
-                    <AnimatedAbhiJobsReveal reducedMotion={reducedMotion} />
-                  </motion.div>
-
-                  {/* Tagline beneath the revealed logo */}
-                  <motion.p
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.42,
-                      delay: reducedMotion ? 0.1 : 0.68,
-                      ease: EASE_CINEMA,
-                    }}
-                    className="text-sm sm:text-base md:text-lg font-medium tracking-[0.26em] text-slate-300/90 uppercase"
-                  >
-                    Discover. Apply. Grow.
-                  </motion.p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Bottom Skip Hint */}
-          <div className="absolute bottom-0 inset-x-0 z-20 px-4 sm:px-8 pb-5 sm:pb-6 flex items-center justify-end pointer-events-none">
+          {/* Bottom Subtle Hint + Razor-Thin Progress Hairline */}
+          <div className="absolute bottom-0 inset-x-0 z-30 px-4 sm:px-8 pb-4 sm:pb-6 flex items-center justify-end pointer-events-none">
             <span
-              className={`text-[11px] tracking-wide transition-colors duration-300 ${
-                isLightScene ? 'text-[#102B4E]/45' : 'text-white/35'
+              className={`text-[11px] tracking-wide transition-colors duration-200 ${
+                isLightChrome ? 'text-[#0A2A73]/45' : 'text-white/50'
               }`}
             >
               Press Esc to skip
             </span>
           </div>
-
-          {/* Razor-thin 2px Bottom Progress Hairline */}
           <div
-            className={`absolute bottom-0 inset-x-0 h-[2px] z-20 ${
-              isLightScene ? 'bg-[#102B4E]/10' : 'bg-white/10'
+            className={`absolute bottom-0 inset-x-0 h-[2px] z-30 ${
+              isLightChrome ? 'bg-[#0A2A73]/10' : 'bg-white/20'
             }`}
           >
             <div

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Job } from '../types';
 import { useApp } from '../context/AppContext';
@@ -39,6 +39,21 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  useEffect(() => {
+    if (currentCandidate?.resumeName) {
+      setSelectedResume(currentCandidate.resumeName);
+    }
+  }, [currentCandidate?.resumeName]);
+
+  useEffect(() => {
+    if (isOpen) {
+      setSubmitted(false);
+      setFormError(null);
+      setAgreedToTerms(false);
+      setCoverNote('');
+    }
+  }, [isOpen, job?.id]);
+
   const isEmployer = currentUser && currentRole === 'employer';
   const candidate = currentCandidate;
 
@@ -67,6 +82,7 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
 
   const handleClose = () => {
     setSubmitted(false);
+    setFormError(null);
     setCoverNote('');
     setAgreedToTerms(false);
     onClose();
@@ -115,7 +131,7 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.28, ease: EASE_PREMIUM }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden border border-slate-200"
+            className="bg-white rounded-2xl shadow-2xl max-w-[min(36rem,calc(100vw-2rem))] w-full max-h-[90vh] overflow-y-auto border border-slate-200"
           >
             {/* Header */}
             <div className="px-6 py-4 border-b border-[#E5EAF0] flex items-center justify-between bg-[#F7F8FA]">

@@ -29,6 +29,11 @@ import {
 import { downloadCertificatePdf } from '../services/certificatePdfGenerator';
 import { CertificateViewerModal } from '../components/learning/CertificateDocument';
 import { MyCertificatesCard } from '../components/learning/MyCertificatesCard';
+import { CandidateLearningProgressCard } from '../components/learning/CandidateLearningProgressCard';
+import {
+  CertificateApprovalRequestRecord,
+  listCandidateCertificateRequestsFromFirestore,
+} from '../services/recruitmentFirestoreService';
 import {
   cleanupOwnLegacyCourseRecords,
   purgeLegacyLocalLearningData,
@@ -66,6 +71,7 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
   const [courseAttempts, setCourseAttempts] = useState<AssessmentAttemptRecord[]>([]);
   const [adminSubTab, setAdminSubTab] = useState<'lessons' | 'assessments'>('lessons');
   const [certificates, setCertificates] = useState<CourseCertificateRecord[]>([]);
+  const [certRequests, setCertRequests] = useState<CertificateApprovalRequestRecord[]>([]);
   const [isIssuingCertificate, setIsIssuingCertificate] = useState(false);
   const [viewingCertificate, setViewingCertificate] =
     useState<CourseCertificateRecord | null>(null);
@@ -87,6 +93,7 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
     if (!currentUser?.id) {
       setEnrolments([]);
       setCertificates([]);
+      setCertRequests([]);
       return () => {
         active = false;
       };
@@ -98,12 +105,14 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
         Promise.all([
           loadCandidateEnrolments(currentUser.id),
           loadCandidateCertificates(currentUser.id),
+          listCandidateCertificateRequestsFromFirestore(currentUser.id).catch(() => []),
         ])
       )
-      .then(([enrRes, certRes]) => {
+      .then(([enrRes, certRes, reqs]) => {
         if (!active) return;
         setEnrolments(enrRes.enrolments);
         setCertificates(certRes.certificates);
+        setCertRequests(reqs);
       });
 
     return () => {
@@ -787,14 +796,39 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
         }
       />
 
-      {/* 3.5. Candidate's Earned Certificates (visible when candidate has certificates) */}
-      {isAuthenticated && currentUser && certificates.length > 0 && (
-        <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pb-6">
-          <MyCertificatesCard
-            userId={currentUser.id}
-            navigate={navigate}
-            certificatesOverride={certificates}
-          />
+      {/* 3.5. Signed-in Learner Progress & Certificate Tracking */}
+      {isAuthenticated && currentUser && (
+        <section
+          aria-label="Your Learning Progress and Certificates"
+          className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pb-8"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+            <CandidateLearningProgressCard
+              userId={currentUser.id}
+              navigate={navigate}
+              candidateName={fullName || currentUser.name || 'ABHI JOBS Candidate'}
+              enrolmentsOverride={enrolments}
+              certificatesOverride={certificates}
+              certRequestsOverride={certRequests}
+              onCertificateRequested={(req) => {
+                setCertRequests((prev) => [
+                  req,
+                  ...prev.filter((item) => item.courseId !== req.courseId),
+                ]);
+                showToast(
+                  'success',
+                  'Request Submitted',
+                  `Certificate approval request sent for ${req.courseTitle}.`
+                );
+              }}
+            />
+            <MyCertificatesCard
+              userId={currentUser.id}
+              navigate={navigate}
+              certificatesOverride={certificates}
+              certRequestsOverride={certRequests}
+            />
+          </div>
         </section>
       )}
 

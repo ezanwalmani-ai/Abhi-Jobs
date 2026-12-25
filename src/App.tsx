@@ -55,17 +55,113 @@ import { PostJobPage } from './pages/employer/PostJobPage';
 import { AdminControlCenterPage } from './pages/admin/AdminControlCenterPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
+type ParsedRouteParams = {
+  id?: string;
+  query?: string;
+  location?: string;
+  email?: string;
+  registered?: string;
+};
+
+function resolveRoute(rawInput: string): {
+  route: string;
+  params: ParsedRouteParams;
+  canonicalUrl: string;
+} {
+  const trimmed = (rawInput || '/').trim();
+  if (!trimmed || trimmed === '/') {
+    return { route: '/', params: {}, canonicalUrl: '/' };
+  }
+  if (trimmed === '/#about' || trimmed === '#about') {
+    return { route: '/about', params: {}, canonicalUrl: '/about' };
+  }
+
+  const [rawPathname, rawSearch = ''] = trimmed.split('?');
+  const normalizedPath =
+    rawPathname.length > 1 && rawPathname.endsWith('/')
+      ? rawPathname.slice(0, -1)
+      : rawPathname || '/';
+  const canonicalUrl = rawSearch ? `${normalizedPath}?${rawSearch}` : normalizedPath;
+
+  if (normalizedPath.startsWith('/jobs/') && normalizedPath !== '/jobs/') {
+    const id = decodeURIComponent(normalizedPath.slice('/jobs/'.length));
+    return { route: '/jobs/:id', params: { id }, canonicalUrl };
+  }
+
+  if (normalizedPath.startsWith('/job/') && normalizedPath !== '/job/') {
+    const id = decodeURIComponent(normalizedPath.slice('/job/'.length));
+    return { route: '/jobs/:id', params: { id }, canonicalUrl: `/jobs/${encodeURIComponent(id)}` };
+  }
+
+  if (normalizedPath.startsWith('/applications/') && normalizedPath !== '/applications/') {
+    const id = decodeURIComponent(normalizedPath.slice('/applications/'.length));
+    return { route: '/applications/:id', params: { id }, canonicalUrl };
+  }
+
+  if (normalizedPath.startsWith('/learning/courses/') && normalizedPath.endsWith('/learn')) {
+    const slug = decodeURIComponent(
+      normalizedPath.slice('/learning/courses/'.length, -'/learn'.length)
+    );
+    if (slug) {
+      return { route: '/learning/courses/:slug/learn', params: { id: slug }, canonicalUrl };
+    }
+  }
+
+  if (normalizedPath.startsWith('/learning/courses/') && normalizedPath !== '/learning/courses/') {
+    const slug = decodeURIComponent(normalizedPath.slice('/learning/courses/'.length));
+    return { route: '/learning/courses/:slug', params: { id: slug }, canonicalUrl };
+  }
+
+  if (normalizedPath.startsWith('/verify-certificate/') && normalizedPath !== '/verify-certificate/') {
+    const certId = decodeURIComponent(normalizedPath.slice('/verify-certificate/'.length));
+    return { route: '/verify-certificate/:certificateId', params: { id: certId }, canonicalUrl };
+  }
+
+  if (normalizedPath === '/jobs' && rawSearch) {
+    const urlParams = new URLSearchParams(rawSearch);
+    return {
+      route: '/jobs',
+      params: {
+        query: urlParams.get('query') || '',
+        location: urlParams.get('location') || '',
+      },
+      canonicalUrl,
+    };
+  }
+
+  if (normalizedPath === '/login' || normalizedPath === '/signin') {
+    if (rawSearch) {
+      const urlParams = new URLSearchParams(rawSearch);
+      return {
+        route: '/login',
+        params: {
+          email: urlParams.get('email') || '',
+          registered: urlParams.get('registered') || '',
+        },
+        canonicalUrl,
+      };
+    }
+    return { route: '/login', params: {}, canonicalUrl: '/login' };
+  }
+
+  return { route: normalizedPath, params: {}, canonicalUrl };
+}
+
 function AppContent() {
-  const [currentRoute, setCurrentRoute] = useState<string>(() => {
+  const initialResolved = React.useMemo(() => {
     try {
-      const path = window.location.pathname;
-      if (path && path !== '/') {
-        return path;
-      }
-    } catch {}
-    return '/';
-  });
-  const [routeParams, setRouteParams] = useState<{ id?: string; query?: string; location?: string; email?: string; registered?: string }>({});
+      const fullPath = `${window.location.pathname || '/'}${window.location.search || ''}`;
+      return resolveRoute(fullPath);
+    } catch {
+      return { route: '/', params: {} as ParsedRouteParams, canonicalUrl: '/' };
+    }
+  }, []);
+
+  const [currentRoute, setCurrentRoute] = useState<string>(initialResolved.route);
+  const [routeParams, setRouteParams] = useState<ParsedRouteParams>(initialResolved.params);
+  const currentRouteRef = React.useRef<string>(initialResolved.route);
+  currentRouteRef.current = currentRoute;
+
   const { currentRole, currentUser, adminSession, logout, isGlobalLoading, globalLoadingMessage } = useApp();
   const [isNavigating, setIsNavigating] = useState<boolean>(false);
 
@@ -86,84 +182,49 @@ function AppContent() {
 
   const handleReplayIntro = () => {
     window.scrollTo({ top: 0, behavior: 'auto' });
+    setRouteParams({});
     setCurrentRoute('/');
+    try {
+      if (window.location.pathname !== '/') {
+        window.history.pushState({}, '', '/');
+      }
+    } catch {}
     setShowBrandIntro(true);
   };
 
-  // Route navigation helper with visual feedback transition
-  const navigate = (path: string) => {
+  // Route navigation helper with browser history sync and smooth scroll
+  const navigate = React.useCallback((path: string, options?: { replace?: boolean }) => {
     setIsNavigating(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    if (path === '/#about' || path === '#about') {
-      setCurrentRoute('/about');
-      return;
-    }
+    const resolved = resolveRoute(path);
+    setRouteParams(resolved.params);
+    setCurrentRoute(resolved.route);
 
-    if (path.startsWith('/jobs/') && path !== '/jobs/') {
-      const id = path.replace('/jobs/', '');
-      setRouteParams({ id });
-      setCurrentRoute('/jobs/:id');
-      return;
-    }
-
-    if (path.startsWith('/applications/') && path !== '/applications/') {
-      const id = path.replace('/applications/', '');
-      setRouteParams({ id });
-      setCurrentRoute('/applications/:id');
-      return;
-    }
-
-    if (path.startsWith('/learning/courses/') && path.endsWith('/learn')) {
-      const slug = path.replace('/learning/courses/', '').replace(/\/learn$/, '');
-      if (slug) {
-        setRouteParams({ id: slug });
-        setCurrentRoute('/learning/courses/:slug/learn');
-        return;
+    try {
+      const currentBrowserUrl = `${window.location.pathname}${window.location.search}`;
+      if (currentBrowserUrl !== resolved.canonicalUrl) {
+        if (options?.replace) {
+          window.history.replaceState({}, '', resolved.canonicalUrl);
+        } else {
+          window.history.pushState({}, '', resolved.canonicalUrl);
+        }
       }
-    }
+    } catch {}
+  }, []);
 
-    if (path.startsWith('/learning/courses/') && path !== '/learning/courses/') {
-      const slug = path.replace('/learning/courses/', '');
-      setRouteParams({ id: slug });
-      setCurrentRoute('/learning/courses/:slug');
-      return;
-    }
-
-    if (path.startsWith('/verify-certificate/') && path !== '/verify-certificate/') {
-      const certId = decodeURIComponent(path.replace('/verify-certificate/', '').split('?')[0]);
-      setRouteParams({ id: certId });
-      setCurrentRoute('/verify-certificate/:certificateId');
-      return;
-    }
-
-    if (path.startsWith('/jobs?')) {
-      const urlParams = new URLSearchParams(path.split('?')[1]);
-      setRouteParams({
-        query: urlParams.get('query') || '',
-        location: urlParams.get('location') || '',
-      });
-      setCurrentRoute('/jobs');
-      return;
-    }
-
-    if (path.startsWith('/login') || path.startsWith('/signin')) {
-      if (path.includes('?')) {
-        const urlParams = new URLSearchParams(path.split('?')[1]);
-        setRouteParams({
-          email: urlParams.get('email') || '',
-          registered: urlParams.get('registered') || '',
-        });
-      } else {
-        setRouteParams({});
-      }
-      setCurrentRoute('/login');
-      return;
-    }
-
-    setRouteParams({});
-    setCurrentRoute(path);
-  };
+  // Sync browser Back / Forward buttons with app route state
+  useEffect(() => {
+    const handlePopState = () => {
+      const fullPath = `${window.location.pathname || '/'}${window.location.search || ''}`;
+      const resolved = resolveRoute(fullPath);
+      setRouteParams(resolved.params);
+      setCurrentRoute(resolved.route);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Complete route transition animation
   useEffect(() => {
@@ -181,11 +242,15 @@ function AppContent() {
   const isEmployer = isAuthenticated && !isAdmin && currentRole === 'employer';
 
   // Helper to determine if a route is private
-  const checkIsPrivateRoute = (route: string) => {
+  const checkIsPrivateRoute = React.useCallback((route: string) => {
     if (
       route === '/' ||
       route === '/login' ||
+      route === '/signin' ||
       route === '/select-role' ||
+      route === '/role-selection' ||
+      route === '/get-started' ||
+      route === '/join' ||
       route === '/register' ||
       route === '/register/job-seeker' ||
       route === '/register/employer' ||
@@ -206,12 +271,17 @@ function AppContent() {
       route === '/candidates' ||
       route === '/about' ||
       route === '/contact' ||
+      route === '/support' ||
+      route === '/help' ||
       route === '/privacy' ||
       route === '/privacy-policy' ||
       route === '/terms' ||
       route === '/terms-and-conditions' ||
       route === '/how-it-works' ||
+      route === '/how-abhi-jobs-works' ||
+      route === '/password-checker' ||
       route === '/password-checker-demo' ||
+      route === '/security/password-checker' ||
       route.startsWith('/admin') ||
       route === '/abhi-control-center' ||
       route.startsWith('/abhi-control-center/')
@@ -234,7 +304,7 @@ function AppContent() {
       route === '/company' ||
       route === '/my-jobs'
     );
-  };
+  }, []);
 
   const isCurrentRoutePrivate = checkIsPrivateRoute(currentRoute);
   const [hasValidSession, setHasValidSession] = useState<boolean | null>(() => {
@@ -242,24 +312,31 @@ function AppContent() {
     return null;
   });
 
+  // Subscribe once to Firebase Auth state (no re-subscription churn on route changes)
   useEffect(() => {
     let isMounted = true;
-
-    // Authoritative Firebase Auth state listener
     const unsubscribeFirebase = onFirebaseAuthStateChanged(firebaseAuth, (fbUser) => {
       if (!isMounted) return;
-      const active = Boolean(fbUser) || Boolean(currentUser);
-      setHasValidSession(active);
-      if (checkIsPrivateRoute(currentRoute) && !active) {
-        navigate('/login');
-      }
+      setHasValidSession(Boolean(fbUser));
     });
-
     return () => {
       isMounted = false;
       unsubscribeFirebase();
     };
-  }, [currentRoute, currentUser]);
+  }, []);
+
+  useEffect(() => {
+    if (currentUser) {
+      setHasValidSession(true);
+    }
+  }, [currentUser]);
+
+  // Redirect unauthenticated users away from private routes once session state resolves
+  useEffect(() => {
+    if (isCurrentRoutePrivate && !currentUser && !firebaseAuth.currentUser && hasValidSession === false) {
+      navigate('/login', { replace: true });
+    }
+  }, [isCurrentRoutePrivate, currentUser, hasValidSession, navigate]);
 
   const renderContent = () => {
     // 0. Protect private pages — accurately check if any authentication layer has an active session
@@ -279,7 +356,11 @@ function AppContent() {
     }
 
     // 1. If Job Seeker tries to access Employer routes
-    if (currentRoute.startsWith('/employer') && isJobSeeker) {
+    if (
+      currentRoute.startsWith('/employer') &&
+      currentRoute !== '/employer/register' &&
+      isJobSeeker
+    ) {
       return (
         <RouteProtectionNotice
           attemptedRoute={currentRoute}
@@ -301,7 +382,7 @@ function AppContent() {
         currentRoute.startsWith('/applications') ||
         currentRoute === '/saved-jobs' ||
         currentRoute === '/profile' ||
-        currentRoute === '/learning' ||
+        currentRoute === '/resume' ||
         currentRoute === '/career-tools') &&
       currentRoute !== '/job-seeker/onboarding' &&
       isEmployer
@@ -365,9 +446,11 @@ function AppContent() {
       case '/hire-talent':
       case '/employers':
       case '/for-employers':
+        return <HireTalentPage navigate={navigate} />;
+
       case '/register/employer':
       case '/employer/register':
-        return <HireTalentPage navigate={navigate} />;
+        return <EmployerRegisterPage navigate={navigate} />;
 
       case '/contact':
         return <ContactPage navigate={navigate} />;
@@ -393,6 +476,7 @@ function AppContent() {
         return <JobSeekerRegisterPage navigate={navigate} />;
 
       case '/password-checker':
+      case '/password-checker-demo':
       case '/security/password-checker':
         return <PasswordCheckerDemoPage navigate={navigate} />;
 
@@ -505,8 +589,10 @@ function AppContent() {
         return <EmployerDashboard navigate={navigate} />;
 
       case '/employer/settings':
-      case '/employer/account':
         return <EmployerSettingsPage navigate={navigate} />;
+
+      case '/employer/account':
+        return <EmployerAccountPage navigate={navigate} />;
 
       case '/employer/jobs':
         return <EmployerJobsPage navigate={navigate} />;

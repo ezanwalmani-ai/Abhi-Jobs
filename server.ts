@@ -93,6 +93,7 @@ const CANDIDATE_DATA_ADMIN_ROLES = new Set([
 const ALL_ACTIVE_ADMIN_ROLES = new Set([
   'super_admin',
   'recruitment_admin',
+  'course_admin',
   'learning_admin',
   'content_admin',
   'support_admin',
@@ -114,33 +115,37 @@ async function verifyFirestoreDelegatedAdminRole(
   if (cached && cached.expiresAt > Date.now()) {
     return { active: cached.active, role: cached.role };
   }
+  const collectionsToCheck = ['admin_roles', 'admins'];
   try {
-    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
-      FIREBASE_PROJECT_ID
-    )}/databases/${encodeURIComponent(FIRESTORE_DATABASE_ID)}/documents/admins/${encodeURIComponent(
-      uid
-    )}`;
-    const resp = await fetch(url, {
-      headers: { Authorization: `Bearer ${idToken}` },
-    });
-    if (!resp.ok) {
-      firestoreAdminRoleCache.set(uid, {
-        active: false,
-        role: '',
-        expiresAt: Date.now() + 30_000,
+    for (const colName of collectionsToCheck) {
+      const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+        FIREBASE_PROJECT_ID
+      )}/databases/${encodeURIComponent(FIRESTORE_DATABASE_ID)}/documents/${colName}/${encodeURIComponent(
+        uid
+      )}`;
+      const resp = await fetch(url, {
+        headers: { Authorization: `Bearer ${idToken}` },
       });
-      return null;
+      if (!resp.ok) continue;
+
+      const docData: any = await resp.json();
+      const role = String(docData?.fields?.role?.stringValue || '');
+      const status = String(docData?.fields?.status?.stringValue || '');
+      const active = status === 'active' && ALL_ACTIVE_ADMIN_ROLES.has(role);
+      firestoreAdminRoleCache.set(uid, {
+        active,
+        role,
+        expiresAt: Date.now() + 60_000,
+      });
+      return { active, role };
     }
-    const docData: any = await resp.json();
-    const role = String(docData?.fields?.role?.stringValue || '');
-    const status = String(docData?.fields?.status?.stringValue || '');
-    const active = status === 'active' && ALL_ACTIVE_ADMIN_ROLES.has(role);
+
     firestoreAdminRoleCache.set(uid, {
-      active,
-      role,
-      expiresAt: Date.now() + 60_000,
+      active: false,
+      role: '',
+      expiresAt: Date.now() + 30_000,
     });
-    return { active, role };
+    return null;
   } catch {
     return null;
   }

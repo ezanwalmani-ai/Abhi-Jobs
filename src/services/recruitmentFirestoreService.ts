@@ -27,6 +27,7 @@ import type {
   Interview,
   Job,
   NotificationItem,
+  SupportTicket,
 } from '../types';
 
 export interface WebsiteContentRecord {
@@ -1509,3 +1510,331 @@ export async function fetchPlatformAggregateCounts(): Promise<PlatformAggregateC
     source: 'firestore_aggregation',
   };
 }
+
+// ============================================================================
+// OWNER PROFILE, EMPLOYER PROFILE, JOB DELETION & NOTIFICATION SYNC HELPERS
+// ============================================================================
+
+export async function updateUserProfileInFirestore(
+  uid: string,
+  updates: { name?: string; avatar?: string }
+): Promise<void> {
+  const payload: Record<string, any> = {
+    lastActive: new Date().toISOString(),
+  };
+  if (typeof updates.name === 'string' && updates.name.trim()) {
+    payload.name = updates.name.trim().slice(0, 120);
+  }
+  if (typeof updates.avatar === 'string' && updates.avatar.trim()) {
+    payload.avatar = updates.avatar.trim().slice(0, 500);
+  }
+  await updateDoc(doc(db, 'users', uid), payload);
+}
+
+export async function updateEmployerProfileInFirestore(
+  employerId: string,
+  updates: Partial<EmployerProfile>
+): Promise<void> {
+  const publicPayload = stripUndefined({
+    companyName:
+      typeof updates.companyName === 'string' ? updates.companyName.trim().slice(0, 150) : undefined,
+    website: typeof updates.website === 'string' ? updates.website.trim().slice(0, 300) : undefined,
+    industry: typeof updates.industry === 'string' ? updates.industry.trim().slice(0, 120) : undefined,
+    companySize:
+      typeof updates.companySize === 'string' ? updates.companySize.trim().slice(0, 80) : undefined,
+    location: typeof updates.location === 'string' ? updates.location.trim().slice(0, 140) : undefined,
+    logo: typeof updates.logo === 'string' ? updates.logo.trim().slice(0, 500) : undefined,
+    about: typeof updates.about === 'string' ? updates.about.trim().slice(0, 4000) : undefined,
+    culture: typeof updates.culture === 'string' ? updates.culture.trim().slice(0, 2000) : undefined,
+    benefits: Array.isArray(updates.benefits)
+      ? updates.benefits.filter((b): b is string => typeof b === 'string').slice(0, 30)
+      : undefined,
+    socialLinks: updates.socialLinks,
+  });
+
+  if (Object.keys(publicPayload).length > 0) {
+    await updateDoc(doc(db, 'employers', employerId), {
+      ...publicPayload,
+      updatedAt: serverTimestamp(),
+    });
+  }
+
+  const privatePayload = stripUndefined({
+    recruiterName:
+      typeof updates.recruiterName === 'string'
+        ? updates.recruiterName.trim().slice(0, 120)
+        : undefined,
+    recruiterRole:
+      typeof updates.recruiterRole === 'string'
+        ? updates.recruiterRole.trim().slice(0, 120)
+        : undefined,
+    recruiterEmail:
+      typeof updates.recruiterEmail === 'string'
+        ? updates.recruiterEmail.trim().slice(0, 150)
+        : undefined,
+    recruiterPhone:
+      typeof updates.recruiterPhone === 'string'
+        ? updates.recruiterPhone.trim().slice(0, 30)
+        : undefined,
+  });
+
+  if (Object.keys(privatePayload).length > 0) {
+    await updateDoc(doc(db, 'employers', employerId, 'private_contacts', 'default'), {
+      ...privatePayload,
+      updatedAt: serverTimestamp(),
+    });
+  }
+}
+
+export async function deleteJobInFirestore(jobId: string): Promise<void> {
+  await deleteDoc(doc(db, 'jobs', jobId));
+}
+
+export async function markAllUserNotificationsReadInFirestore(
+  uid: string,
+  notificationIds: string[]
+): Promise<void> {
+  const validIds = notificationIds.filter(
+    (id) => typeof id === 'string' && id.trim().length > 0 && !id.startsWith('notif-')
+  );
+  if (validIds.length === 0) return;
+  const batch = writeBatch(db);
+  for (const id of validIds.slice(0, 100)) {
+    batch.update(doc(db, 'users', uid, 'notifications', id), { read: true });
+  }
+  await batch.commit();
+}
+
+export async function deleteUserNotificationInFirestore(
+  uid: string,
+  notificationId: string
+): Promise<void> {
+  if (!notificationId || notificationId.startsWith('notif-')) return;
+  await deleteDoc(doc(db, 'users', uid, 'notifications', notificationId));
+}
+
+export async function clearAllUserNotificationsInFirestore(
+  uid: string,
+  notificationIds: string[]
+): Promise<void> {
+  const validIds = notificationIds.filter(
+    (id) => typeof id === 'string' && id.trim().length > 0 && !id.startsWith('notif-')
+  );
+  if (validIds.length === 0) return;
+  const batch = writeBatch(db);
+  for (const id of validIds.slice(0, 100)) {
+    batch.delete(doc(db, 'users', uid, 'notifications', id));
+  }
+  await batch.commit();
+}
+
+// ============================================================================
+// SUPPORT TICKETS (/support_tickets — Public Create-Only; Support/Super Admin)
+// ============================================================================
+
+export async function createSupportTicketInFirestore(
+  ticket: Omit<SupportTicket, 'id' | 'createdAt' | 'status'> & { submittedByUid?: string }
+): Promise<SupportTicket> {
+  const ticketId = sanitizeFirestoreId(
+    `tkt_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+    'tkt'
+  );
+  const currentUid = auth.currentUser?.uid;
+  const submittedByUid = ticket.submittedByUid || currentUid || undefined;
+  const safeUserId = (ticket.userId && ticket.userId.trim()) || submittedByUid || 'guest';
+
+  const payload = stripUndefined({
+    id: ticketId,
+    userId: safeUserId.slice(0, 128),
+    userName: ticket.userName.trim().slice(0, 120),
+    userEmail: ticket.userEmail.trim().toLowerCase().slice(0, 150),
+    category: ticket.category,
+    subject: ticket.subject.trim().slice(0, 200),
+    description: ticket.description.trim().slice(0, 4000),
+    priority: ticket.priority || 'Medium',
+    status: 'Open' as SupportTicket['status'],
+    submittedByUid: submittedByUid ? submittedByUid.slice(0, 128) : undefined,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+
+  await setDoc(doc(db, 'support_tickets', ticketId), payload);
+
+  return {
+    id: ticketId,
+    userId: safeUserId,
+    userName: ticket.userName.trim(),
+    userEmail: ticket.userEmail.trim().toLowerCase(),
+    category: ticket.category,
+    subject: ticket.subject.trim(),
+    description: ticket.description.trim(),
+    priority: ticket.priority || 'Medium',
+    status: 'Open',
+    createdAt: new Date().toISOString().replace('T', ' ').substring(0, 16),
+  };
+}
+
+export async function listSupportTicketsAdminFromFirestore(
+  maxItems = 150
+): Promise<(SupportTicket & { internalNotes?: string; assignedToUid?: string; updatedAt?: string })[]> {
+  const q = query(collection(db, 'support_tickets'), limit(maxItems));
+  const snap = await getDocs(q);
+  return snap.docs
+    .map((docSnap) => {
+      const d = docSnap.data();
+      return {
+        id: String(d.id || docSnap.id),
+        userId: String(d.userId || 'guest'),
+        userName: String(d.userName || ''),
+        userEmail: String(d.userEmail || ''),
+        category: (d.category as SupportTicket['category']) || 'General',
+        subject: String(d.subject || ''),
+        description: String(d.description || ''),
+        priority: (d.priority as SupportTicket['priority']) || 'Medium',
+        status: (d.status as SupportTicket['status']) || 'Open',
+        internalNotes: typeof d.internalNotes === 'string' ? d.internalNotes : undefined,
+        assignedToUid: typeof d.assignedToUid === 'string' ? d.assignedToUid : undefined,
+        createdAt: toIso(d.createdAt),
+        updatedAt: toIso(d.updatedAt),
+      };
+    })
+    .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+}
+
+export async function updateSupportTicketAdminInFirestore(
+  ticketId: string,
+  updates: {
+    status?: SupportTicket['status'];
+    priority?: SupportTicket['priority'];
+    internalNotes?: string;
+    assignedToUid?: string;
+  }
+): Promise<void> {
+  const payload = stripUndefined({
+    status: updates.status,
+    priority: updates.priority,
+    internalNotes:
+      typeof updates.internalNotes === 'string'
+        ? updates.internalNotes.trim().slice(0, 2000)
+        : undefined,
+    assignedToUid:
+      typeof updates.assignedToUid === 'string'
+        ? updates.assignedToUid.trim().slice(0, 128)
+        : undefined,
+    updatedAt: serverTimestamp(),
+  });
+  await updateDoc(doc(db, 'support_tickets', ticketId), payload);
+}
+
+// ============================================================================
+// OWNER-ONLY USER PREFERENCES (/users/{uid}/preferences/default)
+// ============================================================================
+
+export interface UserPreferencesRecord {
+  prefId: string;
+  userId: string;
+  preferredJobTypes?: string[];
+  preferredWorkModes?: string[];
+  notifications?: Record<string, boolean>;
+  updatedAt?: string;
+}
+
+export async function fetchUserPreferencesFromFirestore(
+  uid: string
+): Promise<UserPreferencesRecord | null> {
+  if (!uid) return null;
+  const snap = await getDoc(doc(db, 'users', uid, 'preferences', 'default'));
+  if (!snap.exists()) return null;
+  const d = snap.data();
+  return {
+    prefId: String(d.prefId || 'default'),
+    userId: String(d.userId || uid),
+    preferredJobTypes: Array.isArray(d.preferredJobTypes)
+      ? d.preferredJobTypes.filter((v): v is string => typeof v === 'string').slice(0, 15)
+      : undefined,
+    preferredWorkModes: Array.isArray(d.preferredWorkModes)
+      ? d.preferredWorkModes.filter((v): v is string => typeof v === 'string').slice(0, 10)
+      : undefined,
+    notifications:
+      d.notifications && typeof d.notifications === 'object'
+        ? (d.notifications as Record<string, boolean>)
+        : undefined,
+    updatedAt: toIso(d.updatedAt),
+  };
+}
+
+export async function saveUserPreferencesToFirestore(
+  uid: string,
+  updates: {
+    preferredJobTypes?: string[];
+    preferredWorkModes?: string[];
+    notifications?: Record<string, boolean>;
+  }
+): Promise<void> {
+  if (!uid) return;
+  const ref = doc(db, 'users', uid, 'preferences', 'default');
+  const existingSnap = await getDoc(ref);
+  const cleanPayload = stripUndefined({
+    preferredJobTypes: Array.isArray(updates.preferredJobTypes)
+      ? updates.preferredJobTypes.slice(0, 15)
+      : undefined,
+    preferredWorkModes: Array.isArray(updates.preferredWorkModes)
+      ? updates.preferredWorkModes.slice(0, 10)
+      : undefined,
+    notifications:
+      updates.notifications && typeof updates.notifications === 'object'
+        ? updates.notifications
+        : undefined,
+    updatedAt: serverTimestamp(),
+  });
+
+  if (existingSnap.exists()) {
+    await updateDoc(ref, cleanPayload);
+  } else {
+    await setDoc(ref, {
+      prefId: 'default',
+      userId: uid,
+      ...cleanPayload,
+    });
+  }
+}
+
+// ============================================================================
+// CANDIDATE CERTIFICATE APPROVAL REQUESTS (Owner-Scoped Read)
+// ============================================================================
+
+export async function listCandidateCertificateRequestsFromFirestore(
+  userId: string
+): Promise<CertificateApprovalRequestRecord[]> {
+  if (!userId) return [];
+  const q = query(
+    collection(db, 'certificate_requests'),
+    where('userId', '==', userId),
+    limit(50)
+  );
+  const snap = await getDocs(q);
+  return snap.docs
+    .map((docSnap) => {
+      const d = docSnap.data();
+      return {
+        id: String(d.id || docSnap.id),
+        userId: String(d.userId || userId),
+        candidateName: String(d.candidateName || ''),
+        courseId: String(d.courseId || ''),
+        courseSlug: String(d.courseSlug || ''),
+        courseTitle: String(d.courseTitle || ''),
+        completedLessonsCount:
+          typeof d.completedLessonsCount === 'number' ? d.completedLessonsCount : 0,
+        candidateNote: typeof d.candidateNote === 'string' ? d.candidateNote : undefined,
+        status: (d.status as CertificateApprovalRequestRecord['status']) || 'pending',
+        reviewedBy: typeof d.reviewedBy === 'string' ? d.reviewedBy : undefined,
+        reviewNote: typeof d.reviewNote === 'string' ? d.reviewNote : undefined,
+        issuedCertificateId:
+          typeof d.issuedCertificateId === 'string' ? d.issuedCertificateId : undefined,
+        requestedAt: toIso(d.requestedAt),
+        updatedAt: toIso(d.updatedAt),
+      };
+    })
+    .sort((a, b) => (b.requestedAt || '').localeCompare(a.requestedAt || ''));
+}
+

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   Send,
   Bell,
-  Info,
   Loader2,
   CheckCircle2,
   Search,
@@ -19,6 +18,7 @@ import {
 import {
   updateHiringEnquiryAdminInFirestore,
   updateCourseEnquiryAdminInFirestore,
+  updateSupportTicketAdminInFirestore,
 } from '../../../services/recruitmentFirestoreService';
 import type { SupportTicket } from '../../../types';
 import type { AdminModuleId } from '../adminNavConfig';
@@ -271,44 +271,36 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
     );
   }
 
-  // Support Tickets Module (Honest Disclosure of Firestore vs Local Context)
+  // Support Tickets Module (Live Firestore /support_tickets)
   if (activeModule === 'comm-support-tickets') {
     return (
       <div className="space-y-4">
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3 text-xs sm:text-sm text-amber-950">
-          <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-          <div className="space-y-1">
-            <p className="font-bold">Firestore Collection Status: No /support_tickets Collection Deployed</p>
-            <p className="text-amber-900 leading-relaxed">
-              The current production <code className="font-mono text-xs">firestore.rules</code> governs{' '}
-              <code className="font-mono text-xs">/hiring_enquiries</code> and{' '}
-              <code className="font-mono text-xs">/course_enquiries</code> (managed live under Contact Enquiries). Any rows shown below come strictly from the browser session&apos;s legacy local context and are NOT persisted to Cloud Firestore until a dedicated <code className="font-mono text-xs">/support_tickets</code> schema &amp; ruleset is approved.
-            </p>
-          </div>
-        </div>
-
         <AdminDataTable<SupportTicket>
           key="table-comm-support-tickets"
           rows={localSupportTickets}
           rowKey={(t) => t.id}
+          loading={loading}
           csvExportFilename="support-tickets"
           canExportCsv={canExportCsv}
           onCsvExported={handleCsvExported}
-          searchPlaceholder="Search local session tickets..."
-          searchText={(t) => `${t.subject} ${t.userName} ${t.userEmail} ${t.description}`}
+          searchPlaceholder="Search support tickets..."
+          searchText={(t) => `${t.subject} ${t.userName} ${t.userEmail} ${t.category} ${t.description}`}
           columns={[
             {
               key: 'subject',
-              header: 'Subject (Local Session Only)',
+              header: 'Ticket & Submitter',
               csvColumns: [
                 { header: 'Subject', value: (t) => t.subject },
+                { header: 'Category', value: (t) => t.category },
                 { header: 'User Name', value: (t) => t.userName },
                 { header: 'User Email', value: (t) => t.userEmail },
               ],
               render: (t) => (
-                <div>
+                <div className="min-w-0">
                   <div className="font-semibold text-[#081D36]">{t.subject}</div>
-                  <div className="text-[11px] text-slate-500">{t.userName} · {t.userEmail}</div>
+                  <div className="text-[11px] text-slate-500">
+                    {t.category} · {t.userName} ({t.userEmail})
+                  </div>
                 </div>
               ),
             },
@@ -316,7 +308,28 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
               key: 'priority',
               header: 'Priority',
               csvValue: (t) => t.priority,
-              render: (t) => <span className="text-xs capitalize text-slate-700">{t.priority}</span>,
+              render: (t) => (
+                <select
+                  value={t.priority}
+                  onClick={(ev) => ev.stopPropagation()}
+                  onChange={async (ev) => {
+                    const next = ev.target.value as SupportTicket['priority'];
+                    try {
+                      await updateSupportTicketAdminInFirestore(t.id, { priority: next });
+                      onNotify('success', 'Priority Updated', `${t.subject} → ${next}`);
+                      await onRefresh();
+                    } catch (err: any) {
+                      onNotify('error', 'Update Failed', err?.message || 'Firestore rejected update.');
+                    }
+                  }}
+                  className="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700"
+                >
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                  <option value="Urgent">Urgent</option>
+                </select>
+              ),
             },
             {
               key: 'status',
@@ -326,20 +339,33 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
               render: (t) => (
                 <select
                   value={t.status}
-                  onChange={(e) =>
-                    onUpdateLocalTicketStatus(t.id, e.target.value as SupportTicket['status'])
-                  }
+                  onClick={(ev) => ev.stopPropagation()}
+                  onChange={async (ev) => {
+                    const next = ev.target.value as SupportTicket['status'];
+                    try {
+                      await updateSupportTicketAdminInFirestore(t.id, { status: next });
+                      onUpdateLocalTicketStatus(t.id, next);
+                      onNotify('success', 'Ticket Updated', `${t.subject} → ${next}`);
+                      await onRefresh();
+                    } catch (err: any) {
+                      onNotify('error', 'Update Failed', err?.message || 'Firestore rejected update.');
+                    }
+                  }}
                   className="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold"
                 >
-                  <option value="open">Open</option>
-                  <option value="in_progress">In Progress</option>
-                  <option value="resolved">Resolved</option>
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Closed">Closed</option>
                 </select>
               ),
             },
           ]}
-          emptyTitle="No local support tickets"
-          emptyDescription="Use Contact Enquiries to manage live Firestore hiring and course enquiries."
+          onRowClick={(t) =>
+            onInspectRecord(t.subject, `Support Ticket · ${t.status}`, t as unknown as Record<string, unknown>)
+          }
+          emptyTitle="No support tickets yet"
+          emptyDescription="Messages and support tickets sent via the Contact page will appear here in real time."
         />
       </div>
     );

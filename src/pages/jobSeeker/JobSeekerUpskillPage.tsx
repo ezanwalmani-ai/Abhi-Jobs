@@ -91,25 +91,6 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
       message: enqMessage.trim(),
     });
 
-    // Also save enrollment record locally if logged in
-    if (currentUser?.id) {
-      try {
-        const key = `abhijobs_enrollments_${currentUser.id}`;
-        const existing = JSON.parse(localStorage.getItem(key) || '[]');
-        if (!existing.some((item: any) => item.courseId === selectedCourse.id)) {
-          existing.unshift({
-            courseId: selectedCourse.id,
-            userId: currentUser.id,
-            status: 'Started',
-            progressPercentage: 0,
-            lastActivity: 'Just now',
-            enrolledAt: new Date().toISOString().split('T')[0],
-          });
-          localStorage.setItem(key, JSON.stringify(existing));
-        }
-      } catch {}
-    }
-
     setEnqSubmitted(true);
   };
 

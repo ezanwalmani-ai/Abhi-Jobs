@@ -1267,7 +1267,7 @@ service cloud.firestore {
              isValidId(data.userId) &&
              data.title is string && data.title.size() > 0 && data.title.size() <= 160 &&
              data.message is string && data.message.size() > 0 && data.message.size() <= 800 &&
-             data.type is string && (data.type in ['application', 'interview', 'job', 'system', 'verification', 'learning']) &&
+             data.type is string && (data.type in ['application', 'interview', 'job', 'system', 'verification', 'learning', 'message']) &&
              data.read is bool &&
              (!('link' in data) || (data.link is string && data.link.size() <= 250)) &&
              data.createdBy is string && data.createdBy.size() > 0 && data.createdBy.size() <= 128;
@@ -1822,6 +1822,63 @@ service cloud.firestore {
              (!('submittedByUid' in data) || (data.submittedByUid is string && data.submittedByUid.size() <= 128));
     }
 
+    function isValidSupportTicket(data, ticketId) {
+      return data.keys().hasAll([
+               'id',
+               'userId',
+               'userName',
+               'userEmail',
+               'category',
+               'subject',
+               'description',
+               'priority',
+               'status',
+               'createdAt',
+               'updatedAt'
+             ]) &&
+             data.keys().hasOnly([
+               'id',
+               'userId',
+               'userName',
+               'userEmail',
+               'category',
+               'subject',
+               'description',
+               'priority',
+               'status',
+               'submittedByUid',
+               'assignedToUid',
+               'internalNotes',
+               'createdAt',
+               'updatedAt'
+             ]) &&
+             data.id == ticketId &&
+             isValidId(data.id) &&
+             data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+             data.userName is string && data.userName.size() > 0 && data.userName.size() <= 120 &&
+             data.userEmail is string && data.userEmail.size() > 3 && data.userEmail.size() <= 150 &&
+             data.category is string && (data.category in ['Candidate Help', 'Employer Help', 'Verification', 'Job Posting', 'Billing', 'General']) &&
+             data.subject is string && data.subject.size() > 0 && data.subject.size() <= 200 &&
+             data.description is string && data.description.size() > 0 && data.description.size() <= 4000 &&
+             data.priority is string && (data.priority in ['Low', 'Medium', 'High', 'Urgent']) &&
+             data.status is string && (data.status in ['Open', 'In Progress', 'Resolved', 'Closed']) &&
+             (!('submittedByUid' in data) || (data.submittedByUid is string && data.submittedByUid.size() <= 128)) &&
+             (!('assignedToUid' in data) || (data.assignedToUid is string && data.assignedToUid.size() <= 128)) &&
+             (!('internalNotes' in data) || (data.internalNotes is string && data.internalNotes.size() <= 2000));
+    }
+
+    function isValidUserPreferences(data, userId, prefId) {
+      return data.keys().hasAll(['prefId', 'userId', 'updatedAt']) &&
+             data.keys().hasOnly(['prefId', 'userId', 'preferredJobTypes', 'preferredWorkModes', 'notifications', 'updatedAt']) &&
+             data.prefId == prefId &&
+             isValidId(data.prefId) &&
+             data.userId == userId &&
+             isValidId(data.userId) &&
+             (!('preferredJobTypes' in data) || (data.preferredJobTypes is list && data.preferredJobTypes.size() <= 15)) &&
+             (!('preferredWorkModes' in data) || (data.preferredWorkModes is list && data.preferredWorkModes.size() <= 10)) &&
+             (!('notifications' in data) || (data.notifications is map && data.notifications.size() <= 30));
+    }
+
     function isValidCertificateApprovalRequest(data, requestId) {
       return data.keys().hasAll([
                'id',
@@ -2345,6 +2402,36 @@ service cloud.firestore {
                          incoming().diff(existing()).affectedKeys().hasOnly(['read']);
 
         allow delete: if isValidId(userId) && isValidId(notificationId) && (isOwner(userId) || isSuperAdmin());
+      }
+
+      // Owner-Only Preferences (Job & Notification Settings synced across devices)
+      match /preferences/{prefId} {
+        allow get: if isValidId(userId) && isValidId(prefId) && (isOwner(userId) || isSuperAdmin());
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isSignedIn() &&
+                         isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(prefId) &&
+                         isValidUserPreferences(incoming(), userId, prefId) &&
+                         incoming().updatedAt == request.time;
+
+        allow update: if isSignedIn() &&
+                         isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(prefId) &&
+                         isValidUserPreferences(incoming(), userId, prefId) &&
+                         incoming().prefId == existing().prefId &&
+                         incoming().userId == existing().userId &&
+                         incoming().updatedAt == request.time &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'preferredJobTypes',
+                           'preferredWorkModes',
+                           'notifications',
+                           'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(prefId);
       }
 
       // Private Job Search Email Alerts (Strictly Owner-Only)
@@ -3025,6 +3112,46 @@ service cloud.firestore {
                        ]);
 
       allow delete: if isSuperAdmin() && isValidId(enquiryId);
+    }
+
+    match /support_tickets/{ticketId} {
+      allow get: if isValidId(ticketId) && (
+        isSupportAdmin() ||
+        (isSignedIn() && 'submittedByUid' in existing() && existing().submittedByUid == request.auth.uid)
+      );
+      allow list: if isSupportAdmin() ||
+                     (isSignedIn() && resource.data.submittedByUid == request.auth.uid);
+
+      allow create: if isValidId(ticketId) &&
+                       isValidSupportTicket(incoming(), ticketId) &&
+                       incoming().status == 'Open' &&
+                       !('assignedToUid' in incoming()) &&
+                       !('internalNotes' in incoming()) &&
+                       (!('submittedByUid' in incoming()) || (isSignedIn() && incoming().submittedByUid == request.auth.uid)) &&
+                       incoming().createdAt == request.time &&
+                       incoming().updatedAt == request.time;
+
+      allow update: if isSupportAdmin() &&
+                       isValidId(ticketId) &&
+                       isValidSupportTicket(incoming(), ticketId) &&
+                       incoming().id == existing().id &&
+                       incoming().userId == existing().userId &&
+                       incoming().userName == existing().userName &&
+                       incoming().userEmail == existing().userEmail &&
+                       incoming().category == existing().category &&
+                       incoming().subject == existing().subject &&
+                       incoming().description == existing().description &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt == request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'status',
+                         'priority',
+                         'assignedToUid',
+                         'internalNotes',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isSuperAdmin() && isValidId(ticketId);
     }
 
     // =========================================================================

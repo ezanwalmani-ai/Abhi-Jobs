@@ -5,11 +5,7 @@ import { ScrollReveal, EASE_PREMIUM } from '../lib/motion';
 import {
   Mail,
   Phone,
-  MapPin,
-  Clock,
   Send,
-  MessageSquare,
-  ShieldCheck,
   Building2,
 } from 'lucide-react';
 
@@ -18,28 +14,48 @@ interface ContactPageProps {
 }
 
 export const ContactPage: React.FC<ContactPageProps> = ({ navigate }) => {
-  const { showToast } = useApp();
+  const { currentUser, currentRole, submitSupportTicket, showToast } = useApp();
 
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [name, setName] = useState(currentUser?.name || '');
+  const [email, setEmail] = useState(currentUser?.email || '');
   const [phone, setPhone] = useState('');
-  const [roleType, setRoleType] = useState('candidate');
+  const [roleType, setRoleType] = useState(
+    currentRole === 'employer' ? 'employer' : 'candidate'
+  );
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
+      showToast('error', 'Missing Details', 'Please complete all required fields before sending.');
+      return;
+    }
     setSubmitting(true);
-    setTimeout(() => {
-      setSubmitting(false);
-      showToast('success', 'Inquiry Received', 'A ABHI JOBS recruitment advisor will contact you within 24 hours.');
-      setName('');
-      setEmail('');
-      setPhone('');
-      setSubject('');
-      setMessage('');
-    }, 600);
+    const mappedRole: 'job_seeker' | 'employer' =
+      roleType === 'employer' ? 'employer' : 'job_seeker';
+    submitSupportTicket({
+      userId: currentUser?.id || `guest_${Date.now()}`,
+      userName: name.trim(),
+      userEmail: email.trim(),
+      userRole: mappedRole,
+      subject: subject.trim(),
+      message: phone.trim() ? `${message.trim()}\n\nPhone: ${phone.trim()}` : message.trim(),
+      priority: roleType === 'employer' ? 'high' : 'medium',
+      status: 'open',
+    });
+    setSubmitting(false);
+    showToast(
+      'success',
+      'Inquiry Received',
+      'An ABHI JOBS recruitment advisor will contact you within 24 hours.'
+    );
+    setName(currentUser?.name || '');
+    setEmail(currentUser?.email || '');
+    setPhone('');
+    setSubject('');
+    setMessage('');
   };
 
   return (

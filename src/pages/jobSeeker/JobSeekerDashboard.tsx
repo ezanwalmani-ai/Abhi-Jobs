@@ -7,6 +7,8 @@ import { Button } from '../../components/ui/Button';
 import { ApplyModal } from '../../components/ApplyModal';
 import { CandidateLearningProgressCard } from '../../components/learning/CandidateLearningProgressCard';
 import { MyCertificatesCard } from '../../components/learning/MyCertificatesCard';
+import { loadCandidateEnrolments } from '../../services/courseEnrolmentService';
+import type { CourseEnrolmentRecord } from '../../types/learning';
 import { Job, Application } from '../../types';
 import {
   Briefcase,
@@ -40,16 +42,6 @@ interface JobSeekerDashboardProps {
   defaultTab?: string;
 }
 
-// User-specific course enrollment interface (aligned with JobSeekerUpskillPage)
-interface UserEnrollment {
-  courseId: string;
-  userId: string;
-  status: 'Started' | 'In Progress' | 'Completed';
-  progressPercentage: number;
-  lastActivity: string;
-  enrolledAt: string;
-}
-
 export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate }) => {
   const {
     currentUser,
@@ -57,7 +49,6 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
     currentCandidate,
     applications,
     jobs,
-    courses,
     savedJobIds,
     showToast,
   } = useApp();
@@ -136,29 +127,27 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
     return mySavedJobs.slice(0, 3);
   }, [mySavedJobs]);
 
-  // 4. Real Authenticated Job Seeker Enrolled Courses / Upskill Progress
-  const userEnrollments = useMemo<UserEnrollment[]>(() => {
-    if (!currentUser?.id) return [];
-    try {
-      const stored = localStorage.getItem(`abhijobs_enrollments_${currentUser.id}`) || localStorage.getItem(`hunar_enrollments_${currentUser.id}`);
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        return Array.isArray(parsed) ? parsed : [];
-      }
-    } catch {
-      // safe fallback
+  // 4. Real Authenticated Job Seeker Enrolled Courses / Upskill Progress (Firestore)
+  const [cloudEnrolments, setCloudEnrolments] = useState<CourseEnrolmentRecord[]>([]);
+  useEffect(() => {
+    let active = true;
+    if (!currentUser?.id) {
+      setCloudEnrolments([]);
+      return;
     }
-    return [];
+    loadCandidateEnrolments(currentUser.id)
+      .then((res) => {
+        if (active) setCloudEnrolments(res.enrolments);
+      })
+      .catch(() => {
+        if (active) setCloudEnrolments([]);
+      });
+    return () => {
+      active = false;
+    };
   }, [currentUser?.id]);
 
-  const enrolledCourses = useMemo(() => {
-    return userEnrollments
-      .map((enr) => {
-        const course = courses.find((c) => c.id === enr.courseId);
-        return course ? { ...course, enrollment: enr } : null;
-      })
-      .filter((item): item is NonNullable<typeof item> => Boolean(item));
-  }, [userEnrollments, courses]);
+  const enrolledCourses = cloudEnrolments;
 
   // 5. Real Matching Job Recommendations (based strictly on candidate profile data)
   const recommendedJobs = useMemo(() => {

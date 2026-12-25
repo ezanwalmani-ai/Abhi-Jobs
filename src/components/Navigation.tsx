@@ -15,6 +15,8 @@ import {
   LogOut,
   ChevronDown,
   Shield,
+  Building2,
+  Briefcase,
 } from 'lucide-react';
 
 export interface NavigationProps {
@@ -27,6 +29,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
     currentRole,
     currentUser,
     currentCandidate,
+    currentEmployer,
     logout,
     notifications,
     markNotificationAsRead,
@@ -59,6 +62,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
 
   const isAuthenticated = Boolean(currentUser);
   const isAdmin = isAuthenticated && currentRole === 'admin';
+  const isEmployer = isAuthenticated && !isAdmin && currentRole === 'employer';
 
   const handleLogoClick = (e?: React.MouseEvent) => {
     if (e) e.preventDefault();
@@ -79,6 +83,13 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
 
   const roleNotifications = notifications.filter((n) => {
     if (isAdmin) return n.targetRole === 'admin' || n.targetRole === 'all';
+    if (isEmployer) {
+      return (
+        n.targetRole === 'employer' ||
+        n.targetRole === 'all' ||
+        n.userId === currentUser?.id
+      );
+    }
     return (
       n.targetRole === 'job_seeker' ||
       n.targetRole === 'candidate' ||
@@ -89,7 +100,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
 
   const unreadCount = roleNotifications.filter((n) => !n.read).length;
 
-  // Consistent corporate recruitment consultancy navigation
+  // Consistent role-aware corporate recruitment consultancy navigation
   const navLinks = [
     {
       label: 'Home',
@@ -101,14 +112,20 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
       path: '/jobs',
       isActive: currentRoute === '/jobs' || currentRoute.startsWith('/jobs/'),
     },
-    {
-      label: 'My Applications',
-      path: '/applications',
-      isActive:
-        currentRoute === '/applications' ||
-        currentRoute.startsWith('/applications/') ||
-        currentRoute === '/job-seeker/applications',
-    },
+    isEmployer
+      ? {
+          label: 'Applications',
+          path: '/employer/applications',
+          isActive: currentRoute === '/employer/applications',
+        }
+      : {
+          label: 'My Applications',
+          path: '/applications',
+          isActive:
+            currentRoute === '/applications' ||
+            currentRoute.startsWith('/applications/') ||
+            currentRoute === '/job-seeker/applications',
+        },
     {
       label: 'Learn with ABHI',
       path: '/learning',
@@ -118,20 +135,31 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
         currentRoute.startsWith('/learning/') ||
         currentRoute === '/job-seeker/upskill',
     },
-    {
-      label: 'Hire Talent',
-      path: '/hire-talent',
-      isActive:
-        currentRoute === '/hire-talent' ||
-        currentRoute === '/employers' ||
-        currentRoute === '/for-employers',
-    },
+    isEmployer
+      ? {
+          label: 'Manage Jobs',
+          path: '/employer/jobs',
+          isActive:
+            currentRoute === '/employer/jobs' ||
+            currentRoute === '/employer/post-job',
+        }
+      : {
+          label: 'Hire Talent',
+          path: '/hire-talent',
+          isActive:
+            currentRoute === '/hire-talent' ||
+            currentRoute === '/employers' ||
+            currentRoute === '/for-employers',
+        },
   ];
 
-  const displayName = currentCandidate?.name || currentUser?.name || 'Candidate';
+  const displayName = isEmployer
+    ? currentEmployer?.companyName || currentUser?.name || 'Employer'
+    : currentCandidate?.name || currentUser?.name || 'Candidate';
   const userInitials =
     displayName
       .split(' ')
+      .filter(Boolean)
       .map((n) => n[0])
       .slice(0, 2)
       .join('')
@@ -188,7 +216,15 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                 {/* Quick Dashboard / Admin Button on desktop */}
                 <button
                   type="button"
-                  onClick={() => navigate(isAdmin ? '/admin' : '/dashboard')}
+                  onClick={() =>
+                    navigate(
+                      isAdmin
+                        ? '/admin'
+                        : isEmployer
+                          ? '/employer/dashboard'
+                          : '/dashboard'
+                    )
+                  }
                   className="hidden md:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg text-[13px] font-semibold text-[#102B4E] bg-[#FAFBFD] hover:bg-[#F1F5FA] border border-[#D4DCE6] hover:border-[#102B4E]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102B4E]/25"
                 >
                   {isAdmin ? (
@@ -196,6 +232,8 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                       <Shield className="w-3.5 h-3.5 text-[#F47A24]" />
                       <span>Admin Console</span>
                     </>
+                  ) : isEmployer ? (
+                    <span>Employer Hub</span>
                   ) : (
                     <span>My Dashboard</span>
                   )}
@@ -354,6 +392,44 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                               <Shield className="w-4 h-4 text-[#F47A24]" />
                               <span>Admin &amp; Recruiter Console</span>
                             </button>
+                          ) : isEmployer ? (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setUserMenuOpen(false);
+                                  navigate('/employer/dashboard');
+                                }}
+                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F6F8FB] hover:text-[#102B4E] flex items-center gap-2.5 cursor-pointer"
+                              >
+                                <LayoutDashboard className="w-4 h-4 text-[#778397]" />
+                                <span>Employer Hub</span>
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setUserMenuOpen(false);
+                                  navigate('/employer/profile');
+                                }}
+                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F6F8FB] hover:text-[#102B4E] flex items-center gap-2.5 cursor-pointer"
+                              >
+                                <Building2 className="w-4 h-4 text-[#778397]" />
+                                <span>Company Profile</span>
+                              </button>
+
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setUserMenuOpen(false);
+                                  navigate('/employer/jobs');
+                                }}
+                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F6F8FB] hover:text-[#102B4E] flex items-center gap-2.5 cursor-pointer"
+                              >
+                                <Briefcase className="w-4 h-4 text-[#778397]" />
+                                <span>Manage Jobs</span>
+                              </button>
+                            </>
                           ) : (
                             <>
                               <button
@@ -398,7 +474,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                             type="button"
                             onClick={() => {
                               setUserMenuOpen(false);
-                              navigate('/settings');
+                              navigate(isEmployer ? '/employer/settings' : '/settings');
                             }}
                             className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F6F8FB] hover:text-[#102B4E] flex items-center gap-2.5 cursor-pointer"
                           >
@@ -492,13 +568,43 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                       type="button"
                       onClick={() => {
                         setMobileMenuOpen(false);
-                        navigate(isAdmin ? '/admin' : '/dashboard');
+                        navigate(
+                          isAdmin
+                            ? '/admin'
+                            : isEmployer
+                              ? '/employer/dashboard'
+                              : '/dashboard'
+                        );
                       }}
                       className="w-full py-3 px-3.5 rounded-lg bg-[#102B4E] text-white text-sm font-semibold text-center cursor-pointer"
                     >
-                      {isAdmin ? 'Admin Console' : 'My Dashboard'}
+                      {isAdmin ? 'Admin Console' : isEmployer ? 'Employer Hub' : 'My Dashboard'}
                     </button>
-                    {!isAdmin && (
+                    {!isAdmin && isEmployer && (
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMobileMenuOpen(false);
+                            navigate('/employer/profile');
+                          }}
+                          className="py-2.5 px-3 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#102B4E] cursor-pointer"
+                        >
+                          Company Profile
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMobileMenuOpen(false);
+                            navigate('/employer/post-job');
+                          }}
+                          className="py-2.5 px-3 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#102B4E] cursor-pointer"
+                        >
+                          Post a Job
+                        </button>
+                      </div>
+                    )}
+                    {!isAdmin && !isEmployer && (
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           type="button"

@@ -31,6 +31,7 @@ import {
   listHiringEnquiriesAdminFromFirestore,
   listCourseEnquiriesAdminFromFirestore,
   listCertificateApprovalRequestsAdmin,
+  listSupportTicketsAdminFromFirestore,
   mapCandidateProfileDoc,
   setUserAccountStatusInFirestore,
   sanitizeFirestoreId,
@@ -56,6 +57,7 @@ import type {
   HiringEnquiry,
   Interview,
   Job,
+  SupportTicket,
   User,
 } from '../types';
 
@@ -752,6 +754,7 @@ export async function fetchOverviewKpiMetrics(): Promise<OverviewKpiMetrics> {
     activeEnrolments,
     certificatesIssued,
     pendingCertificateRequests,
+    openSupportTickets,
   ] = await Promise.all([
     safeServerCount(collection(db, 'users'), 'users', warnings),
     safeServerCount(collection(db, 'candidates'), 'candidates', warnings),
@@ -804,6 +807,11 @@ export async function fetchOverviewKpiMetrics(): Promise<OverviewKpiMetrics> {
       'pendingCertificateRequests',
       warnings
     ),
+    safeServerCount(
+      query(collection(db, 'support_tickets'), where('status', '==', 'Open')),
+      'openSupportTickets',
+      warnings
+    ),
   ]);
 
   return {
@@ -818,8 +826,8 @@ export async function fetchOverviewKpiMetrics(): Promise<OverviewKpiMetrics> {
     totalApplications,
     totalInterviews,
     newEnquiries: newHiringEnquiries + newCourseEnquiries,
-    openSupportTickets: 0,
-    supportTicketsConfiguredInFirestore: false,
+    openSupportTickets,
+    supportTicketsConfiguredInFirestore: true,
     totalCourseEnrolments,
     activeLearners: activeEnrolments,
     certificatesIssued,
@@ -1032,6 +1040,9 @@ export interface AdminLiveSubscriptionCallbacks {
   onHiringEnquiries?: (rows: HiringEnquiry[]) => void;
   onCourseEnquiries?: (
     rows: (CourseEnquiry & { status: 'New' | 'Contacted' | 'Enrolled' | 'Closed'; internalNotes?: string })[]
+  ) => void;
+  onSupportTickets?: (
+    rows: (SupportTicket & { internalNotes?: string; assignedToUid?: string; updatedAt?: string })[]
   ) => void;
   onEnrolments?: (rows: AdminCourseEnrolmentRecord[]) => void;
   onAttempts?: (rows: AdminAssessmentAttemptRecord[]) => void;
@@ -1344,6 +1355,39 @@ export function subscribeAdminLiveData(
           callbacks.onSyncPulse?.();
         },
         (err) => handleErr('course_enquiries', err)
+      )
+    );
+  }
+
+  if (permissions.canManageCourseEnquiries || permissions.canManageHiringEnquiries || permissions.canViewAuditLogs) {
+    unsubs.push(
+      onSnapshot(
+        query(collection(db, 'support_tickets'), limit(150)),
+        (snap) => {
+          const rows = snap.docs
+            .map((docSnap) => {
+              const d = docSnap.data();
+              return {
+                id: String(d.id || docSnap.id),
+                userId: String(d.userId || 'guest'),
+                userName: String(d.userName || ''),
+                userEmail: String(d.userEmail || ''),
+                category: (d.category as SupportTicket['category']) || 'General',
+                subject: String(d.subject || ''),
+                description: String(d.description || ''),
+                priority: (d.priority as SupportTicket['priority']) || 'Medium',
+                status: (d.status as SupportTicket['status']) || 'Open',
+                internalNotes: typeof d.internalNotes === 'string' ? d.internalNotes : undefined,
+                assignedToUid: typeof d.assignedToUid === 'string' ? d.assignedToUid : undefined,
+                createdAt: toIsoString(d.createdAt),
+                updatedAt: toIsoString(d.updatedAt),
+              };
+            })
+            .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+          callbacks.onSupportTickets?.(rows);
+          callbacks.onSyncPulse?.();
+        },
+        (err) => handleErr('support_tickets', err)
       )
     );
   }
@@ -1749,6 +1793,7 @@ export {
   listHiringEnquiriesAdminFromFirestore,
   listCourseEnquiriesAdminFromFirestore,
   listCertificateApprovalRequestsAdmin,
+  listSupportTicketsAdminFromFirestore,
   listAdminRoles,
   listAdminActivityLogs,
 };

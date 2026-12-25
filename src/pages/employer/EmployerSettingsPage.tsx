@@ -32,6 +32,17 @@ import {
   Sparkles,
   FileCheck,
 } from 'lucide-react';
+import {
+  changeFirebasePassword,
+  requestFirebaseEmailChange,
+  resendFirebaseEmailVerification,
+  requestFirebasePasswordReset,
+  getFirebaseAuthProviderIds,
+} from '../../lib/firebase';
+import {
+  fetchUserPreferencesFromFirestore,
+  saveUserPreferencesToFirestore,
+} from '../../services/recruitmentFirestoreService';
 
 interface EmployerSettingsPageProps {
   navigate: (route: string) => void;
@@ -84,30 +95,28 @@ export const EmployerSettingsPage: React.FC<EmployerSettingsPageProps> = ({
   );
   const [isEditingName, setIsEditingName] = useState(false);
 
-  // Email verification modal
+  // Email change modal (real Firebase verifyBeforeUpdateEmail)
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
   const [newEmail, setNewEmail] = useState('');
-  const [emailOtp, setEmailOtp] = useState('');
-  const [generatedEmailOtp, setGeneratedEmailOtp] = useState('');
-  const [emailOtpSent, setEmailOtpSent] = useState(false);
+  const [emailChangePassword, setEmailChangePassword] = useState('');
+  const [isUpdatingEmail, setIsUpdatingEmail] = useState(false);
+  const [emailChangeSent, setEmailChangeSent] = useState(false);
 
-  // Phone verification modal
+  // Phone update modal (saved directly to Firestore employer private contact)
   const [isPhoneModalOpen, setIsPhoneModalOpen] = useState(false);
   const [newPhone, setNewPhone] = useState(currentEmployer?.recruiterPhone || '');
-  const [phoneOtp, setPhoneOtp] = useState('');
-  const [generatedPhoneOtp, setGeneratedPhoneOtp] = useState('');
-  const [phoneOtpSent, setPhoneOtpSent] = useState(false);
 
-  // Password change state
+  // Password change state (real Firebase reauth + updatePassword)
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
 
-  // Google Account state
-  const [isGoogleConnected, setIsGoogleConnected] = useState(
-    Boolean(currentUser?.email?.includes('@gmail.com') || (currentUser as any)?.isGoogle)
-  );
+  // Real Firebase Auth provider detection
+  const providerIds = getFirebaseAuthProviderIds();
+  const isGoogleConnected = providerIds.includes('google.com');
+  const hasPasswordProvider = providerIds.includes('password');
 
   // 2. Company Visibility & Verification State
   const [companyVisibility, setCompanyVisibility] = useState<'public' | 'hidden'>(() => {
@@ -163,43 +172,26 @@ export const EmployerSettingsPage: React.FC<EmployerSettingsPageProps> = ({
     channelWhatsApp: true,
   });
 
-  // 5. Team & Access State
-  const [teamMembers, setTeamMembers] = useState<TeamMember[]>(() => {
-    try {
-      const stored = localStorage.getItem('abhijobs_employer_team');
-      if (stored) return JSON.parse(stored);
-    } catch {
-      // fallback
-    }
-    return [
-      {
-        id: 'member-1',
-        name: currentUser?.name || 'Recruiter Lead',
-        email: currentUser?.email || 'lead@organization.com',
-        role: 'Owner',
-        status: 'Active',
-        joinedDate: 'Jan 2026',
-      },
-      {
-        id: 'member-2',
-        name: 'Priya Sharma',
-        email: 'priya.s@organization.com',
-        role: 'Recruiter',
-        status: 'Active',
-        joinedDate: 'Feb 2026',
-      },
-    ];
-  });
+  // 5. Team & Access State (Honest single-owner record derived strictly from current authenticated account)
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>(() => [
+    {
+      id: currentUser?.id || 'owner',
+      name: currentUser?.name || currentEmployer?.recruiterName || 'Account Owner',
+      email: currentUser?.email || currentEmployer?.recruiterEmail || '',
+      role: 'Owner',
+      status: 'Active',
+      joinedDate: currentUser?.createdAt
+        ? new Date(currentUser.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })
+        : 'Current',
+    },
+  ]);
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
   const [inviteName, setInviteName] = useState('');
   const [inviteEmail, setInviteEmail] = useState('');
   const [inviteRole, setInviteRole] = useState<'Owner' | 'Recruiter' | 'Hiring Manager'>('Recruiter');
 
-  // 6. Language & Appearance State
+  // 6. Language State (High-contrast Light Theme standard)
   const [language, setLanguage] = useState('en');
-  const [appearance, setAppearance] = useState<'light' | 'dark' | 'system'>(() => {
-    return (localStorage.getItem('abhijobs_theme') as any) || 'light';
-  });
 
   // 7. Destructive Modals State
   const [isDeactivateModalOpen, setIsDeactivateModalOpen] = useState(false);
@@ -211,7 +203,31 @@ export const EmployerSettingsPage: React.FC<EmployerSettingsPageProps> = ({
     if (currentUser?.name) {
       setFullName(currentUser.name);
     }
-  }, [currentUser]);
+    if (currentUser?.id && currentUser.email) {
+      setTeamMembers([
+        {
+          id: currentUser.id,
+          name: currentUser.name || currentEmployer?.recruiterName || 'Account Owner',
+          email: currentUser.email,
+          role: 'Owner',
+          status: 'Active',
+          joinedDate: currentUser.createdAt
+            ? new Date(currentUser.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })
+            : 'Active',
+        },
+      ]);
+      let active = true;
+      fetchUserPreferencesFromFirestore(currentUser.id)
+        .then((prefs) => {
+          if (!active || !prefs?.notifications) return;
+          setNotifications((prev) => ({ ...prev, ...prefs.notifications }));
+        })
+        .catch(() => {});
+      return () => {
+        active = false;
+      };
+    }
+  }, [currentUser?.id, currentUser?.name, currentUser?.email, currentUser?.createdAt, currentEmployer?.recruiterName]);
 
   // Handle Save Name
   const handleSaveName = () => {
@@ -223,60 +239,76 @@ export const EmployerSettingsPage: React.FC<EmployerSettingsPageProps> = ({
     setIsEditingName(false);
   };
 
-  // Email Verification Step 1: Send OTP
-  const handleSendEmailOtp = () => {
+  // Handle Real Firebase Email Change (verifyBeforeUpdateEmail)
+  const handleSendEmailChangeLink = async () => {
     if (!newEmail.trim() || !newEmail.includes('@') || !newEmail.includes('.')) {
       showToast('error', 'Invalid Email', 'Please enter a valid work email.');
       return;
     }
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
-    setGeneratedEmailOtp(code);
-    setEmailOtpSent(true);
-    showToast('info', 'Verification Code Sent', `Code sent to ${newEmail} (Code: ${code})`);
-  };
-
-  // Email Verification Step 2: Confirm OTP
-  const handleVerifyEmail = () => {
-    if (emailOtp.trim() !== generatedEmailOtp) {
-      showToast('error', 'Invalid Code', 'The verification code entered does not match.');
+    if (!emailChangePassword) {
+      showToast('error', 'Password Required', 'Please confirm your current password to update your email.');
       return;
     }
-    updateCurrentUser({ email: newEmail.trim() });
-    setIsEmailModalOpen(false);
-    setEmailOtpSent(false);
-    setEmailOtp('');
-    setNewEmail('');
-    showToast('success', 'Email Updated', 'Recruiter contact email has been verified and updated.');
+    setIsUpdatingEmail(true);
+    try {
+      await requestFirebaseEmailChange(emailChangePassword, newEmail.trim());
+      setEmailChangeSent(true);
+      showToast(
+        'success',
+        'Verification Email Sent',
+        `Open the verification link sent to ${newEmail.trim()} to complete your email change.`
+      );
+    } catch (err: any) {
+      const code = String(err?.code || '');
+      const msg =
+        code === 'auth/wrong-password' || code === 'auth/invalid-credential'
+          ? 'Your current password is incorrect.'
+          : code === 'auth/email-already-in-use'
+            ? 'That email address is already registered to another account.'
+            : err?.message || 'Could not send email verification link. Please try again.';
+      showToast('error', 'Email Update Failed', msg);
+    } finally {
+      setIsUpdatingEmail(false);
+    }
   };
 
-  // Phone Verification Step 1: Send OTP
-  const handleSendPhoneOtp = () => {
-    if (!newPhone.trim() || newPhone.replace(/\D/g, '').length < 10) {
+  // Resend Verification Email for current account
+  const handleResendVerification = async () => {
+    try {
+      const sent = await resendFirebaseEmailVerification();
+      if (sent) {
+        showToast('success', 'Verification Sent', 'Check your inbox for the verification link.');
+      } else {
+        showToast('info', 'Already Verified', 'Your email address is already verified.');
+      }
+    } catch (err: any) {
+      showToast('error', 'Unable to Send', err?.message || 'Please wait a moment and try again.');
+    }
+  };
+
+  // Direct Phone Number Update (saved to Firestore employer private contact)
+  const handleSavePhone = () => {
+    const digits = newPhone.replace(/\D/g, '');
+    if (!newPhone.trim() || digits.length < 10) {
       showToast('error', 'Invalid Phone', 'Please enter a valid 10-digit mobile number.');
-      return;
-    }
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
-    setGeneratedPhoneOtp(code);
-    setPhoneOtpSent(true);
-    showToast('info', 'SMS OTP Sent', `SMS code sent to +91 ${newPhone} (Code: ${code})`);
-  };
-
-  // Phone Verification Step 2: Confirm OTP
-  const handleVerifyPhone = () => {
-    if (phoneOtp.trim() !== generatedPhoneOtp) {
-      showToast('error', 'Invalid Code', 'The SMS code entered is incorrect.');
       return;
     }
     updateEmployerProfile({ recruiterPhone: newPhone.trim() });
     setIsPhoneModalOpen(false);
-    setPhoneOtpSent(false);
-    setPhoneOtp('');
-    showToast('success', 'Phone Verified', 'Recruiter mobile number updated.');
+    showToast('success', 'Phone Saved', 'Recruiter contact phone updated in your company profile.');
   };
 
-  // Password Change
-  const handleChangePassword = (e: React.FormEvent) => {
+  // Real Firebase Password Change
+  const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!hasPasswordProvider) {
+      showToast(
+        'info',
+        'Managed by Google',
+        'Your account uses Google Sign-In. Manage your password in your Google Account.'
+      );
+      return;
+    }
     if (!currentPassword) {
       showToast('error', 'Password Required', 'Please enter your current password.');
       return;
@@ -289,10 +321,36 @@ export const EmployerSettingsPage: React.FC<EmployerSettingsPageProps> = ({
       showToast('error', 'Mismatch', 'Passwords do not match.');
       return;
     }
-    setCurrentPassword('');
-    setNewPassword('');
-    setConfirmPassword('');
-    showToast('success', 'Password Changed', 'Employer account credentials updated securely.');
+    setIsUpdatingPassword(true);
+    try {
+      await changeFirebasePassword(currentPassword, newPassword);
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+      showToast('success', 'Password Changed', 'Your Firebase account password has been updated.');
+    } catch (err: any) {
+      const code = String(err?.code || '');
+      const msg =
+        code === 'auth/wrong-password' || code === 'auth/invalid-credential'
+          ? 'Your current password is incorrect.'
+          : code === 'auth/requires-recent-login'
+            ? 'Please sign out and sign in again before changing your password.'
+            : err?.message || 'Could not change password right now.';
+      showToast('error', 'Password Update Failed', msg);
+    } finally {
+      setIsUpdatingPassword(false);
+    }
+  };
+
+  // Send Password Reset Link
+  const handleSendResetLink = async () => {
+    if (!currentUser?.email) return;
+    try {
+      await requestFirebasePasswordReset(currentUser.email);
+      showToast('success', 'Reset Link Sent', `A password reset link was sent to ${currentUser.email}.`);
+    } catch (err: any) {
+      showToast('error', 'Unable to Send', err?.message || 'Could not send reset email right now.');
+    }
   };
 
   // Save Visibility
@@ -348,53 +406,37 @@ export const EmployerSettingsPage: React.FC<EmployerSettingsPageProps> = ({
     showToast('success', 'Hiring Preferences Saved', 'Your hiring preferences will improve candidate recommendations.');
   };
 
-  // Toggle Notification
+  // Toggle Notification (persisted to Firestore /users/{uid}/preferences/default)
   const handleToggleNotification = (key: keyof typeof notifications) => {
     setNotifications((prev) => {
       const next = { ...prev, [key]: !prev[key] };
-      localStorage.setItem('abhijobs_settings_employer_notifs', JSON.stringify(next));
+      if (currentUser?.id) {
+        saveUserPreferencesToFirestore(currentUser.id, {
+          notifications: next,
+        }).catch((err) => {
+          console.warn('Firestore notification preferences notice:', err);
+        });
+      }
       return next;
     });
-    showToast('info', 'Notification Preference Updated', 'Saved.');
+    showToast('info', 'Notification Preference Updated', 'Saved to your account.');
   };
 
-  // Invite Team Member
+  // Team invites require multi-seat organization backend — disclose honestly
   const handleInviteMember = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!inviteName.trim() || !inviteEmail.trim() || !inviteEmail.includes('@')) {
-      showToast('error', 'Invalid Input', 'Please enter a valid name and company email.');
-      return;
-    }
-    const newMember: TeamMember = {
-      id: 'member-' + Date.now(),
-      name: inviteName.trim(),
-      email: inviteEmail.trim(),
-      role: inviteRole,
-      status: 'Pending',
-      joinedDate: 'Just now',
-    };
-    const updated = [...teamMembers, newMember];
-    setTeamMembers(updated);
-    localStorage.setItem('abhijobs_employer_team', JSON.stringify(updated));
     setIsInviteModalOpen(false);
     setInviteName('');
     setInviteEmail('');
-    showToast('success', 'Invitation Sent', `An invite has been dispatched to ${newMember.email}.`);
+    showToast(
+      'info',
+      'Multi-User Teams Coming Soon',
+      'Employer workspaces currently use a single verified owner account. Contact support if you need delegated hiring access.'
+    );
   };
 
-  // Remove Team Member
-  const handleRemoveMember = (id: string, name: string) => {
-    const updated = teamMembers.filter((m) => m.id !== id);
-    setTeamMembers(updated);
-    localStorage.setItem('abhijobs_employer_team', JSON.stringify(updated));
-    showToast('info', 'Team Member Removed', `${name} has been removed from your hiring team.`);
-  };
-
-  // Appearance
-  const handleAppearanceChange = (mode: 'light' | 'dark' | 'system') => {
-    setAppearance(mode);
-    localStorage.setItem('abhijobs_theme', mode);
-    showToast('info', 'Appearance Updated', `Switched theme to ${mode}.`);
+  const handleRemoveMember = (_id: string, _name: string) => {
+    showToast('info', 'Owner Protected', 'The primary account owner cannot be removed.');
   };
 
   // Download Company Data
@@ -770,25 +812,47 @@ export const EmployerSettingsPage: React.FC<EmployerSettingsPageProps> = ({
         </div>
       )}
 
-      {/* Email Verification Modal */}
+      {/* Email Change Modal (Real Firebase verifyBeforeUpdateEmail) */}
       {isEmailModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 space-y-4 shadow-xl">
+          <div className="bg-white rounded-2xl border border-slate-200 max-w-[min(28rem,calc(100vw-2rem))] w-full p-6 space-y-4 shadow-xl">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <Mail className="w-5 h-5 text-[#102B4E]" />
-                <span>Verify Email Change</span>
+                <span>Update Login Email</span>
               </h3>
               <button
-                onClick={() => setIsEmailModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600"
+                type="button"
+                onClick={() => {
+                  setIsEmailModalOpen(false);
+                  setEmailChangeSent(false);
+                  setEmailChangePassword('');
+                }}
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer"
+                aria-label="Close email modal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {!emailOtpSent ? (
+            {!hasPasswordProvider ? (
+              <div className="space-y-3 text-xs text-slate-600">
+                <p>
+                  Your account signs in with <strong>Google</strong> ({currentUser?.email}). To update your login email, update it in your Google Account.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setIsEmailModalOpen(false)}
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#102B4E] text-white text-xs font-bold min-h-[44px] cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            ) : !emailChangeSent ? (
               <div className="space-y-3">
+                <p className="text-xs text-slate-500">
+                  We will send a real Firebase verification link to your new work email. Your login email updates after you click the link.
+                </p>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
                     New Work Email Address
@@ -801,134 +865,95 @@ export const EmployerSettingsPage: React.FC<EmployerSettingsPageProps> = ({
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 min-h-[44px]"
                   />
                 </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Current Password (to confirm identity)
+                  </label>
+                  <input
+                    type="password"
+                    value={emailChangePassword}
+                    onChange={(e) => setEmailChangePassword(e.target.value)}
+                    placeholder="Enter current password"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 min-h-[44px]"
+                  />
+                </div>
                 <button
                   type="button"
-                  onClick={handleSendEmailOtp}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold min-h-[44px] cursor-pointer"
+                  disabled={isUpdatingEmail}
+                  onClick={() => void handleSendEmailChangeLink()}
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold min-h-[44px] cursor-pointer disabled:opacity-60"
                 >
-                  Send Verification Code
+                  {isUpdatingEmail ? 'Sending Link...' : 'Send Verification Link'}
                 </button>
               </div>
             ) : (
               <div className="space-y-3">
-                <div className="p-3 rounded-xl bg-[#F1F5FA] border border-[#D4DCE6] text-xs text-[#102B4E]">
-                  Verification code sent to <strong>{newEmail}</strong>. (Simulated code: <strong>{generatedEmailOtp}</strong>)
+                <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 leading-relaxed">
+                  Verification link sent to <strong>{newEmail}</strong>. Open it from your inbox to finalize updating your email address.
                 </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Enter 6-Digit Code
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={6}
-                    value={emailOtp}
-                    onChange={(e) => setEmailOtp(e.target.value)}
-                    placeholder="e.g. 581932"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono tracking-widest text-center bg-slate-50 min-h-[44px]"
-                  />
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setEmailOtpSent(false)}
-                    className="flex-1 py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50 min-h-[44px]"
-                  >
-                    Back
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleVerifyEmail}
-                    className="flex-1 py-2.5 px-3 rounded-xl bg-[#102B4E] text-white text-xs font-bold hover:bg-[#081D36] min-h-[44px] cursor-pointer"
-                  >
-                    Verify & Update
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsEmailModalOpen(false);
+                    setEmailChangeSent(false);
+                    setNewEmail('');
+                    setEmailChangePassword('');
+                  }}
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#102B4E] text-white text-xs font-bold min-h-[44px] cursor-pointer"
+                >
+                  Done
+                </button>
               </div>
             )}
           </div>
         </div>
       )}
 
-      {/* Phone Verification Modal */}
+      {/* Recruiter Phone Update Modal (Direct Firestore Save) */}
       {isPhoneModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 space-y-4 shadow-xl">
+          <div className="bg-white rounded-2xl border border-slate-200 max-w-[min(28rem,calc(100vw-2rem))] w-full p-6 space-y-4 shadow-xl">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <Phone className="w-5 h-5 text-[#102B4E]" />
-                <span>Verify Recruiter Phone</span>
+                <span>Update Recruiter Phone</span>
               </h3>
               <button
+                type="button"
                 onClick={() => setIsPhoneModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600"
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer"
+                aria-label="Close phone modal"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {!phoneOtpSent ? (
-              <div className="space-y-3">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Phone Number
-                  </label>
-                  <div className="flex items-center gap-2">
-                    <span className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-xs font-bold text-slate-600">
-                      +91
-                    </span>
-                    <input
-                      type="tel"
-                      value={newPhone}
-                      onChange={(e) => setNewPhone(e.target.value)}
-                      placeholder="9876543210"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 min-h-[44px]"
-                    />
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleSendPhoneOtp}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold min-h-[44px] cursor-pointer"
-                >
-                  Send SMS OTP
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-3">
-                <div className="p-3 rounded-xl bg-[#F1F5FA] border border-[#D4DCE6] text-xs text-[#102B4E]">
-                  SMS OTP sent to <strong>+91 {newPhone}</strong>. (Simulated code: <strong>{generatedPhoneOtp}</strong>)
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Enter 6-Digit SMS OTP
-                  </label>
+            <div className="space-y-3">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Phone Number
+                </label>
+                <div className="flex items-center gap-2">
+                  <span className="px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-xs font-bold text-slate-600">
+                    +91
+                  </span>
                   <input
-                    type="text"
-                    maxLength={6}
-                    value={phoneOtp}
-                    onChange={(e) => setPhoneOtp(e.target.value)}
-                    placeholder="e.g. 842109"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono tracking-widest text-center bg-slate-50 min-h-[44px]"
+                    type="tel"
+                    value={newPhone}
+                    onChange={(e) => setNewPhone(e.target.value)}
+                    placeholder="9876543210"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-slate-50 min-h-[44px]"
                   />
                 </div>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setPhoneOtpSent(false)}
-                    className="flex-1 py-2.5 px-3 rounded-xl border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50 min-h-[44px]"
-                  >
-                    Back
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleVerifyPhone}
-                    className="flex-1 py-2.5 px-3 rounded-xl bg-[#102B4E] text-white text-xs font-bold hover:bg-[#081D36] min-h-[44px] cursor-pointer"
-                  >
-                    Verify & Update
-                  </button>
-                </div>
               </div>
-            )}
+              <button
+                type="button"
+                onClick={handleSavePhone}
+                className="w-full py-2.5 px-4 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold min-h-[44px] cursor-pointer"
+              >
+                Save Phone Number
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -1144,7 +1169,8 @@ export const EmployerSettingsPage: React.FC<EmployerSettingsPageProps> = ({
                 type="button"
                 onClick={() => {
                   setNewEmail('');
-                  setEmailOtpSent(false);
+                  setEmailChangePassword('');
+                  setEmailChangeSent(false);
                   setIsEmailModalOpen(true);
                 }}
                 className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 text-xs font-bold shadow-2xs min-h-[44px] cursor-pointer shrink-0"
@@ -1160,11 +1186,11 @@ export const EmployerSettingsPage: React.FC<EmployerSettingsPageProps> = ({
                   <span className="text-xs font-bold text-slate-800">Recruiter Phone</span>
                   {currentEmployer?.recruiterPhone ? (
                     <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
-                      Verified
+                      Saved
                     </span>
                   ) : (
                     <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
-                      Pending
+                      Not Added
                     </span>
                   )}
                 </div>
@@ -1179,7 +1205,6 @@ export const EmployerSettingsPage: React.FC<EmployerSettingsPageProps> = ({
                 type="button"
                 onClick={() => {
                   setNewPhone(currentEmployer?.recruiterPhone || '');
-                  setPhoneOtpSent(false);
                   setIsPhoneModalOpen(true);
                 }}
                 className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 text-xs font-bold shadow-2xs min-h-[44px] cursor-pointer shrink-0"
@@ -1233,55 +1258,60 @@ export const EmployerSettingsPage: React.FC<EmployerSettingsPageProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-1">
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="text-[11px] text-slate-500 hover:text-slate-700 flex items-center gap-1.5 cursor-pointer"
-                >
-                  {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  <span>{showPassword ? 'Hide Passwords' : 'Show Passwords'}</span>
-                </button>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="text-[11px] text-slate-500 hover:text-slate-700 flex items-center gap-1.5 cursor-pointer"
+                  >
+                    {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    <span>{showPassword ? 'Hide Passwords' : 'Show Passwords'}</span>
+                  </button>
+                  {hasPasswordProvider && (
+                    <button
+                      type="button"
+                      onClick={() => void handleSendResetLink()}
+                      className="text-[11px] font-semibold text-[#102B4E] hover:underline cursor-pointer"
+                    >
+                      Send Reset Email
+                    </button>
+                  )}
+                </div>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-[#102B4E] text-white text-xs font-bold hover:bg-[#081D36] min-h-[40px] cursor-pointer transition-colors"
+                  disabled={isUpdatingPassword || !hasPasswordProvider}
+                  className="px-4 py-2 rounded-xl bg-[#102B4E] text-white text-xs font-bold hover:bg-[#081D36] min-h-[40px] cursor-pointer transition-colors disabled:opacity-50"
                 >
-                  Update Password
+                  {isUpdatingPassword ? 'Updating...' : 'Update Password'}
                 </button>
               </div>
             </form>
 
-            {/* Google Account */}
+            {/* Sign-in Provider Status (Read-Only from Firebase Auth) */}
             <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-bold text-slate-800">Google Workspace / Account</span>
+                <span className="text-xs font-bold text-slate-800">Sign-In Method</span>
                 <p className="text-xs text-slate-600 mt-1">
                   {isGoogleConnected ? (
                     <span className="text-emerald-700 font-semibold flex items-center gap-1">
                       <Check className="w-3.5 h-3.5" />
-                      Linked to {currentUser?.email}
+                      Signed in with Google ({currentUser?.email})
                     </span>
                   ) : (
-                    'Link your Google Workspace for quick SSO sign-in.'
+                    <span>Signed in with email &amp; password ({currentUser?.email})</span>
                   )}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsGoogleConnected(!isGoogleConnected);
-                  showToast(
-                    'info',
-                    isGoogleConnected ? 'Google SSO Disconnected' : 'Google SSO Connected',
-                    isGoogleConnected
-                      ? 'You can now sign in using standard email and password.'
-                      : 'Google Workspace single sign-on enabled.'
-                  );
-                }}
-                className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 text-xs font-bold min-h-[44px] cursor-pointer shrink-0"
-              >
-                {isGoogleConnected ? 'Disconnect' : 'Connect Google'}
-              </button>
+              {!isGoogleConnected && (
+                <button
+                  type="button"
+                  onClick={() => void handleResendVerification()}
+                  className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 text-xs font-bold min-h-[44px] cursor-pointer shrink-0"
+                >
+                  Resend Verification
+                </button>
+              )}
             </div>
 
             {/* Delete Account Shortcut */}
@@ -2164,37 +2194,8 @@ export const EmployerSettingsPage: React.FC<EmployerSettingsPageProps> = ({
             {/* Appearance */}
             <div className="space-y-2 pt-2">
               <label className="text-xs font-bold text-slate-800 block">Theme Appearance</label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {[
-                  { id: 'light' as const, label: 'Light', desc: 'Clean white background and crisp contrast' },
-                  { id: 'dark' as const, label: 'Dark', desc: 'Dimmed background for eye comfort' },
-                  { id: 'system' as const, label: 'System Default', desc: 'Syncs automatically with device OS preference' },
-                ].map((t) => {
-                  const isSelected = appearance === t.id;
-                  return (
-                    <div
-                      key={t.id}
-                      onClick={() => handleAppearanceChange(t.id)}
-                      className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
-                        isSelected
-                          ? 'border-[#102B4E] bg-[#F1F5FA]/40'
-                          : 'border-slate-200 bg-slate-50 hover:bg-white'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-slate-900">{t.label}</span>
-                        <input
-                          type="radio"
-                          name="appearanceTheme"
-                          checked={isSelected}
-                          onChange={() => handleAppearanceChange(t.id)}
-                          className="text-[#102B4E] focus:ring-[#102B4E]"
-                        />
-                      </div>
-                      <p className="text-[11px] text-slate-500 mt-1">{t.desc}</p>
-                    </div>
-                  );
-                })}
+              <div className="p-4 rounded-2xl border border-[#102B4E]/20 bg-[#F1F5FA]/50 text-xs text-slate-700 leading-relaxed">
+                <strong className="text-[#102B4E]">Standard Light Theme (Active)</strong> — ABHI JOBS uses a clean, high-contrast light interface designed for readability across candidate profiles, jobs, and dashboards.
               </div>
             </div>
           </div>

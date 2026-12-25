@@ -1,16 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Job } from '../../types';
 import {
-  Briefcase,
-  Building2,
-  DollarSign,
-  MapPin,
   Plus,
   Trash2,
   CheckCircle2,
   ArrowLeft,
-  Sparkles,
 } from 'lucide-react';
 
 interface PostJobPageProps {
@@ -27,7 +21,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
   const [location, setLocation] = useState(currentEmployer?.location || 'Remote');
   const [workMode, setWorkMode] = useState<'Remote' | 'Hybrid' | 'On-site'>('Hybrid');
   const [employmentType, setEmploymentType] = useState<'Full-time' | 'Part-time' | 'Contract' | 'Internship'>('Full-time');
-  const [experienceLevel, setExperienceLevel] = useState<'Fresher' | 'Junior' | 'Mid' | 'Senior'>('Mid');
+  const [experienceLevel, setExperienceLevel] = useState<'Fresher' | 'Junior' | 'Mid' | 'Senior' | 'Lead'>('Mid');
   const [minExpYears, setMinExpYears] = useState(2);
   const [salaryMin, setSalaryMin] = useState(600000);
   const [salaryMax, setSalaryMax] = useState(1200000);
@@ -36,22 +30,31 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
   const [deadline, setDeadline] = useState('');
   const [agreedToTerms, setAgreedToTerms] = useState(false);
 
+  // Sync defaults once employer profile hydrates asynchronously
+  useEffect(() => {
+    if (currentEmployer) {
+      setCompanyName((prev) => prev || currentEmployer.companyName || currentEmployer.name || '');
+      setIndustry((prev) => (prev === 'Technology & Software' && currentEmployer.industry ? currentEmployer.industry : prev));
+      setLocation((prev) => (prev === 'Remote' && currentEmployer.location ? currentEmployer.location : prev));
+    }
+  }, [currentEmployer]);
+
   // Dynamic responsibilities
   const [responsibilities, setResponsibilities] = useState<string[]>([
-    'Design and implement scalable production features and backend services.',
-    'Collaborate closely with product management and UX design teams.',
+    'Design and implement scalable production features and core workflows.',
+    'Collaborate closely with cross-functional teams to deliver measurable impact.',
   ]);
   const [newResp, setNewResp] = useState('');
 
   // Dynamic requirements
   const [requirements, setRequirements] = useState<string[]>([
-    'Strong analytical problem-solving and software architecture capabilities.',
-    'Proven track record in high-velocity agile delivery environments.',
+    'Strong analytical problem-solving and communication skills.',
+    'Proven ability to execute reliably in fast-moving environments.',
   ]);
   const [newReq, setNewReq] = useState('');
 
   // Skills
-  const [skills, setSkills] = useState<string[]>(['React', 'TypeScript', 'Node.js', 'PostgreSQL']);
+  const [skills, setSkills] = useState<string[]>(['React', 'TypeScript', 'Node.js']);
   const [newSkill, setNewSkill] = useState('');
 
   const handleAddResp = () => {
@@ -67,19 +70,25 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
   };
 
   const handleAddSkill = () => {
-    if (!newSkill.trim()) return;
-    if (skills.includes(newSkill.trim())) return;
-    setSkills([...skills, newSkill.trim()]);
+    const trimmed = newSkill.trim();
+    if (!trimmed) return;
+    if (skills.some((s) => s.toLowerCase() === trimmed.toLowerCase())) return;
+    setSkills([...skills, trimmed]);
     setNewSkill('');
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim() || !overview.trim()) {
-      showToast('error', 'Validation Error', 'Please complete the title and overview.');
+      showToast('error', 'Validation Error', 'Please complete the job title and overview.');
       return;
     }
-    const finalCompanyName = companyName.trim() || currentEmployer?.companyName || currentEmployer?.name || 'ABHI JOBS Partner Company';
+    if (salaryMin < 0 || salaryMax < 0 || (salaryMax > 0 && salaryMin > salaryMax)) {
+      showToast('error', 'Invalid Compensation', 'Minimum salary cannot exceed maximum salary.');
+      return;
+    }
+    const finalCompanyName =
+      companyName.trim() || currentEmployer?.companyName || currentEmployer?.name || 'ABHI JOBS Partner Company';
     if (!agreedToTerms) {
       showToast('error', 'Terms Required', 'Please accept the Terms & Conditions and Privacy Policy.');
       return;
@@ -90,37 +99,39 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
       employerId: currentEmployer?.id || currentUser?.id || 'emp-user',
       companyName: finalCompanyName,
       companyLogo: currentEmployer?.logo || '',
-      department,
-      industry,
-      location,
+      department: department.trim() || 'General',
+      industry: industry.trim() || 'Technology & Software',
+      location: location.trim() || 'Remote',
       workMode,
       employmentType,
       experienceLevel,
-      minExperienceYears: minExpYears,
+      minExperienceYears: Math.max(0, Number(minExpYears) || 0),
       salary: {
-        min: salaryMin,
-        max: salaryMax,
+        min: Math.max(0, Number(salaryMin) || 0),
+        max: Math.max(0, Number(salaryMax) || 0),
         currency: salaryCurrency,
         period: 'yearly' as const,
       },
-      overview,
-      responsibilities: responsibilities.length > 0 ? responsibilities : ['Fulfill core responsibilities as assigned.'],
+      overview: overview.trim(),
+      responsibilities:
+        responsibilities.length > 0 ? responsibilities : ['Fulfill core responsibilities as assigned.'],
       requirements: requirements.length > 0 ? requirements : ['Relevant qualifications and experience.'],
       preferredSkills: skills,
       benefits: ['Competitive Compensation', 'Skill Development', 'Career Growth'],
-      deadline: deadline || undefined,
+      deadline: deadline || '',
       featured: false,
       status: 'published' as const,
     };
 
     createJob(newJob);
-    navigate('/jobs');
+    navigate('/employer/jobs');
   };
 
   return (
     <div className="min-h-screen bg-slate-50 py-8">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <button
+          type="button"
           onClick={() => navigate('/employer/dashboard')}
           className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
         >
@@ -146,7 +157,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Lead Frontend Architect, DevOps Engineer..."
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
                   required
                 />
               </div>
@@ -158,7 +169,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
                   placeholder="e.g. Your Organization Name"
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
                   required
                 />
               </div>
@@ -171,7 +182,17 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   type="text"
                   value={department}
                   onChange={(e) => setDepartment(e.target.value)}
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-slate-700">Industry</label>
+                <input
+                  type="text"
+                  value={industry}
+                  onChange={(e) => setIndustry(e.target.value)}
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
                 />
               </div>
 
@@ -181,7 +202,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
                 />
               </div>
 
@@ -190,7 +211,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                 <select
                   value={workMode}
                   onChange={(e) => setWorkMode(e.target.value as any)}
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white cursor-pointer"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white cursor-pointer"
                 >
                   <option value="Remote">Remote</option>
                   <option value="Hybrid">Hybrid</option>
@@ -203,7 +224,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                 <select
                   value={employmentType}
                   onChange={(e) => setEmploymentType(e.target.value as any)}
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white cursor-pointer"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white cursor-pointer"
                 >
                   <option value="Full-time">Full-time</option>
                   <option value="Part-time">Part-time</option>
@@ -211,26 +232,65 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   <option value="Internship">Internship</option>
                 </select>
               </div>
+
+              <div>
+                <label className="text-xs font-semibold text-slate-700">Experience Level</label>
+                <select
+                  value={experienceLevel}
+                  onChange={(e) => setExperienceLevel(e.target.value as any)}
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white cursor-pointer"
+                >
+                  <option value="Fresher">Fresher</option>
+                  <option value="Junior">Junior</option>
+                  <option value="Mid">Mid-Level</option>
+                  <option value="Senior">Senior</option>
+                  <option value="Lead">Lead</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-slate-700">Minimum Experience (Years)</label>
+                <input
+                  type="number"
+                  min={0}
+                  max={30}
+                  value={minExpYears}
+                  onChange={(e) => setMinExpYears(Number(e.target.value))}
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                />
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-slate-700">Application Deadline (Optional)</label>
+                <input
+                  type="date"
+                  value={deadline}
+                  onChange={(e) => setDeadline(e.target.value)}
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                />
+              </div>
             </div>
 
             {/* Compensation */}
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="text-xs font-semibold text-slate-700">Min Salary (Annual)</label>
                 <input
                   type="number"
+                  min={0}
                   value={salaryMin}
                   onChange={(e) => setSalaryMin(Number(e.target.value))}
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-200 mt-1"
+                  className="w-full text-xs p-2.5 min-h-[44px] rounded-xl border border-slate-200 mt-1"
                 />
               </div>
               <div>
                 <label className="text-xs font-semibold text-slate-700">Max Salary (Annual)</label>
                 <input
                   type="number"
+                  min={0}
                   value={salaryMax}
                   onChange={(e) => setSalaryMax(Number(e.target.value))}
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-200 mt-1"
+                  className="w-full text-xs p-2.5 min-h-[44px] rounded-xl border border-slate-200 mt-1"
                 />
               </div>
               <div>
@@ -238,7 +298,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                 <select
                   value={salaryCurrency}
                   onChange={(e) => setSalaryCurrency(e.target.value as any)}
-                  className="w-full text-xs p-2.5 rounded-xl border border-slate-200 mt-1 bg-white cursor-pointer"
+                  className="w-full text-xs p-2.5 min-h-[44px] rounded-xl border border-slate-200 mt-1 bg-white cursor-pointer"
                 >
                   <option value="INR">INR (₹)</option>
                   <option value="USD">USD ($)</option>
@@ -259,6 +319,98 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
             </div>
           </div>
 
+          {/* Responsibilities */}
+          <div className="space-y-3 pt-4 border-t border-slate-100">
+            <label className="text-xs font-semibold text-slate-700">Key Responsibilities</label>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={newResp}
+                onChange={(e) => setNewResp(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAddResp();
+                  }
+                }}
+                placeholder="Add a responsibility..."
+                className="text-xs p-2.5 min-h-[44px] rounded-xl border border-slate-200 flex-1"
+              />
+              <button
+                type="button"
+                onClick={handleAddResp}
+                className="px-4 py-2.5 min-h-[44px] bg-slate-900 text-white rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center gap-1"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add</span>
+              </button>
+            </div>
+            <ul className="space-y-1.5">
+              {responsibilities.map((item, idx) => (
+                <li
+                  key={`${item}-${idx}`}
+                  className="flex items-center justify-between gap-2 text-xs text-slate-700 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/70"
+                >
+                  <span>{item}</span>
+                  <button
+                    type="button"
+                    onClick={() => setResponsibilities(responsibilities.filter((_, i) => i !== idx))}
+                    className="text-slate-400 hover:text-red-600 p-1 cursor-pointer shrink-0"
+                    aria-label="Remove responsibility"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Requirements */}
+          <div className="space-y-3 pt-4 border-t border-slate-100">
+            <label className="text-xs font-semibold text-slate-700">Candidate Requirements</label>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={newReq}
+                onChange={(e) => setNewReq(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAddReq();
+                  }
+                }}
+                placeholder="Add a requirement..."
+                className="text-xs p-2.5 min-h-[44px] rounded-xl border border-slate-200 flex-1"
+              />
+              <button
+                type="button"
+                onClick={handleAddReq}
+                className="px-4 py-2.5 min-h-[44px] bg-slate-900 text-white rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center gap-1"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add</span>
+              </button>
+            </div>
+            <ul className="space-y-1.5">
+              {requirements.map((item, idx) => (
+                <li
+                  key={`${item}-${idx}`}
+                  className="flex items-center justify-between gap-2 text-xs text-slate-700 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/70"
+                >
+                  <span>{item}</span>
+                  <button
+                    type="button"
+                    onClick={() => setRequirements(requirements.filter((_, i) => i !== idx))}
+                    className="text-slate-400 hover:text-red-600 p-1 cursor-pointer shrink-0"
+                    aria-label="Remove requirement"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Skills */}
           <div className="space-y-3 pt-4 border-t border-slate-100">
             <label className="text-xs font-semibold text-slate-700">Required Skills &amp; Competencies</label>
@@ -274,12 +426,12 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   }
                 }}
                 placeholder="Add skill (e.g. Next.js, Redux, Docker)..."
-                className="text-xs p-2.5 rounded-xl border border-slate-200 flex-1"
+                className="text-xs p-2.5 min-h-[44px] rounded-xl border border-slate-200 flex-1"
               />
               <button
                 type="button"
                 onClick={handleAddSkill}
-                className="px-4 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold cursor-pointer"
+                className="px-4 py-2.5 min-h-[44px] bg-slate-900 text-white rounded-xl text-xs font-semibold cursor-pointer"
               >
                 Add
               </button>
@@ -295,7 +447,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   <button
                     type="button"
                     onClick={() => setSkills(skills.filter((sk) => sk !== s))}
-                    className="hover:text-red-600 text-slate-400 text-xs"
+                    className="hover:text-red-600 text-slate-400 text-xs cursor-pointer"
                   >
                     &times;
                   </button>
@@ -338,17 +490,17 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
           </div>
 
           {/* Submit */}
-          <div className="pt-4 flex items-center justify-end gap-3">
+          <div className="pt-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3">
             <button
               type="button"
               onClick={() => navigate('/employer/dashboard')}
-              className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 cursor-pointer"
+              className="px-5 py-2.5 min-h-[44px] rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-bold shadow-md transition-all flex items-center gap-2 cursor-pointer"
+              className="px-6 py-2.5 min-h-[44px] rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-bold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Publish Verified Opening</span>

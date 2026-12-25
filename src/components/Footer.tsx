@@ -181,14 +181,6 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
               </button>
             )}
             <span className="text-slate-400">Discover. Apply. Grow.</span>
-            <button
-              type="button"
-              onClick={() => navigate('/abhi-control-center/login')}
-              className="text-[11px] text-slate-500 hover:text-slate-300 transition-colors cursor-pointer"
-              aria-label="Administrator Login"
-            >
-              Admin Login
-            </button>
           </div>
         </div>
       </div>

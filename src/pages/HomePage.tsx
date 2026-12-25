@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { motion } from 'motion/react';
 import { useApp } from '../context/AppContext';
+import { LEARNING_CATALOGUE_COURSES } from '../data/learningCatalog';
 import {
   ScrollReveal,
   HeroTextReveal,
@@ -35,9 +36,32 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
       .slice(0, 4);
   }, [jobs]);
 
-  // Featured 3 published courses
+  // Featured 3 published Learn with ABHI courses
   const featuredCourses = useMemo(() => {
-    return courses.filter((c) => c.status === 'published').slice(0, 3);
+    const publishedFromContext = courses
+      .filter((c) => c.status === 'published')
+      .slice(0, 3)
+      .map((c) => ({
+        id: c.id,
+        slug: '',
+        title: c.title,
+        category: c.category || 'Career Skills',
+        learningMode: c.learningMode || 'Online',
+        provider: c.provider || 'Learn with ABHI',
+        duration: c.duration || 'Self-paced',
+        level: c.level || 'Foundational',
+      }));
+    if (publishedFromContext.length > 0) return publishedFromContext;
+    return LEARNING_CATALOGUE_COURSES.slice(0, 3).map((c) => ({
+      id: c.id,
+      slug: c.slug,
+      title: c.title,
+      category: c.categoryName || 'Career Skills',
+      learningMode: 'Self-Paced Online',
+      provider: 'Learn with ABHI',
+      duration: c.estimatedDuration || 'Self-paced',
+      level: c.level || 'Beginner',
+    }));
   }, [courses]);
 
   const handleCreateProfile = () => {
