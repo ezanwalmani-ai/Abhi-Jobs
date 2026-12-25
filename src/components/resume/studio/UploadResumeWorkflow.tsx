@@ -80,7 +80,7 @@ export const UploadResumeWorkflow: React.FC<UploadResumeWorkflowProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#778397] hover:text-[#102B4E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#778397] hover:text-[#0B43E6] cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Starting Options</span>
@@ -106,18 +106,18 @@ export const UploadResumeWorkflow: React.FC<UploadResumeWorkflowProps> = ({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#778397] hover:text-[#102B4E] cursor-pointer"
+        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#778397] hover:text-[#0B43E6] cursor-pointer"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Starting Options</span>
       </button>
 
-      <div className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 shadow-2xs space-y-6">
+      <div className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 shadow-2xs space-y-6">
         <div className="text-center space-y-2 max-w-lg mx-auto">
-          <div className="w-14 h-14 rounded-2xl bg-[#102B4E]/[0.06] border border-[#102B4E]/15 text-[#102B4E] flex items-center justify-center mx-auto">
-            <Upload className="w-7 h-7 text-[#F47A24]" />
+          <div className="w-14 h-14 rounded-2xl bg-[#0B43E6]/[0.06] border border-[#0B43E6]/15 text-[#0B43E6] flex items-center justify-center mx-auto">
+            <Upload className="w-7 h-7 text-[#0B43E6]" />
           </div>
-          <h2 className="text-2xl font-extrabold text-[#102B4E] tracking-tight">
+          <h2 className="text-2xl font-extrabold text-[#0B43E6] tracking-tight">
             Upload Your Existing Resume
           </h2>
           <p className="text-xs sm:text-sm text-[#778397] leading-relaxed">
@@ -136,8 +136,8 @@ export const UploadResumeWorkflow: React.FC<UploadResumeWorkflowProps> = ({
           onClick={() => !isExtracting && fileInputRef.current?.click()}
           className={`rounded-2xl border-2 border-dashed p-6 sm:p-7 text-center transition-all cursor-pointer ${
             isDragging
-              ? 'border-[#F47A24] bg-[#F47A24]/5'
-              : 'border-[#CBD5E1] hover:border-[#102B4E] bg-[#F6F8FB]'
+              ? 'border-[#0B43E6] bg-[#0B43E6]/5'
+              : 'border-[#CBD5E1] hover:border-[#0B43E6] bg-[#F3F6FF]'
           }`}
         >
           <input
@@ -150,8 +150,8 @@ export const UploadResumeWorkflow: React.FC<UploadResumeWorkflowProps> = ({
 
           {isExtracting ? (
             <div className="space-y-3 py-4">
-              <Loader2 className="w-8 h-8 text-[#F47A24] animate-spin mx-auto" />
-              <div className="text-sm font-bold text-[#102B4E]">
+              <Loader2 className="w-8 h-8 text-[#0B43E6] animate-spin mx-auto" />
+              <div className="text-sm font-bold text-[#0B43E6]">
                 Extracting sections from {uploadedFileName}...
               </div>
               <p className="text-xs text-[#778397]">
@@ -160,11 +160,11 @@ export const UploadResumeWorkflow: React.FC<UploadResumeWorkflowProps> = ({
             </div>
           ) : (
             <div className="space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-white border border-[#E5EAF0] shadow-2xs flex items-center justify-center mx-auto text-[#102B4E]">
+              <div className="w-12 h-12 rounded-xl bg-white border border-[#DCE6FF] shadow-2xs flex items-center justify-center mx-auto text-[#0B43E6]">
                 <FileText className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <div className="text-sm font-bold text-[#102B4E]">
+                <div className="text-sm font-bold text-[#0B43E6]">
                   Drop your PDF or DOCX file here, or click to browse
                 </div>
                 <p className="text-xs text-[#778397]">
@@ -172,7 +172,7 @@ export const UploadResumeWorkflow: React.FC<UploadResumeWorkflowProps> = ({
                 </p>
               </div>
               <div className="pt-2">
-                <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102B4E] text-white text-xs sm:text-sm font-bold">
+                <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0B43E6] text-white text-xs sm:text-sm font-bold">
                   Choose Resume File
                 </span>
               </div>
@@ -187,10 +187,10 @@ export const UploadResumeWorkflow: React.FC<UploadResumeWorkflowProps> = ({
           </div>
         )}
 
-        <div className="p-4 rounded-2xl bg-[#F6F8FB] border border-[#E5EAF0] flex items-start gap-2.5 text-xs text-[#778397]">
-          <ShieldCheck className="w-4 h-4 text-[#102B4E] shrink-0 mt-0.5" />
+        <div className="p-4 rounded-2xl bg-[#F3F6FF] border border-[#DCE6FF] flex items-start gap-2.5 text-xs text-[#778397]">
+          <ShieldCheck className="w-4 h-4 text-[#0B43E6] shrink-0 mt-0.5" />
           <span>
-            <strong className="text-[#102B4E]">Privacy &amp; Accuracy First:</strong> Text is extracted privately in your browser. Any unclear lines are shown for your review so nothing is silently dropped or invented.
+            <strong className="text-[#0B43E6]">Privacy &amp; Accuracy First:</strong> Text is extracted privately in your browser. Any unclear lines are shown for your review so nothing is silently dropped or invented.
           </span>
         </div>
       </div>

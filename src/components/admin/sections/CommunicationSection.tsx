@@ -133,13 +133,13 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
           className="bg-white rounded-xl border border-slate-200 p-5 space-y-3.5"
         >
           <div className="flex items-center gap-2">
-            <Send className="w-4 h-4 text-[#102B4E]" />
-            <h3 className="text-sm font-bold text-[#081D36]">
+            <Send className="w-4 h-4 text-[#0B43E6]" />
+            <h3 className="text-sm font-bold text-[#0A2A73]">
               Send Per-User Notification (/users/&#123;uid&#125;/notifications)
             </h3>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#081D36] mb-1">
+            <label className="block text-xs font-semibold text-[#0A2A73] mb-1">
               Target User (Firebase UID) *
             </label>
             <input
@@ -161,7 +161,7 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#081D36] mb-1">Title *</label>
+              <label className="block text-xs font-semibold text-[#0A2A73] mb-1">Title *</label>
               <input
                 type="text"
                 required
@@ -172,7 +172,7 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#081D36] mb-1">Category</label>
+              <label className="block text-xs font-semibold text-[#0A2A73] mb-1">Category</label>
               <select
                 value={notifType}
                 onChange={(e) => setNotifType(e.target.value as AdminNotificationRecord['type'])}
@@ -187,7 +187,7 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
             </div>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#081D36] mb-1">Message *</label>
+            <label className="block text-xs font-semibold text-[#0A2A73] mb-1">Message *</label>
             <textarea
               rows={3}
               required
@@ -198,7 +198,7 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#081D36] mb-1">
+            <label className="block text-xs font-semibold text-[#0A2A73] mb-1">
               Optional App Route Link
             </label>
             <input
@@ -212,7 +212,7 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
           <button
             type="submit"
             disabled={sending}
-            className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
           >
             {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
             <span>Send Notification</span>
@@ -221,8 +221,8 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
 
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col">
           <div className="p-4 border-b border-slate-200 bg-slate-50/70 space-y-2.5">
-            <h3 className="text-sm font-bold text-[#081D36] flex items-center gap-2">
-              <Bell className="w-4 h-4 text-[#102B4E]" />
+            <h3 className="text-sm font-bold text-[#0A2A73] flex items-center gap-2">
+              <Bell className="w-4 h-4 text-[#0B43E6]" />
               <span>Inspect User Notification Inbox</span>
             </h3>
             <div className="flex gap-2">
@@ -238,7 +238,7 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
                 type="button"
                 onClick={() => handleLoadUserNotifications(inspectUid)}
                 disabled={loadingNotifs}
-                className="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-[#102B4E] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-[#0B43E6] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span>Load</span>
@@ -249,7 +249,7 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
             {userNotifs.map((n) => (
               <div key={n.id} className="p-4 space-y-1 text-xs">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-[#081D36]">{n.title}</span>
+                  <span className="font-bold text-[#0A2A73]">{n.title}</span>
                   <span className={n.read ? 'text-slate-400' : 'text-emerald-700 font-semibold'}>
                     {n.read ? 'Read' : 'Unread'}
                   </span>
@@ -297,7 +297,7 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
               ],
               render: (t) => (
                 <div className="min-w-0">
-                  <div className="font-semibold text-[#081D36]">{t.subject}</div>
+                  <div className="font-semibold text-[#0A2A73]">{t.subject}</div>
                   <div className="text-[11px] text-slate-500">
                     {t.category} · {t.userName} ({t.userEmail})
                   </div>
@@ -383,7 +383,7 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
           onClick={() => setEnquiryTab('hiring')}
           className={`min-h-[40px] px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border cursor-pointer ${
             enquiryTab === 'hiring'
-              ? 'bg-[#102B4E] text-white border-[#102B4E]'
+              ? 'bg-[#0B43E6] text-white border-[#0B43E6]'
               : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
           }`}
         >
@@ -394,7 +394,7 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
           onClick={() => setEnquiryTab('course')}
           className={`min-h-[40px] px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border cursor-pointer ${
             enquiryTab === 'course'
-              ? 'bg-[#102B4E] text-white border-[#102B4E]'
+              ? 'bg-[#0B43E6] text-white border-[#0B43E6]'
               : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
           }`}
         >
@@ -424,7 +424,7 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
               ],
               render: (e) => (
                 <div>
-                  <div className="font-semibold text-[#081D36]">{e.companyName}</div>
+                  <div className="font-semibold text-[#0A2A73]">{e.companyName}</div>
                   <div className="text-[11px] text-slate-500">{e.jobTitle} · {e.jobLocation}</div>
                 </div>
               ),
@@ -503,7 +503,7 @@ export const CommunicationSection: React.FC<CommunicationSectionProps> = ({
               ],
               render: (e) => (
                 <div>
-                  <div className="font-semibold text-[#081D36]">{e.name}</div>
+                  <div className="font-semibold text-[#0A2A73]">{e.name}</div>
                   <div className="text-[11px] text-slate-500">{e.courseTitle}</div>
                 </div>
               ),

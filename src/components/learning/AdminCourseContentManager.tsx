@@ -332,19 +332,19 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
   return (
     <div className="space-y-6">
       {/* Header Bar */}
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           {onBack && (
             <button
               type="button"
               onClick={onBack}
-              className="mb-1 inline-flex items-center gap-1.5 text-xs font-semibold text-[#566479] hover:text-[#102B4E] cursor-pointer"
+              className="mb-1 inline-flex items-center gap-1.5 text-xs font-semibold text-[#566479] hover:text-[#0B43E6] cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Learn with ABHI</span>
             </button>
           )}
-          <h2 className="font-display text-lg sm:text-xl font-bold text-[#102B4E]">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-[#0B43E6]">
             Learn with ABHI — Course Content &amp; Lesson Manager
           </h2>
           <p className="text-xs sm:text-sm text-[#566479]">
@@ -357,7 +357,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
             <button
               type="button"
               onClick={() => onPreviewCourse(hydratedCourse.slug)}
-              className="min-h-[42px] px-4 py-2 rounded-xl border border-[#D4DCE6] bg-white hover:border-[#102B4E] text-[#102B4E] text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors"
+              className="min-h-[42px] px-4 py-2 rounded-xl border border-[#C2D4FF] bg-white hover:border-[#0B43E6] text-[#0B43E6] text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors"
             >
               Open Course Player
             </button>
@@ -366,7 +366,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
             <button
               type="button"
               onClick={resetFormForCreate}
-              className="min-h-[42px] px-4 py-2 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+              className="min-h-[42px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
             >
               <Plus className="w-4 h-4" />
               <span>Add Lesson</span>
@@ -377,8 +377,8 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
 
       {/* Empty Catalogue State (Preserves Course Management Tools & Adds Safe Firestore Reset Inspector) */}
       {!hydratedCourse ? (
-        <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 text-center space-y-3">
-          <h3 className="font-display text-lg font-bold text-[#102B4E]">
+        <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 text-center space-y-3">
+          <h3 className="font-display text-lg font-bold text-[#0B43E6]">
             No courses in the Learn with ABHI catalogue yet
           </h3>
           <p className="text-sm text-[#566479] max-w-xl mx-auto leading-relaxed">
@@ -388,11 +388,11 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
       ) : (
         <>
           {/* Course & Module Selectors */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white rounded-2xl border border-[#E5EAF0] p-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white rounded-2xl border border-[#DCE6FF] p-5">
             <div className="space-y-1.5">
               <label
                 htmlFor="admin-course-select"
-                className="block text-xs font-semibold text-[#102B4E]"
+                className="block text-xs font-semibold text-[#0B43E6]"
               >
                 Select Course ({LEARNING_CATALOGUE_COURSES.length} catalogue courses)
               </label>
@@ -403,7 +403,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                   setSelectedCourseId(e.target.value);
                   setShowForm(false);
                 }}
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] text-sm text-[#102B4E] focus:outline-none focus:ring-2 focus:ring-[#102B4E]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] bg-[#F7F9FF] text-sm text-[#0B43E6] focus:outline-none focus:ring-2 focus:ring-[#0B43E6]"
               >
                 {LEARNING_CATALOGUE_COURSES.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -416,7 +416,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
             <div className="space-y-1.5">
               <label
                 htmlFor="admin-module-select"
-                className="block text-xs font-semibold text-[#102B4E]"
+                className="block text-xs font-semibold text-[#0B43E6]"
               >
                 Select Module ({hydratedCourse.modules.length} modules)
               </label>
@@ -427,7 +427,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                   setSelectedModuleId(e.target.value);
                   setShowForm(false);
                 }}
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] text-sm text-[#102B4E] focus:outline-none focus:ring-2 focus:ring-[#102B4E]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] bg-[#F7F9FF] text-sm text-[#0B43E6] focus:outline-none focus:ring-2 focus:ring-[#0B43E6]"
               >
                 {hydratedCourse.modules.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -442,21 +442,21 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
       {showForm && activeModule && (
         <form
           onSubmit={handleSaveLesson}
-          className="bg-white rounded-2xl border border-[#102B4E]/30 p-5 sm:p-7 space-y-6"
+          className="bg-white rounded-2xl border border-[#0B43E6]/30 p-5 sm:p-7 space-y-6"
         >
-          <div className="flex items-center justify-between gap-3 border-b border-[#E5EAF0] pb-4">
+          <div className="flex items-center justify-between gap-3 border-b border-[#DCE6FF] pb-4">
             <div>
-              <p className="text-xs font-semibold text-[#F47A24]">
+              <p className="text-xs font-semibold text-[#0B43E6]">
                 {hydratedCourse.title} · Module {String(activeModule.order).padStart(2, '0')}
               </p>
-              <h3 className="font-display text-lg font-bold text-[#102B4E]">
+              <h3 className="font-display text-lg font-bold text-[#0B43E6]">
                 {editingLessonId ? 'Edit Lesson Content' : 'Add New Lesson'}
               </h3>
             </div>
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="min-w-[40px] min-h-[40px] rounded-lg flex items-center justify-center text-[#566479] hover:bg-[#F6F8FB] cursor-pointer"
+              className="min-w-[40px] min-h-[40px] rounded-lg flex items-center justify-center text-[#566479] hover:bg-[#F3F6FF] cursor-pointer"
               aria-label="Close lesson form"
             >
               <X className="w-5 h-5" />
@@ -471,7 +471,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
             <div className="md:col-span-8 space-y-1.5">
-              <label className="block text-xs font-semibold text-[#102B4E]">
+              <label className="block text-xs font-semibold text-[#0B43E6]">
                 Lesson Title *
               </label>
               <input
@@ -481,12 +481,12 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Creating Dynamic PivotTables for Weekly Reports"
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] focus:outline-none focus:ring-2 focus:ring-[#102B4E]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] focus:outline-none focus:ring-2 focus:ring-[#0B43E6]"
               />
             </div>
 
             <div className="md:col-span-2 space-y-1.5">
-              <label className="block text-xs font-semibold text-[#102B4E]">
+              <label className="block text-xs font-semibold text-[#0B43E6]">
                 Lesson Order *
               </label>
               <input
@@ -496,12 +496,12 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                 required
                 value={order}
                 onChange={(e) => setOrder(Number(e.target.value) || 1)}
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#102B4E]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0B43E6]"
               />
             </div>
 
             <div className="md:col-span-2 space-y-1.5">
-              <label className="block text-xs font-semibold text-[#102B4E]">
+              <label className="block text-xs font-semibold text-[#0B43E6]">
                 Est. Minutes
               </label>
               <input
@@ -511,13 +511,13 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                 required
                 value={estimatedMinutes}
                 onChange={(e) => setEstimatedMinutes(Number(e.target.value) || 15)}
-                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#102B4E]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#0B43E6]"
               />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-[#102B4E]">
+            <label className="block text-xs font-semibold text-[#0B43E6]">
               Lesson Description
             </label>
             <input
@@ -526,12 +526,12 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Concise 1–2 sentence overview of what learners will achieve in this lesson."
-              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] focus:outline-none focus:ring-2 focus:ring-[#102B4E]"
+              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] focus:outline-none focus:ring-2 focus:ring-[#0B43E6]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-[#102B4E]">
+            <label className="block text-xs font-semibold text-[#0B43E6]">
               Embedded Video URL (Optional — Leave blank for a written-only lesson)
             </label>
             <input
@@ -540,7 +540,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
               value={videoUrl}
               onChange={(e) => setVideoUrl(e.target.value)}
               placeholder="https://www.youtube.com/watch?v=... or Vimeo / Loom / direct .mp4 HTTPS link"
-              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] focus:outline-none focus:ring-2 focus:ring-[#102B4E]"
+              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] focus:outline-none focus:ring-2 focus:ring-[#0B43E6]"
             />
             {videoValidation && (
               <p
@@ -556,7 +556,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-[#102B4E]">
+            <label className="block text-xs font-semibold text-[#0B43E6]">
               Written Learning Material
             </label>
             <textarea
@@ -565,13 +565,13 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
               value={writtenContent}
               onChange={(e) => setWrittenContent(e.target.value)}
               placeholder="Write clear explanations, examples, or bullet points (separate paragraphs with a blank line)."
-              className="w-full px-3.5 py-3 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#102B4E]"
+              className="w-full px-3.5 py-3 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#0B43E6]"
             />
           </div>
 
           {/* Practical Exercise Fields */}
-          <div className="rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] p-4 sm:p-5 space-y-4">
-            <p className="text-xs font-bold text-[#102B4E]">Practical Exercise / Activity</p>
+          <div className="rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] p-4 sm:p-5 space-y-4">
+            <p className="text-xs font-bold text-[#0B43E6]">Practical Exercise / Activity</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <label className="block text-xs font-semibold text-[#566479]">
@@ -583,7 +583,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                   value={exerciseTitle}
                   onChange={(e) => setExerciseTitle(e.target.value)}
                   placeholder="e.g., Build a Regional Sales Lookup Sheet"
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] bg-white text-sm text-[#102B4E]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] bg-white text-sm text-[#0B43E6]"
                 />
               </div>
               <div className="space-y-1.5">
@@ -596,7 +596,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                   value={exerciseDeliverable}
                   onChange={(e) => setExerciseDeliverable(e.target.value)}
                   placeholder="e.g., A 2-tab workbook with clean exact-match formulas"
-                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] bg-white text-sm text-[#102B4E]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] bg-white text-sm text-[#0B43E6]"
                 />
               </div>
             </div>
@@ -610,26 +610,26 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                 value={exerciseInstructions}
                 onChange={(e) => setExerciseInstructions(e.target.value)}
                 placeholder="Step-by-step instructions for what the candidate should practice."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] bg-white text-sm text-[#102B4E]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] bg-white text-sm text-[#0B43E6]"
               />
             </div>
           </div>
 
           {/* Attachments / Downloadable Resources */}
-          <div className="rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] p-4 sm:p-5 space-y-4">
-            <p className="text-xs font-bold text-[#102B4E]">
+          <div className="rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] p-4 sm:p-5 space-y-4">
+            <p className="text-xs font-bold text-[#0B43E6]">
               Downloadable Attachments &amp; PDF Resources ({attachments.length}/15)
             </p>
 
             {attachments.length > 0 && (
-              <div className="divide-y divide-[#E5EAF0] border-y border-[#E5EAF0] bg-white rounded-xl px-3">
+              <div className="divide-y divide-[#DCE6FF] border-y border-[#DCE6FF] bg-white rounded-xl px-3">
                 {attachments.map((att) => (
                   <div
                     key={att.id}
                     className="py-2.5 flex items-center justify-between gap-3 text-xs"
                   >
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#102B4E] truncate">{att.title}</p>
+                      <p className="font-semibold text-[#0B43E6] truncate">{att.title}</p>
                       <p className="text-[#778397] truncate">
                         {att.fileType} · {att.url || 'Generated PDF Study Sheet'}
                       </p>
@@ -657,7 +657,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                   value={newAttTitle}
                   onChange={(e) => setNewAttTitle(e.target.value)}
                   placeholder="e.g., Practice Dataset PDF"
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#D4DCE6] bg-white text-xs sm:text-sm"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#C2D4FF] bg-white text-xs sm:text-sm"
                 />
               </div>
               <div className="md:col-span-4 space-y-1">
@@ -669,7 +669,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                   value={newAttUrl}
                   onChange={(e) => setNewAttUrl(e.target.value)}
                   placeholder="https://example.com/workbook.pdf"
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#D4DCE6] bg-white text-xs sm:text-sm"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#C2D4FF] bg-white text-xs sm:text-sm"
                 />
               </div>
               <div className="md:col-span-2 space-y-1">
@@ -679,7 +679,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                 <select
                   value={newAttType}
                   onChange={(e) => setNewAttType(e.target.value as LessonAttachmentType)}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#D4DCE6] bg-white text-xs sm:text-sm"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#C2D4FF] bg-white text-xs sm:text-sm"
                 >
                   {ATTACHMENT_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -692,7 +692,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                 <button
                   type="button"
                   onClick={handleAddAttachment}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold cursor-pointer transition-colors"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold cursor-pointer transition-colors"
                 >
                   Add File
                 </button>
@@ -704,14 +704,14 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm font-semibold text-[#566479] hover:text-[#102B4E] cursor-pointer"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm font-semibold text-[#566479] hover:text-[#0B43E6] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSaving}
-              className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors disabled:opacity-60"
+              className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors disabled:opacity-60"
             >
               {isSaving ? (
                 <>
@@ -730,10 +730,10 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
       )}
 
       {/* Existing Lessons in Selected Module */}
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] overflow-hidden">
-        <div className="px-5 sm:px-6 py-4 border-b border-[#E5EAF0] flex items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] overflow-hidden">
+        <div className="px-5 sm:px-6 py-4 border-b border-[#DCE6FF] flex items-center justify-between gap-3">
           <div>
-            <h3 className="font-display text-sm sm:text-base font-bold text-[#102B4E]">
+            <h3 className="font-display text-sm sm:text-base font-bold text-[#0B43E6]">
               {activeModule
                 ? `Module ${String(activeModule.order).padStart(2, '0')}: ${activeModule.title}`
                 : 'Lessons'}
@@ -742,11 +742,11 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
               Ordered by lesson sequence. Click edit to attach a video URL, refine written material, or add PDF resources.
             </p>
           </div>
-          {isLoadingCourse && <Loader2 className="w-4 h-4 animate-spin text-[#102B4E]" />}
+          {isLoadingCourse && <Loader2 className="w-4 h-4 animate-spin text-[#0B43E6]" />}
         </div>
 
         {activeModule && activeModule.lessons.length > 0 ? (
-          <div className="divide-y divide-[#E5EAF0]">
+          <div className="divide-y divide-[#DCE6FF]">
             {activeModule.lessons
               .slice()
               .sort((a, b) => a.order - b.order)
@@ -763,11 +763,11 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                     className="px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="flex items-start gap-3.5 min-w-0">
-                      <span className="font-display text-sm font-bold text-[#F47A24] tabular-nums pt-0.5 shrink-0">
+                      <span className="font-display text-sm font-bold text-[#0B43E6] tabular-nums pt-0.5 shrink-0">
                         #{lesson.order}
                       </span>
                       <div className="min-w-0 space-y-1">
-                        <p className="text-sm font-bold text-[#102B4E]">{lesson.title}</p>
+                        <p className="text-sm font-bold text-[#0B43E6]">{lesson.title}</p>
                         <p className="text-xs text-[#566479] line-clamp-2">
                           {lesson.description}
                         </p>
@@ -775,7 +775,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                           <span className="inline-flex items-center gap-1 font-medium text-[#253449]">
                             {hasVideo ? (
                               <>
-                                <Film className="w-3.5 h-3.5 text-[#F47A24]" />
+                                <Film className="w-3.5 h-3.5 text-[#0B43E6]" />
                                 <span>Video Attached</span>
                               </>
                             ) : (
@@ -822,13 +822,13 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                           )}
                         </div>
                         {primaryVideo && (
-                          <div className="mt-1.5 p-2.5 rounded-lg bg-[#FAFBFD] border border-[#E5EAF0] text-[11px] text-[#566479] space-y-0.5 break-all">
-                            <p className="font-semibold text-[#102B4E]">
+                          <div className="mt-1.5 p-2.5 rounded-lg bg-[#F7F9FF] border border-[#DCE6FF] text-[11px] text-[#566479] space-y-0.5 break-all">
+                            <p className="font-semibold text-[#0B43E6]">
                               {primaryVideo.title}
                               {primaryVideo.publisher ? ` — ${primaryVideo.publisher}` : ''}
                             </p>
                             <p>
-                              ID: <span className="font-mono text-[#102B4E]">{primaryVideo.youtubeVideoId}</span> · Watch:{' '}
+                              ID: <span className="font-mono text-[#0B43E6]">{primaryVideo.youtubeVideoId}</span> · Watch:{' '}
                               {primaryVideo.watchUrl || `https://www.youtube.com/watch?v=${primaryVideo.youtubeVideoId}`} · Embed:{' '}
                               {primaryVideo.embedUrl || `https://www.youtube.com/embed/${primaryVideo.youtubeVideoId}`}
                             </p>
@@ -841,7 +841,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                       <button
                         type="button"
                         onClick={() => openFormForEdit(lesson)}
-                        className="min-h-[40px] px-3.5 py-2 rounded-xl border border-[#D4DCE6] bg-white hover:border-[#102B4E] text-[#102B4E] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                        className="min-h-[40px] px-3.5 py-2 rounded-xl border border-[#C2D4FF] bg-white hover:border-[#0B43E6] text-[#0B43E6] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                         <span>Edit</span>
@@ -879,14 +879,14 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
       )}
 
       {/* Audited Two-Step Firestore Course Database Reset Inspector */}
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#E5EAF0] pb-4">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#DCE6FF] pb-4">
           <div className="space-y-1">
-            <p className="text-xs font-semibold text-[#F47A24] inline-flex items-center gap-1.5">
+            <p className="text-xs font-semibold text-[#0B43E6] inline-flex items-center gap-1.5">
               <Database className="w-3.5 h-3.5" />
               <span>Safe Database Maintenance</span>
             </p>
-            <h3 className="font-display text-base sm:text-lg font-bold text-[#102B4E]">
+            <h3 className="font-display text-base sm:text-lg font-bold text-[#0B43E6]">
               Inspect &amp; Purge Legacy Course Records in Firestore
             </h3>
             <p className="text-xs sm:text-sm text-[#566479] max-w-2xl leading-relaxed">
@@ -898,7 +898,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
             type="button"
             disabled={isInspectingReset || isExecutingReset}
             onClick={() => void handleInspectDatabaseCourseRecords()}
-            className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors disabled:opacity-60"
+            className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors disabled:opacity-60"
           >
             {isInspectingReset ? (
               <>
@@ -915,8 +915,8 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
         </div>
 
         {/* Guaranteed Preserved Data Checklist */}
-        <div className="rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] p-4 space-y-2">
-          <p className="text-xs font-bold text-[#102B4E] inline-flex items-center gap-1.5">
+        <div className="rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] p-4 space-y-2">
+          <p className="text-xs font-bold text-[#0B43E6] inline-flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-emerald-700" />
             <span>Strictly Preserved (Never Modified or Deleted)</span>
           </p>
@@ -940,7 +940,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#566479]">
               <span>
                 Total affected learning-course documents:{' '}
-                <strong className="text-[#102B4E] tabular-nums">
+                <strong className="text-[#0B43E6] tabular-nums">
                   {resetInspection.totalAffectedDocs}
                 </strong>
               </span>
@@ -961,11 +961,11 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
               {resetInspection.buckets.map((bucket) => (
                 <div
                   key={bucket.key}
-                  className="rounded-xl border border-[#E5EAF0] bg-[#FAFBFD] p-3.5 space-y-1"
+                  className="rounded-xl border border-[#DCE6FF] bg-[#F7F9FF] p-3.5 space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-bold text-[#102B4E] truncate">{bucket.label}</p>
-                    <span className="text-sm font-extrabold text-[#102B4E] tabular-nums shrink-0">
+                    <p className="text-xs font-bold text-[#0B43E6] truncate">{bucket.label}</p>
+                    <span className="text-sm font-extrabold text-[#0B43E6] tabular-nums shrink-0">
                       {bucket.count}
                     </span>
                   </div>
@@ -1029,7 +1029,7 @@ export const AdminCourseContentManager: React.FC<AdminCourseContentManagerProps>
                       type="button"
                       disabled={isExecutingReset}
                       onClick={() => setConfirmResetArmed(false)}
-                      className="min-h-[44px] px-4 py-2 rounded-xl border border-[#D4DCE6] bg-white text-xs sm:text-sm font-semibold text-[#566479] hover:text-[#102B4E] cursor-pointer"
+                      className="min-h-[44px] px-4 py-2 rounded-xl border border-[#C2D4FF] bg-white text-xs sm:text-sm font-semibold text-[#566479] hover:text-[#0B43E6] cursor-pointer"
                     >
                       Cancel
                     </button>

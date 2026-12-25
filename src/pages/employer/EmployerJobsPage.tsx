@@ -47,7 +47,7 @@ export const EmployerJobsPage: React.FC<EmployerJobsPageProps> = ({ navigate }) 
           <button
             type="button"
             onClick={() => navigate('/employer/post-job')}
-            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
+            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
           >
             <PlusCircle className="w-4 h-4" />
             <span>Post a New Job</span>
@@ -64,7 +64,7 @@ export const EmployerJobsPage: React.FC<EmployerJobsPageProps> = ({ navigate }) 
                 onClick={() => setFilterStatus(st)}
                 className={`px-3 py-1.5 min-h-[36px] rounded-xl text-xs font-semibold capitalize transition-colors cursor-pointer ${
                   filterStatus === st
-                    ? 'bg-[#102B4E] text-white'
+                    ? 'bg-[#0B43E6] text-white'
                     : 'text-slate-600 hover:bg-slate-100'
                 }`}
               >
@@ -87,7 +87,7 @@ export const EmployerJobsPage: React.FC<EmployerJobsPageProps> = ({ navigate }) 
               <button
                 type="button"
                 onClick={() => navigate('/employer/post-job')}
-                className="mt-2 inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-[#102B4E] text-white text-xs font-bold hover:bg-[#DE6816] transition-colors cursor-pointer"
+                className="mt-2 inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-xl bg-[#0B43E6] text-white text-xs font-bold hover:bg-[#0835BA] transition-colors cursor-pointer"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
                 <span>Create Job Posting</span>
@@ -111,7 +111,7 @@ export const EmployerJobsPage: React.FC<EmployerJobsPageProps> = ({ navigate }) 
                       <span
                         className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold capitalize border ${
                           job.status === 'published'
-                            ? 'bg-[#F1F5FA] text-[#102B4E] border-[#D4DCE6]'
+                            ? 'bg-[#EEF3FF] text-[#0B43E6] border-[#C2D4FF]'
                             : job.status === 'paused' || job.status === 'draft'
                             ? 'bg-amber-50 text-amber-700 border-amber-200'
                             : 'bg-slate-100 text-slate-600 border-slate-200'
@@ -144,7 +144,7 @@ export const EmployerJobsPage: React.FC<EmployerJobsPageProps> = ({ navigate }) 
                   <div className="flex flex-wrap items-center gap-3 self-start md:self-center shrink-0">
                     <div className="text-left md:text-right">
                       <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 md:justify-end">
-                        <Users className="w-3.5 h-3.5 text-[#102B4E]" />
+                        <Users className="w-3.5 h-3.5 text-[#0B43E6]" />
                         <span>{applicantsForJob.length} Applicants</span>
                       </div>
                       <span className="text-[11px] text-slate-500">
@@ -177,7 +177,7 @@ export const EmployerJobsPage: React.FC<EmployerJobsPageProps> = ({ navigate }) 
                       <button
                         type="button"
                         onClick={() => navigate('/employer/applications')}
-                        className="px-3.5 py-2 min-h-[38px] rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-semibold transition-colors cursor-pointer"
+                        className="px-3.5 py-2 min-h-[38px] rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs font-semibold transition-colors cursor-pointer"
                       >
                         Review Applicants
                       </button>

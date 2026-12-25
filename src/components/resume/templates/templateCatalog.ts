@@ -61,7 +61,7 @@ export const RESUME_TEMPLATES: ResumeTemplateSpec[] = [
     atsGuidance:
       'Single-column structure with standard headings — well suited for automated screening systems.',
     atsTier: 'high',
-    defaultAccent: '#102B4E',
+    defaultAccent: '#0B43E6',
     defaultFont: 'inter',
   },
   {
@@ -75,7 +75,7 @@ export const RESUME_TEMPLATES: ResumeTemplateSpec[] = [
     atsGuidance:
       'Linear reading order beneath a clean header — easy for both recruiters and parsing tools to scan.',
     atsTier: 'high',
-    defaultAccent: '#102B4E',
+    defaultAccent: '#0B43E6',
     defaultFont: 'manrope',
   },
   {
@@ -103,7 +103,7 @@ export const RESUME_TEMPLATES: ResumeTemplateSpec[] = [
     atsGuidance:
       'Structured single-column body with distinct headings — clear for senior recruiter and executive reviews.',
     atsTier: 'high',
-    defaultAccent: '#081D36',
+    defaultAccent: '#0A2A73',
     defaultFont: 'merriweather',
   },
   {
@@ -147,7 +147,7 @@ export const RESUME_TEMPLATES: ResumeTemplateSpec[] = [
     atsGuidance:
       'Visually expressive layout best for portfolio applications, direct emails, and creative studios.',
     atsTier: 'visual',
-    defaultAccent: '#F47A24',
+    defaultAccent: '#FF4D00',
     defaultFont: 'manrope',
   },
   {
@@ -161,7 +161,7 @@ export const RESUME_TEMPLATES: ResumeTemplateSpec[] = [
     atsGuidance:
       'Two-column structure optimized for human scanning; consider a single-column template for strict legacy portals.',
     atsTier: 'moderate',
-    defaultAccent: '#102B4E',
+    defaultAccent: '#0B43E6',
     defaultFont: 'inter',
   },
   {
@@ -189,7 +189,7 @@ export const RESUME_TEMPLATES: ResumeTemplateSpec[] = [
     atsGuidance:
       'Clean single-column flow putting education and skills front and center for campus and entry-level recruiters.',
     atsTier: 'high',
-    defaultAccent: '#102B4E',
+    defaultAccent: '#0B43E6',
     defaultFont: 'manrope',
     recommendedSectionOrder: [
       'summary',
@@ -219,7 +219,7 @@ export const RESUME_TEMPLATES: ResumeTemplateSpec[] = [
     atsGuidance:
       'Clear single-column body with structured impact highlights — balances visual punch with easy parsing.',
     atsTier: 'moderate',
-    defaultAccent: '#F47A24',
+    defaultAccent: '#FF4D00',
     defaultFont: 'manrope',
     recommendedSectionOrder: [
       'summary',
@@ -249,7 +249,7 @@ export const RESUME_TEMPLATES: ResumeTemplateSpec[] = [
     atsGuidance:
       'Traditional single-column academic standard tailored for universities, fellowships, and research institutes.',
     atsTier: 'high',
-    defaultAccent: '#081D36',
+    defaultAccent: '#0A2A73',
     defaultFont: 'merriweather',
     recommendedSectionOrder: [
       'education',
@@ -279,15 +279,15 @@ export const RESUME_TEMPLATES: ResumeTemplateSpec[] = [
     atsGuidance:
       'Balanced two-column editorial design best for direct recruiter sharing and PDF portfolio reviews.',
     atsTier: 'moderate',
-    defaultAccent: '#102B4E',
+    defaultAccent: '#0B43E6',
     defaultFont: 'inter',
   },
 ];
 
 export const ACCENT_COLOR_PRESETS = [
-  { name: 'ABHI Navy', hex: '#102B4E' },
-  { name: 'Deep Navy', hex: '#081D36' },
-  { name: 'ABHI Orange', hex: '#F47A24' },
+  { name: 'ABHI Navy', hex: '#0B43E6' },
+  { name: 'Deep Navy', hex: '#0A2A73' },
+  { name: 'ABHI Orange', hex: '#FF4D00' },
   { name: 'Executive Slate', hex: '#334155' },
   { name: 'Tech Teal', hex: '#0F766E' },
   { name: 'Royal Indigo', hex: '#3730A3' },

@@ -28,7 +28,7 @@ export const WhyLearnSection: React.FC = () => {
     <section
       id="why-learn-with-abhi"
       aria-labelledby="why-learn-heading"
-      className="py-10 sm:py-12 bg-[#F6F8FB] border-b border-[#E5EAF0]"
+      className="py-10 sm:py-12 bg-[#F3F6FF] border-b border-[#DCE6FF]"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <motion.div
@@ -38,12 +38,12 @@ export const WhyLearnSection: React.FC = () => {
           transition={{ duration: 0.4, ease: EASE_PREMIUM }}
           className="max-w-2xl space-y-2"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#F47A24]">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0B43E6]">
             Built for Career Progression
           </p>
           <h2
             id="why-learn-heading"
-            className="font-display text-2xl sm:text-[28px] font-bold text-[#102B4E] tracking-tight leading-snug [text-wrap:balance]"
+            className="font-display text-2xl sm:text-[28px] font-bold text-[#0B43E6] tracking-tight leading-snug [text-wrap:balance]"
           >
             Why Learn with ABHI?
           </h2>
@@ -59,10 +59,10 @@ export const WhyLearnSection: React.FC = () => {
               transition={{ duration: 0.36, delay: idx * 0.06, ease: EASE_PREMIUM }}
               className="pt-5 border-t border-[#CBD5E1] space-y-2"
             >
-              <span className="block font-display text-xs font-bold text-[#F47A24] tabular-nums">
+              <span className="block font-display text-xs font-bold text-[#0B43E6] tabular-nums">
                 {benefit.index}
               </span>
-              <h3 className="font-display text-[18px] font-bold text-[#102B4E] leading-snug">
+              <h3 className="font-display text-[18px] font-bold text-[#0B43E6] leading-snug">
                 {benefit.title}
               </h3>
               <p className="text-sm text-[#566479] leading-relaxed">

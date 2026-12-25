@@ -34,14 +34,14 @@ export const ResumeQualityAssistant: React.FC<ResumeQualityAssistantProps> = ({ 
   return (
     <div className="space-y-4">
       {/* Mini Tab Switcher */}
-      <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0]">
+      <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF]">
         <button
           type="button"
           onClick={() => setActiveTab('checks')}
           className={`py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeTab === 'checks'
-              ? 'bg-[#102B4E] text-white shadow-2xs'
-              : 'text-[#778397] hover:text-[#102B4E]'
+              ? 'bg-[#0B43E6] text-white shadow-2xs'
+              : 'text-[#778397] hover:text-[#0B43E6]'
           }`}
         >
           <ShieldCheck className="w-3.5 h-3.5" />
@@ -52,8 +52,8 @@ export const ResumeQualityAssistant: React.FC<ResumeQualityAssistantProps> = ({ 
           onClick={() => setActiveTab('jd')}
           className={`py-2 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeTab === 'jd'
-              ? 'bg-[#102B4E] text-white shadow-2xs'
-              : 'text-[#778397] hover:text-[#102B4E]'
+              ? 'bg-[#0B43E6] text-white shadow-2xs'
+              : 'text-[#778397] hover:text-[#0B43E6]'
           }`}
         >
           <Target className="w-3.5 h-3.5" />
@@ -64,15 +64,15 @@ export const ResumeQualityAssistant: React.FC<ResumeQualityAssistantProps> = ({ 
       {activeTab === 'checks' ? (
         <div className="space-y-3.5">
           {/* Completeness Score Card */}
-          <div className="p-3.5 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] space-y-2">
+          <div className="p-3.5 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-[#102B4E]">Resume Completeness</span>
-              <span className="font-extrabold text-[#F47A24] tabular-nums">{completion.total}%</span>
+              <span className="font-bold text-[#0B43E6]">Resume Completeness</span>
+              <span className="font-extrabold text-[#0B43E6] tabular-nums">{completion.total}%</span>
             </div>
-            <div className="h-2 rounded-full bg-[#E5EAF0] overflow-hidden">
+            <div className="h-2 rounded-full bg-[#DCE6FF] overflow-hidden">
               <div
                 style={{ width: `${completion.total}%` }}
-                className="h-full rounded-full bg-gradient-to-r from-[#102B4E] to-[#F47A24] transition-all duration-300"
+                className="h-full rounded-full bg-gradient-to-r from-[#0B43E6] to-[#0B43E6] transition-all duration-300"
               />
             </div>
             <p className="text-[11px] text-[#778397] leading-relaxed">
@@ -109,10 +109,10 @@ export const ResumeQualityAssistant: React.FC<ResumeQualityAssistantProps> = ({ 
               {suggestions.map((issue) => (
                 <div
                   key={issue.id}
-                  className="p-3 rounded-xl bg-white border border-[#E5EAF0] text-xs space-y-1"
+                  className="p-3 rounded-xl bg-white border border-[#DCE6FF] text-xs space-y-1"
                 >
-                  <div className="flex items-center gap-1.5 font-bold text-[#102B4E]">
-                    <Info className="w-3.5 h-3.5 text-[#F47A24] shrink-0" />
+                  <div className="flex items-center gap-1.5 font-bold text-[#0B43E6]">
+                    <Info className="w-3.5 h-3.5 text-[#0B43E6] shrink-0" />
                     <span>{issue.title}</span>
                   </div>
                   <p className="text-[11px] text-[#778397] leading-relaxed">{issue.detail}</p>
@@ -127,8 +127,8 @@ export const ResumeQualityAssistant: React.FC<ResumeQualityAssistantProps> = ({ 
       ) : (
         <div className="space-y-3.5">
           <div className="space-y-1.5 text-xs">
-            <label className="font-bold text-[#102B4E] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#F47A24]" />
+            <label className="font-bold text-[#0B43E6] flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[#0B43E6]" />
               <span>Paste a Target Job Description</span>
             </label>
             <textarea
@@ -136,15 +136,15 @@ export const ResumeQualityAssistant: React.FC<ResumeQualityAssistantProps> = ({ 
               value={jobDescription}
               onChange={(e) => setJobDescription(e.target.value)}
               placeholder="Paste a real job description to see which skills and domain keywords already appear in your resume..."
-              className="w-full p-3 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white focus:border-[#102B4E] focus:outline-hidden text-xs leading-relaxed"
+              className="w-full p-3 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white focus:border-[#0B43E6] focus:outline-hidden text-xs leading-relaxed"
             />
           </div>
 
           {jobDescription.trim().length > 20 && (
             <div className="space-y-3">
-              <div className="p-3 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] flex items-center justify-between text-xs">
+              <div className="p-3 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] flex items-center justify-between text-xs">
                 <span className="font-semibold text-[#253449]">Keyword Alignment</span>
-                <span className="font-extrabold text-[#102B4E] tabular-nums">
+                <span className="font-extrabold text-[#0B43E6] tabular-nums">
                   {jdAnalysis.matchPercent}%
                 </span>
               </div>
@@ -169,7 +169,7 @@ export const ResumeQualityAssistant: React.FC<ResumeQualityAssistantProps> = ({ 
 
               {jdAnalysis.missingKeywords.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold text-[#102B4E] uppercase tracking-wider">
+                  <div className="text-[11px] font-bold text-[#0B43E6] uppercase tracking-wider">
                     Consider Highlighting ({jdAnalysis.missingKeywords.length})
                   </div>
                   <p className="text-[11px] text-[#778397]">
@@ -179,7 +179,7 @@ export const ResumeQualityAssistant: React.FC<ResumeQualityAssistantProps> = ({ 
                     {jdAnalysis.missingKeywords.map((kw) => (
                       <span
                         key={kw}
-                        className="px-2 py-0.5 rounded-md bg-[#F6F8FB] border border-[#E5EAF0] text-[#253449] text-[11px] font-medium"
+                        className="px-2 py-0.5 rounded-md bg-[#F3F6FF] border border-[#DCE6FF] text-[#253449] text-[11px] font-medium"
                       >
                         {kw}
                       </span>

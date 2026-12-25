@@ -159,7 +159,7 @@ export const ApplicationProgressTracker: React.FC<ApplicationProgressTrackerProp
     >
       {/* Mobile-friendly compact summary header (visible on small screens) */}
       <div className="flex sm:hidden items-center justify-between gap-2 text-xs">
-        <span className="font-semibold text-[#102B4E] truncate">{currentStageLabel}</span>
+        <span className="font-semibold text-[#0B43E6] truncate">{currentStageLabel}</span>
         {isFinalOutcome ? (
           <span
             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 ${finalDecisionConfig.badgeClass}`}
@@ -180,14 +180,14 @@ export const ApplicationProgressTracker: React.FC<ApplicationProgressTrackerProp
           const state = getStepState(idx);
           const barColor =
             state === 'completed'
-              ? 'bg-[#102B4E]'
+              ? 'bg-[#0B43E6]'
               : state === 'current'
-              ? 'bg-[#F47A24]'
-              : 'bg-[#E5EAF0]';
+              ? 'bg-[#0B43E6]'
+              : 'bg-[#DCE6FF]';
           return (
             <div
               key={stage.key}
-              className="flex-1 h-1.5 rounded-full bg-[#E5EAF0] overflow-hidden"
+              className="flex-1 h-1.5 rounded-full bg-[#DCE6FF] overflow-hidden"
             >
               <motion.div
                 initial={{ scaleX: 0 }}
@@ -200,7 +200,7 @@ export const ApplicationProgressTracker: React.FC<ApplicationProgressTrackerProp
           );
         })}
         {/* Final decision segment */}
-        <div className="flex-1 h-1.5 rounded-full bg-[#E5EAF0] overflow-hidden">
+        <div className="flex-1 h-1.5 rounded-full bg-[#DCE6FF] overflow-hidden">
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: isFinalOutcome ? 1 : 0 }}
@@ -211,7 +211,7 @@ export const ApplicationProgressTracker: React.FC<ApplicationProgressTrackerProp
                 ? 'bg-emerald-600'
                 : isFinalOutcome
                 ? 'bg-slate-400'
-                : 'bg-[#E5EAF0]'
+                : 'bg-[#DCE6FF]'
             }`}
           />
         </div>
@@ -221,7 +221,7 @@ export const ApplicationProgressTracker: React.FC<ApplicationProgressTrackerProp
       <div className="hidden sm:block relative pt-1">
         {/* Background track */}
         <div
-          className="absolute top-[15px] left-[8%] right-[8%] h-0.5 bg-[#E5EAF0] rounded-full"
+          className="absolute top-[15px] left-[8%] right-[8%] h-0.5 bg-[#DCE6FF] rounded-full"
           aria-hidden="true"
         />
 
@@ -239,7 +239,7 @@ export const ApplicationProgressTracker: React.FC<ApplicationProgressTrackerProp
                 ? 'bg-emerald-600'
                 : currentStage === 'not_selected' || currentStage === 'withdrawn'
                 ? 'bg-slate-400'
-                : 'bg-gradient-to-r from-[#102B4E] to-[#F47A24]'
+                : 'bg-gradient-to-r from-[#0B43E6] to-[#0B43E6]'
             }`}
           />
         </div>
@@ -259,9 +259,9 @@ export const ApplicationProgressTracker: React.FC<ApplicationProgressTrackerProp
                   transition={{ duration: 0.3, delay: idx * 0.05, ease: EASE_PREMIUM }}
                   className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${
                     isCompleted
-                      ? 'bg-[#102B4E] border-[#102B4E] text-white'
+                      ? 'bg-[#0B43E6] border-[#0B43E6] text-white'
                       : isCurrent
-                      ? 'bg-[#F47A24] border-[#F47A24] text-white ring-4 ring-[#F47A24]/15'
+                      ? 'bg-[#0B43E6] border-[#0B43E6] text-white ring-4 ring-[#0B43E6]/15'
                       : 'bg-white border-[#D6DEE8] text-slate-300'
                   }`}
                 >
@@ -277,7 +277,7 @@ export const ApplicationProgressTracker: React.FC<ApplicationProgressTrackerProp
                 <span
                   className={`mt-2 text-[11px] leading-tight px-0.5 ${
                     isCurrent
-                      ? 'font-bold text-[#102B4E]'
+                      ? 'font-bold text-[#0B43E6]'
                       : isCompleted
                       ? 'font-semibold text-[#253449]'
                       : 'font-medium text-[#94A3B8]'

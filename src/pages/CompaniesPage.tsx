@@ -63,8 +63,8 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({ navigate }) => {
         <ScrollReveal direction="up" distance={16}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F1F5FA] text-[#102B4E] text-xs font-bold border border-[#D4DCE6] mb-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#102B4E]" />
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EEF3FF] text-[#0B43E6] text-xs font-bold border border-[#C2D4FF] mb-2">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0B43E6]" />
                 <span>Accredited Hiring Partners</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-[#101828]">Verified Companies</h1>
@@ -76,7 +76,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({ navigate }) => {
             <button
               type="button"
               onClick={handleRegisterCompany}
-              className="px-4 py-2.5 rounded-xl bg-[#F47A24] text-white text-xs font-bold hover:bg-[#DE6816] transition-colors cursor-pointer shadow-xs min-h-[44px] self-start sm:self-auto"
+              className="px-4 py-2.5 rounded-xl bg-[#0B43E6] text-white text-xs font-bold hover:bg-[#0835BA] transition-colors cursor-pointer shadow-xs min-h-[44px] self-start sm:self-auto"
             >
               {currentUser && currentRole === 'employer' ? 'Post a Job Opening' : 'Register Your Company'}
             </button>
@@ -85,8 +85,8 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({ navigate }) => {
 
         {/* Search & Filter */}
         <ScrollReveal direction="up" delay={0.06} distance={18}>
-          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5EAF0] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="w-full sm:max-w-md flex items-center gap-2.5 px-3 py-2.5 min-h-[44px] rounded-xl border border-[#D4DCE6] bg-[#F7F8FA] focus-within:border-[#102B4E] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#102B4E]/10 transition-all">
+          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#DCE6FF] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="w-full sm:max-w-md flex items-center gap-2.5 px-3 py-2.5 min-h-[44px] rounded-xl border border-[#C2D4FF] bg-[#F7F8FA] focus-within:border-[#0B43E6] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#0B43E6]/10 transition-all">
               <Search className="w-4 h-4 text-[#667085] shrink-0" />
               <input
                 type="text"
@@ -102,7 +102,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({ navigate }) => {
               <select
                 value={industryFilter}
                 onChange={(e) => setIndustryFilter(e.target.value)}
-                className="w-full sm:w-auto text-xs font-semibold px-3 py-2.5 min-h-[44px] rounded-xl border border-[#D4DCE6] bg-white text-[#101828] focus:outline-hidden cursor-pointer"
+                className="w-full sm:w-auto text-xs font-semibold px-3 py-2.5 min-h-[44px] rounded-xl border border-[#C2D4FF] bg-white text-[#101828] focus:outline-hidden cursor-pointer"
               >
                 <option value="All">All Industries</option>
                 {availableIndustries.map((ind) => (
@@ -117,8 +117,8 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({ navigate }) => {
 
         {/* Companies Grid */}
         {filteredCompanies.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E5EAF0] p-8 sm:p-10 text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#F1F5FA] text-[#102B4E] flex items-center justify-center mx-auto">
+          <div className="bg-white rounded-2xl border border-[#DCE6FF] p-8 sm:p-10 text-center space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-[#EEF3FF] text-[#0B43E6] flex items-center justify-center mx-auto">
               <Building2 className="w-6 h-6" />
             </div>
             <h3 className="text-base font-bold text-[#101828]">No matching companies found</h3>
@@ -132,7 +132,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({ navigate }) => {
                   setSearch('');
                   setIndustryFilter('All');
                 }}
-                className="px-4 py-2 min-h-[40px] rounded-xl bg-[#102B4E] text-white text-xs font-semibold hover:bg-[#081D36] transition-colors cursor-pointer"
+                className="px-4 py-2 min-h-[40px] rounded-xl bg-[#0B43E6] text-white text-xs font-semibold hover:bg-[#0A2A73] transition-colors cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -155,7 +155,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({ navigate }) => {
                 <StaggerItem key={comp.id}>
                   <motion.div
                     whileHover={{ y: -3, transition: { duration: 0.2, ease: EASE_PREMIUM } }}
-                    className="bg-white rounded-2xl border border-[#E5EAF0] hover:border-[#102B4E]/30 p-6 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between h-full"
+                    className="bg-white rounded-2xl border border-[#DCE6FF] hover:border-[#0B43E6]/30 p-6 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between h-full"
                   >
                     <div>
                       <div className="flex items-start gap-4">
@@ -164,10 +164,10 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({ navigate }) => {
                             src={comp.logo}
                             alt={compName}
                             onError={() => setFailedLogos((prev) => ({ ...prev, [comp.id]: true }))}
-                            className="w-14 h-14 rounded-2xl object-cover border border-[#E5EAF0] shadow-xs shrink-0"
+                            className="w-14 h-14 rounded-2xl object-cover border border-[#DCE6FF] shadow-xs shrink-0"
                           />
                         ) : (
-                          <div className="w-14 h-14 rounded-2xl bg-[#102B4E] text-white font-bold text-lg flex items-center justify-center shrink-0 shadow-xs">
+                          <div className="w-14 h-14 rounded-2xl bg-[#0B43E6] text-white font-bold text-lg flex items-center justify-center shrink-0 shadow-xs">
                             {compName.charAt(0).toUpperCase() || 'C'}
                           </div>
                         )}
@@ -175,13 +175,13 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({ navigate }) => {
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <h3 className="text-base font-bold text-[#101828] leading-tight">{compName}</h3>
                             {(comp.verificationStatus === 'verified' || comp.verified) && (
-                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#F1F5FA] text-[#102B4E] text-[10px] font-bold border border-[#D4DCE6]">
-                                <CheckCircle2 className="w-3 h-3 text-[#102B4E]" />
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#EEF3FF] text-[#0B43E6] text-[10px] font-bold border border-[#C2D4FF]">
+                                <CheckCircle2 className="w-3 h-3 text-[#0B43E6]" />
                                 Verified
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-[#102B4E] font-medium mt-0.5">{comp.industry || 'Partner Organization'}</p>
+                          <p className="text-xs text-[#0B43E6] font-medium mt-0.5">{comp.industry || 'Partner Organization'}</p>
                           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#667085] mt-2">
                             {comp.location && (
                               <span className="flex items-center gap-1">
@@ -204,16 +204,16 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({ navigate }) => {
                       </p>
                     </div>
 
-                    <div className="pt-4 mt-5 border-t border-[#E5EAF0] flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[#102B4E]">
-                        <Briefcase className="w-3.5 h-3.5 text-[#102B4E]" />
+                    <div className="pt-4 mt-5 border-t border-[#DCE6FF] flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0B43E6]">
+                        <Briefcase className="w-3.5 h-3.5 text-[#0B43E6]" />
                         <span>{companyJobs.length} Open Position{companyJobs.length === 1 ? '' : 's'}</span>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => navigate(`/jobs?query=${encodeURIComponent(compName)}`)}
-                        className="px-3.5 py-2 min-h-[38px] rounded-lg bg-[#F7F8FA] hover:bg-[#102B4E] text-[#101828] hover:text-white text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1"
+                        className="px-3.5 py-2 min-h-[38px] rounded-lg bg-[#F7F8FA] hover:bg-[#0B43E6] text-[#101828] hover:text-white text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1"
                       >
                         <span>View Jobs</span>
                         <ExternalLink className="w-3 h-3" />

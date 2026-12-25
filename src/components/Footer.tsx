@@ -9,15 +9,15 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
   return (
-    <footer className="bg-[#081D36] text-white border-t border-[#102B4E]">
+    <footer className="abhi-electric-hero text-white border-t border-white/15">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/20">
           {/* Brand Column */}
           <div className="sm:col-span-2 lg:col-span-5 space-y-3.5">
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F47A24] rounded-lg hover:opacity-90 transition-opacity"
+              className="text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-lg hover:opacity-90 transition-opacity"
               aria-label="ABHI JOBS Home"
             >
               <AbhiJobsLogo
@@ -27,22 +27,22 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
                 showTagline={true}
               />
             </button>
-            <p className="text-slate-300/90 text-[13.5px] leading-relaxed max-w-sm">
+            <p className="text-white/85 text-[13.5px] leading-relaxed max-w-sm">
               ABHI JOBS is a recruitment consultancy and career platform connecting qualified candidates with vetted hiring opportunities across technology, finance, engineering, and business operations.
             </p>
           </div>
 
           {/* Platform Links */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#F47A24]">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C8DAFF]">
               Platform
             </h4>
-            <ul className="space-y-2.5 text-[13.5px] text-slate-300">
+            <ul className="space-y-2.5 text-[13.5px] text-white/90">
               <li>
                 <button
                   type="button"
                   onClick={() => navigate('/jobs')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
                 >
                   Find Jobs
                 </button>
@@ -51,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
                 <button
                   type="button"
                   onClick={() => navigate('/applications')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
                 >
                   My Applications
                 </button>
@@ -60,7 +60,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
                 <button
                   type="button"
                   onClick={() => navigate('/learning')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
                 >
                   Learn with ABHI
                 </button>
@@ -69,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
                 <button
                   type="button"
                   onClick={() => navigate('/hire-talent')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
                 >
                   Hire Talent
                 </button>
@@ -79,15 +79,15 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
 
           {/* Company & Legal */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#F47A24]">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C8DAFF]">
               Company &amp; Support
             </h4>
-            <ul className="space-y-2.5 text-[13.5px] text-slate-300">
+            <ul className="space-y-2.5 text-[13.5px] text-white/90">
               <li>
                 <button
                   type="button"
                   onClick={() => navigate('/contact')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
                 >
                   Contact Us
                 </button>
@@ -96,7 +96,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
                 <button
                   type="button"
                   onClick={() => navigate('/privacy')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
                 >
                   Privacy Policy
                 </button>
@@ -105,7 +105,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
                 <button
                   type="button"
                   onClick={() => navigate('/terms')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
+                  className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
                 >
                   Terms and Conditions
                 </button>
@@ -115,7 +115,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
 
           {/* Follow ABHI JOBS */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#F47A24]">
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C8DAFF]">
               Follow ABHI JOBS
             </h4>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -125,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
                 rel="noopener noreferrer"
                 aria-label="Follow ABHI JOBS on Instagram"
                 title="Follow ABHI JOBS on Instagram"
-                className="w-10 h-10 rounded-lg bg-white/5 border border-white/15 hover:border-[#F47A24] hover:bg-[#F47A24]/15 text-slate-200 hover:text-white transition-colors inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F47A24]"
+                className="w-10 h-10 rounded-xl bg-white/14 border border-white/25 hover:border-white hover:bg-white hover:text-[#0B43E6] text-white transition-all inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -143,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
                 rel="noopener noreferrer"
                 aria-label="Follow ABHI JOBS on LinkedIn"
                 title="Follow ABHI JOBS on LinkedIn"
-                className="w-10 h-10 rounded-lg bg-white/5 border border-white/15 hover:border-[#F47A24] hover:bg-[#F47A24]/15 text-slate-200 hover:text-white transition-colors inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F47A24]"
+                className="w-10 h-10 rounded-xl bg-white/14 border border-white/25 hover:border-white hover:bg-white hover:text-[#0B43E6] text-white transition-all inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -159,7 +159,7 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
                 href="mailto:enquireabhijobs@gmail.com"
                 aria-label="Email ABHI JOBS at enquireabhijobs@gmail.com"
                 title="Email ABHI JOBS: enquireabhijobs@gmail.com"
-                className="w-10 h-10 rounded-lg bg-white/5 border border-white/15 hover:border-[#F47A24] hover:bg-[#F47A24]/15 text-slate-200 hover:text-white transition-colors inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F47A24]"
+                className="w-10 h-10 rounded-xl bg-white/14 border border-white/25 hover:border-white hover:bg-white hover:text-[#0B43E6] text-white transition-all inline-flex items-center justify-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
               >
                 <Mail className="w-[18px] h-[18px]" aria-hidden="true" />
               </a>
@@ -168,19 +168,19 @@ export const Footer: React.FC<FooterProps> = ({ navigate, onReplayIntro }) => {
         </div>
 
         {/* Bottom Copyright Row */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/80">
           <p>© {new Date().getFullYear()} ABHI JOBS. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-4">
             {onReplayIntro && (
               <button
                 type="button"
                 onClick={onReplayIntro}
-                className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="text-white/90 hover:text-white hover:underline underline-offset-4 font-medium transition-colors cursor-pointer"
               >
                 Replay Brand Intro
               </button>
             )}
-            <span className="text-slate-400">Discover. Apply. Grow.</span>
+            <span className="font-semibold text-white">Discover. Apply. Grow.</span>
           </div>
         </div>
       </div>

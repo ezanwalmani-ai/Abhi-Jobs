@@ -921,6 +921,21 @@
       },
       "required": ["id", "applicationId", "authorUid", "authorName", "authorRole", "text", "createdAt", "updatedAt"]
     },
+    "ApplicationMessage": {
+      "title": "ApplicationMessage",
+      "description": "Real-time message thread entry under /applications/{applicationId}/messages/{messageId}. Strictly scoped to the applicant candidate, owning employer, and recruitment/support admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Message document ID", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicationId": { "type": "string", "description": "Parent application ID", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "description": "Sender Firebase Auth UID", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "description": "Sender display name", "maxLength": 120 },
+        "senderRole": { "type": "string", "description": "Sender role inside this application thread", "enum": ["candidate", "employer", "admin"] },
+        "text": { "type": "string", "description": "Message body", "maxLength": 1500 },
+        "createdAt": { "type": "string", "description": "Server timestamp of message creation" }
+      },
+      "required": ["id", "applicationId", "senderUid", "senderName", "senderRole", "text", "createdAt"]
+    },
     "InterviewSchedule": {
       "title": "InterviewSchedule",
       "description": "Scheduled job interview linked to a job application. Strictly readable by candidate, owning employer, and recruitment/super admins; writable only by owning employer or recruitment/super admins.",
@@ -1375,6 +1390,10 @@
     "/applications/{applicationId}/internal_notes/{noteId}": {
       "schema": "ApplicationInternalNote",
       "description": "Private recruiter and admin application evaluation notes strictly isolated from candidates"
+    },
+    "/applications/{applicationId}/messages/{messageId}": {
+      "schema": "ApplicationMessage",
+      "description": "Real-time immutable chat messages scoped strictly to the candidate, owning employer, and recruitment/support admins"
     },
     "/interviews/{interviewId}": {
       "schema": "InterviewSchedule",

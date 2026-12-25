@@ -17,6 +17,7 @@ import {
   serverTimestamp,
 } from '../lib/firebase';
 import { CandidateProfile } from '../types';
+import { CourseCertificateRecord } from '../types/learning';
 
 const MULTI_STORAGE_PREFIX = 'abhijobs_resumes_v2_';
 const LEGACY_STORAGE_PREFIX = 'abhijobs_resume_';
@@ -452,10 +453,23 @@ export function clearResumeDraft(userId: string, resumeId: string): void {
 export function buildResumeFromProfile(
   userId: string,
   candidate?: CandidateProfile | null,
-  customTitle?: string
+  customTitle?: string,
+  verifiedCertificates?: CourseCertificateRecord[]
 ): ResumeData {
   const now = new Date().toISOString();
   const newId = `res_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+  const verifiedCertEntries = (verifiedCertificates || [])
+    .filter((vc) => vc.status === 'valid')
+    .map((vc) => ({
+      id: `abhi_cert_${vc.certificateId}`,
+      name: vc.courseTitle,
+      issuer: 'Learn with ABHI (Verified)',
+      issueDate: (vc.issuedAt || vc.completionDate || '').split('T')[0],
+      expiryDate: '',
+      credentialId: vc.certificateId,
+      credentialUrl: `/verify-certificate/${encodeURIComponent(vc.certificateId)}`,
+    }));
 
   if (!candidate) {
     return ensureResumeShape(
@@ -464,6 +478,7 @@ export function buildResumeFromProfile(
         id: newId,
         userId,
         title: customTitle || 'New Resume',
+        certifications: verifiedCertEntries,
         createdAt: now,
         updatedAt: now,
       },
@@ -534,15 +549,25 @@ export function buildResumeFromProfile(
         tools: [],
       },
       projects: [],
-      certifications: (candidate.certifications || []).map((c, idx) => ({
-        id: c.id || `cert_${Date.now()}_${idx}`,
-        name: c.title || '',
-        issuer: c.issuer || '',
-        issueDate: c.issueDate || '',
-        expiryDate: '',
-        credentialId: '',
-        credentialUrl: c.credentialUrl || '',
-      })),
+      certifications: [
+        ...verifiedCertEntries,
+        ...(candidate.certifications || [])
+          .filter(
+            (c) =>
+              !verifiedCertEntries.some(
+                (vc) => vc.name.toLowerCase() === (c.title || '').toLowerCase()
+              )
+          )
+          .map((c, idx) => ({
+            id: c.id || `cert_${Date.now()}_${idx}`,
+            name: c.title || '',
+            issuer: c.issuer || '',
+            issueDate: c.issueDate || '',
+            expiryDate: '',
+            credentialId: '',
+            credentialUrl: c.credentialUrl || '',
+          })),
+      ],
       languages: [],
       createdAt: now,
       updatedAt: now,

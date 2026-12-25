@@ -366,9 +366,9 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
     return (
       <div className="space-y-4">
         <div className="bg-white rounded-xl border border-slate-200 p-5 flex items-start gap-3">
-          <Lock className="w-5 h-5 text-[#102B4E] shrink-0 mt-0.5" />
+          <Lock className="w-5 h-5 text-[#0B43E6] shrink-0 mt-0.5" />
           <div className="space-y-1 text-xs sm:text-sm">
-            <h3 className="font-bold text-[#081D36]">
+            <h3 className="font-bold text-[#0A2A73]">
               Candidate Saved Jobs Privacy Boundary Enforced by Firestore Rules
             </h3>
             <p className="text-slate-600 leading-relaxed">
@@ -399,7 +399,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
               ],
               render: (j) => (
                 <div>
-                  <div className="font-semibold text-[#081D36]">{j.title}</div>
+                  <div className="font-semibold text-[#0A2A73]">{j.title}</div>
                   <div className="text-[11px] text-slate-500">{j.companyName} · {j.location}</div>
                 </div>
               ),
@@ -458,7 +458,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
             ],
             render: (e) => (
               <div>
-                <div className="font-semibold text-[#081D36]">{e.companyName}</div>
+                <div className="font-semibold text-[#0A2A73]">{e.companyName}</div>
                 <div className="text-[11px] text-slate-500">{e.website || 'No website'}</div>
               </div>
             ),
@@ -559,7 +559,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
             ],
             render: (e) => (
               <div>
-                <div className="font-semibold text-[#081D36]">{e.companyName}</div>
+                <div className="font-semibold text-[#0A2A73]">{e.companyName}</div>
                 <div className="text-[11px] text-slate-500">
                   {e.jobTitle} ({e.vacancies} {e.vacancies === 1 ? 'vacancy' : 'vacancies'}) · {e.jobLocation}
                 </div>
@@ -612,7 +612,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
                       onNotify('error', 'Update Failed', err?.message || 'Could not update enquiry.');
                     }
                   }}
-                  className="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#081D36]"
+                  className="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#0A2A73]"
                 >
                   <option value="New">New</option>
                   <option value="Contacted">Contacted</option>
@@ -643,7 +643,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
             className="bg-white rounded-xl border border-slate-200 p-5 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-[#081D36]">Schedule Interview (/interviews)</h3>
+              <h3 className="text-sm font-bold text-[#0A2A73]">Schedule Interview (/interviews)</h3>
               <button
                 type="button"
                 onClick={() => setShowInterviewForm(false)}
@@ -704,7 +704,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
               <button
                 type="submit"
                 disabled={savingInterview}
-                className="min-h-[42px] px-5 py-2 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                className="min-h-[42px] px-5 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
               >
                 {savingInterview && <Loader2 className="w-4 h-4 animate-spin" />}
                 <span>Save Interview</span>
@@ -728,7 +728,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setShowInterviewForm((v) => !v)}
-                className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <CalendarPlus className="w-3.5 h-3.5" />
                 <span>Schedule Interview</span>
@@ -746,7 +746,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
               ],
               render: (i) => (
                 <div>
-                  <div className="font-semibold text-[#081D36]">{i.candidateName}</div>
+                  <div className="font-semibold text-[#0A2A73]">{i.candidateName}</div>
                   <div className="text-[11px] text-slate-500">{i.jobTitle} · {i.companyName}</div>
                 </div>
               ),
@@ -776,7 +776,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
               header: 'Status',
               align: 'right',
               csvValue: (i) => i.status,
-              render: (i) => <span className="text-xs font-semibold text-[#102B4E]">{i.status}</span>,
+              render: (i) => <span className="text-xs font-semibold text-[#0B43E6]">{i.status}</span>,
             },
           ]}
           onRowClick={(i) =>
@@ -834,7 +834,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
                   <span
                     className={`font-mono tabular-nums text-xs font-bold px-2 py-1 rounded-md border ${
                       code
-                        ? 'bg-[#F1F5FA] border-[#D4DCE6] text-[#102B4E]'
+                        ? 'bg-[#EEF3FF] border-[#C2D4FF] text-[#0B43E6]'
                         : 'bg-slate-50 border-slate-200 text-slate-500'
                     }`}
                   >
@@ -853,7 +853,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
               ],
               render: (a) => (
                 <div>
-                  <div className="font-semibold text-[#081D36]">{a.candidateName}</div>
+                  <div className="font-semibold text-[#0A2A73]">{a.candidateName}</div>
                   <div className="text-[11px] text-slate-500">{a.candidateEmail}</div>
                 </div>
               ),
@@ -893,7 +893,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
                     value={a.status}
                     onClick={(ev) => ev.stopPropagation()}
                     onChange={(ev) => handleStageChange(a, ev.target.value as ApplicationStatus)}
-                    className="min-h-[34px] px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#081D36]"
+                    className="min-h-[34px] px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#0A2A73]"
                   >
                     {APPLICATION_STAGES.map((st) => (
                       <option key={st} value={st}>
@@ -903,7 +903,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
                     {a.status === 'Withdrawn' && <option value="Withdrawn">Withdrawn</option>}
                   </select>
                 ) : (
-                  <span className="text-xs font-semibold text-[#102B4E]">{a.status}</span>
+                  <span className="text-xs font-semibold text-[#0B43E6]">{a.status}</span>
                 ),
             },
             {
@@ -918,7 +918,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
                     ev.stopPropagation();
                     openInternalNotes(a);
                   }}
-                  className="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-[#102B4E] inline-flex items-center gap-1 cursor-pointer"
+                  className="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-[#0B43E6] inline-flex items-center gap-1 cursor-pointer"
                 >
                   <MessageSquarePlus className="w-3.5 h-3.5" />
                   <span>Private Notes</span>
@@ -935,9 +935,9 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
 
         {/* Isolated Private Internal Notes Modal */}
         {notesApp && (
-          <div className="fixed inset-0 z-50 bg-[#081D36]/55 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-[#0A2A73]/55 flex items-center justify-center p-4">
             <div className="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-[min(520px,calc(100vw-2rem))] overflow-hidden">
-              <div className="px-5 py-4 bg-[#081D36] text-white flex items-center justify-between gap-2">
+              <div className="px-5 py-4 bg-[#0A2A73] text-white flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold truncate">
                     Private Internal Notes — {notesApp.candidateName}
@@ -963,12 +963,12 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
                       value={newNoteText}
                       onChange={(e) => setNewNoteText(e.target.value)}
                       placeholder="Add private recruiter/admin evaluation note..."
-                      className="w-full p-3 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-[#102B4E]"
+                      className="w-full p-3 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-[#0B43E6]"
                     />
                     <button
                       type="submit"
                       disabled={savingNote}
-                      className="min-h-[40px] px-4 py-1.5 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer"
+                      className="min-h-[40px] px-4 py-1.5 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer"
                     >
                       {savingNote && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                       <span>Add Private Note</span>
@@ -983,7 +983,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
                     notesList.map((n) => (
                       <div key={n.id} className="py-3 space-y-1">
                         <div className="flex items-center justify-between text-[11px] text-slate-500">
-                          <span className="font-semibold text-[#081D36]">{n.author}</span>
+                          <span className="font-semibold text-[#0A2A73]">{n.author}</span>
                           <span className="font-mono">
                             {(n.createdAt || '').slice(0, 16).replace('T', ' ') || '—'}
                           </span>
@@ -1020,7 +1020,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
       ],
       render: (j) => (
         <div>
-          <div className="font-semibold text-[#081D36]">{j.title}</div>
+          <div className="font-semibold text-[#0A2A73]">{j.title}</div>
           <div className="text-[11px] text-slate-500">
             {j.companyName} · {j.location} · {j.employmentType}
           </div>
@@ -1124,7 +1124,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
           className="bg-white rounded-xl border border-slate-200 p-5 space-y-4"
         >
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-[#081D36]">Create Job Listing (/jobs)</h3>
+            <h3 className="text-sm font-bold text-[#0A2A73]">Create Job Listing (/jobs)</h3>
             <button
               type="button"
               onClick={() => setShowJobForm(false)}
@@ -1206,7 +1206,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
             <button
               type="submit"
               disabled={savingJob}
-              className="min-h-[40px] px-5 py-1.5 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer"
+              className="min-h-[40px] px-5 py-1.5 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer"
             >
               {savingJob && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               <span>Save Job to Firestore</span>
@@ -1231,7 +1231,7 @@ export const RecruitmentSection: React.FC<RecruitmentSectionProps> = ({
             <button
               type="button"
               onClick={() => setShowJobForm((v) => !v)}
-              className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>New Job</span>

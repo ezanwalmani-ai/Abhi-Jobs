@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Upload,
   FileText,
@@ -30,6 +30,9 @@ import {
 import { ProfileSidebar } from '../../components/profile/ProfileSidebar';
 import { ProfileSections } from '../../components/profile/ProfileSections';
 import { ResumeParseReviewModal } from '../../components/profile/ResumeParseReviewModal';
+import { VerifiedCertificatesStrip } from '../../components/learning/VerifiedCertificatesStrip';
+import { loadCandidateCertificates } from '../../services/certificateService';
+import type { CourseCertificateRecord } from '../../types/learning';
 
 interface JobSeekerProfilePageProps {
   navigate: (route: string) => void;
@@ -46,6 +49,21 @@ export const JobSeekerProfilePage: React.FC<JobSeekerProfilePageProps> = ({ navi
   const [parsedDraft, setParsedDraft] = useState<ParsedCandidateDraft | null>(null);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [uploadedResumeDocId, setUploadedResumeDocId] = useState<string | null>(null);
+  const [earnedCertificates, setEarnedCertificates] = useState<CourseCertificateRecord[]>([]);
+
+  useEffect(() => {
+    if (!currentUser?.id) {
+      setEarnedCertificates([]);
+      return;
+    }
+    let active = true;
+    loadCandidateCertificates(currentUser.id).then(({ certificates }) => {
+      if (active) setEarnedCertificates(certificates);
+    });
+    return () => {
+      active = false;
+    };
+  }, [currentUser?.id]);
 
   // Build unified active profile view from existing candidate record or authenticated user
   const profile: CandidateProfile = useMemo(() => {
@@ -203,11 +221,11 @@ export const JobSeekerProfilePage: React.FC<JobSeekerProfilePageProps> = ({ navi
     completionReport.percentage >= 80
       ? 'bg-emerald-600'
       : completionReport.percentage >= 50
-      ? 'bg-[#F47A24]'
-      : 'bg-[#102B4E]';
+      ? 'bg-[#0B43E6]'
+      : 'bg-[#0B43E6]';
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] py-6 sm:py-8">
+    <div className="min-h-screen bg-[#F3F6FF] py-6 sm:py-8">
       {/* Hidden Resume Upload Input (PDF, DOC, DOCX) */}
       <input
         ref={fileInputRef}
@@ -225,7 +243,7 @@ export const JobSeekerProfilePage: React.FC<JobSeekerProfilePageProps> = ({ navi
             <button
               type="button"
               onClick={() => navigate('/dashboard')}
-              className="inline-flex items-center gap-1.5 font-medium text-[#102B4E] hover:text-[#F47A24] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-medium text-[#0B43E6] hover:text-[#0B43E6] transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Candidate Dashboard</span>
@@ -237,7 +255,7 @@ export const JobSeekerProfilePage: React.FC<JobSeekerProfilePageProps> = ({ navi
           <button
             type="button"
             onClick={() => navigate('/resume')}
-            className="text-xs font-semibold text-[#102B4E] hover:text-[#F47A24] transition-colors cursor-pointer"
+            className="text-xs font-semibold text-[#0B43E6] hover:text-[#0B43E6] transition-colors cursor-pointer"
           >
             Open Resume Builder
           </button>
@@ -246,11 +264,11 @@ export const JobSeekerProfilePage: React.FC<JobSeekerProfilePageProps> = ({ navi
         {/* ================================================================= */}
         {/* CANDIDATE PROFILE HEADER CARD                                     */}
         {/* ================================================================= */}
-        <header className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6">
+        <header className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             {/* Candidate Identity */}
             <div className="flex items-start gap-4 min-w-0">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-[#102B4E] text-white flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0 overflow-hidden border border-[#E5EAF0]">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-[#0B43E6] text-white flex items-center justify-center text-xl sm:text-2xl font-bold shrink-0 overflow-hidden border border-[#DCE6FF]">
                 {profile.avatar && !profile.avatar.startsWith('data:') ? (
                   <img
                     src={profile.avatar}
@@ -264,16 +282,16 @@ export const JobSeekerProfilePage: React.FC<JobSeekerProfilePageProps> = ({ navi
 
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-xl sm:text-2xl font-bold text-[#102B4E] tracking-tight truncate">
+                  <h1 className="text-xl sm:text-2xl font-bold text-[#0B43E6] tracking-tight truncate">
                     {profile.name || 'Complete Your Name'}
                   </h1>
                   {profile.candidateCode && (
                     <span
                       data-testid="profile-candidate-id"
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F1F5FA] border border-[#D4DCE6] text-[11px] font-semibold text-[#102B4E] shrink-0"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#EEF3FF] border border-[#C2D4FF] text-[11px] font-semibold text-[#0B43E6] shrink-0"
                     >
                       <span className="text-[#64748B]">ABHI JOBS Candidate ID:</span>
-                      <span className="font-mono font-bold tracking-wider tabular-nums text-[#102B4E]">
+                      <span className="font-mono font-bold tracking-wider tabular-nums text-[#0B43E6]">
                         {profile.candidateCode}
                       </span>
                     </span>
@@ -282,7 +300,7 @@ export const JobSeekerProfilePage: React.FC<JobSeekerProfilePageProps> = ({ navi
                     type="button"
                     onClick={() => handleJumpToSection('personal', true)}
                     aria-label="Edit personal details"
-                    className="p-1.5 rounded-md text-[#64748B] hover:text-[#102B4E] hover:bg-[#F6F8FB] transition-colors cursor-pointer"
+                    className="p-1.5 rounded-md text-[#64748B] hover:text-[#0B43E6] hover:bg-[#F3F6FF] transition-colors cursor-pointer"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
@@ -332,7 +350,7 @@ export const JobSeekerProfilePage: React.FC<JobSeekerProfilePageProps> = ({ navi
               <div className="w-full sm:max-w-[220px] lg:max-w-none">
                 <div className="flex items-center justify-between gap-3 text-xs">
                   <span className="font-medium text-[#64748B]">Profile Strength</span>
-                  <span className="font-bold text-[#102B4E] tabular-nums">
+                  <span className="font-bold text-[#0B43E6] tabular-nums">
                     {completionReport.percentage}%
                   </span>
                 </div>
@@ -349,7 +367,7 @@ export const JobSeekerProfilePage: React.FC<JobSeekerProfilePageProps> = ({ navi
                   type="button"
                   disabled={isParsingResume}
                   onClick={handleTriggerResumeUpload}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
                 >
                   {isParsingResume ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -374,17 +392,17 @@ export const JobSeekerProfilePage: React.FC<JobSeekerProfilePageProps> = ({ navi
         {/* ================================================================= */}
         <section
           aria-labelledby="resume-first-heading"
-          className="bg-white rounded-xl border border-[#D4DCE6] p-5 sm:p-6"
+          className="bg-white rounded-xl border border-[#C2D4FF] p-5 sm:p-6"
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="flex items-start gap-3.5 min-w-0">
-              <div className="w-11 h-11 rounded-lg bg-[#FFF4EC] border border-[#F47A24]/25 text-[#DE6816] flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-lg bg-[#EEF3FF] border border-[#0B43E6]/25 text-[#0835BA] flex items-center justify-center shrink-0">
                 <FileText className="w-5 h-5" />
               </div>
               <div className="min-w-0">
                 <h2
                   id="resume-first-heading"
-                  className="text-base sm:text-lg font-bold text-[#102B4E] tracking-tight"
+                  className="text-base sm:text-lg font-bold text-[#0B43E6] tracking-tight"
                 >
                   Build your profile faster
                 </h2>
@@ -405,7 +423,7 @@ export const JobSeekerProfilePage: React.FC<JobSeekerProfilePageProps> = ({ navi
                 type="button"
                 disabled={isParsingResume}
                 onClick={handleTriggerResumeUpload}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
               >
                 {isParsingResume ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -418,7 +436,7 @@ export const JobSeekerProfilePage: React.FC<JobSeekerProfilePageProps> = ({ navi
               <button
                 type="button"
                 onClick={() => handleJumpToSection('personal', true)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] hover:border-[#102B4E]/40 text-[#102B4E] text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] hover:border-[#0B43E6]/40 text-[#0B43E6] text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>Enter Details Manually</span>
               </button>
@@ -437,8 +455,17 @@ export const JobSeekerProfilePage: React.FC<JobSeekerProfilePageProps> = ({ navi
         {/* MAIN TWO-COLUMN JOB PORTAL WORKSPACE                              */}
         {/* ================================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Main Content Area: All 11 Profile Sections */}
-          <div className="lg:col-span-8 min-w-0">
+          {/* Main Content Area: Verified ABHI Certificates + All 11 Profile Sections */}
+          <div className="lg:col-span-8 min-w-0 space-y-5">
+            <section className="bg-white rounded-xl border border-[#DCE6FF] p-4 sm:p-5 shadow-2xs">
+              <VerifiedCertificatesStrip
+                certificates={earnedCertificates}
+                compact
+                subtitle="Automatically shown to verified employers"
+                emptyMessage="Complete a Learn with ABHI course to earn a verified credential that automatically appears on your profile, resume, and job applications."
+                onExploreCourses={() => navigate('/learning')}
+              />
+            </section>
             <ProfileSections
               profile={profile}
               editingSection={editingSection}

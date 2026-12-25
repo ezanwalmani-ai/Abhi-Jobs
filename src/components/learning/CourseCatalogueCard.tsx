@@ -133,7 +133,7 @@ export const CourseCatalogueCard: React.FC<CourseCatalogueCardProps> = ({
       }}
       data-course-id={course.id}
       data-enrolment-state={state.visualState}
-      className="group h-full bg-white rounded-xl border border-[#DCE3EC] hover:border-[#102B4E]/40 hover:shadow-[0_10px_24px_-12px_rgba(16,43,78,0.18)] transition-all duration-200 p-2.5 flex flex-col justify-between gap-3"
+      className="group h-full bg-white rounded-2xl border border-[#E0E8FA] hover:border-[#0B43E6]/35 hover:shadow-[0_14px_30px_-14px_rgba(11,67,230,0.2)] hover:-translate-y-0.5 transition-all duration-200 p-3 flex flex-col justify-between gap-3"
     >
       <div className="space-y-2.5">
         {/* Inset Rounded 16:9 Course Thumbnail (Coursera Compact Proportions) */}
@@ -141,7 +141,7 @@ export const CourseCatalogueCard: React.FC<CourseCatalogueCardProps> = ({
           type="button"
           onClick={() => onViewCourse(course)}
           aria-label={`View details for ${course.title}`}
-          className="relative block w-full aspect-[16/9] rounded-lg bg-[#102B4E] overflow-hidden text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F47A24]"
+          className="relative block w-full aspect-[16/9] rounded-lg bg-[#0B43E6] overflow-hidden text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6]"
         >
           {thumbnailSrc && !imageError ? (
             <img
@@ -153,9 +153,9 @@ export const CourseCatalogueCard: React.FC<CourseCatalogueCardProps> = ({
               className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-[#102B4E] via-[#173B68] to-[#0B1E38] flex flex-col items-center justify-center p-4 text-center relative">
+            <div className="w-full h-full abhi-electric-hero flex flex-col items-center justify-center p-4 text-center relative">
               <div
-                className="absolute inset-0 opacity-[0.08]"
+                className="absolute inset-0 opacity-[0.1]"
                 style={{
                   backgroundImage:
                     'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
@@ -188,11 +188,11 @@ export const CourseCatalogueCard: React.FC<CourseCatalogueCardProps> = ({
           </div>
 
           {/* Course Title */}
-          <h3 className="font-display text-[15px] font-bold text-[#102B4E] leading-snug pt-0.5">
+          <h3 className="font-display text-[16px] font-bold text-[#0A2A73] leading-snug pt-0.5">
             <button
               type="button"
               onClick={() => onViewCourse(course)}
-              className="text-left hover:text-[#0A2A73] transition-colors cursor-pointer focus-visible:outline-none focus-visible:underline line-clamp-2"
+              className="text-left hover:text-[#0B43E6] transition-colors cursor-pointer focus-visible:outline-none focus-visible:underline line-clamp-2"
             >
               {course.title}
             </button>
@@ -212,7 +212,7 @@ export const CourseCatalogueCard: React.FC<CourseCatalogueCardProps> = ({
               className={
                 state.isFree
                   ? 'font-semibold text-[#0E7C66]'
-                  : 'font-semibold text-[#102B4E]'
+                  : 'font-semibold text-[#0B43E6]'
               }
             >
               {state.priceLabel}
@@ -222,7 +222,7 @@ export const CourseCatalogueCard: React.FC<CourseCatalogueCardProps> = ({
           {/* Certificate Line (Only when course offers one) */}
           {state.offersCertificate && (
             <div className="flex items-center gap-1 text-[11.5px] text-[#566479]">
-              <Award className="w-3.5 h-3.5 text-[#102B4E]/70 shrink-0" aria-hidden="true" />
+              <Award className="w-3.5 h-3.5 text-[#0B43E6]/70 shrink-0" aria-hidden="true" />
               <span>Certificate included</span>
             </div>
           )}
@@ -235,7 +235,7 @@ export const CourseCatalogueCard: React.FC<CourseCatalogueCardProps> = ({
           <div className="space-y-1">
             <div className="flex items-center justify-between gap-2 text-[11px]">
               <span className="font-medium text-[#566479]">In progress</span>
-              <span className="font-semibold text-[#102B4E] tabular-nums">
+              <span className="font-semibold text-[#0B43E6] tabular-nums">
                 {state.progressPercent}%
               </span>
             </div>
@@ -245,10 +245,10 @@ export const CourseCatalogueCard: React.FC<CourseCatalogueCardProps> = ({
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={state.progressPercent}
-              className="h-1.5 w-full rounded-full bg-[#E5EAF0] overflow-hidden"
+              className="h-1.5 w-full rounded-full bg-[#DCE6FF] overflow-hidden"
             >
               <div
-                className="h-full bg-[#F47A24] rounded-full transition-all duration-300"
+                className="h-full bg-[#0B43E6] rounded-full transition-all duration-300"
                 style={{ width: `${state.progressPercent}%` }}
               />
             </div>
@@ -269,14 +269,14 @@ export const CourseCatalogueCard: React.FC<CourseCatalogueCardProps> = ({
           type="button"
           disabled={isEnrolling}
           onClick={handlePrimaryAction}
-          className={`w-full min-h-[38px] px-3 py-2 rounded-lg text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors duration-150 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-[#102B4E] ${
+          className={`w-full min-h-[38px] px-3 py-2 rounded-lg text-[12.5px] font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors duration-150 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-[#0B43E6] ${
             state.visualState === 'in_progress'
-              ? 'bg-[#F47A24] hover:bg-[#DE6816] text-white'
+              ? 'bg-[#0B43E6] hover:bg-[#0835BA] text-white'
               : state.visualState === 'completed'
-              ? 'bg-white border border-[#102B4E] text-[#102B4E] hover:bg-[#102B4E] hover:text-white'
+              ? 'bg-white border border-[#0B43E6] text-[#0B43E6] hover:bg-[#0B43E6] hover:text-white'
               : state.visualState === 'not_enrolled' && !state.isFree
-              ? 'bg-[#F47A24] hover:bg-[#DE6816] text-white'
-              : 'bg-[#102B4E] hover:bg-[#081D36] text-white'
+              ? 'bg-[#0B43E6] hover:bg-[#0835BA] text-white'
+              : 'bg-[#0B43E6] hover:bg-[#0A2A73] text-white'
           }`}
         >
           {isEnrolling ? (

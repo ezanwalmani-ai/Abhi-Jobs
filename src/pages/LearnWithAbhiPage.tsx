@@ -436,12 +436,12 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
   if (section === 'admin-content') {
     if (!isAdmin) {
       return (
-        <div className="min-h-screen bg-[#F6F8FB] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-xl mx-auto bg-white rounded-xl border border-[#E5EAF0] p-6 text-center space-y-4">
-            <div className="w-11 h-11 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] flex items-center justify-center mx-auto">
-              <Lock className="w-5 h-5 text-[#102B4E]" />
+        <div className="min-h-screen bg-[#F3F6FF] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-xl mx-auto bg-white rounded-xl border border-[#DCE6FF] p-6 text-center space-y-4">
+            <div className="w-11 h-11 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] flex items-center justify-center mx-auto">
+              <Lock className="w-5 h-5 text-[#0B43E6]" />
             </div>
-            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#102B4E]">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#0B43E6]">
               Administrator Access Required
             </h1>
             <p className="text-sm text-[#566479]">
@@ -450,7 +450,7 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
             <button
               type="button"
               onClick={() => navigate('/learning')}
-              className="min-h-[42px] px-5 py-2.5 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="min-h-[42px] px-5 py-2.5 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Learn with ABHI</span>
@@ -463,13 +463,13 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
     const initialCourseId = courseSlug ? getCourseBySlug(courseSlug)?.id : undefined;
 
     return (
-      <div className="min-h-screen bg-[#F6F8FB] py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-[#F3F6FF] py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[1200px] mx-auto space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => navigate('/learning')}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#566479] hover:text-[#102B4E] cursor-pointer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#566479] hover:text-[#0B43E6] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Learn with ABHI</span>
@@ -481,8 +481,8 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
                 onClick={() => setAdminSubTab('lessons')}
                 className={`min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                   adminSubTab === 'lessons'
-                    ? 'bg-[#102B4E] text-white'
-                    : 'bg-white border border-[#E5EAF0] text-[#566479] hover:text-[#102B4E]'
+                    ? 'bg-[#0B43E6] text-white'
+                    : 'bg-white border border-[#DCE6FF] text-[#566479] hover:text-[#0B43E6]'
                 }`}
               >
                 <BookOpen className="w-4 h-4" />
@@ -493,8 +493,8 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
                 onClick={() => setAdminSubTab('assessments')}
                 className={`min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                   adminSubTab === 'assessments'
-                    ? 'bg-[#102B4E] text-white'
-                    : 'bg-white border border-[#E5EAF0] text-[#566479] hover:text-[#102B4E]'
+                    ? 'bg-[#0B43E6] text-white'
+                    : 'bg-white border border-[#DCE6FF] text-[#566479] hover:text-[#0B43E6]'
                 }`}
               >
                 <ClipboardCheck className="w-4 h-4" />
@@ -528,9 +528,9 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
 
     if (!selectedCourse) {
       return (
-        <div className="min-h-screen bg-[#F6F8FB] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-xl mx-auto bg-white rounded-xl border border-[#E5EAF0] p-6 text-center space-y-4">
-            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#102B4E]">
+        <div className="min-h-screen bg-[#F3F6FF] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-xl mx-auto bg-white rounded-xl border border-[#DCE6FF] p-6 text-center space-y-4">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#0B43E6]">
               Course not found
             </h1>
             <p className="text-sm text-[#566479]">
@@ -539,7 +539,7 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
             <button
               type="button"
               onClick={() => navigate('/learning')}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Course Catalogue</span>
@@ -599,15 +599,15 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
 
     if (!selectedCourse) {
       return (
-        <div className="min-h-screen bg-[#F6F8FB] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-xl mx-auto bg-white rounded-xl border border-[#E5EAF0] p-6 text-center space-y-4">
-            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#102B4E]">
+        <div className="min-h-screen bg-[#F3F6FF] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-xl mx-auto bg-white rounded-xl border border-[#DCE6FF] p-6 text-center space-y-4">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#0B43E6]">
               Course not found
             </h1>
             <button
               type="button"
               onClick={() => navigate('/learning')}
-              className="min-h-[42px] px-5 py-2.5 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="min-h-[42px] px-5 py-2.5 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Course Catalogue</span>
@@ -619,21 +619,21 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
 
     if (!isAuthenticated || !currentUser) {
       return (
-        <div className="min-h-screen bg-[#F6F8FB] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-lg mx-auto bg-white rounded-xl border border-[#E5EAF0] p-6 text-center space-y-4">
-            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#102B4E]">
+        <div className="min-h-screen bg-[#F3F6FF] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-lg mx-auto bg-white rounded-xl border border-[#DCE6FF] p-6 text-center space-y-4">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#0B43E6]">
               Sign in to access lessons
             </h1>
             <p className="text-sm text-[#566479] leading-relaxed">
               Please sign in with your ABHI JOBS account to study{' '}
-              <span className="font-semibold text-[#102B4E]">{selectedCourse.title}</span>{' '}
+              <span className="font-semibold text-[#0B43E6]">{selectedCourse.title}</span>{' '}
               and save your lesson and assessment progress automatically.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => navigate('/login')}
-                className="w-full sm:w-auto min-h-[42px] px-5 py-2.5 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="w-full sm:w-auto min-h-[42px] px-5 py-2.5 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Sign In</span>
@@ -641,7 +641,7 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
               <button
                 type="button"
                 onClick={() => navigate(`/learning/courses/${selectedCourse.slug}`)}
-                className="w-full sm:w-auto min-h-[42px] px-5 py-2.5 rounded-lg border border-[#D4DCE6] text-sm font-semibold text-[#102B4E] cursor-pointer"
+                className="w-full sm:w-auto min-h-[42px] px-5 py-2.5 rounded-lg border border-[#C2D4FF] text-sm font-semibold text-[#0B43E6] cursor-pointer"
               >
                 Course Overview
               </button>
@@ -656,14 +656,14 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
 
     if (!matchingEnrolment && !isAdmin) {
       return (
-        <div className="min-h-screen bg-[#F6F8FB] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-lg mx-auto bg-white rounded-xl border border-[#E5EAF0] p-6 text-center space-y-4">
-            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#102B4E]">
+        <div className="min-h-screen bg-[#F3F6FF] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-lg mx-auto bg-white rounded-xl border border-[#DCE6FF] p-6 text-center space-y-4">
+            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#0B43E6]">
               Enrol to unlock this course
             </h1>
             <p className="text-sm text-[#566479] leading-relaxed">
               Enrol for free in{' '}
-              <span className="font-semibold text-[#102B4E]">{selectedCourse.title}</span>{' '}
+              <span className="font-semibold text-[#0B43E6]">{selectedCourse.title}</span>{' '}
               to start studying lessons, taking module quizzes, and completing the final assessment.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
@@ -671,7 +671,7 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
                 type="button"
                 disabled={isEnrolling}
                 onClick={() => void handleEnrolCourse(selectedCourse, false)}
-                className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-60"
+                className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-60"
               >
                 {isEnrolling ? (
                   <>
@@ -685,7 +685,7 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
               <button
                 type="button"
                 onClick={() => navigate(`/learning/courses/${selectedCourse.slug}`)}
-                className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm font-semibold text-[#102B4E] cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm font-semibold text-[#0B43E6] cursor-pointer"
               >
                 View Course Details
               </button>
@@ -712,8 +712,8 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
 
     if (isLoadingCourse && !hydratedCourse) {
       return (
-        <div className="min-h-screen bg-[#F6F8FB] flex items-center justify-center p-6">
-          <Loader2 className="w-7 h-7 animate-spin text-[#102B4E]" />
+        <div className="min-h-screen bg-[#F3F6FF] flex items-center justify-center p-6">
+          <Loader2 className="w-7 h-7 animate-spin text-[#0B43E6]" />
         </div>
       );
     }
@@ -766,7 +766,7 @@ export const LearnWithAbhiPage: React.FC<LearnWithAbhiPageProps> = ({
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] text-[#253449]">
+    <div className="min-h-screen bg-[#F3F6FF] text-[#253449]">
       {/* 1. Hero Section */}
       <LearnHeroSection
         candidateFirstName={firstName}

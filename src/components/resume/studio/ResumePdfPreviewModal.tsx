@@ -82,7 +82,7 @@ export const ResumePdfPreviewModal: React.FC<ResumePdfPreviewModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#081D36]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#0A2A73]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="final-pdf-preview-title"
@@ -93,13 +93,13 @@ export const ResumePdfPreviewModal: React.FC<ResumePdfPreviewModalProps> = ({
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: EASE_PREMIUM }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[calc(100vw-1.5rem)] lg:max-w-5xl bg-white rounded-xl border border-[#E5EAF0] shadow-2xl overflow-hidden max-h-[93vh] flex flex-col"
+            className="w-full max-w-[calc(100vw-1.5rem)] lg:max-w-5xl bg-white rounded-xl border border-[#DCE6FF] shadow-2xl overflow-hidden max-h-[93vh] flex flex-col"
           >
             {/* Header */}
-            <div className="px-5 sm:px-6 py-4 bg-[#102B4E] text-white flex items-center justify-between gap-4 border-b-2 border-[#F47A24] shrink-0">
+            <div className="px-5 sm:px-6 py-4 bg-[#0B43E6] text-white flex items-center justify-between gap-4 border-b-2 border-[#0B43E6] shrink-0">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 text-xs text-white/75 font-semibold">
-                  <FileCheck2 className="w-4 h-4 text-[#F47A24]" />
+                  <FileCheck2 className="w-4 h-4 text-[#0B43E6]" />
                   <span>Final Pre-Download Review</span>
                 </div>
                 <h2
@@ -153,10 +153,10 @@ export const ResumePdfPreviewModal: React.FC<ResumePdfPreviewModalProps> = ({
             </div>
 
             {/* Footer Export Controls */}
-            <div className="px-5 sm:px-6 py-4 bg-white border-t border-[#E5EAF0] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
+            <div className="px-5 sm:px-6 py-4 bg-white border-t border-[#DCE6FF] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
               <p className="text-[11px] text-[#778397]">
                 Both options output crisp, selectable text formatted for A4 paper. Use{' '}
-                <strong className="text-[#102B4E]">Print / Save Exact Template</strong> for exact two-column &amp; visual layout fidelity.
+                <strong className="text-[#0B43E6]">Print / Save Exact Template</strong> for exact two-column &amp; visual layout fidelity.
               </p>
 
               <div className="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -164,7 +164,7 @@ export const ResumePdfPreviewModal: React.FC<ResumePdfPreviewModalProps> = ({
                   type="button"
                   onClick={handleExactPrintPdf}
                   disabled={!validation.valid}
-                  className="min-h-[44px] px-4 py-2.5 rounded-xl border border-[#102B4E] text-[#102B4E] hover:bg-[#102B4E]/5 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-4 py-2.5 rounded-xl border border-[#0B43E6] text-[#0B43E6] hover:bg-[#0B43E6]/5 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Print / Exact Layout PDF</span>
@@ -174,7 +174,7 @@ export const ResumePdfPreviewModal: React.FC<ResumePdfPreviewModalProps> = ({
                   type="button"
                   onClick={handleDirectDownload}
                   disabled={isGenerating || !validation.valid}
-                  className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {isGenerating ? (
                     <>

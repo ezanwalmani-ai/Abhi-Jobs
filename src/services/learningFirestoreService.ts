@@ -772,7 +772,7 @@ function docToCertificateTemplate(docId: string, data: any): CertificateTemplate
     ).slice(0, 120),
     primaryColor: HEX_COLOR_REGEX.test(String(data.primaryColor || ''))
       ? String(data.primaryColor)
-      : '#102B4E',
+      : '#0B43E6',
     accentColor: HEX_COLOR_REGEX.test(String(data.accentColor || ''))
       ? String(data.accentColor)
       : '#C89B3C',
@@ -831,7 +831,7 @@ export async function saveAdminCertificateTemplate(
   const safeId = sanitizeId(input.id || 'default_abhi_certificate', 'tpl');
   const primaryColor = HEX_COLOR_REGEX.test(input.primaryColor)
     ? input.primaryColor
-    : '#102B4E';
+    : '#0B43E6';
   const accentColor = HEX_COLOR_REGEX.test(input.accentColor)
     ? input.accentColor
     : '#C89B3C';

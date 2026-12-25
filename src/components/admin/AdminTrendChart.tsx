@@ -13,7 +13,7 @@ export const AdminTrendChart: React.FC<AdminTrendChartProps> = ({
   title,
   subtitle,
   points,
-  accentColor = '#102B4E',
+  accentColor = '#0B43E6',
   emptyLabel = 'No timestamped Firestore records in the selected window yet.',
 }) => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -25,11 +25,11 @@ export const AdminTrendChart: React.FC<AdminTrendChartProps> = ({
     <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 flex flex-col justify-between gap-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-sm font-bold text-[#081D36] truncate">{title}</h3>
+          <h3 className="text-sm font-bold text-[#0A2A73] truncate">{title}</h3>
           <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
         </div>
         <div className="text-right shrink-0">
-          <div className="text-lg font-bold font-mono tabular-nums text-[#081D36]">
+          <div className="text-lg font-bold font-mono tabular-nums text-[#0A2A73]">
             {activePoint ? activePoint.count : totalInWindow}
           </div>
           <div className="text-[11px] text-slate-500 font-mono">

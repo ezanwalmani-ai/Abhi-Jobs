@@ -69,29 +69,29 @@ export const CertificateVerificationPage: React.FC<CertificateVerificationPagePr
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F3F6FF] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mx-auto space-y-6">
         <button
           type="button"
           onClick={() => navigate('/learning')}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#566479] hover:text-[#102B4E] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#566479] hover:text-[#0B43E6] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Learn with ABHI</span>
         </button>
 
         {/* Verification Header & Search Card */}
-        <section className="bg-white rounded-xl border border-[#E5EAF0] shadow-[0_1px_3px_rgba(16,43,78,0.04)] p-6 sm:p-8 space-y-6">
-          <div className="space-y-3 border-b border-[#E5EAF0] pb-6">
+        <section className="bg-white rounded-xl border border-[#DCE6FF] shadow-[0_1px_3px_rgba(11,67,230,0.04)] p-6 sm:p-8 space-y-6">
+          <div className="space-y-3 border-b border-[#DCE6FF] pb-6">
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <AbhiJobsWordmarkSVG theme="color" className="h-6 sm:h-7 w-auto" />
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#102B4E]">
-                <ShieldCheck className="w-4 h-4 text-[#F47A24]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B43E6]">
+                <ShieldCheck className="w-4 h-4 text-[#0B43E6]" />
                 <span>Official Credential Verification</span>
               </span>
             </div>
 
-            <h1 className="font-display text-2xl sm:text-[28px] font-bold text-[#102B4E] tracking-[-0.02em]">
+            <h1 className="font-display text-2xl sm:text-[28px] font-bold text-[#0B43E6] tracking-[-0.02em]">
               Verify an ABHI JOBS Certificate
             </h1>
             <p className="text-sm text-[#475569] leading-relaxed">
@@ -115,12 +115,12 @@ export const CertificateVerificationPage: React.FC<CertificateVerificationPagePr
                 placeholder="e.g. ABHI-2026-K8M4P9Q2"
                 autoComplete="off"
                 spellCheck={false}
-                className="flex-1 min-h-[44px] px-4 py-2.5 rounded-lg border border-[#D4DCE6] bg-[#FAFBFD] focus:bg-white focus:border-[#102B4E] focus:outline-none text-sm font-semibold text-[#102B4E] tabular-nums tracking-wide"
+                className="flex-1 min-h-[44px] px-4 py-2.5 rounded-lg border border-[#C2D4FF] bg-[#F7F9FF] focus:bg-white focus:border-[#0B43E6] focus:outline-none text-sm font-semibold text-[#0B43E6] tabular-nums tracking-wide"
               />
               <button
                 type="submit"
                 disabled={isVerifying || !inputId.trim()}
-                className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-50"
+                className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-50"
               >
                 {isVerifying ? (
                   <>
@@ -129,7 +129,7 @@ export const CertificateVerificationPage: React.FC<CertificateVerificationPagePr
                   </>
                 ) : (
                   <>
-                    <Search className="w-4 h-4 text-[#F47A24]" />
+                    <Search className="w-4 h-4 text-[#0B43E6]" />
                     <span>Verify Certificate</span>
                   </>
                 )}
@@ -140,7 +140,7 @@ export const CertificateVerificationPage: React.FC<CertificateVerificationPagePr
           {/* Verification Result Area */}
           {isVerifying && (
             <div className="py-8 flex flex-col items-center justify-center gap-2 text-sm text-[#475569]">
-              <Loader2 className="w-6 h-6 animate-spin text-[#102B4E]" />
+              <Loader2 className="w-6 h-6 animate-spin text-[#0B43E6]" />
               <span>Checking official ABHI JOBS credential registry...</span>
             </div>
           )}
@@ -202,12 +202,12 @@ export const CertificateVerificationPage: React.FC<CertificateVerificationPagePr
 
               {/* Strictly Minimal Public Verification Fields (Zero PII / Zero Assessment Answers) */}
               {result.found && result.certificate && (
-                <dl className="bg-white rounded-xl border border-[#E5EAF0] divide-y divide-[#E5EAF0]">
+                <dl className="bg-white rounded-xl border border-[#DCE6FF] divide-y divide-[#DCE6FF]">
                   <div className="px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
                     <dt className="text-xs font-semibold uppercase tracking-wider text-[#778397]">
                       Candidate Name
                     </dt>
-                    <dd className="sm:col-span-2 text-sm font-bold text-[#102B4E]">
+                    <dd className="sm:col-span-2 text-sm font-bold text-[#0B43E6]">
                       {result.certificate.candidateName}
                     </dd>
                   </div>
@@ -216,7 +216,7 @@ export const CertificateVerificationPage: React.FC<CertificateVerificationPagePr
                     <dt className="text-xs font-semibold uppercase tracking-wider text-[#778397]">
                       Course Name
                     </dt>
-                    <dd className="sm:col-span-2 text-sm font-bold text-[#102B4E]">
+                    <dd className="sm:col-span-2 text-sm font-bold text-[#0B43E6]">
                       {result.certificate.courseTitle}
                     </dd>
                   </div>
@@ -225,7 +225,7 @@ export const CertificateVerificationPage: React.FC<CertificateVerificationPagePr
                     <dt className="text-xs font-semibold uppercase tracking-wider text-[#778397]">
                       Certificate ID
                     </dt>
-                    <dd className="sm:col-span-2 text-sm font-bold text-[#102B4E] tabular-nums">
+                    <dd className="sm:col-span-2 text-sm font-bold text-[#0B43E6] tabular-nums">
                       {result.certificate.certificateId}
                     </dd>
                   </div>
@@ -234,7 +234,7 @@ export const CertificateVerificationPage: React.FC<CertificateVerificationPagePr
                     <dt className="text-xs font-semibold uppercase tracking-wider text-[#778397]">
                       Issue Date
                     </dt>
-                    <dd className="sm:col-span-2 text-sm font-semibold text-[#102B4E]">
+                    <dd className="sm:col-span-2 text-sm font-semibold text-[#0B43E6]">
                       {formatCertificateDate(result.certificate.issueDate)}
                     </dd>
                   </div>
@@ -263,7 +263,7 @@ export const CertificateVerificationPage: React.FC<CertificateVerificationPagePr
                       <dt className="text-xs font-semibold uppercase tracking-wider text-[#778397]">
                         Verification Method
                       </dt>
-                      <dd className="sm:col-span-2 text-xs sm:text-sm font-semibold text-[#102B4E]">
+                      <dd className="sm:col-span-2 text-xs sm:text-sm font-semibold text-[#0B43E6]">
                         {result.certificate.issuanceMethod === 'admin_approved'
                           ? 'Admin-Approved Registry Record'
                           : 'Cryptographically Signed Registry Record (HMAC)'}

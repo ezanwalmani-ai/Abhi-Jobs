@@ -125,7 +125,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
               <AbhiJobsLogo variant="horizontal" theme="color" size="lg" className="mx-auto" />
             </button>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-semibold">
-              <Building2 className="w-3.5 h-3.5 text-[#F47A24]" />
+              <Building2 className="w-3.5 h-3.5 text-[#0B43E6]" />
               <span>Employer &amp; Recruiter Registration</span>
             </div>
             <TextMaskReveal
@@ -169,7 +169,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Priya Mehta"
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#102B4E]"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#0B43E6]"
                   />
                   {errors.fullName && <p className="text-[11px] text-red-600 mt-1">{errors.fullName}</p>}
                 </div>
@@ -183,7 +183,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="priya@company.com"
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#102B4E]"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#0B43E6]"
                   />
                   {errors.email && <p className="text-[11px] text-red-600 mt-1">{errors.email}</p>}
                 </div>
@@ -199,7 +199,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#102B4E]"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#0B43E6]"
                   />
                 </div>
 
@@ -212,7 +212,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
                     value={website}
                     onChange={(e) => setWebsite(e.target.value)}
                     placeholder="https://yourcompany.com"
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#102B4E]"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#0B43E6]"
                   />
                 </div>
               </div>
@@ -234,7 +234,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     placeholder="e.g. Apex Technologies Pvt Ltd"
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#102B4E]"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#0B43E6]"
                   />
                   {errors.companyName && <p className="text-[11px] text-red-600 mt-1">{errors.companyName}</p>}
                 </div>
@@ -246,7 +246,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
                   <select
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#102B4E] cursor-pointer"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#0B43E6] cursor-pointer"
                   >
                     <option value="Technology & IT Services">Technology &amp; IT Services</option>
                     <option value="Banking & Financial Services">Banking &amp; Financial Services</option>
@@ -269,7 +269,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="e.g. Bangalore, Karnataka"
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#102B4E]"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#0B43E6]"
                   />
                 </div>
 
@@ -280,7 +280,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
                   <select
                     value={companySize}
                     onChange={(e) => setCompanySize(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#102B4E] cursor-pointer"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#0B43E6] cursor-pointer"
                   >
                     <option value="1-10 employees">1-10 employees</option>
                     <option value="11-50 employees">11-50 employees</option>
@@ -302,7 +302,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="text-xs text-[#102B4E] hover:text-[#102B4E] font-semibold flex items-center gap-1 cursor-pointer"
+                    className="text-xs text-[#0B43E6] hover:text-[#0B43E6] font-semibold flex items-center gap-1 cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     <span>{showPassword ? 'Hide' : 'Show'}</span>
@@ -313,7 +313,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create a strong password"
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#102B4E]"
+                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-[#0B43E6]"
                 />
                 {errors.password && <p className="text-[11px] text-red-600 mt-1">{errors.password}</p>}
               </div>
@@ -334,14 +334,14 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
                   type="checkbox"
                   checked={termsAccepted}
                   onChange={(e) => setTermsAccepted(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 rounded text-[#102B4E] focus:ring-[#102B4E] border-slate-300 cursor-pointer"
+                  className="mt-0.5 w-4 h-4 rounded text-[#0B43E6] focus:ring-[#0B43E6] border-slate-300 cursor-pointer"
                 />
                 <span>
                   I confirm that I represent this organization and agree to ABHI JOBS's{' '}
                   <button
                     type="button"
                     onClick={() => navigate('/terms')}
-                    className="text-[#102B4E] font-semibold underline hover:text-black"
+                    className="text-[#0B43E6] font-semibold underline hover:text-black"
                   >
                     Terms of Service
                   </button>{' '}
@@ -349,7 +349,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
                   <button
                     type="button"
                     onClick={() => navigate('/privacy')}
-                    className="text-[#102B4E] font-semibold underline hover:text-black"
+                    className="text-[#0B43E6] font-semibold underline hover:text-black"
                   >
                     Privacy Policy
                   </button>
@@ -364,7 +364,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 px-6 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>
@@ -382,8 +382,8 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
 
             {/* Status & Error messages under the form */}
             {confirmationMessage && (
-              <div className="p-4 rounded-xl bg-[#F1F5FA] border border-[#D4DCE6] text-[#102B4E] text-sm font-semibold text-center mt-3 flex items-center justify-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#102B4E] shrink-0" />
+              <div className="p-4 rounded-xl bg-[#EEF3FF] border border-[#C2D4FF] text-[#0B43E6] text-sm font-semibold text-center mt-3 flex items-center justify-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-[#0B43E6] shrink-0" />
                 <span>{confirmationMessage}</span>
               </div>
             )}
@@ -402,7 +402,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
               <button
                 type="button"
                 onClick={() => navigate('/login')}
-                className="font-bold text-[#102B4E] hover:underline cursor-pointer"
+                className="font-bold text-[#0B43E6] hover:underline cursor-pointer"
               >
                 Sign In here
               </button>
@@ -412,7 +412,7 @@ export const EmployerRegisterPage: React.FC<EmployerRegisterPageProps> = ({ navi
               <button
                 type="button"
                 onClick={() => navigate('/register/job-seeker')}
-                className="font-bold text-[#102B4E] hover:underline cursor-pointer"
+                className="font-bold text-[#0B43E6] hover:underline cursor-pointer"
               >
                 Register as Job Seeker
               </button>

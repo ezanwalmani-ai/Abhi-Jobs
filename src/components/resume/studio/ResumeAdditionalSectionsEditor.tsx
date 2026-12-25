@@ -120,7 +120,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
         {list.map((entry) => (
           <div
             key={entry.id}
-            className="p-3.5 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] space-y-2.5 text-xs"
+            className="p-3.5 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] space-y-2.5 text-xs"
           >
             <div className="flex items-start justify-between gap-2">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
@@ -135,7 +135,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                     })
                   }
                   placeholder={`${singularLabel} Title`}
-                  className="px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white font-semibold text-[#102B4E]"
+                  className="px-3 py-2 rounded-lg border border-[#DCE6FF] bg-white font-semibold text-[#0B43E6]"
                 />
                 <input
                   type="text"
@@ -148,7 +148,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                     })
                   }
                   placeholder={orgPlaceholder}
-                  className="px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white"
+                  className="px-3 py-2 rounded-lg border border-[#DCE6FF] bg-white"
                 />
                 <input
                   type="text"
@@ -161,7 +161,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                     })
                   }
                   placeholder="Year / Date"
-                  className="px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white"
+                  className="px-3 py-2 rounded-lg border border-[#DCE6FF] bg-white"
                 />
               </div>
               <button
@@ -186,7 +186,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                 })
               }
               placeholder="Brief description (optional)"
-              className="w-full p-2.5 rounded-lg border border-[#E5EAF0] bg-white"
+              className="w-full p-2.5 rounded-lg border border-[#DCE6FF] bg-white"
             />
           </div>
         ))}
@@ -206,9 +206,9 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
               ],
             })
           }
-          className="min-h-[40px] px-3.5 py-2 rounded-xl border border-dashed border-[#102B4E]/30 hover:border-[#102B4E] text-[#102B4E] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+          className="min-h-[40px] px-3.5 py-2 rounded-xl border border-dashed border-[#0B43E6]/30 hover:border-[#0B43E6] text-[#0B43E6] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
         >
-          <Plus className="w-3.5 h-3.5 text-[#F47A24]" />
+          <Plus className="w-3.5 h-3.5 text-[#0B43E6]" />
           <span>Add {singularLabel}</span>
         </button>
       </div>
@@ -225,22 +225,22 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
         return (
           <div
             key={sec.id}
-            className="bg-white rounded-2xl border border-[#E5EAF0] overflow-hidden shadow-2xs"
+            className="bg-white rounded-2xl border border-[#DCE6FF] overflow-hidden shadow-2xs"
           >
             <button
               type="button"
               onClick={() => toggleSection(sec.id)}
-              className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F6F8FB]/70 transition-colors cursor-pointer"
+              className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F3F6FF]/70 transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-[#102B4E]/[0.06] text-[#102B4E] flex items-center justify-center shrink-0">
-                  <Icon className="w-4 h-4 text-[#F47A24]" />
+                <div className="w-9 h-9 rounded-xl bg-[#0B43E6]/[0.06] text-[#0B43E6] flex items-center justify-center shrink-0">
+                  <Icon className="w-4 h-4 text-[#0B43E6]" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-[#102B4E]">{sec.label}</span>
+                    <span className="text-sm font-bold text-[#0B43E6]">{sec.label}</span>
                     {count > 0 && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#102B4E] text-white text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded-full bg-[#0B43E6] text-white text-[10px] font-bold">
                         {count}
                       </span>
                     )}
@@ -263,7 +263,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                     {resume.certifications.map((cert) => (
                       <div
                         key={cert.id}
-                        className="p-3.5 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] space-y-2.5 text-xs"
+                        className="p-3.5 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] space-y-2.5 text-xs"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
@@ -278,7 +278,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                                 })
                               }
                               placeholder="Certification Name"
-                              className="px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white font-semibold text-[#102B4E]"
+                              className="px-3 py-2 rounded-lg border border-[#DCE6FF] bg-white font-semibold text-[#0B43E6]"
                             />
                             <input
                               type="text"
@@ -291,7 +291,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                                 })
                               }
                               placeholder="Issuing Organization"
-                              className="px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white"
+                              className="px-3 py-2 rounded-lg border border-[#DCE6FF] bg-white"
                             />
                             <input
                               type="text"
@@ -304,7 +304,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                                 })
                               }
                               placeholder="Year (e.g. 2024)"
-                              className="px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white"
+                              className="px-3 py-2 rounded-lg border border-[#DCE6FF] bg-white"
                             />
                           </div>
                           <button
@@ -339,9 +339,9 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                           ],
                         })
                       }
-                      className="min-h-[40px] px-3.5 py-2 rounded-xl border border-dashed border-[#102B4E]/30 hover:border-[#102B4E] text-[#102B4E] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[40px] px-3.5 py-2 rounded-xl border border-dashed border-[#0B43E6]/30 hover:border-[#0B43E6] text-[#0B43E6] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Plus className="w-3.5 h-3.5 text-[#F47A24]" />
+                      <Plus className="w-3.5 h-3.5 text-[#0B43E6]" />
                       <span>Add Certification</span>
                     </button>
                   </div>
@@ -353,7 +353,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                     {resume.projects.map((proj) => (
                       <div
                         key={proj.id}
-                        className="p-3.5 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] space-y-2.5 text-xs"
+                        className="p-3.5 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] space-y-2.5 text-xs"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
@@ -368,7 +368,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                                 })
                               }
                               placeholder="Project Title"
-                              className="px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white font-semibold text-[#102B4E]"
+                              className="px-3 py-2 rounded-lg border border-[#DCE6FF] bg-white font-semibold text-[#0B43E6]"
                             />
                             <input
                               type="text"
@@ -381,7 +381,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                                 })
                               }
                               placeholder="Your Role"
-                              className="px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white"
+                              className="px-3 py-2 rounded-lg border border-[#DCE6FF] bg-white"
                             />
                             <input
                               type="text"
@@ -394,7 +394,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                                 })
                               }
                               placeholder="Tools / Technologies"
-                              className="px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white"
+                              className="px-3 py-2 rounded-lg border border-[#DCE6FF] bg-white"
                             />
                           </div>
                           <button
@@ -420,7 +420,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                             })
                           }
                           placeholder="What did you build or accomplish?"
-                          className="w-full p-2.5 rounded-lg border border-[#E5EAF0] bg-white"
+                          className="w-full p-2.5 rounded-lg border border-[#DCE6FF] bg-white"
                         />
                         <input
                           type="text"
@@ -433,7 +433,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                             })
                           }
                           placeholder="Project URL (optional)"
-                          className="w-full px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white"
+                          className="w-full px-3 py-2 rounded-lg border border-[#DCE6FF] bg-white"
                         />
                       </div>
                     ))}
@@ -454,9 +454,9 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                           ],
                         })
                       }
-                      className="min-h-[40px] px-3.5 py-2 rounded-xl border border-dashed border-[#102B4E]/30 hover:border-[#102B4E] text-[#102B4E] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[40px] px-3.5 py-2 rounded-xl border border-dashed border-[#0B43E6]/30 hover:border-[#0B43E6] text-[#0B43E6] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Plus className="w-3.5 h-3.5 text-[#F47A24]" />
+                      <Plus className="w-3.5 h-3.5 text-[#0B43E6]" />
                       <span>Add Project</span>
                     </button>
                   </div>
@@ -478,7 +478,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                             })
                           }
                           placeholder="Language (e.g. English)"
-                          className="flex-1 px-3 py-2 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white"
+                          className="flex-1 px-3 py-2 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white"
                         />
                         <select
                           value={lang.proficiency}
@@ -491,7 +491,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                               ),
                             })
                           }
-                          className="px-3 py-2 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white cursor-pointer"
+                          className="px-3 py-2 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white cursor-pointer"
                         >
                           <option value="Native">Native</option>
                           <option value="Fluent">Fluent</option>
@@ -522,9 +522,9 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                           ],
                         })
                       }
-                      className="min-h-[40px] px-3.5 py-2 rounded-xl border border-dashed border-[#102B4E]/30 hover:border-[#102B4E] text-[#102B4E] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[40px] px-3.5 py-2 rounded-xl border border-dashed border-[#0B43E6]/30 hover:border-[#0B43E6] text-[#0B43E6] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Plus className="w-3.5 h-3.5 text-[#F47A24]" />
+                      <Plus className="w-3.5 h-3.5 text-[#0B43E6]" />
                       <span>Add Language</span>
                     </button>
                   </div>
@@ -545,7 +545,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                               ),
                             })
                           }
-                          className="flex-1 px-3 py-2 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white"
+                          className="flex-1 px-3 py-2 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white"
                         />
                         <button
                           type="button"
@@ -575,7 +575,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                           }
                         }}
                         placeholder="Add a key achievement and press Enter..."
-                        className="flex-1 px-3 py-2 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white min-h-[40px]"
+                        className="flex-1 px-3 py-2 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white min-h-[40px]"
                       />
                       <button
                         type="button"
@@ -586,7 +586,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                           });
                           setNewAchievement('');
                         }}
-                        className="min-h-[40px] px-3.5 rounded-xl bg-[#102B4E] text-white font-bold cursor-pointer"
+                        className="min-h-[40px] px-3.5 rounded-xl bg-[#0B43E6] text-white font-bold cursor-pointer"
                       >
                         Add
                       </button>
@@ -619,7 +619,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                               ),
                             })
                           }
-                          className="flex-1 px-3 py-2 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white"
+                          className="flex-1 px-3 py-2 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white"
                         />
                         <button
                           type="button"
@@ -649,7 +649,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                           }
                         }}
                         placeholder="e.g. Member, Project Management Institute (PMI)"
-                        className="flex-1 px-3 py-2 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white min-h-[40px]"
+                        className="flex-1 px-3 py-2 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white min-h-[40px]"
                       />
                       <button
                         type="button"
@@ -660,7 +660,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                           });
                           setNewMembership('');
                         }}
-                        className="min-h-[40px] px-3.5 rounded-xl bg-[#102B4E] text-white font-bold cursor-pointer"
+                        className="min-h-[40px] px-3.5 rounded-xl bg-[#0B43E6] text-white font-bold cursor-pointer"
                       >
                         Add
                       </button>
@@ -674,7 +674,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                     {(resume.customSections || []).map((cs) => (
                       <div
                         key={cs.id}
-                        className="p-3.5 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] space-y-2.5"
+                        className="p-3.5 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] space-y-2.5"
                       >
                         <div className="flex items-center gap-2">
                           <input
@@ -688,7 +688,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                               })
                             }
                             placeholder="Custom Section Heading (e.g. Speaking Engagements)"
-                            className="flex-1 px-3 py-2 rounded-lg border border-[#E5EAF0] bg-white font-bold text-[#102B4E]"
+                            className="flex-1 px-3 py-2 rounded-lg border border-[#DCE6FF] bg-white font-bold text-[#0B43E6]"
                           />
                           <button
                             type="button"
@@ -718,7 +718,7 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                             })
                           }
                           placeholder="Enter one bullet point per line..."
-                          className="w-full p-2.5 rounded-lg border border-[#E5EAF0] bg-white"
+                          className="w-full p-2.5 rounded-lg border border-[#DCE6FF] bg-white"
                         />
                       </div>
                     ))}
@@ -732,9 +732,9 @@ export const ResumeAdditionalSectionsEditor: React.FC<ResumeAdditionalSectionsEd
                           ],
                         })
                       }
-                      className="min-h-[40px] px-3.5 py-2 rounded-xl border border-dashed border-[#102B4E]/30 hover:border-[#102B4E] text-[#102B4E] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[40px] px-3.5 py-2 rounded-xl border border-dashed border-[#0B43E6]/30 hover:border-[#0B43E6] text-[#0B43E6] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Plus className="w-3.5 h-3.5 text-[#F47A24]" />
+                      <Plus className="w-3.5 h-3.5 text-[#0B43E6]" />
                       <span>Add Custom Section</span>
                     </button>
                   </div>

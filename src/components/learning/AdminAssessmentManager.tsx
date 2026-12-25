@@ -350,8 +350,8 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
 
   if (authChecking) {
     return (
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] p-6 flex items-center justify-center gap-3 text-sm text-[#566479]">
-        <Loader2 className="w-5 h-5 animate-spin text-[#102B4E]" />
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] p-6 flex items-center justify-center gap-3 text-sm text-[#566479]">
+        <Loader2 className="w-5 h-5 animate-spin text-[#0B43E6]" />
         <span>Verifying administrator access...</span>
       </div>
     );
@@ -359,13 +359,13 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
 
   if (!isAuthorized) {
     return (
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 max-w-lg mx-auto space-y-5">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 max-w-lg mx-auto space-y-5">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] flex items-center justify-center shrink-0">
-            <KeyRound className="w-5 h-5 text-[#F47A24]" />
+          <div className="w-10 h-10 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] flex items-center justify-center shrink-0">
+            <KeyRound className="w-5 h-5 text-[#0B43E6]" />
           </div>
           <div className="space-y-1">
-            <h2 className="font-display text-lg font-bold text-[#102B4E]">
+            <h2 className="font-display text-lg font-bold text-[#0B43E6]">
               {passcodeMode === 'needs_setup'
                 ? 'Set Assessment Manager Passcode'
                 : 'Unlock Quiz & Assessment Manager'}
@@ -389,7 +389,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
           <div className="space-y-1.5">
             <label
               htmlFor="admin-assessment-passcode"
-              className="block text-xs font-semibold text-[#102B4E]"
+              className="block text-xs font-semibold text-[#0B43E6]"
             >
               {passcodeMode === 'needs_setup' ? 'Create Administrator Passcode' : 'Administrator Passcode'}
             </label>
@@ -401,7 +401,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
               placeholder="Minimum 8 characters"
               required
               minLength={passcodeMode === 'needs_setup' ? 8 : 1}
-              className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#D4DCE6] bg-white text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+              className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#C2D4FF] bg-white text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
             />
           </div>
 
@@ -409,7 +409,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
             <div className="space-y-1.5">
               <label
                 htmlFor="admin-assessment-passcode-confirm"
-                className="block text-xs font-semibold text-[#102B4E]"
+                className="block text-xs font-semibold text-[#0B43E6]"
               >
                 Confirm Passcode
               </label>
@@ -421,7 +421,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                 placeholder="Re-enter passcode"
                 required
                 minLength={8}
-                className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#D4DCE6] bg-white text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#C2D4FF] bg-white text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
               />
             </div>
           )}
@@ -429,7 +429,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
           <button
             type="submit"
             disabled={authSubmitting}
-            className="w-full min-h-[44px] px-5 py-2.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-60"
+            className="w-full min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-60"
           >
             {authSubmitting ? (
               <>
@@ -438,7 +438,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
               </>
             ) : (
               <>
-                <ShieldCheck className="w-4 h-4 text-[#F47A24]" />
+                <ShieldCheck className="w-4 h-4 text-[#0B43E6]" />
                 <span>
                   {passcodeMode === 'needs_setup' ? 'Save Passcode & Unlock' : 'Unlock Manager'}
                 </span>
@@ -453,13 +453,13 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
   return (
     <div className="space-y-6">
       {/* Header & Sub-tab Switch */}
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-semibold text-[#F47A24] inline-flex items-center gap-1.5">
+          <p className="text-xs font-semibold text-[#0B43E6] inline-flex items-center gap-1.5">
             <ClipboardCheck className="w-3.5 h-3.5" />
             <span>Learn with ABHI · Backend-Validated Assessments</span>
           </p>
-          <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#102B4E]">
+          <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#0B43E6]">
             Quiz &amp; Final Assessment Manager
           </h2>
           <p className="text-xs sm:text-sm text-[#566479]">
@@ -473,8 +473,8 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
             onClick={() => setActiveSubTab('questions')}
             className={`min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               activeSubTab === 'questions'
-                ? 'bg-[#102B4E] text-white'
-                : 'bg-[#FAFBFD] border border-[#E5EAF0] text-[#566479] hover:text-[#102B4E]'
+                ? 'bg-[#0B43E6] text-white'
+                : 'bg-[#F7F9FF] border border-[#DCE6FF] text-[#566479] hover:text-[#0B43E6]'
             }`}
           >
             <ClipboardCheck className="w-4 h-4" />
@@ -485,8 +485,8 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
             onClick={() => setActiveSubTab('attempts')}
             className={`min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               activeSubTab === 'attempts'
-                ? 'bg-[#102B4E] text-white'
-                : 'bg-[#FAFBFD] border border-[#E5EAF0] text-[#566479] hover:text-[#102B4E]'
+                ? 'bg-[#0B43E6] text-white'
+                : 'bg-[#F7F9FF] border border-[#DCE6FF] text-[#566479] hover:text-[#0B43E6]'
             }`}
           >
             <Users className="w-4 h-4" />
@@ -498,8 +498,8 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
       {/* TAB 1: QUESTION BANK & SETTINGS */}
       {activeSubTab === 'questions' &&
         (LEARNING_CATALOGUE_COURSES.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 text-center space-y-2.5">
-            <h3 className="font-display text-lg font-bold text-[#102B4E]">
+          <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 text-center space-y-2.5">
+            <h3 className="font-display text-lg font-bold text-[#0B43E6]">
               No courses available yet
             </h3>
             <p className="text-sm text-[#566479] max-w-xl mx-auto leading-relaxed">
@@ -509,11 +509,11 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
         ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Selector Column */}
-          <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E5EAF0] p-5 space-y-5">
+          <div className="lg:col-span-4 bg-white rounded-2xl border border-[#DCE6FF] p-5 space-y-5">
             <div className="space-y-1.5">
               <label
                 htmlFor="admin-assessment-course"
-                className="block text-xs font-bold text-[#102B4E]"
+                className="block text-xs font-bold text-[#0B43E6]"
               >
                 Select Course
               </label>
@@ -521,7 +521,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                 id="admin-assessment-course"
                 value={selectedCourseId}
                 onChange={(e) => setSelectedCourseId(e.target.value)}
-                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#D4DCE6] bg-white text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#C2D4FF] bg-white text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
               >
                 {LEARNING_CATALOGUE_COURSES.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -550,8 +550,8 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                         onClick={() => setSelectedConfigId(mq.id)}
                         className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
                           active
-                            ? 'bg-[#102B4E] text-white'
-                            : 'bg-[#FAFBFD] border border-[#E5EAF0] text-[#253449] hover:border-[#102B4E]/40'
+                            ? 'bg-[#0B43E6] text-white'
+                            : 'bg-[#F7F9FF] border border-[#DCE6FF] text-[#253449] hover:border-[#0B43E6]/40'
                         }`}
                       >
                         <p className="text-xs font-bold truncate">{mq.title}</p>
@@ -573,16 +573,16 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                       onClick={() => setSelectedConfigId(finalAssessment.id)}
                       className={`w-full min-h-[48px] px-3.5 py-3 rounded-xl text-left transition-colors cursor-pointer ${
                         finalAssessment.id === selectedConfigId
-                          ? 'bg-[#102B4E] text-white'
-                          : 'bg-[#FFF8F2] border border-[#F47A24]/30 text-[#102B4E] hover:border-[#F47A24]'
+                          ? 'bg-[#0B43E6] text-white'
+                          : 'bg-[#FFF8F2] border border-[#0B43E6]/30 text-[#0B43E6] hover:border-[#0B43E6]'
                       }`}
                     >
                       <div className="flex items-center gap-1.5">
                         <Award
                           className={`w-3.5 h-3.5 shrink-0 ${
                             finalAssessment.id === selectedConfigId
-                              ? 'text-[#F47A24]'
-                              : 'text-[#F47A24]'
+                              ? 'text-[#0B43E6]'
+                              : 'text-[#0B43E6]'
                           }`}
                         />
                         <p className="text-xs font-bold truncate">{finalAssessment.title}</p>
@@ -611,23 +611,23 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                 {/* Settings Form */}
                 <form
                   onSubmit={handleSaveSettings}
-                  className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-4"
+                  className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-4"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5EAF0] pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE6FF] pb-3">
                     <div>
-                      <p className="text-xs font-semibold text-[#F47A24]">
+                      <p className="text-xs font-semibold text-[#0B43E6]">
                         {activeConfig.assessmentType === 'final_assessment'
                           ? 'Final Course Assessment Settings'
                           : 'Module Quiz Settings'}
                       </p>
-                      <h3 className="font-display text-base font-bold text-[#102B4E]">
+                      <h3 className="font-display text-base font-bold text-[#0B43E6]">
                         {activeConfig.title}
                       </h3>
                     </div>
                     <button
                       type="submit"
                       disabled={savingSettings}
-                      className="min-h-[40px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                      className="min-h-[40px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                     >
                       {savingSettings ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -647,7 +647,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                         type="text"
                         value={editTitle}
                         onChange={(e) => setEditTitle(e.target.value)}
-                        className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E]"
+                        className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6]"
                       />
                     </div>
 
@@ -661,7 +661,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                         max={100}
                         value={editPassPercentage}
                         onChange={(e) => setEditPassPercentage(Number(e.target.value))}
-                        className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] tabular-nums"
+                        className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] tabular-nums"
                       />
                       {activeConfig.assessmentType === 'final_assessment' && (
                         <p className="text-[11px] text-[#778397]">Minimum 70% for final exam</p>
@@ -681,7 +681,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                         )}
                         value={editQuestionCount}
                         onChange={(e) => setEditQuestionCount(Number(e.target.value))}
-                        className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] tabular-nums"
+                        className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] tabular-nums"
                       />
                       <p className="text-[11px] text-[#778397] tabular-nums">
                         Max {activeConfig.questions.length} available
@@ -694,7 +694,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                           type="checkbox"
                           checked={editRandomize}
                           onChange={(e) => setEditRandomize(e.target.checked)}
-                          className="w-4 h-4 accent-[#F47A24]"
+                          className="w-4 h-4 accent-[#0B43E6]"
                         />
                         <span>Randomize question order</span>
                       </label>
@@ -703,7 +703,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                           type="checkbox"
                           checked={editRequired}
                           onChange={(e) => setEditRequired(e.target.checked)}
-                          className="w-4 h-4 accent-[#F47A24]"
+                          className="w-4 h-4 accent-[#0B43E6]"
                         />
                         <span>Required for course completion</span>
                       </label>
@@ -712,10 +712,10 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                 </form>
 
                 {/* Questions List + Add/Edit Form */}
-                <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-5">
+                <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <h3 className="font-display text-base font-bold text-[#102B4E] tabular-nums">
+                      <h3 className="font-display text-base font-bold text-[#0B43E6] tabular-nums">
                         Questions ({activeConfig.questions.length})
                       </h3>
                       <p className="text-xs text-[#778397]">
@@ -725,7 +725,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                     <button
                       type="button"
                       onClick={openNewQuestionForm}
-                      className="min-h-[42px] px-4 py-2 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      className="min-h-[42px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                     >
                       <Plus className="w-4 h-4" />
                       <span>Add Question</span>
@@ -735,10 +735,10 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                   {showQuestionForm && (
                     <form
                       onSubmit={handleSaveQuestion}
-                      className="rounded-2xl bg-[#FAFBFD] border border-[#D4DCE6] p-5 space-y-4"
+                      className="rounded-2xl bg-[#F7F9FF] border border-[#C2D4FF] p-5 space-y-4"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <h4 className="font-display text-sm font-bold text-[#102B4E]">
+                        <h4 className="font-display text-sm font-bold text-[#0B43E6]">
                           {questionForm.id ? 'Edit Question' : 'Create New Question'}
                         </h4>
                         <button
@@ -747,7 +747,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                             setShowQuestionForm(false);
                             setQuestionForm(EMPTY_FORM);
                           }}
-                          className="p-1.5 text-[#566479] hover:text-[#102B4E] cursor-pointer"
+                          className="p-1.5 text-[#566479] hover:text-[#0B43E6] cursor-pointer"
                           aria-label="Close question form"
                         >
                           <X className="w-4 h-4" />
@@ -766,7 +766,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                             setQuestionForm((prev) => ({ ...prev, prompt: e.target.value }))
                           }
                           placeholder="Enter a clear, practical question grounded in the course lesson..."
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] bg-white text-sm text-[#102B4E]"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] bg-white text-sm text-[#0B43E6]"
                         />
                       </div>
 
@@ -807,7 +807,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                                 setQuestionForm((prev) => ({ ...prev, options: nextOpts }));
                               }}
                               placeholder={`Option ${OPTION_LETTERS[optIdx]}`}
-                              className="flex-1 min-h-[40px] px-3 py-2 rounded-xl border border-[#D4DCE6] bg-white text-sm text-[#102B4E]"
+                              className="flex-1 min-h-[40px] px-3 py-2 rounded-xl border border-[#C2D4FF] bg-white text-sm text-[#0B43E6]"
                             />
                           </div>
                         ))}
@@ -825,7 +825,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                             setQuestionForm((prev) => ({ ...prev, explanation: e.target.value }))
                           }
                           placeholder="Explain why the correct answer is right..."
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] bg-white text-sm text-[#102B4E]"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] bg-white text-sm text-[#0B43E6]"
                         />
                       </div>
 
@@ -836,14 +836,14 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                             setShowQuestionForm(false);
                             setQuestionForm(EMPTY_FORM);
                           }}
-                          className="min-h-[40px] px-4 py-2 rounded-xl border border-[#D4DCE6] bg-white text-xs font-semibold text-[#566479] cursor-pointer"
+                          className="min-h-[40px] px-4 py-2 rounded-xl border border-[#C2D4FF] bg-white text-xs font-semibold text-[#566479] cursor-pointer"
                         >
                           Cancel
                         </button>
                         <button
                           type="submit"
                           disabled={savingQuestion}
-                          className="min-h-[40px] px-5 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                          className="min-h-[40px] px-5 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                         >
                           {savingQuestion ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -856,15 +856,15 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                     </form>
                   )}
 
-                  <div className="divide-y divide-[#E5EAF0] border-y border-[#E5EAF0]">
+                  <div className="divide-y divide-[#DCE6FF] border-y border-[#DCE6FF]">
                     {activeConfig.questions.map((q, idx) => (
                       <div key={q.id} className="py-4 space-y-2.5">
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex items-start gap-2.5 min-w-0">
-                            <span className="font-display text-xs font-bold text-[#F47A24] tabular-nums pt-0.5 shrink-0">
+                            <span className="font-display text-xs font-bold text-[#0B43E6] tabular-nums pt-0.5 shrink-0">
                               Q{idx + 1}
                             </span>
-                            <p className="text-sm font-bold text-[#102B4E] leading-snug">
+                            <p className="text-sm font-bold text-[#0B43E6] leading-snug">
                               {q.prompt}
                             </p>
                           </div>
@@ -872,7 +872,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                             <button
                               type="button"
                               onClick={() => openEditQuestionForm(q)}
-                              className="min-h-[34px] px-2.5 py-1.5 rounded-lg border border-[#E5EAF0] hover:border-[#102B4E] text-[#102B4E] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                              className="min-h-[34px] px-2.5 py-1.5 rounded-lg border border-[#DCE6FF] hover:border-[#0B43E6] text-[#0B43E6] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                               <span>Edit</span>
@@ -898,7 +898,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                                 className={`px-3 py-2 rounded-lg border flex items-start gap-2 ${
                                   isCorrect
                                     ? 'bg-emerald-50 border-emerald-200 text-emerald-900 font-semibold'
-                                    : 'bg-[#FAFBFD] border-[#E5EAF0] text-[#566479]'
+                                    : 'bg-[#F7F9FF] border-[#DCE6FF] text-[#566479]'
                                 }`}
                               >
                                 <span className="shrink-0">{OPTION_LETTERS[optIdx]}.</span>
@@ -912,7 +912,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                         </div>
 
                         <p className="text-xs text-[#566479] pl-0 sm:pl-6">
-                          <span className="font-semibold text-[#102B4E]">Explanation: </span>
+                          <span className="font-semibold text-[#0B43E6]">Explanation: </span>
                           {q.explanation}
                         </p>
                       </div>
@@ -921,7 +921,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                 </div>
               </>
             ) : (
-              <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 text-center text-sm text-[#778397]">
+              <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 text-center text-sm text-[#778397]">
                 Select a module quiz or final assessment to edit its questions and settings.
               </div>
             )}
@@ -931,14 +931,14 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
 
       {/* TAB 2: CANDIDATE ASSESSMENT ATTEMPTS */}
       {activeSubTab === 'attempts' && (
-        <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-5">
+        <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-5">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <select
                 value={attemptCourseFilter}
                 onChange={(e) => setAttemptCourseFilter(e.target.value)}
                 aria-label="Filter attempts by course"
-                className="min-h-[42px] px-3 py-2 rounded-xl border border-[#D4DCE6] bg-white text-xs sm:text-sm text-[#102B4E]"
+                className="min-h-[42px] px-3 py-2 rounded-xl border border-[#C2D4FF] bg-white text-xs sm:text-sm text-[#0B43E6]"
               >
                 <option value="all">All Courses</option>
                 {LEARNING_CATALOGUE_COURSES.map((c) => (
@@ -952,7 +952,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                 value={attemptTypeFilter}
                 onChange={(e) => setAttemptTypeFilter(e.target.value)}
                 aria-label="Filter attempts by type"
-                className="min-h-[42px] px-3 py-2 rounded-xl border border-[#D4DCE6] bg-white text-xs sm:text-sm text-[#102B4E]"
+                className="min-h-[42px] px-3 py-2 rounded-xl border border-[#C2D4FF] bg-white text-xs sm:text-sm text-[#0B43E6]"
               >
                 <option value="all">All Assessment Types</option>
                 <option value="module_quiz">Module Quizzes</option>
@@ -963,7 +963,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
             <button
               type="button"
               onClick={() => void loadAttempts()}
-              className="min-h-[42px] px-4 py-2 rounded-xl border border-[#D4DCE6] bg-white hover:border-[#102B4E] text-[#102B4E] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="min-h-[42px] px-4 py-2 rounded-xl border border-[#C2D4FF] bg-white hover:border-[#0B43E6] text-[#0B43E6] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Refresh Attempts</span>
@@ -977,7 +977,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
             </div>
           ) : attempts.length === 0 ? (
             <div className="py-10 text-center space-y-1">
-              <p className="text-sm font-bold text-[#102B4E]">No assessment attempts recorded yet</p>
+              <p className="text-sm font-bold text-[#0B43E6]">No assessment attempts recorded yet</p>
               <p className="text-xs text-[#778397]">
                 Candidate quiz and final assessment submissions will appear here automatically.
               </p>
@@ -986,7 +986,7 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[680px]">
                 <thead>
-                  <tr className="border-b border-[#E5EAF0] text-[11px] uppercase tracking-wider text-[#778397]">
+                  <tr className="border-b border-[#DCE6FF] text-[11px] uppercase tracking-wider text-[#778397]">
                     <th className="py-2.5 pr-4 font-semibold">Candidate</th>
                     <th className="py-2.5 px-4 font-semibold">Course &amp; Assessment</th>
                     <th className="py-2.5 px-4 font-semibold">Score</th>
@@ -996,24 +996,24 @@ export const AdminAssessmentManager: React.FC<AdminAssessmentManagerProps> = ({
                     <th className="py-2.5 pl-4 text-right font-semibold">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5EAF0] text-xs sm:text-sm">
+                <tbody className="divide-y divide-[#DCE6FF] text-xs sm:text-sm">
                   {attempts.map((att) => (
-                    <tr key={att.id} className="hover:bg-[#FAFBFD]">
+                    <tr key={att.id} className="hover:bg-[#F7F9FF]">
                       <td className="py-3 pr-4">
-                        <p className="font-semibold text-[#102B4E]">{att.candidateName}</p>
+                        <p className="font-semibold text-[#0B43E6]">{att.candidateName}</p>
                         {att.candidateEmail && (
                           <p className="text-[11px] text-[#778397]">{att.candidateEmail}</p>
                         )}
                       </td>
                       <td className="py-3 px-4">
-                        <p className="font-semibold text-[#102B4E]">{att.assessmentTitle}</p>
+                        <p className="font-semibold text-[#0B43E6]">{att.assessmentTitle}</p>
                         <p className="text-[11px] text-[#778397]">
                           {att.courseTitle} ·{' '}
                           {att.assessmentType === 'final_assessment' ? 'Final Assessment' : 'Module Quiz'}
                         </p>
                       </td>
                       <td className="py-3 px-4 tabular-nums">
-                        <span className="font-bold text-[#102B4E]">{att.scorePercent}%</span>
+                        <span className="font-bold text-[#0B43E6]">{att.scorePercent}%</span>
                         <span className="text-[11px] text-[#778397] ml-1.5">
                           ({att.correctAnswers}/{att.totalQuestions})
                         </span>

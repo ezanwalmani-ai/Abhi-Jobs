@@ -156,10 +156,10 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
 
       {/* PHASE 1: ASSESSMENT INTRO / OVERVIEW */}
       {phase === 'intro' && (
-        <section className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 space-y-6">
-          <div className="space-y-2.5 border-b border-[#E5EAF0] pb-5">
+        <section className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 space-y-6">
+          <div className="space-y-2.5 border-b border-[#DCE6FF] pb-5">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#778397] tabular-nums">
-              <span className="font-semibold text-[#F47A24] inline-flex items-center gap-1.5">
+              <span className="font-semibold text-[#0B43E6] inline-flex items-center gap-1.5">
                 {isFinal ? (
                   <Award className="w-4 h-4" />
                 ) : (
@@ -175,7 +175,7 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
               <span>Retakes allowed</span>
             </div>
 
-            <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#102B4E] leading-tight [text-wrap:balance]">
+            <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B43E6] leading-tight [text-wrap:balance]">
               {assessment.title}
             </h1>
 
@@ -186,28 +186,28 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2.5">
-              <h2 className="font-display text-sm sm:text-base font-bold text-[#102B4E]">
+              <h2 className="font-display text-sm sm:text-base font-bold text-[#0B43E6]">
                 Assessment Rules
               </h2>
               <ul className="space-y-2 text-sm text-[#253449]">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#F47A24] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0B43E6] shrink-0 mt-0.5" />
                   <span>
                     One correct answer per multiple-choice question.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#F47A24] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0B43E6] shrink-0 mt-0.5" />
                   <span>
                     Score at least{' '}
-                    <strong className="font-semibold text-[#102B4E] tabular-nums">
+                    <strong className="font-semibold text-[#0B43E6] tabular-nums">
                       {assessment.passPercentage}%
                     </strong>{' '}
                     to pass{assessment.requiredForCompletion ? ' and satisfy course completion requirements' : ''}.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#102B4E] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-[#0B43E6] shrink-0 mt-0.5" />
                   <span>
                     Answers are verified securely after submission, with detailed explanations shown immediately.
                   </span>
@@ -224,8 +224,8 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
             </div>
 
             {/* Prior Attempt Summary */}
-            <div className="rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] p-5 space-y-3">
-              <h2 className="font-display text-sm sm:text-base font-bold text-[#102B4E]">
+            <div className="rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] p-5 space-y-3">
+              <h2 className="font-display text-sm sm:text-base font-bold text-[#0B43E6]">
                 Your Attempt Summary
               </h2>
               {bestPastAttempt ? (
@@ -244,7 +244,7 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
                     )}
                     <span aria-hidden="true" className="text-[#9AA6B8]">·</span>
                     <span className="text-[#566479] tabular-nums">
-                      Best score: <strong className="text-[#102B4E]">{bestPastAttempt.scorePercent}%</strong>
+                      Best score: <strong className="text-[#0B43E6]">{bestPastAttempt.scorePercent}%</strong>
                     </span>
                     <span aria-hidden="true" className="text-[#9AA6B8]">·</span>
                     <span className="text-[#566479] tabular-nums">
@@ -265,7 +265,7 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
                         setLatestResult(pastAttempts[0]);
                         setPhase('results');
                       }}
-                      className="text-xs font-semibold text-[#102B4E] hover:text-[#F47A24] underline underline-offset-4 cursor-pointer"
+                      className="text-xs font-semibold text-[#0B43E6] hover:text-[#0B43E6] underline underline-offset-4 cursor-pointer"
                     >
                       Review your latest attempt explanations
                     </button>
@@ -280,12 +280,12 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#E5EAF0] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div className="pt-4 border-t border-[#DCE6FF] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             {onBackToLesson ? (
               <button
                 type="button"
                 onClick={onBackToLesson}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl border border-[#D4DCE6] bg-white hover:border-[#102B4E] text-[#102B4E] text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                className="min-h-[44px] px-4 py-2.5 rounded-xl border border-[#C2D4FF] bg-white hover:border-[#0B43E6] text-[#0B43E6] text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Review Lessons</span>
@@ -298,7 +298,7 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
               type="button"
               disabled={isLoading}
               onClick={() => void handleStart()}
-              className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-60"
+              className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-60"
             >
               {isLoading ? (
                 <>
@@ -328,17 +328,17 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
       {phase === 'active' && session && (
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Sticky Header Bar */}
-          <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-3">
+          <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="space-y-0.5 min-w-0">
-                <p className="text-xs font-semibold text-[#F47A24]">
+                <p className="text-xs font-semibold text-[#0B43E6]">
                   {isFinal ? 'Final Course Assessment' : 'Module Quiz'} · Pass Mark {session.passPercentage}%
                 </p>
-                <h1 className="font-display text-lg sm:text-2xl font-extrabold text-[#102B4E]">
+                <h1 className="font-display text-lg sm:text-2xl font-extrabold text-[#0B43E6]">
                   {session.title}
                 </h1>
               </div>
-              <div className="text-xs sm:text-sm font-semibold text-[#102B4E] tabular-nums shrink-0">
+              <div className="text-xs sm:text-sm font-semibold text-[#0B43E6] tabular-nums shrink-0">
                 Answered {answeredCount} of {session.totalQuestions}
               </div>
             </div>
@@ -351,7 +351,7 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
               aria-label="Questions answered"
             >
               <div
-                className="h-full bg-[#F47A24] rounded-full transition-all duration-300"
+                className="h-full bg-[#0B43E6] rounded-full transition-all duration-300"
                 style={{
                   width: `${Math.round((answeredCount / Math.max(1, session.totalQuestions)) * 100)}%`,
                 }}
@@ -366,16 +366,16 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
               return (
                 <fieldset
                   key={q.id}
-                  className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-7 space-y-4"
+                  className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-7 space-y-4"
                 >
                   <legend className="sr-only">
                     Question {qIndex + 1}: {q.prompt}
                   </legend>
                   <div className="flex items-start gap-3">
-                    <span className="font-display text-xs sm:text-sm font-bold text-[#F47A24] tabular-nums pt-0.5 shrink-0">
+                    <span className="font-display text-xs sm:text-sm font-bold text-[#0B43E6] tabular-nums pt-0.5 shrink-0">
                       Q{qIndex + 1}
                     </span>
-                    <p className="text-[15px] sm:text-base font-bold text-[#102B4E] leading-snug">
+                    <p className="text-[15px] sm:text-base font-bold text-[#0B43E6] leading-snug">
                       {q.prompt}
                     </p>
                   </div>
@@ -390,8 +390,8 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
                           htmlFor={inputId}
                           className={`min-h-[48px] px-4 py-3 rounded-xl border flex items-start gap-3 cursor-pointer transition-colors ${
                             isSelected
-                              ? 'bg-[#102B4E] border-[#102B4E] text-white'
-                              : 'bg-[#FAFBFD] border-[#E5EAF0] text-[#253449] hover:border-[#102B4E]/50 hover:bg-white'
+                              ? 'bg-[#0B43E6] border-[#0B43E6] text-white'
+                              : 'bg-[#F7F9FF] border-[#DCE6FF] text-[#253449] hover:border-[#0B43E6]/50 hover:bg-white'
                           }`}
                         >
                           <input
@@ -407,7 +407,7 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
                             aria-hidden="true"
                             className={`w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 border ${
                               isSelected
-                                ? 'bg-[#F47A24] border-[#F47A24] text-white'
+                                ? 'bg-[#0B43E6] border-[#0B43E6] text-white'
                                 : 'bg-white border-[#CBD5E1] text-[#566479]'
                             }`}
                           >
@@ -424,7 +424,7 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
           </div>
 
           {/* Submit Bar */}
-          <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="text-xs sm:text-sm text-[#566479] tabular-nums">
               {allAnswered
                 ? `All ${session.totalQuestions} questions answered. Submit to see your verified score and explanations.`
@@ -441,14 +441,14 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
                   setErrorMsg(null);
                 }}
                 disabled={isSubmitting}
-                className="min-h-[44px] px-4 py-2.5 rounded-xl border border-[#D4DCE6] bg-white hover:border-[#102B4E] text-[#102B4E] text-sm font-semibold cursor-pointer transition-colors"
+                className="min-h-[44px] px-4 py-2.5 rounded-xl border border-[#C2D4FF] bg-white hover:border-[#0B43E6] text-[#0B43E6] text-sm font-semibold cursor-pointer transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting || !allAnswered}
-                className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>
@@ -470,9 +470,9 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
       {/* PHASE 3: ASSESSMENT RESULTS & POST-SUBMISSION EXPLANATIONS */}
       {phase === 'results' && latestResult && (
         <div className="space-y-6">
-          <section className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-6">
+          <section className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-6">
             {/* Explicit Pass / Fail Status Header */}
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#E5EAF0] pb-6">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#DCE6FF] pb-6">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
                   {latestResult.passed ? (
@@ -496,7 +496,7 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
                   </span>
                 </div>
 
-                <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#102B4E]">
+                <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B43E6]">
                   {latestResult.passed
                     ? isFinal
                       ? 'Final Assessment Passed'
@@ -517,7 +517,7 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
                 <p className="text-xs font-semibold text-[#778397]">Score</p>
                 <p
                   className={`font-display text-4xl sm:text-[36px] font-extrabold tabular-nums ${
-                    latestResult.passed ? 'text-emerald-700' : 'text-[#102B4E]'
+                    latestResult.passed ? 'text-emerald-700' : 'text-[#0B43E6]'
                   }`}
                 >
                   {latestResult.scorePercent}%
@@ -527,25 +527,25 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
 
             {/* 4 Clean Scorecard Metrics */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0]">
+              <div className="p-4 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF]">
                 <p className="text-xs text-[#778397]">Total Questions</p>
-                <p className="font-display text-xl sm:text-2xl font-extrabold text-[#102B4E] tabular-nums mt-1">
+                <p className="font-display text-xl sm:text-2xl font-extrabold text-[#0B43E6] tabular-nums mt-1">
                   {latestResult.totalQuestions}
                 </p>
               </div>
-              <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0]">
+              <div className="p-4 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF]">
                 <p className="text-xs text-[#778397]">Correct Answers</p>
                 <p className="font-display text-xl sm:text-2xl font-extrabold text-emerald-700 tabular-nums mt-1">
                   {latestResult.correctAnswers}
                 </p>
               </div>
-              <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0]">
+              <div className="p-4 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF]">
                 <p className="text-xs text-[#778397]">Incorrect Answers</p>
                 <p className="font-display text-xl sm:text-2xl font-extrabold text-red-700 tabular-nums mt-1">
                   {latestResult.incorrectAnswers}
                 </p>
               </div>
-              <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0]">
+              <div className="p-4 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF]">
                 <p className="text-xs text-[#778397]">Status</p>
                 <p
                   className={`font-display text-lg sm:text-xl font-extrabold mt-1 inline-flex items-center gap-1.5 ${
@@ -575,8 +575,8 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
                 onClick={() => void handleStart()}
                 className={`min-h-[46px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-60 ${
                   !latestResult.passed
-                    ? 'bg-[#F47A24] hover:bg-[#DE6816] text-white'
-                    : 'border border-[#D4DCE6] bg-white hover:border-[#102B4E] text-[#102B4E]'
+                    ? 'bg-[#0B43E6] hover:bg-[#0835BA] text-white'
+                    : 'border border-[#C2D4FF] bg-white hover:border-[#0B43E6] text-[#0B43E6]'
                 }`}
               >
                 <RefreshCw className="w-4 h-4" />
@@ -587,7 +587,7 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
                 <button
                   type="button"
                   onClick={onContinueAfterPass}
-                  className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                  className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
                 >
                   <span>{continueLabel}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -598,9 +598,9 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
 
           {/* Question-by-Question Answer Explanations */}
           {latestResult.questionResults && latestResult.questionResults.length > 0 && (
-            <section className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-5">
-              <div className="space-y-1 border-b border-[#E5EAF0] pb-4">
-                <h2 className="font-display text-lg sm:text-xl font-bold text-[#102B4E]">
+            <section className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-5">
+              <div className="space-y-1 border-b border-[#DCE6FF] pb-4">
+                <h2 className="font-display text-lg sm:text-xl font-bold text-[#0B43E6]">
                   Answer Review &amp; Explanations
                 </h2>
                 <p className="text-xs sm:text-sm text-[#778397]">
@@ -608,15 +608,15 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
                 </p>
               </div>
 
-              <div className="divide-y divide-[#E5EAF0]">
+              <div className="divide-y divide-[#DCE6FF]">
                 {latestResult.questionResults.map((item, idx) => (
                   <div key={item.questionId} className="py-5 first:pt-1 last:pb-0 space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                       <div className="flex items-start gap-2.5 min-w-0">
-                        <span className="font-display text-xs font-bold text-[#F47A24] tabular-nums pt-1 shrink-0">
+                        <span className="font-display text-xs font-bold text-[#0B43E6] tabular-nums pt-1 shrink-0">
                           Q{idx + 1}
                         </span>
-                        <p className="text-sm sm:text-[15px] font-bold text-[#102B4E] leading-snug">
+                        <p className="text-sm sm:text-[15px] font-bold text-[#0B43E6] leading-snug">
                           {item.prompt}
                         </p>
                       </div>
@@ -654,8 +654,8 @@ export const CourseAssessmentRunner: React.FC<CourseAssessmentRunnerProps> = ({
                           </span>
                         </p>
                       )}
-                      <p className="text-[#253449] bg-[#FAFBFD] border border-[#E5EAF0] rounded-xl p-3.5 leading-relaxed mt-2">
-                        <span className="font-semibold text-[#102B4E]">Explanation: </span>
+                      <p className="text-[#253449] bg-[#F7F9FF] border border-[#DCE6FF] rounded-xl p-3.5 leading-relaxed mt-2">
+                        <span className="font-semibold text-[#0B43E6]">Explanation: </span>
                         {item.explanation}
                       </p>
                     </div>

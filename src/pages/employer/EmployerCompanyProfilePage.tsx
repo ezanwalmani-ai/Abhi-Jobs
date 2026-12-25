@@ -93,7 +93,7 @@ export const EmployerCompanyProfilePage: React.FC<EmployerCompanyProfilePageProp
         <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
             <div className="flex items-center gap-4 min-w-0">
-              <div className="w-16 h-16 rounded-2xl bg-[#102B4E] text-white flex items-center justify-center font-bold text-2xl shadow-sm shrink-0">
+              <div className="w-16 h-16 rounded-2xl bg-[#0B43E6] text-white flex items-center justify-center font-bold text-2xl shadow-sm shrink-0">
                 {(formData.companyName.trim().charAt(0) || 'C').toUpperCase()}
               </div>
               <div className="min-w-0">
@@ -104,7 +104,7 @@ export const EmployerCompanyProfilePage: React.FC<EmployerCompanyProfilePageProp
                   <span
                     className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                       isVerified
-                        ? 'bg-[#F1F5FA] text-[#102B4E] border-[#D4DCE6]'
+                        ? 'bg-[#EEF3FF] text-[#0B43E6] border-[#C2D4FF]'
                         : 'bg-amber-50 text-amber-800 border-amber-200'
                     }`}
                   >
@@ -119,7 +119,7 @@ export const EmployerCompanyProfilePage: React.FC<EmployerCompanyProfilePageProp
             <button
               type="button"
               onClick={() => navigate('/companies')}
-              className="text-xs text-[#102B4E] font-semibold hover:underline cursor-pointer shrink-0"
+              className="text-xs text-[#0B43E6] font-semibold hover:underline cursor-pointer shrink-0"
             >
               View in Directory &rarr;
             </button>
@@ -207,7 +207,7 @@ export const EmployerCompanyProfilePage: React.FC<EmployerCompanyProfilePageProp
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 min-h-[42px] rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                  className="px-5 py-2.5 min-h-[42px] rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>Save Changes</span>
@@ -238,7 +238,7 @@ export const EmployerCompanyProfilePage: React.FC<EmployerCompanyProfilePageProp
                       href={safeWebsiteUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs sm:text-sm font-bold text-[#102B4E] mt-1 flex items-center gap-1.5 hover:underline"
+                      className="text-xs sm:text-sm font-bold text-[#0B43E6] mt-1 flex items-center gap-1.5 hover:underline"
                     >
                       <Globe className="w-3.5 h-3.5 shrink-0" />
                       <span>Visit Website</span>

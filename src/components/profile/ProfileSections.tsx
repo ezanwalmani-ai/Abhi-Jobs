@@ -53,7 +53,7 @@ interface ProfileSectionsProps {
 }
 
 const INPUT_CLASS =
-  'w-full px-3.5 py-2.5 min-h-[44px] text-sm bg-white rounded-lg border border-[#CBD5E1] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-hidden focus:border-[#102B4E] focus:ring-2 focus:ring-[#102B4E]/10';
+  'w-full px-3.5 py-2.5 min-h-[44px] text-sm bg-white rounded-lg border border-[#CBD5E1] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-hidden focus:border-[#0B43E6] focus:ring-2 focus:ring-[#0B43E6]/10';
 const LABEL_CLASS = 'block text-xs font-semibold text-[#334155] mb-1.5';
 
 const SUMMARY_MAX_CHARS = 2000;
@@ -865,13 +865,13 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
               <button
                 type="button"
                 onClick={closeEditor}
-                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Save Details</span>
@@ -947,8 +947,8 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
       >
         {editingSection === 'summary' ? (
           <form onSubmit={handleSaveSummary} className="space-y-3.5">
-            <div className="rounded-lg bg-[#FAFBFD] border border-[#E5EAF0] px-3.5 py-2.5 text-xs text-[#475569] leading-relaxed">
-              <span className="font-semibold text-[#102B4E]">What recruiters look for:</span>{' '}
+            <div className="rounded-lg bg-[#F7F9FF] border border-[#DCE6FF] px-3.5 py-2.5 text-xs text-[#475569] leading-relaxed">
+              <span className="font-semibold text-[#0B43E6]">What recruiters look for:</span>{' '}
               Years of experience, domain expertise, top technical or functional skills, industry background, measurable strengths, and your next target role.
             </div>
             <div>
@@ -958,7 +958,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                 value={summaryDraft}
                 onChange={(e) => setSummaryDraft(e.target.value)}
                 placeholder="Example: Detail-oriented Operations & MIS Analyst with 4+ years of experience in supply chain reporting, Excel automation, and vendor coordination across logistics and e-commerce. Proven strength in reducing reporting turnaround times by 35% and collaborating with cross-functional teams. Seeking a Senior Business Analyst role in a growth-stage enterprise."
-                className="w-full px-3.5 py-3 text-sm bg-white rounded-lg border border-[#CBD5E1] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-hidden focus:border-[#102B4E] focus:ring-2 focus:ring-[#102B4E]/10 leading-relaxed"
+                className="w-full px-3.5 py-3 text-sm bg-white rounded-lg border border-[#CBD5E1] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-hidden focus:border-[#0B43E6] focus:ring-2 focus:ring-[#0B43E6]/10 leading-relaxed"
               />
               <div className="flex items-center justify-between text-xs mt-1.5">
                 <span className="text-[#64748B]">
@@ -969,7 +969,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                 <span
                   className={`font-medium tabular-nums ${
                     summaryDraft.length > SUMMARY_MAX_CHARS - 100
-                      ? 'text-[#DE6816]'
+                      ? 'text-[#0835BA]'
                       : 'text-[#64748B]'
                   }`}
                 >
@@ -981,13 +981,13 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
               <button
                 type="button"
                 onClick={closeEditor}
-                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Save Summary</span>
@@ -1006,7 +1006,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
             <button
               type="button"
               onClick={openSummaryEdit}
-              className="text-xs font-semibold text-[#DE6816] hover:text-[#102B4E] shrink-0 self-start sm:self-auto cursor-pointer"
+              className="text-xs font-semibold text-[#0835BA] hover:text-[#0B43E6] shrink-0 self-start sm:self-auto cursor-pointer"
             >
               + Write Profile Summary
             </button>
@@ -1030,10 +1030,10 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
         {editingSection === 'employment' ? (
           <form onSubmit={handleSaveExperience} className="space-y-4">
             <div className="flex items-center justify-between pb-2 border-b border-[#EEF2F6]">
-              <h3 className="text-sm font-semibold text-[#102B4E]">
+              <h3 className="text-sm font-semibold text-[#0B43E6]">
                 {editingExpId === 'new' ? 'Add Employment Entry' : 'Edit Employment Entry'}
               </h3>
-              <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#102B4E] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#0B43E6] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={expForm.current}
@@ -1044,7 +1044,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                       endDate: e.target.checked ? '' : expForm.endDate,
                     })
                   }
-                  className="w-4 h-4 rounded accent-[#102B4E]"
+                  className="w-4 h-4 rounded accent-[#0B43E6]"
                 />
                 <span>This is my current employment</span>
               </label>
@@ -1135,7 +1135,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                 value={expForm.description}
                 onChange={(e) => setExpForm({ ...expForm, description: e.target.value })}
                 placeholder="Outline your core responsibilities, daily deliverables, and team scope..."
-                className="w-full px-3.5 py-2.5 text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#102B4E]"
+                className="w-full px-3.5 py-2.5 text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#0B43E6]"
               />
             </div>
 
@@ -1172,7 +1172,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                     });
                     setExpAchievementInput('');
                   }}
-                  className="px-4 py-2 min-h-[44px] rounded-lg bg-[#102B4E] text-white text-xs font-semibold shrink-0 cursor-pointer"
+                  className="px-4 py-2 min-h-[44px] rounded-lg bg-[#0B43E6] text-white text-xs font-semibold shrink-0 cursor-pointer"
                 >
                   Add
                 </button>
@@ -1182,7 +1182,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                   {(expForm.achievements || []).map((ach, idx) => (
                     <li
                       key={`${ach}-${idx}`}
-                      className="flex items-start justify-between gap-2 text-xs text-[#334155] bg-[#FAFBFD] border border-[#E5EAF0] rounded-lg px-3 py-2"
+                      className="flex items-start justify-between gap-2 text-xs text-[#334155] bg-[#F7F9FF] border border-[#DCE6FF] rounded-lg px-3 py-2"
                     >
                       <span>• {ach}</span>
                       <button
@@ -1208,13 +1208,13 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
               <button
                 type="button"
                 onClick={closeEditor}
-                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Save Employment</span>
@@ -1232,7 +1232,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
             <button
               type="button"
               onClick={openAddExperience}
-              className="text-xs font-semibold text-[#DE6816] hover:text-[#102B4E] shrink-0 self-start sm:self-auto cursor-pointer"
+              className="text-xs font-semibold text-[#0835BA] hover:text-[#0B43E6] shrink-0 self-start sm:self-auto cursor-pointer"
             >
               + Add Employment
             </button>
@@ -1269,7 +1269,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                       type="button"
                       onClick={() => openEditExperience(exp)}
                       aria-label={`Edit ${exp.jobTitle}`}
-                      className="p-2 min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-[#64748B] hover:text-[#102B4E] hover:bg-[#F6F8FB] transition-colors cursor-pointer"
+                      className="p-2 min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-[#64748B] hover:text-[#0B43E6] hover:bg-[#F3F6FF] transition-colors cursor-pointer"
                     >
                       <Pencil className="w-4 h-4" />
                     </button>
@@ -1338,7 +1338,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
             <button
               type="button"
               onClick={openSkillsEdit}
-              className="text-xs font-semibold text-[#DE6816] hover:text-[#102B4E] shrink-0 self-start sm:self-auto cursor-pointer"
+              className="text-xs font-semibold text-[#0835BA] hover:text-[#0B43E6] shrink-0 self-start sm:self-auto cursor-pointer"
             >
               + Add Key Skills
             </button>
@@ -1354,9 +1354,9 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                   {primarySkills.map((skill) => (
                     <span
                       key={skill.name}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F1F5FA] border border-[#CBD5E1] text-xs font-semibold text-[#102B4E]"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EEF3FF] border border-[#CBD5E1] text-xs font-semibold text-[#0B43E6]"
                     >
-                      <Star className="w-3 h-3 text-[#F47A24] fill-[#F47A24] shrink-0" />
+                      <Star className="w-3 h-3 text-[#0B43E6] fill-[#0B43E6] shrink-0" />
                       <span>{skill.name}</span>
                       <span className="text-[#64748B] font-normal">· {skill.proficiency}</span>
                     </span>
@@ -1374,7 +1374,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                   {secondarySkills.map((skill) => (
                     <span
                       key={skill.name}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAFBFD] border border-[#E5EAF0] text-xs font-medium text-[#334155]"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F7F9FF] border border-[#DCE6FF] text-xs font-medium text-[#334155]"
                     >
                       <span>{skill.name}</span>
                       <span className="text-[#64748B] font-normal">· {skill.proficiency}</span>
@@ -1402,7 +1402,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
       >
         {editingSection === 'education' ? (
           <form onSubmit={handleSaveEducation} className="space-y-4">
-            <h3 className="text-sm font-semibold text-[#102B4E]">
+            <h3 className="text-sm font-semibold text-[#0B43E6]">
               {editingEduId === 'new' ? 'Add Education' : 'Edit Education'}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1473,13 +1473,13 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
               <button
                 type="button"
                 onClick={closeEditor}
-                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Save Education</span>
@@ -1497,7 +1497,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
             <button
               type="button"
               onClick={openAddEducation}
-              className="text-xs font-semibold text-[#DE6816] hover:text-[#102B4E] shrink-0 self-start sm:self-auto cursor-pointer"
+              className="text-xs font-semibold text-[#0835BA] hover:text-[#0B43E6] shrink-0 self-start sm:self-auto cursor-pointer"
             >
               + Add Education
             </button>
@@ -1522,7 +1522,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                     type="button"
                     onClick={() => openEditEducation(edu)}
                     aria-label={`Edit ${edu.qualification}`}
-                    className="p-2 min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-[#64748B] hover:text-[#102B4E] hover:bg-[#F6F8FB] cursor-pointer"
+                    className="p-2 min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-[#64748B] hover:text-[#0B43E6] hover:bg-[#F3F6FF] cursor-pointer"
                   >
                     <Pencil className="w-4 h-4" />
                   </button>
@@ -1551,9 +1551,9 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
       >
         <div className="space-y-4">
           {profile.resumeName ? (
-            <div className="rounded-lg border border-[#E5EAF0] bg-[#FAFBFD] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-lg border border-[#DCE6FF] bg-[#F7F9FF] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-lg bg-[#102B4E]/8 text-[#102B4E] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#0B43E6]/8 text-[#0B43E6] flex items-center justify-center shrink-0">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -1578,7 +1578,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                   type="button"
                   disabled={isParsingResume}
                   onClick={onTriggerResumeUpload}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {isParsingResume ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1590,7 +1590,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                 <button
                   type="button"
                   onClick={() => navigate('/resume')}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#102B4E] text-xs font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#0B43E6] text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <span>Resume Builder</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -1598,8 +1598,8 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
               </div>
             </div>
           ) : (
-            <div className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#FAFBFD] p-5 text-center space-y-3">
-              <p className="text-sm font-semibold text-[#102B4E]">No resume uploaded yet</p>
+            <div className="rounded-lg border border-dashed border-[#CBD5E1] bg-[#F7F9FF] p-5 text-center space-y-3">
+              <p className="text-sm font-semibold text-[#0B43E6]">No resume uploaded yet</p>
               <p className="text-xs text-[#64748B] max-w-md mx-auto">
                 Upload a PDF, DOC, or DOCX file (up to 10 MB). We will extract your details so you can review and confirm before saving.
               </p>
@@ -1608,7 +1608,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                   type="button"
                   disabled={isParsingResume}
                   onClick={onTriggerResumeUpload}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {isParsingResume ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -1620,7 +1620,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                 <button
                   type="button"
                   onClick={() => navigate('/resume')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#102B4E] text-xs sm:text-sm font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#0B43E6] text-xs sm:text-sm font-semibold cursor-pointer"
                 >
                   <span>Build with ABHI Resume Builder</span>
                 </button>
@@ -1649,7 +1649,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
       >
         {editingSection === 'certifications' ? (
           <form onSubmit={handleSaveCertification} className="space-y-4">
-            <h3 className="text-sm font-semibold text-[#102B4E]">
+            <h3 className="text-sm font-semibold text-[#0B43E6]">
               {editingCertId === 'new' ? 'Add Certification' : 'Edit Certification'}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1699,13 +1699,13 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
               <button
                 type="button"
                 onClick={closeEditor}
-                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Save Certification</span>
@@ -1723,7 +1723,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
             <button
               type="button"
               onClick={openAddCertification}
-              className="text-xs font-semibold text-[#DE6816] hover:text-[#102B4E] shrink-0 self-start sm:self-auto cursor-pointer"
+              className="text-xs font-semibold text-[#0835BA] hover:text-[#0B43E6] shrink-0 self-start sm:self-auto cursor-pointer"
             >
               + Add Certification
             </button>
@@ -1742,7 +1742,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                       href={cert.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#102B4E] hover:text-[#F47A24] mt-1.5"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0B43E6] hover:text-[#0B43E6] mt-1.5"
                     >
                       <span>View Credential</span>
                       <ExternalLink className="w-3 h-3" />
@@ -1754,7 +1754,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                     type="button"
                     onClick={() => openEditCertification(cert)}
                     aria-label={`Edit ${cert.title}`}
-                    className="p-2 min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-[#64748B] hover:text-[#102B4E] hover:bg-[#F6F8FB] cursor-pointer"
+                    className="p-2 min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-[#64748B] hover:text-[#0B43E6] hover:bg-[#F3F6FF] cursor-pointer"
                   >
                     <Pencil className="w-4 h-4" />
                   </button>
@@ -1792,7 +1792,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
       >
         {editingSection === 'projects' ? (
           <form onSubmit={handleSaveProject} className="space-y-4">
-            <h3 className="text-sm font-semibold text-[#102B4E]">
+            <h3 className="text-sm font-semibold text-[#0B43E6]">
               {editingProjectId === 'new' ? 'Add Project' : 'Edit Project'}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1843,7 +1843,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                       onChange={(e) =>
                         setProjectForm({ ...projectForm, ongoing: e.target.checked, endDate: '' })
                       }
-                      className="accent-[#102B4E]"
+                      className="accent-[#0B43E6]"
                     />
                     <span>Ongoing</span>
                   </label>
@@ -1866,7 +1866,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                   value={projectForm.description}
                   onChange={(e) => setProjectForm({ ...projectForm, description: e.target.value })}
                   placeholder="Describe the objective, your contribution, and measurable impact..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#102B4E]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#0B43E6]"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -1884,13 +1884,13 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
               <button
                 type="button"
                 onClick={closeEditor}
-                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Save Project</span>
@@ -1908,7 +1908,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
             <button
               type="button"
               onClick={openAddProject}
-              className="text-xs font-semibold text-[#DE6816] hover:text-[#102B4E] shrink-0 self-start sm:self-auto cursor-pointer"
+              className="text-xs font-semibold text-[#0835BA] hover:text-[#0B43E6] shrink-0 self-start sm:self-auto cursor-pointer"
             >
               + Add Project
             </button>
@@ -1940,7 +1940,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                       type="button"
                       onClick={() => openEditProject(proj)}
                       aria-label={`Edit ${proj.title}`}
-                      className="p-2 min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-[#64748B] hover:text-[#102B4E] hover:bg-[#F6F8FB] cursor-pointer"
+                      className="p-2 min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-lg text-[#64748B] hover:text-[#0B43E6] hover:bg-[#F3F6FF] cursor-pointer"
                     >
                       <Pencil className="w-4 h-4" />
                     </button>
@@ -1970,7 +1970,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                     href={proj.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#102B4E] hover:text-[#F47A24] mt-2"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#0B43E6] hover:text-[#0B43E6] mt-2"
                   >
                     <span>View Project</span>
                     <ExternalLink className="w-3 h-3" />
@@ -2001,7 +2001,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
       >
         {editingSection === 'languages' ? (
           <form onSubmit={handleSaveLanguage} className="space-y-4">
-            <h3 className="text-sm font-semibold text-[#102B4E]">
+            <h3 className="text-sm font-semibold text-[#0B43E6]">
               {editingLangId === 'new' ? 'Add Language' : 'Edit Language'}
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -2039,7 +2039,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                   type="checkbox"
                   checked={langForm.canRead}
                   onChange={(e) => setLangForm({ ...langForm, canRead: e.target.checked })}
-                  className="w-4 h-4 accent-[#102B4E]"
+                  className="w-4 h-4 accent-[#0B43E6]"
                 />
                 <span>Read</span>
               </label>
@@ -2048,7 +2048,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                   type="checkbox"
                   checked={langForm.canWrite}
                   onChange={(e) => setLangForm({ ...langForm, canWrite: e.target.checked })}
-                  className="w-4 h-4 accent-[#102B4E]"
+                  className="w-4 h-4 accent-[#0B43E6]"
                 />
                 <span>Write</span>
               </label>
@@ -2057,7 +2057,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                   type="checkbox"
                   checked={langForm.canSpeak}
                   onChange={(e) => setLangForm({ ...langForm, canSpeak: e.target.checked })}
-                  className="w-4 h-4 accent-[#102B4E]"
+                  className="w-4 h-4 accent-[#0B43E6]"
                 />
                 <span>Speak</span>
               </label>
@@ -2066,13 +2066,13 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
               <button
                 type="button"
                 onClick={closeEditor}
-                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Save Language</span>
@@ -2090,7 +2090,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
             <button
               type="button"
               onClick={openAddLanguage}
-              className="text-xs font-semibold text-[#DE6816] hover:text-[#102B4E] shrink-0 self-start sm:self-auto cursor-pointer"
+              className="text-xs font-semibold text-[#0835BA] hover:text-[#0B43E6] shrink-0 self-start sm:self-auto cursor-pointer"
             >
               + Add Language
             </button>
@@ -2125,7 +2125,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                           type="button"
                           onClick={() => openEditLanguage(lang)}
                           aria-label={`Edit ${lang.language}`}
-                          className="p-1.5 rounded-md text-[#64748B] hover:text-[#102B4E] hover:bg-[#F6F8FB] cursor-pointer"
+                          className="p-1.5 rounded-md text-[#64748B] hover:text-[#0B43E6] hover:bg-[#F3F6FF] cursor-pointer"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
@@ -2267,7 +2267,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                   onChange={(e) =>
                     setPrefForm({ ...prefForm, willingToRelocate: e.target.checked })
                   }
-                  className="w-4 h-4 accent-[#102B4E]"
+                  className="w-4 h-4 accent-[#0B43E6]"
                 />
                 <span>Open to relocation</span>
               </label>
@@ -2278,7 +2278,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                   onChange={(e) =>
                     setPrefForm({ ...prefForm, availableForOpportunities: e.target.checked })
                   }
-                  className="w-4 h-4 accent-[#102B4E]"
+                  className="w-4 h-4 accent-[#0B43E6]"
                 />
                 <span>Actively open to recruiter outreach</span>
               </label>
@@ -2288,13 +2288,13 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
               <button
                 type="button"
                 onClick={closeEditor}
-                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Save Preferences</span>
@@ -2424,7 +2424,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                     setNewLinkLabel('');
                     setNewLinkUrl('');
                   }}
-                  className="sm:col-span-2 inline-flex items-center justify-center gap-1 px-3 py-2.5 min-h-[44px] rounded-lg bg-[#102B4E] text-white text-xs font-semibold cursor-pointer"
+                  className="sm:col-span-2 inline-flex items-center justify-center gap-1 px-3 py-2.5 min-h-[44px] rounded-lg bg-[#0B43E6] text-white text-xs font-semibold cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add</span>
@@ -2436,7 +2436,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                   {linksForm.otherLinks.map((lnk) => (
                     <li
                       key={lnk.id}
-                      className="flex items-center justify-between gap-2 text-xs bg-[#FAFBFD] border border-[#E5EAF0] rounded-lg px-3 py-2"
+                      className="flex items-center justify-between gap-2 text-xs bg-[#F7F9FF] border border-[#DCE6FF] rounded-lg px-3 py-2"
                     >
                       <span className="truncate">
                         <strong className="text-[#0F172A]">{lnk.label}:</strong>{' '}
@@ -2465,13 +2465,13 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
               <button
                 type="button"
                 onClick={closeEditor}
-                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 min-h-[42px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Save Links</span>
@@ -2488,10 +2488,10 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                 href={profile.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-lg border border-[#E5EAF0] hover:border-[#102B4E]/40 hover:bg-[#FAFBFD] transition-colors"
+                className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-lg border border-[#DCE6FF] hover:border-[#0B43E6]/40 hover:bg-[#F7F9FF] transition-colors"
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <Linkedin className="w-4 h-4 text-[#102B4E] shrink-0" />
+                  <Linkedin className="w-4 h-4 text-[#0B43E6] shrink-0" />
                   <span className="min-w-0">
                     <span className="block text-xs font-semibold text-[#0F172A]">LinkedIn</span>
                     <span className="block text-xs text-[#64748B] truncate">
@@ -2507,10 +2507,10 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                 href={profile.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-lg border border-[#E5EAF0] hover:border-[#102B4E]/40 hover:bg-[#FAFBFD] transition-colors"
+                className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-lg border border-[#DCE6FF] hover:border-[#0B43E6]/40 hover:bg-[#F7F9FF] transition-colors"
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <Github className="w-4 h-4 text-[#102B4E] shrink-0" />
+                  <Github className="w-4 h-4 text-[#0B43E6] shrink-0" />
                   <span className="min-w-0">
                     <span className="block text-xs font-semibold text-[#0F172A]">GitHub</span>
                     <span className="block text-xs text-[#64748B] truncate">
@@ -2526,10 +2526,10 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                 href={profile.portfolioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-lg border border-[#E5EAF0] hover:border-[#102B4E]/40 hover:bg-[#FAFBFD] transition-colors"
+                className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-lg border border-[#DCE6FF] hover:border-[#0B43E6]/40 hover:bg-[#F7F9FF] transition-colors"
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <Globe className="w-4 h-4 text-[#102B4E] shrink-0" />
+                  <Globe className="w-4 h-4 text-[#0B43E6] shrink-0" />
                   <span className="min-w-0">
                     <span className="block text-xs font-semibold text-[#0F172A]">Portfolio / Website</span>
                     <span className="block text-xs text-[#64748B] truncate">
@@ -2546,10 +2546,10 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
                 href={lnk.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-lg border border-[#E5EAF0] hover:border-[#102B4E]/40 hover:bg-[#FAFBFD] transition-colors"
+                className="flex items-center justify-between gap-3 px-3.5 py-3 rounded-lg border border-[#DCE6FF] hover:border-[#0B43E6]/40 hover:bg-[#F7F9FF] transition-colors"
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <Link2 className="w-4 h-4 text-[#102B4E] shrink-0" />
+                  <Link2 className="w-4 h-4 text-[#0B43E6] shrink-0" />
                   <span className="min-w-0">
                     <span className="block text-xs font-semibold text-[#0F172A]">{lnk.label}</span>
                     <span className="block text-xs text-[#64748B] truncate">
@@ -2569,7 +2569,7 @@ export const ProfileSections: React.FC<ProfileSectionsProps> = ({
             <button
               type="button"
               onClick={openLinksEdit}
-              className="text-xs font-semibold text-[#DE6816] hover:text-[#102B4E] shrink-0 self-start sm:self-auto cursor-pointer"
+              className="text-xs font-semibold text-[#0835BA] hover:text-[#0B43E6] shrink-0 self-start sm:self-auto cursor-pointer"
             >
               + Add Professional Links
             </button>

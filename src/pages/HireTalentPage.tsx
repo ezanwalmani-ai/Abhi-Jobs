@@ -129,34 +129,39 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] text-[#1E293B]">
+    <div className="min-h-screen bg-[#F5F8FF] text-[#14224A]">
       {/* HERO SECTION */}
-      <section className="bg-[#102B4E] text-white border-b border-[#081D36]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <section className="abhi-electric-hero text-white relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute -right-24 -top-24 w-96 h-96 rounded-full border-[32px] border-white/[0.08]"
+        />
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: EASE_PREMIUM }}
             className="max-w-2xl space-y-4"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#F47A24]">
+            <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#C8DAFF]">
+              <span className="w-5 h-[2.5px] rounded-full bg-white" aria-hidden="true" />
               ABHI JOBS Recruitment Consultancy
             </p>
             <HeroTextReveal
               text="Find the Right People for Your Business."
               as="h1"
               highlightWords={['People']}
-              highlightClassName="text-[#F47A24]"
+              highlightClassName="text-[#C8DAFF]"
               staggerMs={55}
               delay={0.05}
               distance={14}
-              className="font-display text-[30px] sm:text-[38px] lg:text-[42px] font-bold tracking-[-0.025em] leading-[1.14] text-white [text-wrap:balance]"
+              className="font-display text-[34px] sm:text-[42px] lg:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.08] text-white [text-wrap:balance]"
             />
             <motion.p
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: 0.2, ease: EASE_PREMIUM }}
-              className="text-[15px] sm:text-base text-slate-300 leading-relaxed max-w-xl"
+              className="text-[15.5px] sm:text-base text-white/88 leading-relaxed max-w-xl"
             >
               ABHI JOBS helps organizations source, evaluate, and connect with qualified talent aligned to their hiring mandates.
             </motion.p>
@@ -169,10 +174,10 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
               <button
                 type="button"
                 onClick={scrollToForm}
-                className="group inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold shadow-2xs transition-colors cursor-pointer whitespace-nowrap"
+                className="group inline-flex items-center gap-2 px-6 py-3 min-h-[48px] rounded-xl bg-white hover:bg-[#F5F8FF] text-[#0A2A73] text-sm font-bold shadow-[0_12px_28px_-10px_rgba(6,24,78,0.5)] transition-all hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
               >
                 <span>Submit Your Hiring Requirement</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                <ArrowRight className="w-4 h-4 text-[#0B43E6] transition-transform duration-150 group-hover:translate-x-0.5" />
               </button>
             </motion.div>
           </motion.div>
@@ -180,12 +185,13 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
       </section>
 
       {/* WHAT WE DO */}
-      <section className="py-12 sm:py-14 bg-white border-b border-[#E5EAF0]">
+      <section className="py-14 sm:py-16 bg-white border-b border-[#E0E8FA]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedSectionHeading
             kicker="Our Recruitment Process"
             title="What We Do"
-            className="mb-8"
+            highlightWord="Do"
+            className="mb-9"
           />
 
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-5" stagger={0.05}>
@@ -193,19 +199,19 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
               const Icon = service.icon;
               return (
                 <StaggerItem key={service.title}>
-                  <div className="h-full bg-[#FAFBFD] rounded-xl border border-[#E5EAF0] hover:border-[#102B4E]/35 transition-colors duration-150 p-6 space-y-3.5">
+                  <div className="h-full bg-[#F7F9FF] hover:bg-white rounded-2xl border border-[#E0E8FA] hover:border-[#0B43E6]/35 hover:shadow-[0_14px_30px_-14px_rgba(11,67,230,0.18)] transition-all duration-200 p-6 space-y-4">
                     <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 rounded-lg bg-[#102B4E] text-white flex items-center justify-center">
-                        <Icon className="w-4 h-4" />
+                      <div className="w-11 h-11 rounded-xl bg-[#0B43E6] text-white flex items-center justify-center shadow-[0_6px_14px_-4px_rgba(11,67,230,0.4)]">
+                        <Icon className="w-5 h-5" />
                       </div>
-                      <span className="text-xs font-semibold font-mono tabular-nums text-[#64748B]">
+                      <span className="font-display text-sm font-extrabold tabular-nums text-[#C5D4F5]">
                         {service.step}
                       </span>
                     </div>
-                    <h3 className="font-display text-[17px] font-semibold text-[#102B4E] tracking-[-0.01em]">
+                    <h3 className="font-display text-[18px] font-bold text-[#0A2A73] tracking-[-0.015em]">
                       {service.title}
                     </h3>
-                    <p className="text-sm text-[#475569] leading-relaxed">
+                    <p className="text-sm text-[#3F527E] leading-relaxed">
                       {service.description}
                     </p>
                   </div>
@@ -217,12 +223,13 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
       </section>
 
       {/* INDUSTRIES WE RECRUIT FOR */}
-      <section className="py-12 sm:py-14">
+      <section className="py-14 sm:py-16">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedSectionHeading
             kicker="Domain Expertise"
             title="Industries We Recruit For"
-            className="mb-8"
+            highlightWord="Recruit"
+            className="mb-9"
           />
 
           <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" stagger={0.04}>
@@ -230,11 +237,11 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
               const Icon = ind.icon;
               return (
                 <StaggerItem key={ind.name}>
-                  <div className="bg-white rounded-xl border border-[#E5EAF0] hover:border-[#102B4E]/35 transition-colors duration-150 p-5 flex items-center gap-3.5 shadow-[0_1px_2px_rgba(16,43,78,0.03)]">
-                    <div className="w-9 h-9 rounded-lg bg-[#FFF4EC] text-[#F47A24] flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4" />
+                  <div className="abhi-interactive-card p-5 flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#EEF3FF] text-[#0B43E6] flex items-center justify-center shrink-0">
+                      <Icon className="w-4.5 h-4.5" />
                     </div>
-                    <span className="text-sm font-semibold text-[#102B4E]">{ind.name}</span>
+                    <span className="font-display text-[15px] font-bold text-[#0A2A73]">{ind.name}</span>
                   </div>
                 </StaggerItem>
               );
@@ -244,18 +251,18 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
       </section>
 
       {/* HIRING ENQUIRY FORM */}
-      <section ref={formRef} className="pb-14 pt-2">
+      <section ref={formRef} className="pb-16 pt-2">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-xl border border-[#E5EAF0] shadow-[0_1px_3px_rgba(16,43,78,0.04)] p-6 sm:p-8">
-            <div className="mb-6 pb-5 border-b border-[#E5EAF0] space-y-1.5">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#F47A24]">
+          <div className="bg-white rounded-2xl border border-[#E0E8FA] shadow-[0_8px_28px_-14px_rgba(10,42,115,0.12)] p-6 sm:p-9">
+            <div className="mb-6 pb-5 border-b border-[#E0E8FA] space-y-1.5">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#0B43E6]">
                 <Building2 className="w-4 h-4" />
                 <span>Hiring Requirement Intake</span>
               </div>
-              <h2 className="font-display text-xl sm:text-[26px] font-bold text-[#102B4E] tracking-[-0.02em]">
+              <h2 className="font-display text-2xl sm:text-[28px] font-bold text-[#0A2A73] tracking-[-0.02em]">
                 Submit Your Hiring Requirement
               </h2>
-              <p className="text-sm text-[#475569] leading-relaxed">
+              <p className="text-sm text-[#3F527E] leading-relaxed">
                 Share your open position details below. All hiring mandates are managed directly by our dedicated ABHI JOBS recruitment consultants.
               </p>
             </div>
@@ -265,30 +272,30 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
                 initial={{ opacity: 0, scale: 0.98, y: 6 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.25, ease: EASE_PREMIUM }}
-                className="p-6 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] text-center space-y-3.5"
+                className="p-6 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] text-center space-y-3.5"
               >
                 <div className="w-11 h-11 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
-                <h3 className="font-display text-lg sm:text-xl font-bold text-[#102B4E]">
+                <h3 className="font-display text-lg sm:text-xl font-bold text-[#0B43E6]">
                   Hiring Requirement Received
                 </h3>
                 <p className="text-sm text-[#475569] max-w-md mx-auto leading-relaxed">
                   Thank you for connecting with ABHI JOBS. Your reference ID is{' '}
-                  <span className="font-mono font-semibold text-[#102B4E]">{submittedRef}</span>. Our recruitment team will review your mandate and follow up promptly.
+                  <span className="font-mono font-semibold text-[#0B43E6]">{submittedRef}</span>. Our recruitment team will review your mandate and follow up promptly.
                 </p>
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <button
                     type="button"
                     onClick={() => setSubmittedRef(null)}
-                    className="w-full sm:w-auto px-5 py-2.5 min-h-[42px] rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold transition-colors cursor-pointer"
+                    className="w-full sm:w-auto px-5 py-2.5 min-h-[42px] rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold transition-colors cursor-pointer"
                   >
                     Submit Another Requirement
                   </button>
                   <button
                     type="button"
                     onClick={() => navigate('/')}
-                    className="w-full sm:w-auto px-5 py-2.5 min-h-[42px] rounded-lg border border-[#D4DCE6] bg-white text-[#102B4E] hover:bg-[#F6F8FB] text-sm font-semibold transition-colors cursor-pointer"
+                    className="w-full sm:w-auto px-5 py-2.5 min-h-[42px] rounded-lg border border-[#C2D4FF] bg-white text-[#0B43E6] hover:bg-[#F3F6FF] text-sm font-semibold transition-colors cursor-pointer"
                   >
                     Return Home
                   </button>
@@ -300,7 +307,7 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                       Company Name *
                     </label>
                     <input
@@ -314,7 +321,7 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                       Contact Person *
                     </label>
                     <input
@@ -328,7 +335,7 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                       Business Email *
                     </label>
                     <input
@@ -342,7 +349,7 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                       Phone Number *
                     </label>
                     <input
@@ -356,7 +363,7 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                       Position / Job Title *
                     </label>
                     <input
@@ -370,7 +377,7 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                       Number of Vacancies *
                     </label>
                     <input
@@ -386,7 +393,7 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Job Location *
                   </label>
                   <input
@@ -400,7 +407,7 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Additional Requirements
                   </label>
                   <textarea
@@ -415,7 +422,7 @@ export const HireTalentPage: React.FC<HireTalentPageProps> = ({ navigate }) => {
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold shadow-2xs transition-colors cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold shadow-2xs transition-colors cursor-pointer"
                   >
                     <span>Submit Requirement</span>
                     <ArrowRight className="w-4 h-4" />

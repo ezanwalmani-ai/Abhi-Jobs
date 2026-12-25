@@ -95,12 +95,12 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] text-[#253449]">
+    <div className="min-h-screen bg-[#F3F6FF] text-[#253449]">
       {/* Header Banner */}
-      <section className="bg-[#102B4E] text-white">
+      <section className="bg-[#0B43E6] text-white">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
           <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F47A24]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0B43E6]">
               Learn with ABHI
             </p>
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
@@ -115,7 +115,7 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
 
       {/* Search & Category Filter Bar */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
-        <div className="bg-white rounded-2xl border border-[#E5EAF0] shadow-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white rounded-2xl border border-[#DCE6FF] shadow-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-[#778397] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
@@ -123,7 +123,7 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search courses, providers, or skills..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E5EAF0] text-sm text-[#253449] focus:outline-none focus:ring-2 focus:ring-[#102B4E]/20 focus:border-[#102B4E]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#DCE6FF] text-sm text-[#253449] focus:outline-none focus:ring-2 focus:ring-[#0B43E6]/20 focus:border-[#0B43E6]"
             />
           </div>
 
@@ -135,8 +135,8 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#102B4E] text-white'
-                    : 'bg-[#F6F8FB] text-[#778397] hover:text-[#102B4E]'
+                    ? 'bg-[#0B43E6] text-white'
+                    : 'bg-[#F3F6FF] text-[#778397] hover:text-[#0B43E6]'
                 }`}
               >
                 {cat}
@@ -149,9 +149,9 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
       {/* Course Catalogue Grid */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-10">
         {filteredCourses.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E5EAF0] p-6 text-center space-y-3">
-            <GraduationCap className="w-10 h-10 text-[#102B4E]/40 mx-auto" />
-            <h3 className="font-display text-lg font-bold text-[#102B4E]">
+          <div className="bg-white rounded-2xl border border-[#DCE6FF] p-6 text-center space-y-3">
+            <GraduationCap className="w-10 h-10 text-[#0B43E6]/40 mx-auto" />
+            <h3 className="font-display text-lg font-bold text-[#0B43E6]">
               No matching courses found
             </h3>
             <p className="text-sm text-[#778397] max-w-md mx-auto">
@@ -164,7 +164,7 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                   setSearchQuery('');
                   setSelectedCategory('All');
                 }}
-                className="px-4 py-2 rounded-lg bg-[#102B4E] text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[#0B43E6] text-white text-xs font-semibold cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -175,12 +175,12 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
             {filteredCourses.map((course) => (
               <article
                 key={course.id}
-                className="bg-white rounded-2xl border border-[#E5EAF0] hover:border-[#102B4E]/30 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 overflow-hidden flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-[#DCE6FF] hover:border-[#0B43E6]/30 shadow-2xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 overflow-hidden flex flex-col justify-between"
               >
                 {/* Clean Geometric Course Header Visual */}
-                <div className="bg-[#102B4E] px-6 py-5 text-white relative overflow-hidden">
+                <div className="bg-[#0B43E6] px-6 py-5 text-white relative overflow-hidden">
                   <div className="flex items-center justify-between text-xs mb-3">
-                    <span className="font-semibold text-[#F47A24]">{course.category}</span>
+                    <span className="font-semibold text-[#0B43E6]">{course.category}</span>
                     <span className="text-slate-300">{course.level}</span>
                   </div>
                   <h2 className="font-display text-lg font-bold leading-snug text-white">
@@ -197,20 +197,20 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
 
                     <div className="space-y-2 text-xs text-[#253449]">
                       <div className="flex items-center gap-2">
-                        <Building2 className="w-3.5 h-3.5 text-[#102B4E]/60 shrink-0" />
+                        <Building2 className="w-3.5 h-3.5 text-[#0B43E6]/60 shrink-0" />
                         <span className="text-[#778397]">Provider:</span>
                         <span className="font-semibold truncate">
                           {course.provider || 'Partner Training Institute'}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <Monitor className="w-3.5 h-3.5 text-[#102B4E]/60 shrink-0" />
+                        <Monitor className="w-3.5 h-3.5 text-[#0B43E6]/60 shrink-0" />
                         <span className="text-[#778397]">Mode:</span>
                         <span className="font-semibold">{course.learningMode || 'Online'}</span>
                       </div>
                       {course.duration && (
                         <div className="flex items-center gap-2">
-                          <Clock className="w-3.5 h-3.5 text-[#102B4E]/60 shrink-0" />
+                          <Clock className="w-3.5 h-3.5 text-[#0B43E6]/60 shrink-0" />
                           <span className="text-[#778397]">Duration:</span>
                           <span className="font-semibold">{course.duration}</span>
                         </div>
@@ -218,14 +218,14 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-[#E5EAF0] flex items-center justify-between gap-3">
-                    <span className="text-xs font-semibold text-[#102B4E]">
+                  <div className="pt-4 border-t border-[#DCE6FF] flex items-center justify-between gap-3">
+                    <span className="text-xs font-semibold text-[#0B43E6]">
                       {course.fees ? `Fees: ${course.fees}` : 'Contact for fees'}
                     </span>
                     <button
                       type="button"
                       onClick={() => openCourseModal(course)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-semibold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs font-semibold transition-colors cursor-pointer"
                     >
                       <span>View Course</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -241,18 +241,18 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
       {/* Course Details & Enquiry Modal */}
       <AnimatePresence>
         {selectedCourse && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#081D36]/60 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A2A73]/60 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.2, ease: EASE_PREMIUM }}
-              className="bg-white rounded-2xl border border-[#E5EAF0] shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-2xl border border-[#DCE6FF] shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
             >
               {/* Modal Header */}
-              <div className="sticky top-0 bg-[#102B4E] text-white px-6 py-5 flex items-start justify-between gap-4 z-10">
+              <div className="sticky top-0 bg-[#0B43E6] text-white px-6 py-5 flex items-start justify-between gap-4 z-10">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[#F47A24] uppercase tracking-wider">
+                  <p className="text-xs font-semibold text-[#0B43E6] uppercase tracking-wider">
                     {selectedCourse.category} · {selectedCourse.level}
                   </p>
                   <h3 className="font-display text-xl font-bold mt-1">
@@ -278,7 +278,7 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                     <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
-                    <h4 className="font-display text-xl font-bold text-[#102B4E]">
+                    <h4 className="font-display text-xl font-bold text-[#0B43E6]">
                       Enquiry Submitted
                     </h4>
                     <p className="text-sm text-[#778397] max-w-md mx-auto">
@@ -287,21 +287,21 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                     <button
                       type="button"
                       onClick={() => setSelectedCourse(null)}
-                      className="px-6 py-2.5 rounded-lg bg-[#102B4E] text-white text-sm font-semibold cursor-pointer"
+                      className="px-6 py-2.5 rounded-lg bg-[#0B43E6] text-white text-sm font-semibold cursor-pointer"
                     >
                       Back to Courses
                     </button>
                   </div>
                 ) : showEnquiryForm ? (
                   <form onSubmit={handleEnquirySubmit} className="space-y-4">
-                    <div className="flex items-center justify-between pb-2 border-b border-[#E5EAF0]">
-                      <h4 className="font-display text-base font-bold text-[#102B4E]">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#DCE6FF]">
+                      <h4 className="font-display text-base font-bold text-[#0B43E6]">
                         Enquire / Enrol for this Program
                       </h4>
                       <button
                         type="button"
                         onClick={() => setShowEnquiryForm(false)}
-                        className="text-xs font-semibold text-[#778397] hover:text-[#102B4E] cursor-pointer"
+                        className="text-xs font-semibold text-[#778397] hover:text-[#0B43E6] cursor-pointer"
                       >
                         Back to Details
                       </button>
@@ -316,7 +316,7 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-[#102B4E] mb-1">
+                        <label className="block text-xs font-semibold text-[#0B43E6] mb-1">
                           Full Name *
                         </label>
                         <input
@@ -324,11 +324,11 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                           required
                           value={enqName}
                           onChange={(e) => setEnqName(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm focus:outline-none focus:ring-2 focus:ring-[#102B4E]/20"
+                          className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE6FF] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B43E6]/20"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#102B4E] mb-1">
+                        <label className="block text-xs font-semibold text-[#0B43E6] mb-1">
                           Email Address *
                         </label>
                         <input
@@ -336,13 +336,13 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                           required
                           value={enqEmail}
                           onChange={(e) => setEnqEmail(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm focus:outline-none focus:ring-2 focus:ring-[#102B4E]/20"
+                          className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE6FF] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B43E6]/20"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#102B4E] mb-1">
+                      <label className="block text-xs font-semibold text-[#0B43E6] mb-1">
                         Phone Number *
                       </label>
                       <input
@@ -351,12 +351,12 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                         value={enqPhone}
                         onChange={(e) => setEnqPhone(e.target.value)}
                         placeholder="+91 98765 43210"
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm focus:outline-none focus:ring-2 focus:ring-[#102B4E]/20"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE6FF] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B43E6]/20"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#102B4E] mb-1">
+                      <label className="block text-xs font-semibold text-[#0B43E6] mb-1">
                         Questions / Preferred Batch Timing (Optional)
                       </label>
                       <textarea
@@ -364,7 +364,7 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                         value={enqMessage}
                         onChange={(e) => setEnqMessage(e.target.value)}
                         placeholder="Share preferred schedule or any questions about the curriculum..."
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#E5EAF0] text-sm focus:outline-none focus:ring-2 focus:ring-[#102B4E]/20"
+                        className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE6FF] text-sm focus:outline-none focus:ring-2 focus:ring-[#0B43E6]/20"
                       />
                     </div>
 
@@ -372,13 +372,13 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                       <button
                         type="button"
                         onClick={() => setShowEnquiryForm(false)}
-                        className="px-4 py-2.5 rounded-lg border border-[#E5EAF0] text-sm font-semibold text-[#253449] cursor-pointer"
+                        className="px-4 py-2.5 rounded-lg border border-[#DCE6FF] text-sm font-semibold text-[#253449] cursor-pointer"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
-                        className="px-6 py-2.5 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold cursor-pointer"
+                        className="px-6 py-2.5 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold cursor-pointer"
                       >
                         Submit Enquiry
                       </button>
@@ -387,28 +387,28 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                 ) : (
                   <>
                     {/* Key Details Grid */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F6F8FB] p-4 rounded-xl border border-[#E5EAF0] text-xs">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F3F6FF] p-4 rounded-xl border border-[#DCE6FF] text-xs">
                       <div>
                         <p className="text-[#778397]">Training Provider</p>
-                        <p className="font-semibold text-[#102B4E] mt-0.5">
+                        <p className="font-semibold text-[#0B43E6] mt-0.5">
                           {selectedCourse.provider || 'Partner Institute'}
                         </p>
                       </div>
                       <div>
                         <p className="text-[#778397]">Delivery Mode</p>
-                        <p className="font-semibold text-[#102B4E] mt-0.5">
+                        <p className="font-semibold text-[#0B43E6] mt-0.5">
                           {selectedCourse.learningMode || 'Online'}
                         </p>
                       </div>
                       <div>
                         <p className="text-[#778397]">Duration</p>
-                        <p className="font-semibold text-[#102B4E] mt-0.5">
+                        <p className="font-semibold text-[#0B43E6] mt-0.5">
                           {selectedCourse.duration || 'Flexible'}
                         </p>
                       </div>
                       <div>
                         <p className="text-[#778397]">Program Fees</p>
-                        <p className="font-semibold text-[#102B4E] mt-0.5">
+                        <p className="font-semibold text-[#0B43E6] mt-0.5">
                           {selectedCourse.fees || 'On Enquiry'}
                         </p>
                       </div>
@@ -416,7 +416,7 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
 
                     {/* Overview */}
                     <div className="space-y-2">
-                      <h4 className="font-display text-sm font-bold text-[#102B4E] uppercase tracking-wider">
+                      <h4 className="font-display text-sm font-bold text-[#0B43E6] uppercase tracking-wider">
                         Course Overview
                       </h4>
                       <p className="text-sm text-[#253449] leading-relaxed">
@@ -427,13 +427,13 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                     {/* Learning Outcomes */}
                     {selectedCourse.outcomes && selectedCourse.outcomes.length > 0 && (
                       <div className="space-y-2">
-                        <h4 className="font-display text-sm font-bold text-[#102B4E] uppercase tracking-wider">
+                        <h4 className="font-display text-sm font-bold text-[#0B43E6] uppercase tracking-wider">
                           Learning Outcomes
                         </h4>
                         <ul className="space-y-2">
                           {selectedCourse.outcomes.map((out, idx) => (
                             <li key={idx} className="flex items-start gap-2.5 text-sm text-[#253449]">
-                              <CheckCircle2 className="w-4 h-4 text-[#F47A24] shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-4 h-4 text-[#0B43E6] shrink-0 mt-0.5" />
                               <span>{out}</span>
                             </li>
                           ))}
@@ -444,16 +444,16 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                     {/* Course Content / Modules */}
                     {selectedCourse.curriculum && selectedCourse.curriculum.length > 0 && (
                       <div className="space-y-2">
-                        <h4 className="font-display text-sm font-bold text-[#102B4E] uppercase tracking-wider">
+                        <h4 className="font-display text-sm font-bold text-[#0B43E6] uppercase tracking-wider">
                           Course Content
                         </h4>
                         <div className="space-y-2">
                           {selectedCourse.curriculum.map((mod, idx) => (
                             <div
                               key={idx}
-                              className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-[#F6F8FB] border border-[#E5EAF0] text-sm text-[#253449]"
+                              className="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-[#F3F6FF] border border-[#DCE6FF] text-sm text-[#253449]"
                             >
-                              <span className="text-xs font-bold text-[#F47A24]">
+                              <span className="text-xs font-bold text-[#0B43E6]">
                                 0{idx + 1}
                               </span>
                               <span>{mod}</span>
@@ -466,24 +466,24 @@ export const JobSeekerUpskillPage: React.FC<JobSeekerUpskillPageProps> = ({ navi
                     {/* Skills Covered */}
                     {selectedCourse.skillsCovered && selectedCourse.skillsCovered.length > 0 && (
                       <div className="text-xs text-[#778397]">
-                        <span className="font-semibold text-[#102B4E]">Key Skills: </span>
+                        <span className="font-semibold text-[#0B43E6]">Key Skills: </span>
                         {selectedCourse.skillsCovered.join(' · ')}
                       </div>
                     )}
 
                     {/* Footer CTA */}
-                    <div className="pt-4 border-t border-[#E5EAF0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="pt-4 border-t border-[#DCE6FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <button
                         type="button"
                         onClick={() => navigate('/jobs')}
-                        className="text-xs font-semibold text-[#102B4E] hover:text-[#F47A24] cursor-pointer text-left"
+                        className="text-xs font-semibold text-[#0B43E6] hover:text-[#0B43E6] cursor-pointer text-left"
                       >
                         Browse related job openings →
                       </button>
                       <button
                         type="button"
                         onClick={() => setShowEnquiryForm(true)}
-                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
                       >
                         <span>Enquire Now / Enrol Now</span>
                         <ArrowRight className="w-4 h-4" />

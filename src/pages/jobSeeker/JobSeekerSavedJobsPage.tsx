@@ -286,13 +286,13 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
     return (
       <div className="min-h-[75vh] flex items-center justify-center px-4 py-12 bg-slate-50">
         <div className="max-w-md w-full bg-white rounded-xl p-5 sm:p-6 border border-slate-200 shadow-xl text-center space-y-6">
-          <div className="w-16 h-16 rounded-2xl bg-[#F1F5FA] border border-[#D4DCE6] text-[#102B4E] flex items-center justify-center mx-auto">
-            <UserCheck className="w-8 h-8 text-[#102B4E]" />
+          <div className="w-16 h-16 rounded-2xl bg-[#EEF3FF] border border-[#C2D4FF] text-[#0B43E6] flex items-center justify-center mx-auto">
+            <UserCheck className="w-8 h-8 text-[#0B43E6]" />
           </div>
 
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EAF0] text-[#102B4E] text-xs font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#102B4E]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCE6FF] text-[#0B43E6] text-xs font-semibold">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#0B43E6]" />
               <span>Job Seeker Authentication Required</span>
             </div>
             <h1 className="text-2xl font-extrabold text-slate-900">Sign In to Access Your Saved Jobs</h1>
@@ -311,7 +311,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
           <div className="flex flex-col gap-3 pt-2">
             <button
               onClick={() => navigate('/login')}
-              className="w-full min-h-[44px] py-3 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-bold shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-[44px] py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-bold shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Sign In as Job Seeker</span>
               <ArrowRight className="w-4 h-4" />
@@ -324,7 +324,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
             </button>
             <button
               onClick={() => navigate('/jobs')}
-              className="text-xs text-[#102B4E] hover:text-[#F47A24] font-semibold pt-1 cursor-pointer"
+              className="text-xs text-[#0B43E6] hover:text-[#0B43E6] font-semibold pt-1 cursor-pointer"
             >
               Browse Open Jobs Without Signing In →
             </button>
@@ -352,7 +352,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
 
           <button
             onClick={handleRetry}
-            className="w-full min-h-[44px] px-6 py-3 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-bold shadow-xs transition-all cursor-pointer"
+            className="w-full min-h-[44px] px-6 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-bold shadow-xs transition-all cursor-pointer"
           >
             Retry
           </button>
@@ -410,8 +410,8 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
         {/* Page Header (Requirement 4 & 5) */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-slate-200">
           <div className="space-y-1 min-w-0">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EAF0] text-[#102B4E] text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5 text-[#102B4E] shrink-0" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCE6FF] text-[#0B43E6] text-xs font-semibold">
+              <Sparkles className="w-3.5 h-3.5 text-[#0B43E6] shrink-0" />
               <span>ABHI JOBS Career Portal</span>
             </div>
             
@@ -442,7 +442,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
 
             <button
               onClick={() => navigate('/jobs')}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
+              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-bold shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
             >
               <Briefcase className="w-4 h-4 shrink-0" />
               <span>Find Jobs</span>
@@ -457,8 +457,8 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
         {totalSavedCount === 0 ? (
           /* Proper Empty State (Requirement 8): ZERO saved jobs */
           <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 text-center space-y-6 shadow-2xs max-w-3xl mx-auto">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#F1F5FA] border border-[#E5EAF0] text-[#102B4E] mx-auto flex items-center justify-center">
-              <Bookmark className="w-8 h-8 sm:w-10 sm:h-10 text-[#102B4E]" />
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#EEF3FF] border border-[#DCE6FF] text-[#0B43E6] mx-auto flex items-center justify-center">
+              <Bookmark className="w-8 h-8 sm:w-10 sm:h-10 text-[#0B43E6]" />
             </div>
 
             <div className="max-w-md mx-auto space-y-2">
@@ -473,7 +473,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <button
                 onClick={() => navigate('/jobs')}
-                className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-bold shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-bold shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Search className="w-4 h-4" />
                 <span>Find Jobs</span>
@@ -490,7 +490,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
 
             <div className="max-w-lg mx-auto p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-500 text-left">
               <div className="font-semibold text-slate-700 mb-1 flex items-center gap-1.5">
-                <BookmarkCheck className="w-4 h-4 text-[#102B4E]" />
+                <BookmarkCheck className="w-4 h-4 text-[#0B43E6]" />
                 <span>How Job Bookmarks Work on ABHI JOBS:</span>
               </div>
               <p className="leading-relaxed">
@@ -515,7 +515,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search your saved jobs by title, company, location, or skills..."
                     aria-label="Search your saved jobs"
-                    className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm bg-slate-50 rounded-xl border border-slate-200 focus:bg-white focus:outline-hidden focus:border-[#102B4E] transition-all placeholder:text-slate-400 min-h-[44px]"
+                    className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm bg-slate-50 rounded-xl border border-slate-200 focus:bg-white focus:outline-hidden focus:border-[#0B43E6] transition-all placeholder:text-slate-400 min-h-[44px]"
                   />
                   {searchQuery && (
                     <button
@@ -535,7 +535,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
                   <select
                     value={filterEmploymentType}
                     onChange={(e) => setFilterEmploymentType(e.target.value)}
-                    className="w-full lg:w-auto px-3 py-2.5 text-xs bg-slate-50 rounded-xl border border-slate-200 text-slate-700 font-medium focus:bg-white focus:outline-hidden focus:border-[#102B4E] cursor-pointer min-h-[44px]"
+                    className="w-full lg:w-auto px-3 py-2.5 text-xs bg-slate-50 rounded-xl border border-slate-200 text-slate-700 font-medium focus:bg-white focus:outline-hidden focus:border-[#0B43E6] cursor-pointer min-h-[44px]"
                     aria-label="Filter by Employment Type"
                   >
                     <option value="All">All Types</option>
@@ -550,7 +550,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
                   <select
                     value={filterWorkMode}
                     onChange={(e) => setFilterWorkMode(e.target.value)}
-                    className="w-full lg:w-auto px-3 py-2.5 text-xs bg-slate-50 rounded-xl border border-slate-200 text-slate-700 font-medium focus:bg-white focus:outline-hidden focus:border-[#102B4E] cursor-pointer min-h-[44px]"
+                    className="w-full lg:w-auto px-3 py-2.5 text-xs bg-slate-50 rounded-xl border border-slate-200 text-slate-700 font-medium focus:bg-white focus:outline-hidden focus:border-[#0B43E6] cursor-pointer min-h-[44px]"
                     aria-label="Filter by Work Mode"
                   >
                     <option value="All">All Modes</option>
@@ -563,7 +563,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
                   <select
                     value={filterStatus}
                     onChange={(e) => setFilterStatus(e.target.value)}
-                    className="w-full lg:w-auto px-3 py-2.5 text-xs bg-slate-50 rounded-xl border border-slate-200 text-slate-700 font-medium focus:bg-white focus:outline-hidden focus:border-[#102B4E] cursor-pointer min-h-[44px]"
+                    className="w-full lg:w-auto px-3 py-2.5 text-xs bg-slate-50 rounded-xl border border-slate-200 text-slate-700 font-medium focus:bg-white focus:outline-hidden focus:border-[#0B43E6] cursor-pointer min-h-[44px]"
                     aria-label="Filter by Status"
                   >
                     <option value="All">All Statuses</option>
@@ -576,7 +576,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
                     <select
                       value={filterLocation}
                       onChange={(e) => setFilterLocation(e.target.value)}
-                      className="w-full lg:w-auto px-3 py-2.5 text-xs bg-slate-50 rounded-xl border border-slate-200 text-slate-700 font-medium focus:bg-white focus:outline-hidden focus:border-[#102B4E] cursor-pointer min-h-[44px]"
+                      className="w-full lg:w-auto px-3 py-2.5 text-xs bg-slate-50 rounded-xl border border-slate-200 text-slate-700 font-medium focus:bg-white focus:outline-hidden focus:border-[#0B43E6] cursor-pointer min-h-[44px]"
                       aria-label="Filter by Location"
                     >
                       <option value="All">All Locations</option>
@@ -596,7 +596,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value as any)}
-                      className="w-full lg:w-auto px-3 py-2.5 text-xs bg-slate-50 rounded-xl border border-slate-200 text-slate-700 font-medium focus:bg-white focus:outline-hidden focus:border-[#102B4E] cursor-pointer min-h-[44px]"
+                      className="w-full lg:w-auto px-3 py-2.5 text-xs bg-slate-50 rounded-xl border border-slate-200 text-slate-700 font-medium focus:bg-white focus:outline-hidden focus:border-[#0B43E6] cursor-pointer min-h-[44px]"
                       aria-label="Sort saved jobs"
                     >
                       <option value="recently_saved">Recently Saved</option>
@@ -617,7 +617,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
                   <span className="text-slate-300">•</span>
                   <button
                     onClick={resetAllFilters}
-                    className="text-[#102B4E] font-semibold hover:underline cursor-pointer"
+                    className="text-[#0B43E6] font-semibold hover:underline cursor-pointer"
                   >
                     Clear all filters
                   </button>
@@ -698,7 +698,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
                     <div
                       key={job.id}
                       className={`bg-white rounded-2xl border p-5 sm:p-6 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between space-y-4 ${
-                        isClosed ? 'border-amber-200 bg-amber-50/20' : 'border-[#E5EAF0] hover:border-slate-300'
+                        isClosed ? 'border-amber-200 bg-amber-50/20' : 'border-[#DCE6FF] hover:border-slate-300'
                       }`}
                     >
                       {/* Card Header: Company, Logo, Verified badge, Save action */}
@@ -724,8 +724,8 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
                                   {job.companyName}
                                 </span>
                                 {job.isVerifiedCompany && (
-                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#F1F5FA] text-[#102B4E] text-[10px] font-bold border border-[#D4DCE6]">
-                                    <Check className="w-3 h-3 text-[#102B4E]" />
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#EEF3FF] text-[#0B43E6] text-[10px] font-bold border border-[#C2D4FF]">
+                                    <Check className="w-3 h-3 text-[#0B43E6]" />
                                     Verified
                                   </span>
                                 )}
@@ -734,7 +734,7 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
                               {/* Title with link */}
                               <h2
                                 onClick={() => navigate(`/jobs/${job.id}`)}
-                                className="text-base sm:text-lg font-bold text-slate-900 hover:text-[#F47A24] transition-colors mt-0.5 cursor-pointer leading-snug line-clamp-1"
+                                className="text-base sm:text-lg font-bold text-slate-900 hover:text-[#0B43E6] transition-colors mt-0.5 cursor-pointer leading-snug line-clamp-1"
                                 title={job.title}
                               >
                                 {job.title}
@@ -745,11 +745,11 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
                           {/* Quick Remove Saved Button (Requirement 7: Remove Saved) */}
                           <button
                             onClick={() => handleRemoveSaved(job.id, job.title)}
-                            className="p-2 rounded-xl border border-[#D4DCE6] bg-[#F1F5FA] text-[#102B4E] hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 transition-all cursor-pointer shrink-0 flex items-center gap-1 text-xs font-semibold"
+                            className="p-2 rounded-xl border border-[#C2D4FF] bg-[#EEF3FF] text-[#0B43E6] hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 transition-all cursor-pointer shrink-0 flex items-center gap-1 text-xs font-semibold"
                             title="Remove from Saved Jobs"
                             aria-label="Remove from Saved Jobs"
                           >
-                            <BookmarkCheck className="w-4 h-4 text-[#102B4E]" />
+                            <BookmarkCheck className="w-4 h-4 text-[#0B43E6]" />
                             <span className="hidden sm:inline text-[11px] font-bold">Saved</span>
                           </button>
                         </div>
@@ -838,8 +838,8 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
                         <div>
                           {matchScore ? (
                             <div className="flex items-center gap-1.5">
-                              <Sparkles className="w-3.5 h-3.5 text-[#102B4E] shrink-0" />
-                              <span className="text-xs font-bold text-[#102B4E]">{matchScore}% Match</span>
+                              <Sparkles className="w-3.5 h-3.5 text-[#0B43E6] shrink-0" />
+                              <span className="text-xs font-bold text-[#0B43E6]">{matchScore}% Match</span>
                             </div>
                           ) : (
                             <div className="flex items-center gap-1 text-[11px] text-slate-400">
@@ -867,10 +867,10 @@ export const JobSeekerSavedJobsPage: React.FC<JobSeekerSavedJobsPageProps> = ({ 
                           {hasApplied ? (
                             <button
                               onClick={() => navigate('/applications')}
-                              className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-[#F1F5FA] border border-[#D4DCE6] text-[#102B4E] text-xs font-bold inline-flex items-center justify-center gap-1.5 min-h-[40px] hover:bg-[#E5EAF0] transition-colors cursor-pointer"
+                              className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-[#EEF3FF] border border-[#C2D4FF] text-[#0B43E6] text-xs font-bold inline-flex items-center justify-center gap-1.5 min-h-[40px] hover:bg-[#DCE6FF] transition-colors cursor-pointer"
                               title="View your submitted application"
                             >
-                              <Check className="w-3.5 h-3.5 text-[#102B4E]" />
+                              <Check className="w-3.5 h-3.5 text-[#0B43E6]" />
                               <span>Already Applied</span>
                             </button>
                           ) : isClosed ? (

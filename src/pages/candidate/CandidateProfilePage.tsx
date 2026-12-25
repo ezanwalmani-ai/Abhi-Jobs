@@ -192,7 +192,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
 
           <button
             onClick={handleSave}
-            className="px-5 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-bold shadow-md transition-all flex items-center gap-2 cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs font-bold shadow-md transition-all flex items-center gap-2 cursor-pointer"
           >
             <Save className="w-4 h-4" />
             <span>Save My Profile</span>
@@ -203,8 +203,8 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
         <div className="bg-white rounded-xl p-6 border border-slate-200/90 shadow-xs space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#F1F5FA] text-[#102B4E] border border-[#D4DCE6] flex items-center justify-center font-bold text-xs">
-                <Sparkles className="w-4 h-4 text-[#102B4E]" />
+              <div className="w-8 h-8 rounded-xl bg-[#EEF3FF] text-[#0B43E6] border border-[#C2D4FF] flex items-center justify-center font-bold text-xs">
+                <Sparkles className="w-4 h-4 text-[#0B43E6]" />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-slate-900">
@@ -215,7 +215,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                 </p>
               </div>
             </div>
-            <span className="text-xs font-extrabold text-[#102B4E] self-end sm:self-auto bg-[#F1F5FA] px-3 py-1 rounded-full border border-[#D4DCE6]">
+            <span className="text-xs font-extrabold text-[#0B43E6] self-end sm:self-auto bg-[#EEF3FF] px-3 py-1 rounded-full border border-[#C2D4FF]">
               {completionRate}% Completed
             </span>
           </div>
@@ -223,7 +223,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
           {/* Progress bar */}
           <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
             <div
-              className="bg-[#102B4E] h-2.5 rounded-full transition-all duration-500"
+              className="bg-[#0B43E6] h-2.5 rounded-full transition-all duration-500"
               style={{ width: `${completionRate}%` }}
             />
           </div>
@@ -242,8 +242,8 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                   Manage your personal information, skills, experience, education, and career preferences.
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F1F5FA] text-[#102B4E] text-xs font-bold border border-[#D4DCE6]">
-                <ShieldCheck className="w-4 h-4 text-[#102B4E]" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EEF3FF] text-[#0B43E6] text-xs font-bold border border-[#C2D4FF]">
+                <ShieldCheck className="w-4 h-4 text-[#0B43E6]" />
                 Verified Status Active
               </span>
             </div>
@@ -263,14 +263,14 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                   <img
                     src={formData.avatar}
                     alt={formData.name}
-                    className="w-20 h-20 rounded-2xl object-cover border-2 border-[#D4DCE6] shadow-sm"
+                    className="w-20 h-20 rounded-2xl object-cover border-2 border-[#C2D4FF] shadow-sm"
                   />
                 ) : (
-                  <div className="w-20 h-20 rounded-2xl bg-[#F1F5FA] text-[#102B4E] border border-[#D4DCE6] flex items-center justify-center font-bold text-2xl border-2 border-[#D4DCE6]">
+                  <div className="w-20 h-20 rounded-2xl bg-[#EEF3FF] text-[#0B43E6] border border-[#C2D4FF] flex items-center justify-center font-bold text-2xl border-2 border-[#C2D4FF]">
                     {formData.name ? formData.name.charAt(0) : 'A'}
                   </div>
                 )}
-                <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#102B4E] text-white flex items-center justify-center shadow-xs">
+                <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#0B43E6] text-white flex items-center justify-center shadow-xs">
                   <Camera className="w-3 h-3" />
                 </div>
               </div>
@@ -286,7 +286,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                     value={formData.avatar || ''}
                     onChange={(e) => setFormData({ ...formData, avatar: e.target.value })}
                     placeholder="https://images.unsplash.com/photo-..."
-                    className="w-full text-xs p-2.5 rounded-xl border border-slate-200 bg-white focus:border-[#102B4E] focus:outline-hidden"
+                    className="w-full text-xs p-2.5 rounded-xl border border-slate-200 bg-white focus:border-[#0B43E6] focus:outline-hidden"
                   />
                   {formData.avatar && (
                     <button
@@ -309,7 +309,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Your full legal or professional name"
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white"
+                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white"
                   required
                 />
               </div>
@@ -321,7 +321,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                   value={formData.headline}
                   onChange={(e) => setFormData({ ...formData, headline: e.target.value })}
                   placeholder="e.g. Senior Full Stack Engineer | React & Cloud Systems"
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white"
+                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white"
                   required
                 />
               </div>
@@ -332,7 +332,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white"
+                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white"
                   required
                 />
               </div>
@@ -344,7 +344,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   placeholder="+91 98765 43210"
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white"
+                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white"
                 />
               </div>
 
@@ -355,7 +355,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                   value={formData.location}
                   onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                   placeholder="e.g. Bangalore, India"
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white"
+                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white"
                 />
               </div>
 
@@ -368,7 +368,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                     max="50"
                     value={formData.yearsOfExperience}
                     onChange={(e) => setFormData({ ...formData, yearsOfExperience: Number(e.target.value) })}
-                    className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white"
+                    className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white"
                   />
                 </div>
                 <div>
@@ -381,7 +381,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                         experienceLevel: e.target.value as CandidateProfile['experienceLevel'],
                       })
                     }
-                    className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white"
+                    className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white"
                   >
                     <option value="Fresher">Fresher</option>
                     <option value="Junior">Junior (1-3 yrs)</option>
@@ -399,7 +399,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                 value={formData.about}
                 onChange={(e) => setFormData({ ...formData, about: e.target.value })}
                 rows={4}
-                className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden leading-relaxed bg-white"
+                className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden leading-relaxed bg-white"
                 placeholder="Share your technical background, accomplishments, engineering philosophies, and career aspirations..."
               />
             </div>
@@ -423,7 +423,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                   }
                 }}
                 placeholder="Type a skill and press Enter (e.g. React, TypeScript, Python, Docker)..."
-                className="text-xs p-3 rounded-xl border border-slate-200 flex-1 focus:border-[#102B4E] focus:outline-hidden bg-white"
+                className="text-xs p-3 rounded-xl border border-slate-200 flex-1 focus:border-[#0B43E6] focus:outline-hidden bg-white"
               />
               <button
                 type="button"
@@ -438,14 +438,14 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
               {formData.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="px-3 py-1.5 rounded-lg bg-[#F1F5FA] border border-[#D4DCE6] text-[#102B4E] text-xs font-semibold flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-lg bg-[#EEF3FF] border border-[#C2D4FF] text-[#0B43E6] text-xs font-semibold flex items-center gap-1.5"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#102B4E]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0B43E6]" />
                   <span>{skill}</span>
                   <button
                     type="button"
                     onClick={() => handleRemoveSkill(skill)}
-                    className="text-[#102B4E] hover:text-red-600 ml-1 text-xs cursor-pointer"
+                    className="text-[#0B43E6] hover:text-red-600 ml-1 text-xs cursor-pointer"
                     title="Remove skill"
                   >
                     &times;
@@ -465,7 +465,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
               <button
                 type="button"
                 onClick={handleAddExperience}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#102B4E] hover:text-[#102B4E] cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0B43E6] hover:text-[#0B43E6] cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Position</span>
@@ -478,7 +478,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                 <button
                   type="button"
                   onClick={handleAddExperience}
-                  className="mt-2 text-xs font-bold text-[#102B4E] underline"
+                  className="mt-2 text-xs font-bold text-[#0B43E6] underline"
                 >
                   Add your first position
                 </button>
@@ -573,7 +573,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
               <button
                 type="button"
                 onClick={handleAddEducation}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#102B4E] hover:text-[#102B4E] cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0B43E6] hover:text-[#0B43E6] cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Education</span>
@@ -586,7 +586,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                 <button
                   type="button"
                   onClick={handleAddEducation}
-                  className="mt-2 text-xs font-bold text-[#102B4E] underline"
+                  className="mt-2 text-xs font-bold text-[#0B43E6] underline"
                 >
                   Add education
                 </button>
@@ -682,7 +682,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
               <button
                 type="button"
                 onClick={handleAddCertification}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#102B4E] hover:text-[#102B4E] cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0B43E6] hover:text-[#0B43E6] cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Certification</span>
@@ -695,7 +695,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                 <button
                   type="button"
                   onClick={handleAddCertification}
-                  className="mt-2 text-xs font-bold text-[#102B4E] underline"
+                  className="mt-2 text-xs font-bold text-[#0B43E6] underline"
                 >
                   Add certification
                 </button>
@@ -783,7 +783,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                   value={formData.desiredRole}
                   onChange={(e) => setFormData({ ...formData, desiredRole: e.target.value })}
                   placeholder="e.g. Staff Software Engineer, Tech Lead"
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white"
+                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white"
                 />
               </div>
 
@@ -794,7 +794,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                   value={formData.preferredLocation}
                   onChange={(e) => setFormData({ ...formData, preferredLocation: e.target.value })}
                   placeholder="e.g. Bangalore, Hyderabad, Remote"
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white"
+                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white"
                 />
               </div>
 
@@ -808,7 +808,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                       workPreference: e.target.value as CandidateProfile['workPreference'],
                     })
                   }
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white cursor-pointer"
+                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white cursor-pointer"
                 >
                   <option value="Remote">Remote</option>
                   <option value="Hybrid">Hybrid</option>
@@ -827,7 +827,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                       availability: e.target.value as CandidateProfile['availability'],
                     })
                   }
-                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white cursor-pointer"
+                  className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white cursor-pointer"
                 >
                   <option value="Immediate">Immediate</option>
                   <option value="15 Days">15 Days</option>
@@ -844,7 +844,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
                 id="availableForOpportunities"
                 checked={formData.availableForOpportunities}
                 onChange={(e) => setFormData({ ...formData, availableForOpportunities: e.target.checked })}
-                className="w-4 h-4 rounded text-[#102B4E] focus:ring-[#102B4E] border-slate-300 cursor-pointer"
+                className="w-4 h-4 rounded text-[#0B43E6] focus:ring-[#0B43E6] border-slate-300 cursor-pointer"
               />
               <label htmlFor="availableForOpportunities" className="text-xs text-slate-700 cursor-pointer font-medium">
                 Open to interview invitations and direct recruiter outreach on ABHI JOBS
@@ -865,7 +865,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
               </div>
 
               <label className="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer inline-flex items-center gap-1.5 shadow-xs">
-                <Upload className="w-3.5 h-3.5 text-[#102B4E]" />
+                <Upload className="w-3.5 h-3.5 text-[#0B43E6]" />
                 <span>Upload New</span>
                 <input
                   type="file"
@@ -893,7 +893,7 @@ export const CandidateProfilePage: React.FC<CandidateProfilePageProps> = ({ navi
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-bold shadow-md transition-all flex items-center gap-2 cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs font-bold shadow-md transition-all flex items-center gap-2 cursor-pointer"
             >
               <Save className="w-4 h-4" />
               <span>Save My Profile</span>

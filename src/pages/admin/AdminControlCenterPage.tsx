@@ -499,21 +499,21 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
     if (!hasModulePermission) {
       return (
         <div className="bg-white rounded-xl border border-slate-200 p-8 sm:p-10 text-center max-w-lg mx-auto my-8 space-y-3">
-          <div className="w-11 h-11 rounded-xl bg-slate-100 text-[#102B4E] flex items-center justify-center mx-auto">
+          <div className="w-11 h-11 rounded-xl bg-slate-100 text-[#0B43E6] flex items-center justify-center mx-auto">
             <Lock className="w-5 h-5" />
           </div>
-          <h2 className="text-base font-semibold text-[#081D36]">
+          <h2 className="text-base font-semibold text-[#0A2A73]">
             Access Restricted
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
             Your active role (
-            <span className="font-mono font-medium text-[#081D36]">{adminSession.role}</span>) does
+            <span className="font-mono font-medium text-[#0A2A73]">{adminSession.role}</span>) does
             not include permission for {currentNavItem.label}.
           </p>
           <button
             type="button"
             onClick={() => handleSelectModule('overview-dashboard')}
-            className="min-h-[40px] px-4 py-2 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold cursor-pointer"
+            className="min-h-[40px] px-4 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold cursor-pointer"
           >
             Back to Overview
           </button>
@@ -647,7 +647,7 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-[#F6F8FB] text-[#1E293B] overflow-x-clip">
+    <div className="min-h-screen w-full flex bg-[#F3F6FF] text-[#1E293B] overflow-x-clip">
       {/* Minimal 7-Item Left Sidebar + Mobile Drawer */}
       <AdminSidebar
         activeModule={activeModule}
@@ -665,19 +665,19 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
       {/* Main Content Workspace */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Minimal Top Bar */}
-        <header className="h-16 bg-white border-b border-[#E5EAF0] px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-30 shrink-0">
+        <header className="h-16 bg-white border-b border-[#DCE6FF] px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-30 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden min-w-[44px] min-h-[44px] -ml-2 rounded-lg text-[#081D36] hover:bg-[#F6F8FB] flex items-center justify-center cursor-pointer shrink-0"
+              className="lg:hidden min-w-[44px] min-h-[44px] -ml-2 rounded-lg text-[#0A2A73] hover:bg-[#F3F6FF] flex items-center justify-center cursor-pointer shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
 
             <div className="flex items-center gap-3 min-w-0">
-              <h1 className="text-[17px] sm:text-lg font-bold text-[#102B4E] tracking-[-0.015em] truncate">
+              <h1 className="text-[17px] sm:text-lg font-bold text-[#0B43E6] tracking-[-0.015em] truncate">
                 {sectionConfig.title}
               </h1>
               {liveConnected && (
@@ -699,7 +699,7 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
               type="button"
               onClick={loadAllFirestoreData}
               disabled={loadingData}
-              className="min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] hover:border-[#102B4E]/35 text-xs font-semibold text-[#102B4E] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] hover:border-[#0B43E6]/35 text-xs font-semibold text-[#0B43E6] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingData ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">Refresh</span>
@@ -709,7 +709,7 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
               <button
                 type="button"
                 onClick={() => handleOpenCsvExport('jobs')}
-                className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Export</span>
@@ -720,7 +720,7 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
 
         {/* Clean Horizontal Section Tabs */}
         {visibleSectionTabs.length > 1 && (
-          <div className="bg-white border-b border-[#E5EAF0] px-4 sm:px-6 overflow-x-auto">
+          <div className="bg-white border-b border-[#DCE6FF] px-4 sm:px-6 overflow-x-auto">
             <div className="flex items-center gap-6 max-w-[1440px] mx-auto" role="tablist">
               {visibleSectionTabs.map((tab) => {
                 const isSelected = activeModule === tab.id;
@@ -733,8 +733,8 @@ export const AdminControlCenterPage: React.FC<AdminControlCenterPageProps> = ({
                     onClick={() => handleSelectModule(tab.id)}
                     className={`py-3 text-xs sm:text-[13px] whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                       isSelected
-                        ? 'border-[#F47A24] text-[#102B4E] font-semibold'
-                        : 'border-transparent text-[#64748B] hover:text-[#102B4E] font-medium'
+                        ? 'border-[#0B43E6] text-[#0B43E6] font-semibold'
+                        : 'border-transparent text-[#64748B] hover:text-[#0B43E6] font-medium'
                     }`}
                   >
                     {tab.label}

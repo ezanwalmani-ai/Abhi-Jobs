@@ -94,11 +94,11 @@ export const SkillSelectorEditor: React.FC<SkillSelectorEditorProps> = ({
                 }
               }}
               placeholder="Search skills (e.g. Microsoft Excel, React, Tally Prime, B2B Sales)..."
-              className="w-full pl-10 pr-3.5 py-2.5 min-h-[44px] text-sm bg-white rounded-lg border border-[#CBD5E1] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-hidden focus:border-[#102B4E] focus:ring-2 focus:ring-[#102B4E]/10"
+              className="w-full pl-10 pr-3.5 py-2.5 min-h-[44px] text-sm bg-white rounded-lg border border-[#CBD5E1] text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-hidden focus:border-[#0B43E6] focus:ring-2 focus:ring-[#0B43E6]/10"
             />
 
             {dropdownOpen && (suggestions.length > 0 || query.trim().length > 1) && (
-              <div className="absolute z-20 left-0 right-0 mt-1.5 bg-white border border-[#D4DCE6] rounded-lg shadow-lg max-h-56 overflow-y-auto py-1">
+              <div className="absolute z-20 left-0 right-0 mt-1.5 bg-white border border-[#C2D4FF] rounded-lg shadow-lg max-h-56 overflow-y-auto py-1">
                 {query.trim().length > 1 &&
                   !existingKeys.has(query.trim().toLowerCase()) &&
                   !suggestions.some((s) => s.toLowerCase() === query.trim().toLowerCase()) && (
@@ -108,12 +108,12 @@ export const SkillSelectorEditor: React.FC<SkillSelectorEditorProps> = ({
                         e.preventDefault();
                         addSkill(query);
                       }}
-                      className="w-full text-left px-3.5 py-2.5 text-sm text-[#102B4E] hover:bg-[#F6F8FB] flex items-center justify-between gap-2 cursor-pointer border-b border-[#EEF2F6]"
+                      className="w-full text-left px-3.5 py-2.5 text-sm text-[#0B43E6] hover:bg-[#F3F6FF] flex items-center justify-between gap-2 cursor-pointer border-b border-[#EEF2F6]"
                     >
                       <span>
                         Add <span className="font-semibold">"{query.trim()}"</span>
                       </span>
-                      <Plus className="w-4 h-4 text-[#F47A24] shrink-0" />
+                      <Plus className="w-4 h-4 text-[#0B43E6] shrink-0" />
                     </button>
                   )}
 
@@ -125,7 +125,7 @@ export const SkillSelectorEditor: React.FC<SkillSelectorEditorProps> = ({
                       e.preventDefault();
                       addSkill(suggestion);
                     }}
-                    className="w-full text-left px-3.5 py-2 text-sm text-[#334155] hover:bg-[#F6F8FB] hover:text-[#102B4E] flex items-center justify-between gap-2 cursor-pointer"
+                    className="w-full text-left px-3.5 py-2 text-sm text-[#334155] hover:bg-[#F3F6FF] hover:text-[#0B43E6] flex items-center justify-between gap-2 cursor-pointer"
                   >
                     <span>{suggestion}</span>
                     <span className="text-[11px] font-medium text-[#64748B]">Add</span>
@@ -140,7 +140,7 @@ export const SkillSelectorEditor: React.FC<SkillSelectorEditorProps> = ({
               value={selectedProficiency}
               onChange={(e) => setSelectedProficiency(e.target.value as SkillProficiency)}
               aria-label="Default proficiency for added skill"
-              className="px-3 py-2.5 min-h-[44px] text-xs sm:text-sm bg-white rounded-lg border border-[#CBD5E1] text-[#0F172A] focus:outline-hidden focus:border-[#102B4E] cursor-pointer"
+              className="px-3 py-2.5 min-h-[44px] text-xs sm:text-sm bg-white rounded-lg border border-[#CBD5E1] text-[#0F172A] focus:outline-hidden focus:border-[#0B43E6] cursor-pointer"
             >
               {PROFICIENCY_LEVELS.map((lvl) => (
                 <option key={lvl} value={lvl}>
@@ -152,7 +152,7 @@ export const SkillSelectorEditor: React.FC<SkillSelectorEditorProps> = ({
               type="button"
               onClick={() => addSkill(query)}
               disabled={!query.trim()}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer disabled:opacity-45 whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer disabled:opacity-45 whitespace-nowrap"
             >
               <Plus className="w-4 h-4" />
               <span>Add</span>
@@ -171,7 +171,7 @@ export const SkillSelectorEditor: React.FC<SkillSelectorEditorProps> = ({
                 key={item}
                 type="button"
                 onClick={() => addSkill(item)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#E2E8F0] bg-[#FAFBFD] hover:border-[#102B4E]/40 hover:text-[#102B4E] text-xs text-[#475569] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[#E2E8F0] bg-[#F7F9FF] hover:border-[#0B43E6]/40 hover:text-[#0B43E6] text-xs text-[#475569] transition-colors cursor-pointer"
               >
                 <Plus className="w-3 h-3 text-[#64748B]" />
                 <span>{item}</span>
@@ -182,8 +182,8 @@ export const SkillSelectorEditor: React.FC<SkillSelectorEditorProps> = ({
       </div>
 
       {/* Selected Skills Management Table */}
-      <div className="border border-[#E5EAF0] rounded-lg overflow-hidden">
-        <div className="px-4 py-2.5 bg-[#FAFBFD] border-b border-[#E5EAF0] flex items-center justify-between gap-2">
+      <div className="border border-[#DCE6FF] rounded-lg overflow-hidden">
+        <div className="px-4 py-2.5 bg-[#F7F9FF] border-b border-[#DCE6FF] flex items-center justify-between gap-2">
           <span className="text-xs font-semibold text-[#334155]">
             Your Listed Skills ({skills.length})
           </span>
@@ -201,7 +201,7 @@ export const SkillSelectorEditor: React.FC<SkillSelectorEditorProps> = ({
             {skills.map((skill) => (
               <li
                 key={skill.name}
-                className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-[#FAFBFD]"
+                className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-[#F7F9FF]"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <button
@@ -210,18 +210,18 @@ export const SkillSelectorEditor: React.FC<SkillSelectorEditorProps> = ({
                     title={skill.isPrimary ? 'Primary skill (click to unset)' : 'Mark as primary skill'}
                     className={`p-1.5 rounded-md border transition-colors cursor-pointer shrink-0 ${
                       skill.isPrimary
-                        ? 'bg-[#FFF4EC] border-[#F47A24]/40 text-[#DE6816]'
+                        ? 'bg-[#EEF3FF] border-[#0B43E6]/40 text-[#0835BA]'
                         : 'bg-white border-[#E2E8F0] text-[#94A3B8] hover:text-[#475569]'
                     }`}
                   >
-                    <Star className={`w-3.5 h-3.5 ${skill.isPrimary ? 'fill-[#F47A24]' : ''}`} />
+                    <Star className={`w-3.5 h-3.5 ${skill.isPrimary ? 'fill-[#0B43E6]' : ''}`} />
                   </button>
                   <div className="min-w-0">
                     <span className="text-sm font-medium text-[#0F172A] break-words">
                       {skill.name}
                     </span>
                     {skill.isPrimary && (
-                      <span className="ml-2 text-[11px] font-semibold text-[#DE6816]">
+                      <span className="ml-2 text-[11px] font-semibold text-[#0835BA]">
                         Primary
                       </span>
                     )}
@@ -235,7 +235,7 @@ export const SkillSelectorEditor: React.FC<SkillSelectorEditorProps> = ({
                       updateProficiency(skill.name, e.target.value as SkillProficiency)
                     }
                     aria-label={`Proficiency for ${skill.name}`}
-                    className="px-2.5 py-1.5 min-h-[36px] text-xs bg-white rounded-md border border-[#CBD5E1] text-[#334155] focus:outline-hidden focus:border-[#102B4E] cursor-pointer"
+                    className="px-2.5 py-1.5 min-h-[36px] text-xs bg-white rounded-md border border-[#CBD5E1] text-[#334155] focus:outline-hidden focus:border-[#0B43E6] cursor-pointer"
                   >
                     {PROFICIENCY_LEVELS.map((lvl) => (
                       <option key={lvl} value={lvl}>
@@ -264,14 +264,14 @@ export const SkillSelectorEditor: React.FC<SkillSelectorEditorProps> = ({
         <button
           type="button"
           onClick={onCancel}
-          className="px-4 py-2 min-h-[42px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#334155] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          className="px-4 py-2 min-h-[42px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#334155] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
         >
           Cancel
         </button>
         <button
           type="button"
           onClick={onSave}
-          className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-5 py-2 min-h-[42px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
         >
           <Check className="w-4 h-4" />
           <span>Save Skills</span>

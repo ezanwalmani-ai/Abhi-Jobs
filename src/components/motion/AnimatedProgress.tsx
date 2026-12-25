@@ -28,8 +28,8 @@ export const AnimatedProgressBar: React.FC<AnimatedProgressBarProps> = ({
   showLabel = true,
   label = 'Profile Completion',
   className = '',
-  barColor = 'bg-gradient-to-r from-[#102B4E] to-[#F47A24]',
-  trackColor = 'bg-[#E5EAF0]',
+  barColor = 'bg-gradient-to-r from-[#0A2A73] to-[#0B43E6]',
+  trackColor = 'bg-[#DCE6FF]',
   size = 'md',
 }) => {
   const shouldReduceMotion = useReducedMotion();
@@ -83,7 +83,7 @@ export const AnimatedProgressBar: React.FC<AnimatedProgressBarProps> = ({
       {showLabel && (
         <div className="flex items-center justify-between text-xs font-semibold text-[#253449]">
           <span>{label}</span>
-          <span className="font-bold font-mono tabular-nums text-[#102B4E]">
+          <span className="font-bold font-mono tabular-nums text-[#0B43E6]">
             {displayPercent}%
           </span>
         </div>

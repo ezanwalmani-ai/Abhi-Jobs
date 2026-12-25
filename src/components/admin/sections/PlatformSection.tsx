@@ -90,14 +90,14 @@ export const PlatformSection: React.FC<PlatformSectionProps> = ({
 
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
           <div className="px-4 py-3 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-[#081D36] flex items-center gap-2">
-              <ScrollText className="w-4 h-4 text-[#102B4E]" />
+            <h3 className="text-sm font-bold text-[#0A2A73] flex items-center gap-2">
+              <ScrollText className="w-4 h-4 text-[#0B43E6]" />
               <span>Server-Written Activity Logs ({activityLogs.length})</span>
             </h3>
             <button
               type="button"
               onClick={onRefresh}
-              className="min-h-[36px] px-3 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-[#081D36] inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[36px] px-3 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-[#0A2A73] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Refresh</span>
@@ -110,7 +110,7 @@ export const PlatformSection: React.FC<PlatformSectionProps> = ({
                 className="px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
               >
                 <div className="space-y-0.5">
-                  <div className="font-semibold text-[#081D36]">
+                  <div className="font-semibold text-[#0A2A73]">
                     {log.action}{' '}
                     <span className="font-normal text-slate-500">
                       on {log.targetCollection}/{log.targetId}
@@ -176,8 +176,8 @@ export const PlatformSection: React.FC<PlatformSectionProps> = ({
       <div className="space-y-5">
         <div className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-bold text-[#081D36] flex items-center gap-2">
-              <Database className="w-4 h-4 text-[#102B4E]" />
+            <h3 className="text-sm font-bold text-[#0A2A73] flex items-center gap-2">
+              <Database className="w-4 h-4 text-[#0B43E6]" />
               <span>Backend Data Architecture &amp; Exports</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -188,7 +188,7 @@ export const PlatformSection: React.FC<PlatformSectionProps> = ({
             <button
               type="button"
               onClick={() => onOpenCsvExport('jobs')}
-              className="min-h-[42px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer shrink-0"
+              className="min-h-[42px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer shrink-0"
             >
               <Download className="w-4 h-4" />
               <span>Export CSV Datasets</span>
@@ -200,10 +200,10 @@ export const PlatformSection: React.FC<PlatformSectionProps> = ({
           {dataSources.map((src) => (
             <div key={src.name} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-2">
               <div className="space-y-1 max-w-2xl">
-                <div className="text-sm font-bold text-[#081D36]">{src.name}</div>
+                <div className="text-sm font-bold text-[#0A2A73]">{src.name}</div>
                 <p className="text-xs text-slate-600 leading-relaxed">{src.detail}</p>
               </div>
-              <span className="text-xs font-mono font-semibold text-[#102B4E] shrink-0">
+              <span className="text-xs font-mono font-semibold text-[#0B43E6] shrink-0">
                 {src.status}
               </span>
             </div>
@@ -218,8 +218,8 @@ export const PlatformSection: React.FC<PlatformSectionProps> = ({
     <div className="space-y-5">
       <div className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-bold text-[#081D36] flex items-center gap-2">
-            <Activity className="w-4 h-4 text-[#102B4E]" />
+          <h3 className="text-sm font-bold text-[#0A2A73] flex items-center gap-2">
+            <Activity className="w-4 h-4 text-[#0B43E6]" />
             <span>System Health &amp; Firebase Diagnostics</span>
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -230,7 +230,7 @@ export const PlatformSection: React.FC<PlatformSectionProps> = ({
           type="button"
           onClick={checkHealth}
           disabled={checkingHealth}
-          className="min-h-[40px] px-4 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-[#081D36] inline-flex items-center gap-2 cursor-pointer shrink-0"
+          className="min-h-[40px] px-4 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-[#0A2A73] inline-flex items-center gap-2 cursor-pointer shrink-0"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${checkingHealth ? 'animate-spin' : ''}`} />
           <span>Run Health Check</span>
@@ -240,7 +240,7 @@ export const PlatformSection: React.FC<PlatformSectionProps> = ({
       {health && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#081D36]">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#0A2A73]">
               {health.firestoreReachable ? (
                 <CheckCircle2 className="w-5 h-5 text-emerald-600" />
               ) : (
@@ -253,48 +253,48 @@ export const PlatformSection: React.FC<PlatformSectionProps> = ({
             <dl className="divide-y divide-slate-100 text-xs">
               <div className="py-2 flex justify-between gap-3">
                 <dt className="text-slate-500">Firebase Project ID</dt>
-                <dd className="font-mono font-semibold text-[#081D36]">{health.projectId}</dd>
+                <dd className="font-mono font-semibold text-[#0A2A73]">{health.projectId}</dd>
               </div>
               <div className="py-2 flex justify-between gap-3">
                 <dt className="text-slate-500">Named Database ID</dt>
-                <dd className="font-mono text-[#081D36] text-right break-all">{health.databaseId}</dd>
+                <dd className="font-mono text-[#0A2A73] text-right break-all">{health.databaseId}</dd>
               </div>
               <div className="py-2 flex justify-between gap-3">
                 <dt className="text-slate-500">Roundtrip Latency</dt>
-                <dd className="font-mono tabular-nums text-[#081D36]">{health.latencyMs} ms</dd>
+                <dd className="font-mono tabular-nums text-[#0A2A73]">{health.latencyMs} ms</dd>
               </div>
               <div className="py-2 flex justify-between gap-3">
                 <dt className="text-slate-500">Billing Tier</dt>
-                <dd className="font-semibold text-[#081D36]">{health.billingTier}</dd>
+                <dd className="font-semibold text-[#0A2A73]">{health.billingTier}</dd>
               </div>
             </dl>
           </div>
 
           <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#081D36]">
-              <ShieldCheck className="w-5 h-5 text-[#102B4E]" />
+            <div className="flex items-center gap-2 text-sm font-bold text-[#0A2A73]">
+              <ShieldCheck className="w-5 h-5 text-[#0B43E6]" />
               <span>Active Administrator Session</span>
             </div>
             <dl className="divide-y divide-slate-100 text-xs">
               <div className="py-2 flex justify-between gap-3">
                 <dt className="text-slate-500">Firebase Auth UID</dt>
-                <dd className="font-mono text-[#081D36] break-all text-right">{health.authUid || '—'}</dd>
+                <dd className="font-mono text-[#0A2A73] break-all text-right">{health.authUid || '—'}</dd>
               </div>
               <div className="py-2 flex justify-between gap-3">
                 <dt className="text-slate-500">Verified Email</dt>
-                <dd className="font-semibold text-[#081D36] text-right">
+                <dd className="font-semibold text-[#0A2A73] text-right">
                   {health.authEmail || '—'} ({health.emailVerified ? 'Verified' : 'Unverified'})
                 </dd>
               </div>
               <div className="py-2 flex justify-between gap-3">
                 <dt className="text-slate-500">RBAC Role &amp; Source</dt>
-                <dd className="font-mono text-[#081D36] text-right">
+                <dd className="font-mono text-[#0A2A73] text-right">
                   {adminSession.role} ({adminSession.source})
                 </dd>
               </div>
               <div className="py-2 flex justify-between gap-3">
                 <dt className="text-slate-500">App Check Site Key</dt>
-                <dd className="font-semibold text-[#081D36]">
+                <dd className="font-semibold text-[#0A2A73]">
                   {health.appCheckConfigured ? 'Configured' : 'Not Enforced (Opt-in Ready)'}
                 </dd>
               </div>

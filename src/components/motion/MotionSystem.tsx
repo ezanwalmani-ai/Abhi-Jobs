@@ -42,7 +42,7 @@ export const AnimatedSectionHeading: React.FC<AnimatedSectionHeadingProps> = ({
     return (
       <>
         {before}
-        <span className="text-[#F47A24]">{match}</span>
+        {match && <span className="text-[#0B43E6]">{match}</span>}
         {after}
       </>
     );
@@ -65,28 +65,30 @@ export const AnimatedSectionHeading: React.FC<AnimatedSectionHeadingProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.35, ease: EASE_OUT }}
-            className="text-xs font-semibold uppercase tracking-[0.13em] text-[#F47A24]"
+            className={`text-xs font-bold uppercase tracking-[0.14em] ${
+              light ? 'text-white/80' : 'text-[#0B43E6]'
+            }`}
           >
             {kicker}
           </motion.p>
         )}
 
         <h2
-          className={`font-display text-[22px] sm:text-[26px] lg:text-[28px] font-bold tracking-tight mt-1 leading-snug text-balance ${
-            light ? 'text-white' : 'text-[#102B4E]'
+          className={`font-display text-[26px] sm:text-[30px] lg:text-[34px] font-bold tracking-[-0.025em] mt-1 leading-[1.15] text-balance ${
+            light ? 'text-white' : 'text-[#0A2A73]'
           }`}
         >
           {renderTitle()}
         </h2>
 
-        {/* Subtle animated accent rule */}
+        {/* Restrained orange micro-spark underline */}
         <motion.div
           initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.4, delay: 0.1, ease: EASE_PREMIUM }}
           style={{ transformOrigin: align === 'center' ? 'center' : 'left' }}
-          className={`mt-2 h-[2px] w-9 rounded-full bg-[#F47A24]/80 ${
+          className={`mt-2.5 h-[3px] w-10 rounded-full bg-[#FF4D00] ${
             align === 'center' ? 'mx-auto' : ''
           }`}
         />
@@ -97,8 +99,8 @@ export const AnimatedSectionHeading: React.FC<AnimatedSectionHeadingProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.38, delay: 0.06, ease: EASE_PREMIUM }}
-            className={`text-sm sm:text-[15px] mt-2.5 leading-relaxed ${
-              light ? 'text-slate-300' : 'text-[#566479]'
+            className={`text-sm sm:text-[15px] mt-3 leading-relaxed ${
+              light ? 'text-white/85' : 'text-[#3F527E]'
             }`}
           >
             {subtitle}
@@ -260,10 +262,10 @@ export const InteractiveCheckbox: React.FC<{
         <motion.span
           whileTap={shouldReduceMotion ? undefined : { scale: 0.88 }}
           transition={{ duration: 0.12 }}
-          className={`w-[18px] h-[18px] rounded-md border flex items-center justify-center transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-[#F47A24] peer-focus-visible:ring-offset-2 ${
+          className={`w-[18px] h-[18px] rounded-md border flex items-center justify-center transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-[#0B43E6] peer-focus-visible:ring-offset-2 ${
             checked
-              ? 'bg-[#F47A24] border-[#F47A24] text-white shadow-2xs'
-              : 'bg-white border-[#CBD5E1] group-hover:border-[#102B4E]'
+              ? 'bg-[#0B43E6] border-[#0B43E6] text-white shadow-2xs'
+              : 'bg-white border-[#CBD5E1] group-hover:border-[#0B43E6]'
           }`}
         >
           <AnimatePresence initial={false}>

@@ -355,10 +355,10 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
 
   if (isLoading) {
     return (
-      <div className="min-h-[65vh] flex items-center justify-center bg-[#F6F8FB] p-6">
+      <div className="min-h-[65vh] flex items-center justify-center bg-[#F3F6FF] p-6">
         <div className="text-center space-y-3">
-          <Loader2 className="w-7 h-7 text-[#F47A24] animate-spin mx-auto" />
-          <p className="text-sm font-semibold text-[#102B4E]">
+          <Loader2 className="w-7 h-7 text-[#0B43E6] animate-spin mx-auto" />
+          <p className="text-sm font-semibold text-[#0B43E6]">
             Loading your career evaluation...
           </p>
         </div>
@@ -408,7 +408,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
   ).length;
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F3F6FF] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Top Navigation & Save Controls */}
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -418,7 +418,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
               await persistProgress(record, step, false);
               setStage('intro');
             }}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#566479] hover:text-[#102B4E] cursor-pointer transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#566479] hover:text-[#0B43E6] cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Assessment Overview</span>
@@ -435,12 +435,12 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
               type="button"
               disabled={isSaving}
               onClick={() => persistProgress(record, step, true)}
-              className="min-h-[40px] px-3.5 py-2 rounded-xl bg-white border border-[#D4DCE6] hover:border-[#102B4E] text-[#102B4E] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
+              className="min-h-[40px] px-3.5 py-2 rounded-xl bg-white border border-[#C2D4FF] hover:border-[#0B43E6] text-[#0B43E6] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
             >
               {isSaving ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
               ) : (
-                <Save className="w-3.5 h-3.5 text-[#F47A24]" />
+                <Save className="w-3.5 h-3.5 text-[#0B43E6]" />
               )}
               <span>Save &amp; Resume Later</span>
             </button>
@@ -448,12 +448,12 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
         </div>
 
         {/* Progress Header Card */}
-        <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-4">
+        <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-            <span className="font-semibold text-[#102B4E]">
+            <span className="font-semibold text-[#0B43E6]">
               Section {currentStepMeta.code} of F · {currentStepMeta.title}
             </span>
-            <span className="font-bold text-[#F47A24] tabular-nums">
+            <span className="font-bold text-[#0B43E6] tabular-nums">
               {progressPercent}% complete
             </span>
           </div>
@@ -461,7 +461,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
           <div className="h-2 w-full rounded-full bg-[#EDF2F7] overflow-hidden">
             <div
               style={{ width: `${progressPercent}%` }}
-              className="h-full rounded-full bg-[#F47A24] transition-all duration-300"
+              className="h-full rounded-full bg-[#0B43E6] transition-all duration-300"
             />
           </div>
 
@@ -483,10 +483,10 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                   }}
                   className={`py-2 px-1.5 rounded-lg text-center text-[11px] font-semibold transition-colors ${
                     isCurrent
-                      ? 'bg-[#102B4E] text-white'
+                      ? 'bg-[#0B43E6] text-white'
                       : isCompleted
-                      ? 'bg-[#F6F8FB] text-[#102B4E] hover:bg-[#EDF2F7] cursor-pointer'
-                      : 'bg-[#FAFBFD] text-[#94A3B8] cursor-not-allowed'
+                      ? 'bg-[#F3F6FF] text-[#0B43E6] hover:bg-[#EDF2F7] cursor-pointer'
+                      : 'bg-[#F7F9FF] text-[#94A3B8] cursor-not-allowed'
                   }`}
                 >
                   <span className="sm:hidden">{s.code}</span>
@@ -507,13 +507,13 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: EASE_PREMIUM }}
-            className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-6"
+            className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-6"
           >
-            <div className="space-y-1.5 pb-4 border-b border-[#E5EAF0]">
-              <p className="text-xs font-semibold text-[#F47A24]">
+            <div className="space-y-1.5 pb-4 border-b border-[#DCE6FF]">
+              <p className="text-xs font-semibold text-[#0B43E6]">
                 Section {currentStepMeta.code}
               </p>
-              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#102B4E]">
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B43E6]">
                 {currentStepMeta.title}
               </h2>
               <p className="text-sm text-[#566479]">{currentStepMeta.subtitle}</p>
@@ -523,7 +523,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
             {step === 0 && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Full Name *
                   </label>
                   <input
@@ -537,7 +537,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                       setErrors((p) => ({ ...p, fullName: '' }));
                     }}
                     placeholder="Enter your full name"
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                   />
                   {errors.fullName && (
                     <p className="text-xs text-rose-600 mt-1">{errors.fullName}</p>
@@ -545,7 +545,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Email Address *
                   </label>
                   <input
@@ -559,13 +559,13 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                       setErrors((p) => ({ ...p, email: '' }));
                     }}
                     placeholder="you@example.com"
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                   />
                   {errors.email && <p className="text-xs text-rose-600 mt-1">{errors.email}</p>}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Mobile Number *
                   </label>
                   <input
@@ -579,7 +579,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                       setErrors((p) => ({ ...p, mobileNumber: '' }));
                     }}
                     placeholder="+91 98765 43210"
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                   />
                   {errors.mobileNumber && (
                     <p className="text-xs text-rose-600 mt-1">{errors.mobileNumber}</p>
@@ -587,7 +587,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Current City *
                   </label>
                   <input
@@ -601,7 +601,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                       setErrors((p) => ({ ...p, currentCity: '' }));
                     }}
                     placeholder="e.g. Bengaluru, Mumbai, Pune"
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                   />
                   {errors.currentCity && (
                     <p className="text-xs text-rose-600 mt-1">{errors.currentCity}</p>
@@ -609,7 +609,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Preferred Job Location *
                   </label>
                   <input
@@ -626,7 +626,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                       setErrors((p) => ({ ...p, preferredJobLocation: '' }));
                     }}
                     placeholder="e.g. Hyderabad, Remote, Any Metro City"
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                   />
                   {errors.preferredJobLocation && (
                     <p className="text-xs text-rose-600 mt-1">{errors.preferredJobLocation}</p>
@@ -639,7 +639,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
             {step === 1 && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Highest Qualification *
                   </label>
                   <select
@@ -651,7 +651,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                       });
                       setErrors((p) => ({ ...p, highestQualification: '' }));
                     }}
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] bg-white text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] bg-white text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                   >
                     <option value="">Select qualification</option>
                     {QUALIFICATION_OPTIONS.map((opt) => (
@@ -666,7 +666,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Field of Study *
                   </label>
                   <input
@@ -680,7 +680,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                       setErrors((p) => ({ ...p, fieldOfStudy: '' }));
                     }}
                     placeholder="e.g. Commerce, Computer Science, Mechanical Engineering"
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                   />
                   {errors.fieldOfStudy && (
                     <p className="text-xs text-rose-600 mt-1">{errors.fieldOfStudy}</p>
@@ -688,7 +688,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Graduation Year (or Expected Year) *
                   </label>
                   <input
@@ -707,7 +707,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                       setErrors((p) => ({ ...p, graduationYear: '' }));
                     }}
                     placeholder="e.g. 2025"
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                   />
                   {errors.graduationYear && (
                     <p className="text-xs text-rose-600 mt-1">{errors.graduationYear}</p>
@@ -715,7 +715,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Are you currently studying? *
                   </label>
                   <div className="grid grid-cols-2 gap-3">
@@ -739,8 +739,8 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                           }}
                           className={`min-h-[46px] px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                             active
-                              ? 'bg-[#102B4E] text-white border-[#102B4E]'
-                              : 'bg-white text-[#253449] border-[#D4DCE6] hover:border-[#102B4E]'
+                              ? 'bg-[#0B43E6] text-white border-[#0B43E6]'
+                              : 'bg-white text-[#253449] border-[#C2D4FF] hover:border-[#0B43E6]'
                           }`}
                         >
                           {opt.label}
@@ -759,7 +759,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
             {step === 2 && (
               <div className="space-y-5">
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Are you a fresher or experienced professional? *
                   </label>
                   <div className="grid grid-cols-2 gap-3 max-w-md">
@@ -792,8 +792,8 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                           }}
                           className={`min-h-[46px] px-4 py-2.5 rounded-xl border text-sm font-semibold transition-colors cursor-pointer ${
                             active
-                              ? 'bg-[#102B4E] text-white border-[#102B4E]'
-                              : 'bg-white text-[#253449] border-[#D4DCE6] hover:border-[#102B4E]'
+                              ? 'bg-[#0B43E6] text-white border-[#0B43E6]'
+                              : 'bg-white text-[#253449] border-[#C2D4FF] hover:border-[#0B43E6]'
                           }`}
                         >
                           {opt.label}
@@ -808,7 +808,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                       Total Work Experience *
                     </label>
                     <select
@@ -820,7 +820,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                         });
                         setErrors((p) => ({ ...p, totalWorkExperience: '' }));
                       }}
-                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] bg-white text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] bg-white text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                     >
                       <option value="">Select total experience</option>
                       {WORK_EXPERIENCE_OPTIONS.map((opt) => (
@@ -835,7 +835,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                       Current Employment Status *
                     </label>
                     <select
@@ -850,7 +850,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                         });
                         setErrors((p) => ({ ...p, currentEmploymentStatus: '' }));
                       }}
-                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] bg-white text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] bg-white text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                     >
                       <option value="">Select employment status</option>
                       {EMPLOYMENT_STATUS_OPTIONS.map((opt) => (
@@ -867,7 +867,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                       Previous or Current Job Role{' '}
                       {record.experience.experienceType === 'experienced' ? '*' : '(Optional)'}
                     </label>
@@ -885,7 +885,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                         setErrors((p) => ({ ...p, previousOrCurrentRole: '' }));
                       }}
                       placeholder="e.g. Sales Executive, Accounts Associate, Intern"
-                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                     />
                     {errors.previousOrCurrentRole && (
                       <p className="text-xs text-rose-600 mt-1">{errors.previousOrCurrentRole}</p>
@@ -893,7 +893,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                       Industry of Experience{' '}
                       {record.experience.experienceType === 'experienced' ? '*' : '(Optional)'}
                     </label>
@@ -911,7 +911,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                         setErrors((p) => ({ ...p, industryOfExperience: '' }));
                       }}
                       placeholder="e.g. IT Services, Retail, Banking, Logistics"
-                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                      className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                     />
                     {errors.industryOfExperience && (
                       <p className="text-xs text-rose-600 mt-1">{errors.industryOfExperience}</p>
@@ -925,7 +925,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
             {step === 3 && (
               <div className="space-y-6">
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Are you looking for your first job, a better job, or a career change? *
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -965,8 +965,8 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                           }}
                           className={`p-4 rounded-xl border text-left transition-colors cursor-pointer ${
                             active
-                              ? 'bg-[#102B4E] text-white border-[#102B4E]'
-                              : 'bg-white text-[#102B4E] border-[#D4DCE6] hover:border-[#102B4E]'
+                              ? 'bg-[#0B43E6] text-white border-[#0B43E6]'
+                              : 'bg-white text-[#0B43E6] border-[#C2D4FF] hover:border-[#0B43E6]'
                           }`}
                         >
                           <div className="text-sm font-bold">{opt.label}</div>
@@ -987,7 +987,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Preferred Job Roles *
                   </label>
                   <input
@@ -1004,7 +1004,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                       setErrors((p) => ({ ...p, preferredJobRoles: '' }));
                     }}
                     placeholder="e.g. Business Analyst, HR Coordinator, Digital Marketing Executive"
-                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                    className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                   />
                   {errors.preferredJobRoles && (
                     <p className="text-xs text-rose-600 mt-1">{errors.preferredJobRoles}</p>
@@ -1012,7 +1012,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                 </div>
 
                 <div className="space-y-2.5">
-                  <label className="block text-xs font-semibold text-[#102B4E]">
+                  <label className="block text-xs font-semibold text-[#0B43E6]">
                     Preferred Industries * (Select one or more)
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -1025,8 +1025,8 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                           onClick={() => togglePreferredIndustry(ind)}
                           className={`min-h-[40px] px-3.5 py-2 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                             active
-                              ? 'bg-[#102B4E] text-white border-[#102B4E]'
-                              : 'bg-white text-[#253449] border-[#D4DCE6] hover:border-[#102B4E]'
+                              ? 'bg-[#0B43E6] text-white border-[#0B43E6]'
+                              : 'bg-white text-[#253449] border-[#C2D4FF] hover:border-[#0B43E6]'
                           }`}
                         >
                           {ind}
@@ -1046,12 +1046,12 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                         }
                       }}
                       placeholder="Add another industry..."
-                      className="flex-1 min-h-[42px] px-3 py-2 rounded-xl border border-[#D4DCE6] text-xs text-[#102B4E]"
+                      className="flex-1 min-h-[42px] px-3 py-2 rounded-xl border border-[#C2D4FF] text-xs text-[#0B43E6]"
                     />
                     <button
                       type="button"
                       onClick={handleAddCustomIndustry}
-                      className="min-h-[42px] px-4 py-2 rounded-xl border border-[#102B4E] text-[#102B4E] hover:bg-[#102B4E] hover:text-white text-xs font-semibold cursor-pointer transition-colors"
+                      className="min-h-[42px] px-4 py-2 rounded-xl border border-[#0B43E6] text-[#0B43E6] hover:bg-[#0B43E6] hover:text-white text-xs font-semibold cursor-pointer transition-colors"
                     >
                       Add
                     </button>
@@ -1062,7 +1062,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#102B4E] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0B43E6] mb-1.5">
                     Career Objective *
                   </label>
                   <textarea
@@ -1079,7 +1079,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                       setErrors((p) => ({ ...p, careerObjective: '' }));
                     }}
                     placeholder="Briefly describe what you want to achieve in the next 1–2 years..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#D4DCE6] text-sm text-[#102B4E] leading-relaxed focus:outline-none focus:border-[#102B4E]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#C2D4FF] text-sm text-[#0B43E6] leading-relaxed focus:outline-none focus:border-[#0B43E6]"
                   />
                   {errors.careerObjective && (
                     <p className="text-xs text-rose-600 mt-1">{errors.careerObjective}</p>
@@ -1093,7 +1093,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-xs text-[#778397]">
                   <span>Select the level that honestly reflects your current ability.</span>
-                  <span className="font-semibold text-[#102B4E] tabular-nums">
+                  <span className="font-semibold text-[#0B43E6] tabular-nums">
                     {ratedSkillCount} / {SKILL_EVALUATION_ITEMS.length} rated
                   </span>
                 </div>
@@ -1105,7 +1105,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                   </div>
                 )}
 
-                <div className="divide-y divide-[#E5EAF0] border-y border-[#E5EAF0]">
+                <div className="divide-y divide-[#DCE6FF] border-y border-[#DCE6FF]">
                   {SKILL_EVALUATION_ITEMS.map((item) => {
                     const selected = record.skillsEvaluation[item.key];
                     return (
@@ -1114,7 +1114,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                         className="py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
                       >
                         <div className="space-y-0.5 max-w-md">
-                          <h3 className="text-sm font-bold text-[#102B4E]">{item.label}</h3>
+                          <h3 className="text-sm font-bold text-[#0B43E6]">{item.label}</h3>
                           <p className="text-xs text-[#778397]">{item.hint}</p>
                         </div>
 
@@ -1137,8 +1137,8 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                                 }}
                                 className={`min-h-[42px] px-3.5 py-2 rounded-xl border text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                                   active
-                                    ? 'bg-[#102B4E] text-white border-[#102B4E]'
-                                    : 'bg-white text-[#253449] border-[#D4DCE6] hover:border-[#102B4E]'
+                                    ? 'bg-[#0B43E6] text-white border-[#0B43E6]'
+                                    : 'bg-white text-[#253449] border-[#C2D4FF] hover:border-[#0B43E6]'
                                 }`}
                               >
                                 {level}
@@ -1158,7 +1158,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
               <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#778397]">
                   <span>Choose the most practical response for each workplace scenario.</span>
-                  <span className="font-semibold text-[#102B4E] tabular-nums">
+                  <span className="font-semibold text-[#0B43E6] tabular-nums">
                     {answeredPracticalCount} / {PRACTICAL_KNOWLEDGE_QUESTIONS.length} answered
                   </span>
                 </div>
@@ -1170,14 +1170,14 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                   </div>
                 )}
 
-                <div className="divide-y divide-[#E5EAF0] border-y border-[#E5EAF0]">
+                <div className="divide-y divide-[#DCE6FF] border-y border-[#DCE6FF]">
                   {PRACTICAL_KNOWLEDGE_QUESTIONS.map((q, idx) => {
                     const selectedOpt = record.practicalAnswers[q.id];
                     return (
                       <div key={q.id} className="py-6 space-y-3.5">
                         <div className="space-y-1">
                           <p className="text-xs font-semibold text-[#778397]">
-                            <span className="text-[#F47A24] tabular-nums">
+                            <span className="text-[#0B43E6] tabular-nums">
                               Question {idx + 1} of {PRACTICAL_KNOWLEDGE_QUESTIONS.length}
                             </span>
                             <span aria-hidden="true"> · </span>
@@ -1186,7 +1186,7 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                           <p className="text-xs sm:text-sm text-[#566479] leading-relaxed">
                             {q.scenario}
                           </p>
-                          <h3 className="text-sm sm:text-base font-bold text-[#102B4E] leading-snug pt-0.5">
+                          <h3 className="text-sm sm:text-base font-bold text-[#0B43E6] leading-snug pt-0.5">
                             {q.question}
                           </h3>
                         </div>
@@ -1210,13 +1210,13 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                                 }}
                                 className={`w-full min-h-[46px] p-3.5 rounded-xl border text-left text-xs sm:text-sm flex items-start gap-3 transition-colors cursor-pointer ${
                                   active
-                                    ? 'bg-[#102B4E] text-white border-[#102B4E]'
-                                    : 'bg-white text-[#253449] border-[#D4DCE6] hover:border-[#102B4E]'
+                                    ? 'bg-[#0B43E6] text-white border-[#0B43E6]'
+                                    : 'bg-white text-[#253449] border-[#C2D4FF] hover:border-[#0B43E6]'
                                 }`}
                               >
                                 <span
                                   className={`font-bold shrink-0 ${
-                                    active ? 'text-[#F47A24]' : 'text-[#102B4E]'
+                                    active ? 'text-[#0B43E6]' : 'text-[#0B43E6]'
                                   }`}
                                 >
                                   {opt.id}.
@@ -1232,21 +1232,21 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                 </div>
 
                 {/* Data Privacy & Consent Section */}
-                <div className="p-5 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] space-y-4">
-                  <div className="flex items-center gap-2 text-sm font-bold text-[#102B4E]">
-                    <ShieldCheck className="w-4 h-4 text-[#F47A24] shrink-0" />
+                <div className="p-5 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] space-y-4">
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#0B43E6]">
+                    <ShieldCheck className="w-4 h-4 text-[#0B43E6] shrink-0" />
                     <span>Data Usage &amp; Consent</span>
                   </div>
 
                   <p className="text-xs sm:text-sm text-[#566479] leading-relaxed">
                     Your responses are linked strictly to your private account and are never visible to other candidates. This assessment is used to recommend relevant learning content and{' '}
-                    <strong className="text-[#102B4E]">
+                    <strong className="text-[#0B43E6]">
                       will never automatically reject or rank your job applications
                     </strong>
                     .
                   </p>
 
-                  <label className="flex items-start gap-3 text-xs sm:text-sm text-[#102B4E] cursor-pointer">
+                  <label className="flex items-start gap-3 text-xs sm:text-sm text-[#0B43E6] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={record.learningRecommendationConsent}
@@ -1290,12 +1290,12 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
             )}
 
             {/* Navigation Footer (Previous / Continue or Submit) */}
-            <div className="pt-6 border-t border-[#E5EAF0] flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div className="pt-6 border-t border-[#DCE6FF] flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={handlePrevious}
                 disabled={step === 0}
-                className="min-h-[46px] px-5 py-3 rounded-xl border border-[#D4DCE6] hover:border-[#102B4E] text-[#102B4E] text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                className="min-h-[46px] px-5 py-3 rounded-xl border border-[#C2D4FF] hover:border-[#0B43E6] text-[#0B43E6] text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Previous</span>
@@ -1305,17 +1305,17 @@ export const ProfileEvaluationTest: React.FC<ProfileEvaluationTestProps> = ({
                 <button
                   type="button"
                   onClick={handleContinue}
-                  className="min-h-[46px] px-7 py-3 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="min-h-[46px] px-7 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
                   <span>Continue to Section {STEPS[step + 1].code}</span>
-                  <ArrowRight className="w-4 h-4 text-[#F47A24]" />
+                  <ArrowRight className="w-4 h-4 text-[#0B43E6]" />
                 </button>
               ) : (
                 <button
                   type="button"
                   disabled={isSubmitting}
                   onClick={handleSubmit}
-                  className="min-h-[46px] px-8 py-3 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-60"
+                  className="min-h-[46px] px-8 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-60"
                 >
                   {isSubmitting ? (
                     <>

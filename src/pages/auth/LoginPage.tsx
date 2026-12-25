@@ -211,8 +211,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] py-12 px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
-      <div className="max-w-md w-full mx-auto space-y-8">
+    <div className="min-h-screen bg-[#F5F8FF] relative overflow-hidden py-12 px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full bg-[#0B43E6]/[0.07] blur-3xl"
+      />
+      <div className="relative max-w-md w-full mx-auto space-y-7">
         <ScrollReveal direction="up" distance={16}>
           <div className="text-center space-y-3">
             <button
@@ -223,20 +227,20 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             >
               <AbhiJobsLogo variant="vertical" theme="color" size="lg" showTagline={true} className="mx-auto" />
             </button>
-            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#102B4E] tracking-tight pt-2">
+            <h1 className="font-display text-[28px] sm:text-[32px] font-extrabold text-[#0A2A73] tracking-[-0.025em] pt-2">
               Sign in to ABHI JOBS
             </h1>
-            <p className="text-sm text-[#778397]">
+            <p className="text-sm text-[#3F527E]">
               Access your candidate profile, applications, resume builder, and dashboard.
             </p>
           </div>
         </ScrollReveal>
 
         <ScrollReveal direction="up" delay={0.06} distance={18}>
-          <div className="bg-white rounded-xl p-6 sm:p-7 border border-[#E5EAF0] shadow-xs space-y-6">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E0E8FA] shadow-[0_16px_40px_-20px_rgba(10,42,115,0.18)] space-y-6">
             {successMessage && (
-              <div className="p-3.5 rounded-lg bg-[#F1F5FA] border border-[#D4DCE6] text-xs text-[#102B4E] font-semibold flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#102B4E] shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-lg bg-[#EEF3FF] border border-[#C2D4FF] text-xs text-[#0B43E6] font-semibold flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#0B43E6] shrink-0 mt-0.5" />
                 <span className="leading-relaxed">{successMessage}</span>
               </div>
             )}
@@ -267,14 +271,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
                 <div className="bg-white/95 p-3 rounded-lg border border-amber-200 space-y-2">
                   <div className="text-[11px] font-semibold text-slate-600">Domain to authorize:</div>
-                  <div className="flex items-center justify-between gap-2 bg-[#FAFBFD] px-3 py-2 rounded-lg border border-[#E5EAF0] min-w-0">
+                  <div className="flex items-center justify-between gap-2 bg-[#F7F9FF] px-3 py-2 rounded-lg border border-[#DCE6FF] min-w-0">
                     <code className="text-xs font-mono text-slate-900 truncate select-all">
                       {unauthorizedDomainInfo.domain}
                     </code>
                     <button
                       type="button"
                       onClick={handleCopyDomain}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md bg-white border border-[#D4DCE6] hover:bg-[#FAFBFD] text-slate-700 shadow-2xs shrink-0 cursor-pointer min-h-[32px] transition-colors"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md bg-white border border-[#C2D4FF] hover:bg-[#F7F9FF] text-slate-700 shadow-2xs shrink-0 cursor-pointer min-h-[32px] transition-colors"
                       title="Copy domain to clipboard"
                     >
                       {copiedDomain ? (
@@ -333,7 +337,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               whileTap={{ scale: 0.99 }}
               type="button"
               onClick={handleGoogleLogin}
-              className="w-full py-3 px-4 min-h-[44px] rounded-lg border border-[#D4DCE6] hover:border-[#102B4E]/40 hover:bg-[#FAFBFD] text-slate-700 font-semibold text-sm transition-all flex items-center justify-center gap-3 shadow-2xs cursor-pointer"
+              className="w-full py-3 px-4 min-h-[44px] rounded-lg border border-[#C2D4FF] hover:border-[#0B43E6]/40 hover:bg-[#F7F9FF] text-slate-700 font-semibold text-sm transition-all flex items-center justify-center gap-3 shadow-2xs cursor-pointer"
             >
               <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
                 <path
@@ -357,7 +361,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             </motion.button>
 
             <div className="relative flex items-center justify-center">
-              <div className="border-t border-[#E5EAF0] w-full"></div>
+              <div className="border-t border-[#DCE6FF] w-full"></div>
               <div className="bg-white px-3.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider absolute">
                 Or sign in with email
               </div>
@@ -373,7 +377,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[#D4DCE6] text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:border-[#102B4E] focus:ring-2 focus:ring-[#102B4E]/15 transition-colors"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[#C2D4FF] text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:border-[#0B43E6] focus:ring-2 focus:ring-[#0B43E6]/15 transition-colors"
                 />
               </div>
 
@@ -385,7 +389,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="text-xs text-[#102B4E] hover:text-[#F47A24] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                    className="text-xs text-[#0B43E6] hover:text-[#0B43E6] font-semibold flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     <span>{showPassword ? 'Hide' : 'Show'}</span>
@@ -396,7 +400,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Your password"
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[#D4DCE6] text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:border-[#102B4E] focus:ring-2 focus:ring-[#102B4E]/15 transition-colors"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-[#C2D4FF] text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:border-[#0B43E6] focus:ring-2 focus:ring-[#0B43E6]/15 transition-colors"
                 />
               </div>
 
@@ -406,7 +410,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   whileTap={{ scale: 0.99 }}
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3 px-6 min-h-[44px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] active:bg-[#C75A10] text-white font-semibold text-sm shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 px-6 min-h-[44px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] active:bg-[#062894] text-white font-semibold text-sm shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
@@ -427,7 +431,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   type="button"
                   onClick={handlePasswordReset}
                   disabled={isResettingPassword}
-                  className="text-xs font-semibold text-[#102B4E] hover:text-[#F47A24] transition-colors cursor-pointer min-h-[36px] px-1"
+                  className="text-xs font-semibold text-[#0B43E6] hover:text-[#0B43E6] transition-colors cursor-pointer min-h-[36px] px-1"
                 >
                   {isResettingPassword ? 'Sending reset link...' : 'Forgot password? Send reset email'}
                 </button>
@@ -435,13 +439,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             </form>
 
             {/* New Account & Hiring Links */}
-            <div className="pt-4 border-t border-[#E5EAF0] space-y-2 text-center text-xs text-[#778397]">
+            <div className="pt-4 border-t border-[#DCE6FF] space-y-2 text-center text-xs text-[#778397]">
               <div>
                 <span>New to ABHI JOBS? </span>
                 <button
                   type="button"
                   onClick={() => navigate('/register/job-seeker')}
-                  className="font-semibold text-[#F47A24] hover:underline cursor-pointer"
+                  className="font-semibold text-[#0B43E6] hover:underline cursor-pointer"
                 >
                   Create Candidate Account
                 </button>
@@ -451,7 +455,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 <button
                   type="button"
                   onClick={() => navigate('/hire-talent')}
-                  className="font-semibold text-[#102B4E] hover:underline cursor-pointer"
+                  className="font-semibold text-[#0B43E6] hover:underline cursor-pointer"
                 >
                   Submit a Hiring Requirement
                 </button>

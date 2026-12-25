@@ -57,7 +57,7 @@ export const LocalDataMigrationCard: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <CloudUpload className="w-4 h-4 text-[#102B4E]" />
+            <CloudUpload className="w-4 h-4 text-[#0B43E6]" />
             <span className="text-xs sm:text-sm font-bold text-slate-900">
               Import Legacy Browser Data to Firebase Cloud
             </span>
@@ -94,7 +94,7 @@ export const LocalDataMigrationCard: React.FC = () => {
                 key={item.label}
                 className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center"
               >
-                <div className="text-sm font-bold text-[#102B4E]">{item.val}</div>
+                <div className="text-sm font-bold text-[#0B43E6]">{item.val}</div>
                 <div className="text-[11px] text-slate-500 mt-0.5">{item.label}</div>
               </div>
             ))}
@@ -114,7 +114,7 @@ export const LocalDataMigrationCard: React.FC = () => {
               type="checkbox"
               checked={consentChecked}
               onChange={(e) => setConsentChecked(e.target.checked)}
-              className="mt-0.5 rounded text-[#102B4E] focus:ring-[#102B4E] w-4 h-4 cursor-pointer shrink-0"
+              className="mt-0.5 rounded text-[#0B43E6] focus:ring-[#0B43E6] w-4 h-4 cursor-pointer shrink-0"
             />
             <span className="text-xs text-slate-700 leading-relaxed">
               I confirm these local browser records belong to my verified account ({preview.matchedEmail}) and consent to importing them into Cloud Firestore.
@@ -125,7 +125,7 @@ export const LocalDataMigrationCard: React.FC = () => {
             type="button"
             disabled={!consentChecked || migrating}
             onClick={handleImport}
-            className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] disabled:opacity-50 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+            className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] disabled:opacity-50 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
           >
             {migrating ? (
               <>
@@ -134,7 +134,7 @@ export const LocalDataMigrationCard: React.FC = () => {
               </>
             ) : (
               <>
-                <ShieldCheck className="w-4 h-4 text-[#F47A24]" />
+                <ShieldCheck className="w-4 h-4 text-[#0B43E6]" />
                 <span>Import Matched Records to Firebase</span>
               </>
             )}

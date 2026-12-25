@@ -62,11 +62,11 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
   return (
     <div className="space-y-8">
       {/* 1. Premium Hero Introduction */}
-      <section className="relative overflow-hidden rounded-xl bg-[#102B4E] text-white p-5 sm:p-6 shadow-lg">
+      <section className="relative overflow-hidden rounded-xl bg-[#0B43E6] text-white p-5 sm:p-6 shadow-lg">
         {/* Subtle geometric accent */}
         <div
           aria-hidden="true"
-          className="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#F47A24]/15 blur-3xl pointer-events-none"
+          className="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-[#0B43E6]/15 blur-3xl pointer-events-none"
         />
         <div
           aria-hidden="true"
@@ -76,7 +76,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-white/90">
-              <Sparkles className="w-3.5 h-3.5 text-[#F47A24]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#0B43E6]" />
               <span>ABHI JOBS Resume Creation Studio</span>
             </div>
 
@@ -84,7 +84,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
               as="h1"
               text="Build a Resume That Moves Your Career Forward."
               highlightWords={['Career', 'Forward.']}
-              highlightClassName="text-[#F47A24]"
+              highlightClassName="text-[#0B43E6]"
               className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-white leading-[1.12]"
             />
 
@@ -106,7 +106,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
               <button
                 type="button"
                 onClick={onCreateMyResume}
-                className="min-h-[48px] px-7 py-3 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] active:scale-[0.98] text-white text-sm font-bold shadow-md transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="min-h-[48px] px-7 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] active:scale-[0.98] text-white text-sm font-bold shadow-md transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Create My Resume</span>
@@ -117,7 +117,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
                 onClick={onExploreTemplates}
                 className="min-h-[48px] px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <LayoutGrid className="w-4 h-4 text-[#F47A24]" />
+                <LayoutGrid className="w-4 h-4 text-[#0B43E6]" />
                 <span>Explore Templates</span>
               </button>
             </motion.div>
@@ -151,7 +151,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
                   transition={{ duration: 0.35, delay: 0.16 + idx * 0.06, ease: EASE_PREMIUM }}
                   className="p-4 rounded-2xl bg-white/[0.07] border border-white/10 flex items-start gap-3.5"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#F47A24]/20 border border-[#F47A24]/30 text-[#F47A24] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#0B43E6]/20 border border-[#0B43E6]/30 text-[#0B43E6] flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -169,7 +169,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
       <section className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#102B4E] tracking-tight">
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#0B43E6] tracking-tight">
               Your Saved Resumes
             </h2>
             <p className="text-xs sm:text-sm text-[#778397]">
@@ -180,20 +180,20 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
           <button
             type="button"
             onClick={onCreateMyResume}
-            className="min-h-[42px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 self-start sm:self-auto transition-all cursor-pointer"
+            className="min-h-[42px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 self-start sm:self-auto transition-all cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-[#F47A24]" />
+            <Plus className="w-4 h-4 text-[#0B43E6]" />
             <span>Create New Resume</span>
           </button>
         </div>
 
         {resumes.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E5EAF0] p-6 sm:p-7 text-center space-y-4 shadow-2xs">
-            <div className="w-14 h-14 rounded-2xl bg-[#F6F8FB] border border-[#E5EAF0] text-[#102B4E] mx-auto flex items-center justify-center">
-              <FileText className="w-7 h-7 text-[#F47A24]" />
+          <div className="bg-white rounded-2xl border border-[#DCE6FF] p-6 sm:p-7 text-center space-y-4 shadow-2xs">
+            <div className="w-14 h-14 rounded-2xl bg-[#F3F6FF] border border-[#DCE6FF] text-[#0B43E6] mx-auto flex items-center justify-center">
+              <FileText className="w-7 h-7 text-[#0B43E6]" />
             </div>
             <div className="max-w-md mx-auto space-y-1.5">
-              <h3 className="text-base sm:text-lg font-bold text-[#102B4E]">
+              <h3 className="text-base sm:text-lg font-bold text-[#0B43E6]">
                 No saved resumes yet
               </h3>
               <p className="text-xs sm:text-sm text-[#778397] leading-relaxed">
@@ -204,7 +204,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
               <button
                 type="button"
                 onClick={onCreateMyResume}
-                className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+                className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Create My Resume</span>
                 <ArrowRight className="w-4 h-4" />
@@ -212,7 +212,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
               <button
                 type="button"
                 onClick={onExploreTemplates}
-                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-white border border-[#E5EAF0] hover:border-[#102B4E]/30 text-[#253449] text-xs sm:text-sm font-semibold cursor-pointer"
+                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-white border border-[#DCE6FF] hover:border-[#0B43E6]/30 text-[#253449] text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 Browse 12 Templates
               </button>
@@ -232,7 +232,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: idx * 0.04, ease: EASE_PREMIUM }}
-                  className="bg-white rounded-2xl border border-[#E5EAF0] hover:border-[#102B4E]/30 hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4 shadow-2xs"
+                  className="bg-white rounded-2xl border border-[#DCE6FF] hover:border-[#0B43E6]/30 hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4 shadow-2xs"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
@@ -244,7 +244,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
                           <FileText className="w-5 h-5" />
                         </div>
                         <div className="min-w-0">
-                          <h3 className="text-sm sm:text-base font-bold text-[#102B4E] truncate">
+                          <h3 className="text-sm sm:text-base font-bold text-[#0B43E6] truncate">
                             {resume.title || resume.fullName || 'Untitled Resume'}
                           </h3>
                           <p className="text-xs text-[#778397] truncate">
@@ -253,7 +253,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
                         </div>
                       </div>
 
-                      <span className="px-2 py-0.5 rounded-md bg-[#F6F8FB] border border-[#E5EAF0] text-[#253449] text-[10px] font-semibold shrink-0">
+                      <span className="px-2 py-0.5 rounded-md bg-[#F3F6FF] border border-[#DCE6FF] text-[#253449] text-[10px] font-semibold shrink-0">
                         {templateSpec.name}
                       </span>
                     </div>
@@ -265,7 +265,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
                           <Clock className="w-3 h-3" />
                           <span>Edited {formatLastEdited(resume.updatedAt)}</span>
                         </span>
-                        <span className="font-bold text-[#102B4E] inline-flex items-center gap-1">
+                        <span className="font-bold text-[#0B43E6] inline-flex items-center gap-1">
                           {completion.total >= 80 && (
                             <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                           )}
@@ -275,7 +275,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
                       <div className="h-1.5 w-full rounded-full bg-[#EFF3F8] overflow-hidden">
                         <div
                           style={{ width: `${completion.total}%` }}
-                          className="h-full rounded-full bg-gradient-to-r from-[#102B4E] to-[#F47A24] transition-all duration-300"
+                          className="h-full rounded-full bg-gradient-to-r from-[#0B43E6] to-[#0B43E6] transition-all duration-300"
                         />
                       </div>
                     </div>
@@ -286,9 +286,9 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onEditResume(resume)}
-                      className="flex-1 min-h-[40px] px-3.5 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                      className="flex-1 min-h-[40px] px-3.5 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     >
-                      <Edit3 className="w-3.5 h-3.5 text-[#F47A24]" />
+                      <Edit3 className="w-3.5 h-3.5 text-[#0B43E6]" />
                       <span>Edit Resume</span>
                     </button>
 
@@ -297,9 +297,9 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
                       onClick={() => onDownloadResumePdf(resume)}
                       disabled={isBusyPdf}
                       title="Download PDF"
-                      className="min-h-[40px] px-3 py-2 rounded-xl border border-[#E5EAF0] hover:border-[#102B4E]/30 hover:bg-[#F6F8FB] text-[#253449] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                      className="min-h-[40px] px-3 py-2 rounded-xl border border-[#DCE6FF] hover:border-[#0B43E6]/30 hover:bg-[#F3F6FF] text-[#253449] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
                     >
-                      <Download className="w-3.5 h-3.5 text-[#F47A24]" />
+                      <Download className="w-3.5 h-3.5 text-[#0B43E6]" />
                       <span className="hidden sm:inline">{isBusyPdf ? '...' : 'PDF'}</span>
                     </button>
 
@@ -308,7 +308,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
                       onClick={() => onDuplicateResume(resume.id)}
                       title="Duplicate Resume"
                       aria-label="Duplicate resume"
-                      className="min-h-[40px] min-w-[40px] p-2 rounded-xl border border-[#E5EAF0] hover:border-[#102B4E]/30 hover:bg-[#F6F8FB] text-[#253449] inline-flex items-center justify-center transition-colors cursor-pointer"
+                      className="min-h-[40px] min-w-[40px] p-2 rounded-xl border border-[#DCE6FF] hover:border-[#0B43E6]/30 hover:bg-[#F3F6FF] text-[#253449] inline-flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <Copy className="w-3.5 h-3.5" />
                     </button>
@@ -318,7 +318,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
                       onClick={() => setDeleteTarget(resume)}
                       title="Delete Resume"
                       aria-label="Delete resume"
-                      className="min-h-[40px] min-w-[40px] p-2 rounded-xl border border-[#E5EAF0] hover:border-rose-200 hover:bg-rose-50 text-rose-600 inline-flex items-center justify-center transition-colors cursor-pointer"
+                      className="min-h-[40px] min-w-[40px] p-2 rounded-xl border border-[#DCE6FF] hover:border-rose-200 hover:bg-rose-50 text-rose-600 inline-flex items-center justify-center transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -338,7 +338,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setDeleteTarget(null)}
-            className="fixed inset-0 z-50 bg-[#081D36]/60 backdrop-blur-xs flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#0A2A73]/60 backdrop-blur-xs flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
           >
@@ -348,16 +348,16 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.2, ease: EASE_PREMIUM }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[calc(100vw-2rem)] sm:max-w-md bg-white rounded-xl p-6 border border-[#E5EAF0] shadow-2xl space-y-5"
+              className="w-full max-w-[calc(100vw-2rem)] sm:max-w-md bg-white rounded-xl p-6 border border-[#DCE6FF] shadow-2xl space-y-5"
             >
               <div className="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto">
                 <AlertTriangle className="w-6 h-6" />
               </div>
               <div className="text-center space-y-1.5">
-                <h3 className="text-lg font-extrabold text-[#102B4E]">Delete Resume?</h3>
+                <h3 className="text-lg font-extrabold text-[#0B43E6]">Delete Resume?</h3>
                 <p className="text-xs sm:text-sm text-[#778397] leading-relaxed">
                   Are you sure you want to permanently delete{' '}
-                  <strong className="text-[#102B4E]">
+                  <strong className="text-[#0B43E6]">
                     "{deleteTarget.title || deleteTarget.fullName || 'this resume'}"
                   </strong>
                   ? This action cannot be undone.
@@ -367,7 +367,7 @@ export const ResumeLandingView: React.FC<ResumeLandingViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setDeleteTarget(null)}
-                  className="flex-1 min-h-[44px] py-2.5 rounded-xl border border-[#E5EAF0] text-[#253449] text-xs sm:text-sm font-semibold hover:bg-[#F6F8FB] cursor-pointer"
+                  className="flex-1 min-h-[44px] py-2.5 rounded-xl border border-[#DCE6FF] text-[#253449] text-xs sm:text-sm font-semibold hover:bg-[#F3F6FF] cursor-pointer"
                 >
                   Cancel
                 </button>

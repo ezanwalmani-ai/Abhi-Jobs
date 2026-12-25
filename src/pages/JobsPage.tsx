@@ -764,72 +764,81 @@ export const JobsPage: React.FC<JobsPageProps> = ({
   }, [filteredJobs.length]);
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] py-6 sm:py-8">
+    <div className="min-h-screen bg-[#F5F8FF] pb-12">
       <ScrollProgress />
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* Page Header */}
-        <ScrollReveal direction="up" distance={16}>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E5EAF0] pb-5">
-            <div className="space-y-1.5 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#F47A24]">
-                <Briefcase className="w-3.5 h-3.5 text-[#F47A24]" />
-                <span>Curated Consultancy Openings</span>
+
+      {/* Cohesive Electric-Blue Header Band */}
+      <section className="abhi-electric-hero text-white relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute -right-24 -top-24 w-80 h-80 rounded-full border-[28px] border-white/[0.08]"
+        />
+        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-12 sm:pb-16">
+          <ScrollReveal direction="up" distance={14}>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+              <div className="space-y-2 max-w-2xl">
+                <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#C8DAFF]">
+                  <span className="w-5 h-[2.5px] rounded-full bg-white" aria-hidden="true" />
+                  <span>Curated Consultancy Openings</span>
+                </div>
+                <HeroTextReveal
+                  as="h1"
+                  text="Find Your Next Opportunity"
+                  highlightWords={['Opportunity']}
+                  highlightClassName="text-[#C8DAFF]"
+                  className="font-display text-[32px] sm:text-[40px] lg:text-[44px] font-extrabold text-white tracking-[-0.03em] leading-[1.08]"
+                  delay={0.05}
+                />
+                <p className="text-[14.5px] sm:text-[15.5px] text-white/88 leading-relaxed">
+                  Discover opportunities based on skills, experience, and career interests. Every opening is published and verified by ABHI JOBS recruitment specialists.
+                </p>
               </div>
-              <HeroTextReveal
-                as="h1"
-                text="Find Your Next Opportunity"
-                highlightWords={['Opportunity']}
-                highlightClassName="text-[#F47A24]"
-                className="font-display text-[28px] sm:text-[34px] lg:text-[38px] font-extrabold text-[#102B4E] tracking-tight"
-                delay={0.05}
-              />
-              <p className="text-sm text-[#566479] leading-relaxed">
-                Discover opportunities based on skills, experience, and career interests. Every opening is published and verified by ABHI JOBS recruitment specialists.
-              </p>
-            </div>
 
-            <div className="flex items-center gap-2.5 self-start md:self-auto shrink-0">
-              {/* Mobile filter toggle button */}
-              <button
-                type="button"
-                onClick={() => setIsMobileFiltersOpen(true)}
-                className="md:hidden px-3.5 py-2 rounded-lg border border-[#D4DCE6] bg-white text-[#102B4E] text-xs font-semibold shadow-2xs flex items-center gap-2 cursor-pointer min-h-[42px] hover:border-[#102B4E] active:scale-98 transition-all"
-                aria-label="Open filter sidebar"
-              >
-                <SlidersHorizontal className="w-4 h-4 text-[#566479]" />
-                <span>Filters</span>
-                {activeFilterCount > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F47A24] text-white">
-                    {activeFilterCount}
-                  </span>
-                )}
-              </button>
-
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-[#778397] font-semibold hidden sm:inline">Sort:</span>
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as any)}
-                  className="text-xs sm:text-[13px] font-semibold px-3 py-2 rounded-lg border border-[#D4DCE6] bg-white text-[#102B4E] shadow-2xs focus:outline-hidden cursor-pointer min-h-[40px]"
-                  aria-label="Sort job listings"
+              <div className="flex items-center gap-2.5 self-start md:self-auto shrink-0">
+                {/* Mobile filter toggle button */}
+                <button
+                  type="button"
+                  onClick={() => setIsMobileFiltersOpen(true)}
+                  className="md:hidden px-3.5 py-2 rounded-xl border border-white/30 bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-2 cursor-pointer min-h-[42px] active:scale-98 transition-all"
+                  aria-label="Open filter sidebar"
                 >
-                  <option value="recent">Most Recent</option>
-                  <option value="relevance">Relevance</option>
-                  <option value="salary_high">Salary: High to Low</option>
-                  <option value="salary_low">Salary: Low to High</option>
-                </select>
+                  <SlidersHorizontal className="w-4 h-4 text-[#C8DAFF]" />
+                  <span>Filters</span>
+                  {activeFilterCount > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#0B43E6] text-white">
+                      {activeFilterCount}
+                    </span>
+                  )}
+                </button>
+
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-white/80 font-semibold hidden sm:inline">Sort:</span>
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as any)}
+                    className="text-xs sm:text-[13px] font-semibold px-3.5 py-2 rounded-xl border border-white/30 bg-white text-[#0A2A73] shadow-sm focus:outline-hidden cursor-pointer min-h-[42px]"
+                    aria-label="Sort job listings"
+                  >
+                    <option value="recent">Most Recent</option>
+                    <option value="relevance">Relevance</option>
+                    <option value="salary_high">Salary: High to Low</option>
+                    <option value="salary_low">Salary: Low to High</option>
+                  </select>
+                </div>
               </div>
             </div>
-          </div>
-        </ScrollReveal>
+          </ScrollReveal>
+        </div>
+      </section>
 
+      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 -mt-8 space-y-6">
         {/* Search Bar & Primary Filter Controls */}
-        <ScrollReveal direction="up" delay={0.06} distance={18}>
-          <div className="bg-white rounded-xl p-4 sm:p-5 border border-[#E5EAF0] shadow-xs space-y-3.5">
+        <ScrollReveal direction="up" delay={0.06} distance={14}>
+          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E0E8FA] shadow-[0_14px_34px_-16px_rgba(10,42,115,0.2)] space-y-3.5">
             {/* 1. Search & 2. Location Inputs */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
               {/* 1. Search */}
-              <div className="abhi-search-shell md:col-span-7 flex items-center gap-2.5 px-3.5 py-2 min-h-[44px] rounded-lg border border-[#D4DCE6] bg-[#FAFBFD] focus-within:border-[#102B4E] focus-within:bg-white transition-all">
+              <div className="abhi-search-shell md:col-span-7 flex items-center gap-2.5 px-3.5 py-2 min-h-[44px] rounded-lg border border-[#C2D4FF] bg-[#F7F9FF] focus-within:border-[#0B43E6] focus-within:bg-white transition-all">
                 <Search className="w-4 h-4 text-[#64748B] shrink-0" />
                 <input
                   type="text"
@@ -846,13 +855,13 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                     }
                   }}
                   placeholder="Search jobs by title, company or keyword"
-                  className="w-full text-xs sm:text-sm text-[#081D36] bg-transparent focus:outline-hidden placeholder:text-[#64748B]"
+                  className="w-full text-xs sm:text-sm text-[#0A2A73] bg-transparent focus:outline-hidden placeholder:text-[#64748B]"
                 />
                 {search && (
                   <button
                     type="button"
                     onClick={() => setSearch('')}
-                    className="p-1 text-[#64748B] hover:text-[#102B4E] cursor-pointer rounded-md shrink-0"
+                    className="p-1 text-[#64748B] hover:text-[#0B43E6] cursor-pointer rounded-md shrink-0"
                     title="Clear search"
                   >
                     <X className="w-4 h-4" />
@@ -861,7 +870,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                 <button
                   type="button"
                   onClick={() => addRecentSearch(search)}
-                  className="hidden sm:inline-flex items-center gap-1 px-3.5 py-1.5 min-h-[34px] rounded-lg bg-[#102B4E] text-white text-xs font-semibold hover:bg-[#081D36] active:scale-[0.98] transition-all cursor-pointer shrink-0"
+                  className="hidden sm:inline-flex items-center gap-1 px-3.5 py-1.5 min-h-[34px] rounded-lg bg-[#0B43E6] text-white text-xs font-semibold hover:bg-[#0A2A73] active:scale-[0.98] transition-all cursor-pointer shrink-0"
                   title="Search jobs"
                 >
                   <span>Search</span>
@@ -869,7 +878,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
               </div>
 
               {/* 2. Location */}
-              <div className="abhi-search-shell md:col-span-5 flex items-center gap-2.5 px-3.5 py-2 min-h-[44px] rounded-lg border border-[#D4DCE6] bg-[#FAFBFD] focus-within:border-[#102B4E] focus-within:bg-white transition-all">
+              <div className="abhi-search-shell md:col-span-5 flex items-center gap-2.5 px-3.5 py-2 min-h-[44px] rounded-lg border border-[#C2D4FF] bg-[#F7F9FF] focus-within:border-[#0B43E6] focus-within:bg-white transition-all">
                 <MapPin className="w-4 h-4 text-[#64748B] shrink-0" />
                 <input
                   type="text"
@@ -881,13 +890,13 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                     }
                   }}
                   placeholder="Where do you want to work?"
-                  className="w-full text-xs sm:text-sm text-[#081D36] bg-transparent focus:outline-hidden placeholder:text-[#64748B]"
+                  className="w-full text-xs sm:text-sm text-[#0A2A73] bg-transparent focus:outline-hidden placeholder:text-[#64748B]"
                 />
                 {location && (
                   <button
                     type="button"
                     onClick={() => setLocation('')}
-                    className="p-1 text-[#64748B] hover:text-[#102B4E] cursor-pointer rounded-md shrink-0"
+                    className="p-1 text-[#64748B] hover:text-[#0B43E6] cursor-pointer rounded-md shrink-0"
                     title="Clear location"
                   >
                     <X className="w-4 h-4" />
@@ -911,7 +920,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                     onClick={() => setOpenDropdown(openDropdown === 'location' ? null : 'location')}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer min-h-[40px] select-none ${
                       location
-                        ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs font-bold'
+                        ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs font-bold'
                         : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
@@ -957,11 +966,11 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                             setOpenDropdown(null);
                           }}
                           className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between hover:bg-slate-50 cursor-pointer transition-colors ${
-                            !location ? 'font-bold text-[#102B4E] bg-[#F1F5FA]' : 'text-slate-700'
+                            !location ? 'font-bold text-[#0B43E6] bg-[#EEF3FF]' : 'text-slate-700'
                           }`}
                         >
                           <span>Any location</span>
-                          {!location && <Check className="w-3.5 h-3.5 text-[#102B4E]" />}
+                          {!location && <Check className="w-3.5 h-3.5 text-[#0B43E6]" />}
                         </button>
 
                         {POPULAR_LOCATIONS.map((loc) => {
@@ -975,11 +984,11 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                                 setOpenDropdown(null);
                               }}
                               className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between hover:bg-slate-50 cursor-pointer transition-colors ${
-                                isSelected ? 'font-bold text-[#102B4E] bg-[#F1F5FA]' : 'text-slate-700'
+                                isSelected ? 'font-bold text-[#0B43E6] bg-[#EEF3FF]' : 'text-slate-700'
                               }`}
                             >
                               <span>{loc}</span>
-                              {isSelected && <Check className="w-3.5 h-3.5 text-[#102B4E]" />}
+                              {isSelected && <Check className="w-3.5 h-3.5 text-[#0B43E6]" />}
                             </button>
                           );
                         })}
@@ -995,7 +1004,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                     onClick={() => setOpenDropdown(openDropdown === 'jobType' ? null : 'jobType')}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer min-h-[40px] select-none ${
                       employmentType !== 'All'
-                        ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs font-bold'
+                        ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs font-bold'
                         : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
@@ -1020,11 +1029,11 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                               setOpenDropdown(null);
                             }}
                             className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between hover:bg-slate-50 cursor-pointer transition-colors ${
-                              isSelected ? 'font-bold text-[#102B4E] bg-[#F1F5FA]' : 'text-slate-700'
+                              isSelected ? 'font-bold text-[#0B43E6] bg-[#EEF3FF]' : 'text-slate-700'
                             }`}
                           >
                             <span>{opt.label}</span>
-                            {isSelected && <Check className="w-3.5 h-3.5 text-[#102B4E]" />}
+                            {isSelected && <Check className="w-3.5 h-3.5 text-[#0B43E6]" />}
                           </button>
                         );
                       })}
@@ -1039,7 +1048,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                     onClick={() => setOpenDropdown(openDropdown === 'workMode' ? null : 'workMode')}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer min-h-[40px] select-none ${
                       workMode !== 'All'
-                        ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs font-bold'
+                        ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs font-bold'
                         : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
@@ -1064,11 +1073,11 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                               setOpenDropdown(null);
                             }}
                             className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between hover:bg-slate-50 cursor-pointer transition-colors ${
-                              isSelected ? 'font-bold text-[#102B4E] bg-[#F1F5FA]' : 'text-slate-700'
+                              isSelected ? 'font-bold text-[#0B43E6] bg-[#EEF3FF]' : 'text-slate-700'
                             }`}
                           >
                             <span>{opt.label}</span>
-                            {isSelected && <Check className="w-3.5 h-3.5 text-[#102B4E]" />}
+                            {isSelected && <Check className="w-3.5 h-3.5 text-[#0B43E6]" />}
                           </button>
                         );
                       })}
@@ -1083,7 +1092,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                     onClick={() => setOpenDropdown(openDropdown === 'experience' ? null : 'experience')}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer min-h-[40px] select-none ${
                       experienceLevel !== 'All'
-                        ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs font-bold'
+                        ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs font-bold'
                         : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
@@ -1108,11 +1117,11 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                               setOpenDropdown(null);
                             }}
                             className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between hover:bg-slate-50 cursor-pointer transition-colors ${
-                              isSelected ? 'font-bold text-[#102B4E] bg-[#F1F5FA]' : 'text-slate-700'
+                              isSelected ? 'font-bold text-[#0B43E6] bg-[#EEF3FF]' : 'text-slate-700'
                             }`}
                           >
                             <span>{opt.label}</span>
-                            {isSelected && <Check className="w-3.5 h-3.5 text-[#102B4E]" />}
+                            {isSelected && <Check className="w-3.5 h-3.5 text-[#0B43E6]" />}
                           </button>
                         );
                       })}
@@ -1127,7 +1136,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                     onClick={() => setOpenDropdown(openDropdown === 'salary' ? null : 'salary')}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer min-h-[40px] select-none ${
                       salaryRange !== 'All'
-                        ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs font-bold'
+                        ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs font-bold'
                         : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
@@ -1152,11 +1161,11 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                               setOpenDropdown(null);
                             }}
                             className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between hover:bg-slate-50 cursor-pointer transition-colors ${
-                              isSelected ? 'font-bold text-[#102B4E] bg-[#F1F5FA]' : 'text-slate-700'
+                              isSelected ? 'font-bold text-[#0B43E6] bg-[#EEF3FF]' : 'text-slate-700'
                             }`}
                           >
                             <span>{opt.label}</span>
-                            {isSelected && <Check className="w-3.5 h-3.5 text-[#102B4E]" />}
+                            {isSelected && <Check className="w-3.5 h-3.5 text-[#0B43E6]" />}
                           </button>
                         );
                       })}
@@ -1171,7 +1180,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                     onClick={() => setIsMoreFiltersOpen(!isMoreFiltersOpen)}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer min-h-[40px] select-none ${
                       moreFiltersActiveCount > 0
-                        ? 'bg-[#F1F5FA] text-[#102B4E] border-[#102B4E]/35 font-bold'
+                        ? 'bg-[#EEF3FF] text-[#0B43E6] border-[#0B43E6]/35 font-bold'
                         : isMoreFiltersOpen
                         ? 'bg-slate-100 text-slate-900 border-slate-300 font-semibold'
                         : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900'
@@ -1180,7 +1189,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                     <SlidersHorizontal className="w-3.5 h-3.5" />
                     <span>More Filters</span>
                     {moreFiltersActiveCount > 0 && (
-                      <span className="w-4 h-4 rounded-full bg-[#102B4E] text-white text-[10px] flex items-center justify-center font-bold">
+                      <span className="w-4 h-4 rounded-full bg-[#0B43E6] text-white text-[10px] flex items-center justify-center font-bold">
                         {moreFiltersActiveCount}
                       </span>
                     )}
@@ -1196,7 +1205,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="ml-auto text-xs font-semibold text-[#F47A24] hover:text-[#DE6816] hover:underline cursor-pointer flex items-center gap-1 py-1.5 px-2"
+                    className="ml-auto text-xs font-semibold text-[#0B43E6] hover:text-[#0835BA] hover:underline cursor-pointer flex items-center gap-1 py-1.5 px-2"
                   >
                     <RotateCcw className="w-3 h-3" />
                     <span>Clear All</span>
@@ -1213,11 +1222,11 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                   aria-label="Filters"
                 >
                   <div className="flex items-center gap-2">
-                    <Filter className="w-4 h-4 text-[#102B4E]" />
+                    <Filter className="w-4 h-4 text-[#0B43E6]" />
                     <span className="text-xs font-bold text-slate-800">Filters</span>
                   </div>
                   {activeFilterCount > 0 ? (
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#102B4E] text-white ring-2 ring-white">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0B43E6] text-white ring-2 ring-white">
                       {activeFilterCount} active
                     </span>
                   ) : (
@@ -1228,7 +1237,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="px-3 py-2 text-xs font-semibold text-[#F47A24] hover:underline cursor-pointer min-h-[44px] flex items-center gap-1 shrink-0"
+                    className="px-3 py-2 text-xs font-semibold text-[#0B43E6] hover:underline cursor-pointer min-h-[44px] flex items-center gap-1 shrink-0"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Clear All</span>
@@ -1262,7 +1271,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="text-xs font-semibold text-[#F47A24] hover:text-[#DE6816] hover:underline cursor-pointer ml-1.5 flex items-center gap-1 py-1"
+                    className="text-xs font-semibold text-[#0B43E6] hover:text-[#0835BA] hover:underline cursor-pointer ml-1.5 flex items-center gap-1 py-1"
                   >
                     <RotateCcw className="w-3 h-3" />
                     <span>Clear All</span>
@@ -1287,7 +1296,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                         key={item}
                         className={`inline-flex items-center rounded-full text-xs font-medium transition-all border ${
                           isSelected
-                            ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs'
+                            ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs'
                             : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200/90 hover:text-slate-900 hover:border-slate-300'
                         }`}
                       >
@@ -1322,7 +1331,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                   <button
                     type="button"
                     onClick={clearAllRecentSearches}
-                    className="text-[11px] font-semibold text-slate-400 hover:text-[#F47A24] transition-colors px-2 py-1 cursor-pointer ml-auto sm:ml-1"
+                    className="text-[11px] font-semibold text-slate-400 hover:text-[#0B43E6] transition-colors px-2 py-1 cursor-pointer ml-auto sm:ml-1"
                     title="Clear search history"
                   >
                     Clear History
@@ -1336,7 +1345,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
               <div className="pt-3 border-t border-slate-100 space-y-3 animate-in fade-in duration-200">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#102B4E]" />
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#0B43E6]" />
                     <span>Additional Filters</span>
                   </span>
                   <button
@@ -1416,7 +1425,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                       onClick={() => setSelectedSkill('All')}
                       className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                         selectedSkill === 'All'
-                          ? 'bg-[#102B4E] text-white shadow-2xs'
+                          ? 'bg-[#0B43E6] text-white shadow-2xs'
                           : 'bg-[#F7F8FA] text-[#667085] hover:bg-slate-200'
                       }`}
                     >
@@ -1429,7 +1438,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                         onClick={() => setSelectedSkill(skill === selectedSkill ? 'All' : skill)}
                         className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                           selectedSkill === skill
-                            ? 'bg-[#102B4E] text-white shadow-2xs font-bold'
+                            ? 'bg-[#0B43E6] text-white shadow-2xs font-bold'
                             : 'bg-[#F7F8FA] text-[#101828] hover:bg-slate-200'
                         }`}
                       >
@@ -1472,7 +1481,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-xl bg-[#102B4E] text-white flex items-center justify-center shadow-2xs">
+                  <div className="w-7 h-7 rounded-xl bg-[#0B43E6] text-white flex items-center justify-center shadow-2xs">
                     <Sparkles className="w-4 h-4" />
                   </div>
                   <div>
@@ -1490,7 +1499,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                 {recommendedJobs.map(({ job, score }) => (
                   <StaggerItem key={`rec-${job.id}`}>
                     <div className="relative h-full">
-                      <div className="absolute -top-2.5 right-4 z-10 px-2.5 py-0.5 rounded-full bg-[#102B4E] text-white text-[10px] font-extrabold shadow-xs flex items-center gap-1">
+                      <div className="absolute -top-2.5 right-4 z-10 px-2.5 py-0.5 rounded-full bg-[#0B43E6] text-white text-[10px] font-extrabold shadow-xs flex items-center gap-1">
                         <Sparkles className="w-3 h-3" />
                         <span>{score}% Profile Match</span>
                       </div>
@@ -1586,7 +1595,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                 <div className="pt-2">
                   <button
                     onClick={handleRetry}
-                    className="px-5 py-2.5 rounded-xl bg-[#102B4E] text-white text-xs font-bold hover:bg-slate-800 transition-colors cursor-pointer inline-flex items-center gap-2"
+                    className="px-5 py-2.5 rounded-xl bg-[#0B43E6] text-white text-xs font-bold hover:bg-slate-800 transition-colors cursor-pointer inline-flex items-center gap-2"
                   >
                     <RefreshCw className="w-4 h-4" />
                     <span>Retry</span>
@@ -1599,10 +1608,10 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
-                className="p-5 sm:p-6 text-center bg-white rounded-xl border border-[#E5EAF0] shadow-xs space-y-5 max-w-xl mx-auto"
+                className="p-5 sm:p-6 text-center bg-white rounded-xl border border-[#DCE6FF] shadow-xs space-y-5 max-w-xl mx-auto"
               >
-                <div className="w-16 h-16 rounded-xl bg-[#F1F5FA] text-[#102B4E] flex items-center justify-center mx-auto border border-[#E5EAF0]">
-                  <Briefcase className="w-8 h-8 text-[#102B4E]" />
+                <div className="w-16 h-16 rounded-xl bg-[#EEF3FF] text-[#0B43E6] flex items-center justify-center mx-auto border border-[#DCE6FF]">
+                  <Briefcase className="w-8 h-8 text-[#0B43E6]" />
                 </div>
                 <div className="space-y-2">
                   <h3 className="text-xl font-extrabold text-[#101828]">
@@ -1617,16 +1626,16 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                 <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <button
                     onClick={() => navigate('/job-seeker/profile')}
-                    className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+                    className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
                   >
                     <UserCheck className="w-4 h-4" />
                     <span>Update My Profile</span>
                   </button>
                   <button
                     onClick={() => navigate('/learning')}
-                    className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#D4DCE6] hover:bg-[#F7F8FA] text-[#101828] text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+                    className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#C2D4FF] hover:bg-[#F7F8FA] text-[#101828] text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
                   >
-                    <BookOpen className="w-4 h-4 text-[#102B4E]" />
+                    <BookOpen className="w-4 h-4 text-[#0B43E6]" />
                     <span>Explore Learning</span>
                   </button>
                 </div>
@@ -1637,7 +1646,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
-                className="p-5 sm:p-6 text-center bg-white rounded-xl border border-[#E5EAF0] shadow-xs space-y-4 max-w-lg mx-auto"
+                className="p-5 sm:p-6 text-center bg-white rounded-xl border border-[#DCE6FF] shadow-xs space-y-4 max-w-lg mx-auto"
               >
                 <div className="w-14 h-14 rounded-xl bg-[#F7F8FA] text-[#667085] flex items-center justify-center mx-auto">
                   <Search className="w-7 h-7" />
@@ -1651,7 +1660,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                 <div className="pt-3">
                   <button
                     onClick={handleResetFilters}
-                    className="px-5 py-2.5 rounded-xl bg-[#102B4E] text-white text-xs font-bold hover:bg-[#0c1f3d] transition-colors cursor-pointer min-h-[44px] inline-flex items-center gap-2"
+                    className="px-5 py-2.5 rounded-xl bg-[#0B43E6] text-white text-xs font-bold hover:bg-[#0c1f3d] transition-colors cursor-pointer min-h-[44px] inline-flex items-center gap-2"
                   >
                     <RotateCcw className="w-4 h-4" />
                     <span>Clear Filters</span>
@@ -1706,12 +1715,12 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                 className="filter-panel w-screen max-w-[calc(100vw-1.5rem)] sm:max-w-md bg-white shadow-2xl flex flex-col h-full overflow-hidden pointer-events-auto"
               >
                 {/* Header */}
-                <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5EAF0] bg-white shrink-0">
+                <div className="flex items-center justify-between px-5 py-4 border-b border-[#DCE6FF] bg-white shrink-0">
                   <div className="flex items-center gap-2 font-bold text-[#101828] text-base min-w-0">
-                    <Filter className="w-4 h-4 text-[#102B4E] shrink-0" />
+                    <Filter className="w-4 h-4 text-[#0B43E6] shrink-0" />
                     <h2 className="font-bold text-slate-900 text-base">Filters</h2>
                     {activeFilterCount > 0 && (
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#102B4E] text-white shrink-0">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#0B43E6] text-white shrink-0">
                         {activeFilterCount} active
                       </span>
                     )}
@@ -1732,14 +1741,14 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                   <div className="space-y-2">
                     <label className="font-bold text-slate-800 text-xs flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#102B4E]" />
+                        <MapPin className="w-3.5 h-3.5 text-[#0B43E6]" />
                         <span>Location</span>
                       </span>
                       {location && (
                         <button
                           type="button"
                           onClick={() => setLocation('')}
-                          className="text-[11px] text-[#F47A24] font-medium hover:underline cursor-pointer"
+                          className="text-[11px] text-[#0B43E6] font-medium hover:underline cursor-pointer"
                         >
                           Clear
                         </button>
@@ -1772,7 +1781,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                         onClick={() => setLocation('')}
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                           !location
-                            ? 'bg-[#102B4E] text-white shadow-2xs'
+                            ? 'bg-[#0B43E6] text-white shadow-2xs'
                             : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                         }`}
                       >
@@ -1787,7 +1796,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                             onClick={() => setLocation(loc)}
                             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                               isSelected
-                                ? 'bg-[#102B4E] text-white shadow-2xs'
+                                ? 'bg-[#0B43E6] text-white shadow-2xs'
                                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                             }`}
                           >
@@ -1801,7 +1810,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                   {/* 2. Job Type */}
                   <div className="space-y-2">
                     <label className="font-bold text-slate-800 text-xs flex items-center gap-1.5">
-                      <Briefcase className="w-3.5 h-3.5 text-[#102B4E]" />
+                      <Briefcase className="w-3.5 h-3.5 text-[#0B43E6]" />
                       <span>Job Type</span>
                     </label>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -1814,7 +1823,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                             onClick={() => setEmploymentType(opt.value)}
                             className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left flex items-center justify-between border cursor-pointer min-h-[40px] ${
                               isSelected
-                                ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs'
+                                ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs'
                                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                             }`}
                           >
@@ -1829,7 +1838,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                   {/* 3. Work Mode */}
                   <div className="space-y-2">
                     <label className="font-bold text-slate-800 text-xs flex items-center gap-1.5">
-                      <Building2 className="w-3.5 h-3.5 text-[#102B4E]" />
+                      <Building2 className="w-3.5 h-3.5 text-[#0B43E6]" />
                       <span>Work Mode</span>
                     </label>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -1842,7 +1851,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                             onClick={() => setWorkMode(opt.value)}
                             className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left flex items-center justify-between border cursor-pointer min-h-[40px] ${
                               isSelected
-                                ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs'
+                                ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs'
                                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                             }`}
                           >
@@ -1857,7 +1866,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                   {/* 4. Experience */}
                   <div className="space-y-2">
                     <label className="font-bold text-slate-800 text-xs flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#102B4E]" />
+                      <Clock className="w-3.5 h-3.5 text-[#0B43E6]" />
                       <span>Experience</span>
                     </label>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -1870,7 +1879,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                             onClick={() => setExperienceLevel(opt.value)}
                             className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left flex items-center justify-between border cursor-pointer min-h-[40px] ${
                               isSelected
-                                ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs'
+                                ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs'
                                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                             }`}
                           >
@@ -1885,7 +1894,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                   {/* 5. Salary */}
                   <div className="space-y-2">
                     <label className="font-bold text-slate-800 text-xs flex items-center gap-1.5">
-                      <DollarSign className="w-3.5 h-3.5 text-[#102B4E]" />
+                      <DollarSign className="w-3.5 h-3.5 text-[#0B43E6]" />
                       <span>Salary</span>
                     </label>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -1898,7 +1907,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                             onClick={() => setSalaryRange(opt.value)}
                             className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all text-left flex items-center justify-between border cursor-pointer min-h-[40px] ${
                               isSelected
-                                ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs'
+                                ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs'
                                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                             }`}
                           >
@@ -1990,18 +1999,18 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                 </div>
 
                 {/* Sticky Bottom Actions Bar */}
-                <div className="p-4 sm:p-5 border-t border-[#E5EAF0] bg-white flex items-center justify-between gap-3 shrink-0">
+                <div className="p-4 sm:p-5 border-t border-[#DCE6FF] bg-white flex items-center justify-between gap-3 shrink-0">
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="px-5 py-3 rounded-xl border border-[#D4DCE6] bg-white text-[#101828] text-xs font-bold hover:bg-slate-100 cursor-pointer min-h-[44px] transition-colors"
+                    className="px-5 py-3 rounded-xl border border-[#C2D4FF] bg-white text-[#101828] text-xs font-bold hover:bg-slate-100 cursor-pointer min-h-[44px] transition-colors"
                   >
                     Clear All
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsMobileFiltersOpen(false)}
-                    className="flex-1 px-5 py-3 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold shadow-xs cursor-pointer min-h-[44px] transition-all text-center flex items-center justify-center gap-1.5"
+                    className="flex-1 px-5 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-bold shadow-xs cursor-pointer min-h-[44px] transition-all text-center flex items-center justify-center gap-1.5"
                   >
                     <span>Apply Filters</span>
                     <span className="text-white/80 font-normal">({filteredJobs.length})</span>

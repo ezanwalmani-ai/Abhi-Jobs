@@ -264,11 +264,11 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
       case 'under_review':
         return { label: 'Under Review', bg: 'bg-amber-50 text-amber-700 border-amber-200' };
       case 'shortlisted':
-        return { label: 'Shortlisted', bg: 'bg-[#F1F5FA] text-[#102B4E] border-[#D4DCE6]' };
+        return { label: 'Shortlisted', bg: 'bg-[#EEF3FF] text-[#0B43E6] border-[#C2D4FF]' };
       case 'interview_scheduled':
-        return { label: 'Interview Scheduled', bg: 'bg-[#FFF4EC] text-[#F47A24] border-[#F47A24]/30' };
+        return { label: 'Interview Scheduled', bg: 'bg-[#EEF3FF] text-[#0B43E6] border-[#0B43E6]/30' };
       case 'hired':
-        return { label: 'Selected', bg: 'bg-[#F1F5FA] text-[#102B4E] border-[#D4DCE6]' };
+        return { label: 'Selected', bg: 'bg-[#EEF3FF] text-[#0B43E6] border-[#C2D4FF]' };
       case 'rejected':
         return { label: 'Not Selected', bg: 'bg-rose-50 text-rose-700 border-rose-200' };
       default:
@@ -295,20 +295,20 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
   // Unauthenticated State Handling
   if (!currentUser) {
     return (
-      <div className="min-h-screen bg-[#F6F8FB] py-10 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-        <div className="max-w-md w-full bg-white rounded-xl border border-[#E5EAF0] p-6 shadow-xs text-center space-y-5">
-          <div className="w-12 h-12 mx-auto rounded-xl bg-[#102B4E]/5 border border-[#102B4E]/15 flex items-center justify-center text-[#102B4E]">
+      <div className="min-h-screen bg-[#F3F6FF] py-10 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+        <div className="max-w-md w-full bg-white rounded-xl border border-[#DCE6FF] p-6 shadow-xs text-center space-y-5">
+          <div className="w-12 h-12 mx-auto rounded-xl bg-[#0B43E6]/5 border border-[#0B43E6]/15 flex items-center justify-center text-[#0B43E6]">
             <ShieldCheck className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <h2 className="font-display text-xl font-bold text-[#102B4E]">Sign In to View Your Dashboard</h2>
+            <h2 className="font-display text-xl font-bold text-[#0B43E6]">Sign In to View Your Dashboard</h2>
             <p className="text-xs sm:text-sm text-[#778397]">
               Access your personal applications, saved opportunities, learning progress, and profile completion.
             </p>
           </div>
           <button
             onClick={() => navigate('/login')}
-            className="w-full flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer min-h-[44px]"
+            className="w-full flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer min-h-[44px]"
           >
             <span>Sign In to ABHI JOBS</span>
             <ArrowRight className="w-4 h-4" />
@@ -321,7 +321,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
   // Loading Skeleton State
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#F6F8FB] py-6 sm:py-8">
+      <div className="min-h-screen bg-[#F3F6FF] py-6 sm:py-8">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 animate-pulse">
           {/* Header Skeleton */}
           <div className="h-28 bg-slate-200 rounded-xl" />
@@ -352,13 +352,13 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
   // Error State Handling
   if (hasError) {
     return (
-      <div className="min-h-screen bg-[#F6F8FB] py-10 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+      <div className="min-h-screen bg-[#F3F6FF] py-10 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
         <div className="max-w-md w-full bg-white rounded-xl border border-rose-200 p-6 shadow-xs text-center space-y-5">
           <div className="w-12 h-12 mx-auto rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600">
             <AlertCircle className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <h2 className="font-display text-xl font-bold text-[#102B4E]">Dashboard Unavailable</h2>
+            <h2 className="font-display text-xl font-bold text-[#0B43E6]">Dashboard Unavailable</h2>
             <p className="text-xs sm:text-sm text-[#778397]">
               We encountered an issue loading your dashboard data. Please retry or refresh your session.
             </p>
@@ -369,7 +369,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
               setIsLoading(true);
               setTimeout(() => setIsLoading(false), 200);
             }}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer min-h-[44px]"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer min-h-[44px]"
           >
             <RotateCcw className="w-4 h-4" />
             <span>Try Again</span>
@@ -380,12 +380,12 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] py-6 sm:py-8">
+    <div className="min-h-screen bg-[#F3F6FF] py-6 sm:py-8">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
         {/* 1. WELCOME SECTION */}
         <ScrollReveal direction="up" distance={16}>
-          <div className="bg-[#102B4E] border border-[#1E3A5F] rounded-xl p-5 sm:p-6 text-white shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="bg-[#0B43E6] border border-[#1E3A5F] rounded-xl p-5 sm:p-6 text-white shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="flex items-start sm:items-center gap-4 min-w-0">
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center font-bold text-lg sm:text-xl text-white shadow-inner shrink-0">
                 {displayGreetingName.charAt(0).toUpperCase()}
@@ -398,7 +398,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                   {(currentCandidate?.candidateCode || currentUser?.candidateCode) && (
                     <span
                       data-testid="dashboard-candidate-id"
-                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#F47A24]/20 border border-[#F47A24]/45 text-[11px] font-semibold text-white shrink-0"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#0B43E6]/20 border border-[#0B43E6]/45 text-[11px] font-semibold text-white shrink-0"
                     >
                       <span className="text-orange-200">ABHI JOBS Candidate ID:</span>
                       <span className="font-mono font-bold tracking-wider tabular-nums">
@@ -407,7 +407,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-[11px] font-semibold text-slate-200 shrink-0">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#F47A24]" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#0B43E6]" />
                     Verified Job Seeker
                   </span>
                 </div>
@@ -434,7 +434,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
               </button>
               <button
                 onClick={() => navigate('/jobs')}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer min-h-[40px]"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold shadow-xs transition-all cursor-pointer min-h-[40px]"
               >
                 <Briefcase className="w-4 h-4" />
                 <span>Find Jobs</span>
@@ -446,19 +446,19 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
 
         {/* 2. PROMINENT PROFILE COMPLETION CARD (Mobile & Top Desktop Placement) */}
         <ScrollReveal direction="up" delay={0.04} distance={16}>
-          <div className="bg-white rounded-xl border border-[#E5EAF0] p-5 shadow-xs space-y-3.5">
+          <div className="bg-white rounded-xl border border-[#DCE6FF] p-5 shadow-xs space-y-3.5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#E5EAF0] text-[#102B4E] text-xs font-bold inline-flex items-center gap-1">
-                    <User className="w-3 h-3 text-[#102B4E]" />
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#DCE6FF] text-[#0B43E6] text-xs font-bold inline-flex items-center gap-1">
+                    <User className="w-3 h-3 text-[#0B43E6]" />
                     Profile Completion
                   </span>
                   <span className="text-base sm:text-lg font-extrabold text-slate-900">
                     <CountUpNumber target={profileCompletion} suffix="% Complete" duration={900} />
                   </span>
                   {profileCompletion === 100 ? (
-                    <span className="px-2 py-0.5 rounded-md bg-[#F1F5FA] text-[#102B4E] border border-[#D4DCE6] text-xs font-semibold inline-flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-md bg-[#EEF3FF] text-[#0B43E6] border border-[#C2D4FF] text-xs font-semibold inline-flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3" /> Profile Completed
                     </span>
                   ) : (
@@ -474,7 +474,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
 
               <button
                 onClick={() => navigate('/profile')}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer min-h-[40px] shrink-0 self-start sm:self-auto"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer min-h-[40px] shrink-0 self-start sm:self-auto"
               >
                 <span>{profileCompletion === 100 ? 'Edit My Profile' : 'Complete My Profile'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -484,7 +484,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
             {/* Animated Progress Bar */}
             <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
               <motion.div
-                className="bg-[#102B4E] h-2.5 rounded-full"
+                className="bg-[#0B43E6] h-2.5 rounded-full"
                 initial={{ width: 0 }}
                 animate={{ width: `${profileCompletion}%` }}
                 transition={{ duration: 0.85, ease: EASE_PREMIUM }}
@@ -504,7 +504,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
             <motion.div
               whileHover={{ y: -2, transition: { duration: 0.2, ease: EASE_PREMIUM } }}
               onClick={() => navigate('/applications')}
-              className="bg-white rounded-xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between group h-full"
+              className="bg-white rounded-xl border border-[#DCE6FF] p-4 sm:p-5 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between group h-full"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="w-9 h-9 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-700 shrink-0">
@@ -513,10 +513,10 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                 <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all shrink-0" />
               </div>
               <div className="mt-3">
-                <div className="font-display text-2xl font-extrabold text-[#102B4E] tabular-nums">
+                <div className="font-display text-2xl font-extrabold text-[#0B43E6] tabular-nums">
                   <CountUpNumber target={myApplications.length} duration={800} />
                 </div>
-                <div className="text-xs sm:text-sm font-bold text-[#102B4E] mt-0.5">
+                <div className="text-xs sm:text-sm font-bold text-[#0B43E6] mt-0.5">
                   Applications
                 </div>
                 <div className="text-[11px] text-[#778397] mt-0.5 truncate">
@@ -531,19 +531,19 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
             <motion.div
               whileHover={{ y: -2, transition: { duration: 0.2, ease: EASE_PREMIUM } }}
               onClick={() => navigate('/saved-jobs')}
-              className="bg-white rounded-xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between group h-full"
+              className="bg-white rounded-xl border border-[#DCE6FF] p-4 sm:p-5 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between group h-full"
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="w-9 h-9 rounded-lg bg-[#FFF4EC] border border-[#F47A24]/25 flex items-center justify-center text-[#F47A24] shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-[#EEF3FF] border border-[#0B43E6]/25 flex items-center justify-center text-[#0B43E6] shrink-0">
                   <Bookmark className="w-4 h-4" />
                 </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#F47A24] group-hover:translate-x-0.5 transition-all shrink-0" />
+                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#0B43E6] group-hover:translate-x-0.5 transition-all shrink-0" />
               </div>
               <div className="mt-3">
-                <div className="font-display text-2xl font-extrabold text-[#102B4E] tabular-nums">
+                <div className="font-display text-2xl font-extrabold text-[#0B43E6] tabular-nums">
                   <CountUpNumber target={mySavedJobs.length} duration={800} />
                 </div>
-                <div className="text-xs sm:text-sm font-bold text-[#102B4E] mt-0.5">
+                <div className="text-xs sm:text-sm font-bold text-[#0B43E6] mt-0.5">
                   Saved Jobs
                 </div>
                 <div className="text-[11px] text-[#778397] mt-0.5 truncate">
@@ -558,19 +558,19 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
             <motion.div
               whileHover={{ y: -2, transition: { duration: 0.2, ease: EASE_PREMIUM } }}
               onClick={() => navigate('/learning')}
-              className="bg-white rounded-xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between group h-full"
+              className="bg-white rounded-xl border border-[#DCE6FF] p-4 sm:p-5 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between group h-full"
             >
               <div className="flex items-center justify-between gap-2">
-                <div className="w-9 h-9 rounded-lg bg-[#FFF4EC] border border-[#F47A24]/25 flex items-center justify-center text-[#F47A24] shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-[#EEF3FF] border border-[#0B43E6]/25 flex items-center justify-center text-[#0B43E6] shrink-0">
                   <GraduationCap className="w-4 h-4" />
                 </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#F47A24] group-hover:translate-x-0.5 transition-all shrink-0" />
+                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#0B43E6] group-hover:translate-x-0.5 transition-all shrink-0" />
               </div>
               <div className="mt-3">
-                <div className="font-display text-2xl font-extrabold text-[#102B4E] tabular-nums">
+                <div className="font-display text-2xl font-extrabold text-[#0B43E6] tabular-nums">
                   <CountUpNumber target={enrolledCourses.length} duration={800} />
                 </div>
-                <div className="text-xs sm:text-sm font-bold text-[#102B4E] mt-0.5">
+                <div className="text-xs sm:text-sm font-bold text-[#0B43E6] mt-0.5">
                   Learning
                 </div>
                 <div className="text-[11px] text-[#778397] mt-0.5 truncate">
@@ -585,7 +585,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
             <motion.div
               whileHover={{ y: -2, transition: { duration: 0.2, ease: EASE_PREMIUM } }}
               onClick={() => navigate('/profile')}
-              className="bg-white rounded-xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between group h-full"
+              className="bg-white rounded-xl border border-[#DCE6FF] p-4 sm:p-5 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between group h-full"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="w-9 h-9 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-700 shrink-0">
@@ -594,10 +594,10 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                 <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all shrink-0" />
               </div>
               <div className="mt-3">
-                <div className="font-display text-2xl font-extrabold text-[#102B4E] tabular-nums">
+                <div className="font-display text-2xl font-extrabold text-[#0B43E6] tabular-nums">
                   <CountUpNumber target={profileCompletion} suffix="%" duration={900} />
                 </div>
-                <div className="text-xs sm:text-sm font-bold text-[#102B4E] mt-0.5">
+                <div className="text-xs sm:text-sm font-bold text-[#0B43E6] mt-0.5">
                   Profile Strength
                 </div>
                 <div className="text-[11px] text-[#778397] mt-0.5 truncate">
@@ -610,16 +610,16 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
 
         {/* 4. QUICK ACTIONS BAR */}
         <ScrollReveal direction="up" delay={0.06} distance={16}>
-          <div className="bg-white rounded-xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs">
+          <div className="bg-white rounded-xl border border-[#DCE6FF] p-4 sm:p-5 shadow-xs">
           <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
             Quick Actions
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
             <button
               onClick={() => navigate('/jobs')}
-              className="flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-200 hover:border-[#102B4E] hover:bg-[#F1F5FA] text-slate-800 text-xs sm:text-sm font-bold transition-all cursor-pointer min-h-[44px] group text-center"
+              className="flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-200 hover:border-[#0B43E6] hover:bg-[#EEF3FF] text-slate-800 text-xs sm:text-sm font-bold transition-all cursor-pointer min-h-[44px] group text-center"
             >
-              <Briefcase className="w-4 h-4 text-[#102B4E] shrink-0 group-hover:scale-105 transition-transform" />
+              <Briefcase className="w-4 h-4 text-[#0B43E6] shrink-0 group-hover:scale-105 transition-transform" />
               <span className="truncate">Find Jobs</span>
             </button>
 
@@ -638,12 +638,12 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
 
             <button
               onClick={() => navigate('/saved-jobs')}
-              className="flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-200 hover:border-[#102B4E] hover:bg-[#F1F5FA] text-slate-800 text-xs sm:text-sm font-bold transition-all cursor-pointer min-h-[44px] group text-center"
+              className="flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-200 hover:border-[#0B43E6] hover:bg-[#EEF3FF] text-slate-800 text-xs sm:text-sm font-bold transition-all cursor-pointer min-h-[44px] group text-center"
             >
-              <Bookmark className="w-4 h-4 text-[#102B4E] shrink-0 group-hover:scale-105 transition-transform" />
+              <Bookmark className="w-4 h-4 text-[#0B43E6] shrink-0 group-hover:scale-105 transition-transform" />
               <span className="truncate">Saved Jobs</span>
               {mySavedJobs.length > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-[#E5EAF0] text-[#102B4E] text-[10px] font-extrabold shrink-0">
+                <span className="px-1.5 py-0.5 rounded-full bg-[#DCE6FF] text-[#0B43E6] text-[10px] font-extrabold shrink-0">
                   {mySavedJobs.length}
                 </span>
               )}
@@ -651,9 +651,9 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
 
             <button
               onClick={() => navigate('/learning')}
-              className="flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-200 hover:border-[#F47A24] hover:bg-[#FFF4EC] text-slate-800 text-xs sm:text-sm font-bold transition-all cursor-pointer min-h-[44px] group text-center"
+              className="flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-200 hover:border-[#0B43E6] hover:bg-[#EEF3FF] text-slate-800 text-xs sm:text-sm font-bold transition-all cursor-pointer min-h-[44px] group text-center"
             >
-              <GraduationCap className="w-4 h-4 text-[#F47A24] shrink-0 group-hover:scale-105 transition-transform" />
+              <GraduationCap className="w-4 h-4 text-[#0B43E6] shrink-0 group-hover:scale-105 transition-transform" />
               <span className="truncate">My Learning</span>
             </button>
 
@@ -675,21 +675,21 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
           <div className="lg:col-span-2 space-y-6">
 
             {/* SECTION: RECENT APPLICATIONS */}
-            <div className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-700 shrink-0">
                     <FileText className="w-4 h-4" />
                   </div>
                   <div>
-                    <h2 className="font-display text-base sm:text-lg font-bold text-[#102B4E]">Recent Applications</h2>
+                    <h2 className="font-display text-base sm:text-lg font-bold text-[#0B43E6]">Recent Applications</h2>
                     <p className="text-xs text-[#778397]">Your submitted job proposals and live status</p>
                   </div>
                 </div>
 
                 <button
                   onClick={() => navigate('/applications')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F6F8FB] hover:bg-slate-100 text-[#102B4E] text-xs font-semibold transition-colors cursor-pointer shrink-0 min-h-[36px]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F3F6FF] hover:bg-slate-100 text-[#0B43E6] text-xs font-semibold transition-colors cursor-pointer shrink-0 min-h-[36px]"
                 >
                   <span>View All Applications</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -703,11 +703,11 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                     return (
                       <div
                         key={app.id}
-                        className="p-4 rounded-xl border border-[#E5EAF0] hover:border-slate-300 hover:shadow-xs transition-all bg-[#FAFBFD] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        className="p-4 rounded-xl border border-[#DCE6FF] hover:border-slate-300 hover:shadow-xs transition-all bg-[#F7F9FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
                         <div className="space-y-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="text-sm font-bold text-[#102B4E] truncate">
+                            <h3 className="text-sm font-bold text-[#0B43E6] truncate">
                               {app.jobTitle}
                             </h3>
                             <span className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border ${badge.bg}`}>
@@ -728,7 +728,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
 
                         <button
                           onClick={() => navigate('/applications')}
-                          className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5EAF0] hover:border-slate-300 text-[#102B4E] text-xs font-semibold shadow-2xs transition-colors cursor-pointer shrink-0 min-h-[36px] self-start sm:self-auto"
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#DCE6FF] hover:border-slate-300 text-[#0B43E6] text-xs font-semibold shadow-2xs transition-colors cursor-pointer shrink-0 min-h-[36px] self-start sm:self-auto"
                         >
                           <Eye className="w-3.5 h-3.5 text-[#778397]" />
                           <span>View Application</span>
@@ -739,12 +739,12 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                 </div>
               ) : (
                 /* Strict requested empty state */
-                <div className="p-6 rounded-xl border border-dashed border-[#D4DCE6] text-center space-y-3 bg-[#FAFBFD]">
+                <div className="p-6 rounded-xl border border-dashed border-[#C2D4FF] text-center space-y-3 bg-[#F7F9FF]">
                   <div className="w-11 h-11 mx-auto rounded-xl bg-slate-100 flex items-center justify-center text-[#778397]">
                     <FileText className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <div className="text-sm font-bold text-[#102B4E]">
+                    <div className="text-sm font-bold text-[#0B43E6]">
                       You haven't applied to any jobs yet.
                     </div>
                     <p className="text-xs text-[#778397] max-w-sm mx-auto">
@@ -753,7 +753,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                   </div>
                   <button
                     onClick={() => navigate('/jobs')}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer min-h-[40px]"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer min-h-[40px]"
                   >
                     <Briefcase className="w-4 h-4" />
                     <span>Find Jobs</span>
@@ -763,21 +763,21 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
             </div>
 
             {/* SECTION: SAVED JOBS */}
-            <div className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#FFF4EC] border border-[#F47A24]/25 flex items-center justify-center text-[#F47A24] shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#EEF3FF] border border-[#0B43E6]/25 flex items-center justify-center text-[#0B43E6] shrink-0">
                     <Bookmark className="w-4 h-4" />
                   </div>
                   <div>
-                    <h2 className="font-display text-base sm:text-lg font-bold text-[#102B4E]">Saved Jobs</h2>
+                    <h2 className="font-display text-base sm:text-lg font-bold text-[#0B43E6]">Saved Jobs</h2>
                     <p className="text-xs text-[#778397]">Opportunities bookmarked for your review</p>
                   </div>
                 </div>
 
                 <button
                   onClick={() => navigate('/saved-jobs')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F6F8FB] hover:bg-slate-100 text-[#102B4E] text-xs font-semibold transition-colors cursor-pointer shrink-0 min-h-[36px]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F3F6FF] hover:bg-slate-100 text-[#0B43E6] text-xs font-semibold transition-colors cursor-pointer shrink-0 min-h-[36px]"
                 >
                   <span>View Saved Jobs</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -789,15 +789,15 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                   {recentSavedJobs.map((job) => (
                     <div
                       key={job.id}
-                      className="p-4 rounded-xl border border-[#E5EAF0] hover:border-slate-300 hover:shadow-xs transition-all bg-[#FAFBFD] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-4 rounded-xl border border-[#DCE6FF] hover:border-slate-300 hover:shadow-xs transition-all bg-[#F7F9FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-sm font-bold text-[#102B4E] truncate">
+                          <h3 className="text-sm font-bold text-[#0B43E6] truncate">
                             {job.title}
                           </h3>
                           {job.type && (
-                            <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#F6F8FB] text-[#102B4E] border border-[#E5EAF0]">
+                            <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#F3F6FF] text-[#0B43E6] border border-[#DCE6FF]">
                               {job.type}
                             </span>
                           )}
@@ -818,7 +818,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
 
                       <button
                         onClick={() => navigate(`/jobs/${job.id}`)}
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#E5EAF0] hover:border-slate-300 text-[#102B4E] text-xs font-semibold shadow-2xs transition-colors cursor-pointer shrink-0 min-h-[36px] self-start sm:self-auto"
+                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#DCE6FF] hover:border-slate-300 text-[#0B43E6] text-xs font-semibold shadow-2xs transition-colors cursor-pointer shrink-0 min-h-[36px] self-start sm:self-auto"
                       >
                         <Eye className="w-3.5 h-3.5 text-[#778397]" />
                         <span>View Job</span>
@@ -828,12 +828,12 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                 </div>
               ) : (
                 /* Strict requested empty state */
-                <div className="p-6 rounded-xl border border-dashed border-[#D4DCE6] text-center space-y-3 bg-[#FAFBFD]">
+                <div className="p-6 rounded-xl border border-dashed border-[#C2D4FF] text-center space-y-3 bg-[#F7F9FF]">
                   <div className="w-11 h-11 mx-auto rounded-xl bg-slate-100 flex items-center justify-center text-[#778397]">
                     <Bookmark className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <div className="text-sm font-bold text-[#102B4E]">
+                    <div className="text-sm font-bold text-[#0B43E6]">
                       No saved jobs yet.
                     </div>
                     <p className="text-xs text-[#778397] max-w-sm mx-auto">
@@ -842,7 +842,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                   </div>
                   <button
                     onClick={() => navigate('/jobs')}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer min-h-[40px]"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer min-h-[40px]"
                   >
                     <Briefcase className="w-4 h-4" />
                     <span>Find Jobs</span>
@@ -852,21 +852,21 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
             </div>
 
             {/* SECTION: JOB RECOMMENDATIONS (Requirement 10) */}
-            <div className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-700 shrink-0">
                     <Sparkles className="w-4 h-4" />
                   </div>
                   <div>
-                    <h2 className="font-display text-base sm:text-lg font-bold text-[#102B4E]">Job Recommendations</h2>
+                    <h2 className="font-display text-base sm:text-lg font-bold text-[#0B43E6]">Job Recommendations</h2>
                     <p className="text-xs text-[#778397]">Curated opportunities matched against your verified skills &amp; preferences</p>
                   </div>
                 </div>
 
                 <button
                   onClick={() => navigate('/jobs')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F6F8FB] hover:bg-slate-100 text-[#102B4E] text-xs font-semibold transition-colors cursor-pointer shrink-0 min-h-[36px]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F3F6FF] hover:bg-slate-100 text-[#0B43E6] text-xs font-semibold transition-colors cursor-pointer shrink-0 min-h-[36px]"
                 >
                   <span>Explore All Jobs</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -878,11 +878,11 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                   {recommendedJobs.map((job) => (
                     <div
                       key={job.id}
-                      className="p-4 rounded-xl border border-[#E5EAF0] hover:border-slate-300 hover:shadow-xs transition-all bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
+                      className="p-4 rounded-xl border border-[#DCE6FF] hover:border-slate-300 hover:shadow-xs transition-all bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 group"
                     >
                       <div className="space-y-1.5 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-sm font-bold text-[#102B4E] group-hover:text-[#F47A24] transition-colors truncate">
+                          <h3 className="text-sm font-bold text-[#0B43E6] group-hover:text-[#0B43E6] transition-colors truncate">
                             {job.title}
                           </h3>
                           <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-semibold flex items-center gap-1">
@@ -946,12 +946,12 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                 </div>
               ) : (
                 /* Professional empty state for recommendations */
-                <div className="p-6 rounded-xl border border-dashed border-[#D4DCE6] text-center space-y-3 bg-[#FAFBFD]">
+                <div className="p-6 rounded-xl border border-dashed border-[#C2D4FF] text-center space-y-3 bg-[#F7F9FF]">
                   <div className="w-11 h-11 mx-auto rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-700">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <div className="text-sm font-bold text-[#102B4E]">
+                    <div className="text-sm font-bold text-[#0B43E6]">
                       No matching recommendations found based on your current profile.
                     </div>
                     <p className="text-xs text-[#778397] max-w-sm mx-auto">
@@ -961,14 +961,14 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                   <div className="flex items-center justify-center gap-2.5 flex-wrap pt-1">
                     <button
                       onClick={() => navigate('/profile')}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer min-h-[40px]"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors cursor-pointer min-h-[40px]"
                     >
                       <User className="w-4 h-4" />
                       <span>Update Profile Skills</span>
                     </button>
                     <button
                       onClick={() => navigate('/jobs')}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-[#D4DCE6] hover:bg-slate-50 text-[#102B4E] text-xs sm:text-sm font-semibold shadow-2xs transition-colors cursor-pointer min-h-[40px]"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-[#C2D4FF] hover:bg-slate-50 text-[#0B43E6] text-xs sm:text-sm font-semibold shadow-2xs transition-colors cursor-pointer min-h-[40px]"
                     >
                       <Briefcase className="w-4 h-4 text-[#778397]" />
                       <span>Browse All Jobs</span>
@@ -983,13 +983,13 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
           <div className="space-y-6">
 
             {/* SECTION: CAREER READINESS CHECKLIST (Requirement 9) */}
-            <div className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 shadow-xs space-y-4">
+            <div className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 shadow-xs space-y-4">
               <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-[#F47A24]" />
-                  <h2 className="font-display text-sm sm:text-base font-bold text-[#102B4E]">Career Readiness</h2>
+                  <Award className="w-4 h-4 text-[#0B43E6]" />
+                  <h2 className="font-display text-sm sm:text-base font-bold text-[#0B43E6]">Career Readiness</h2>
                 </div>
-                <span className="text-xs font-bold text-[#102B4E] tabular-nums">
+                <span className="text-xs font-bold text-[#0B43E6] tabular-nums">
                   {careerReadinessItems.filter((i) => i.isCompleted).length} / {careerReadinessItems.length} Done
                 </span>
               </div>
@@ -1005,7 +1005,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                     className={`p-3.5 rounded-xl border transition-all ${
                       item.isCompleted
                         ? 'bg-emerald-50/40 border-emerald-200/70'
-                        : 'bg-white border-[#E5EAF0] hover:border-slate-300'
+                        : 'bg-white border-[#DCE6FF] hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -1016,7 +1016,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                           <Circle className="w-4 h-4 text-slate-300 mt-0.5 shrink-0" />
                         )}
                         <div className="min-w-0">
-                          <div className="text-xs sm:text-[13px] font-bold text-[#102B4E] truncate">
+                          <div className="text-xs sm:text-[13px] font-bold text-[#0B43E6] truncate">
                             {item.title}
                           </div>
                           <p className="text-[11px] text-[#778397] mt-0.5 line-clamp-2">
@@ -1030,7 +1030,7 @@ export const JobSeekerDashboard: React.FC<JobSeekerDashboardProps> = ({ navigate
                         className={`text-[11px] font-semibold px-2.5 py-1 rounded-lg transition-colors shrink-0 cursor-pointer ${
                           item.isCompleted
                             ? 'text-emerald-800 hover:bg-emerald-100/60'
-                            : 'bg-[#102B4E] text-white hover:bg-[#081D36]'
+                            : 'bg-[#0B43E6] text-white hover:bg-[#0A2A73]'
                         }`}
                       >
                         {item.actionLabel}

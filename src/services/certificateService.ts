@@ -474,3 +474,43 @@ export async function verifyCertificatePublic(
     status: 'not_found',
   };
 }
+
+/**
+ * Loads valid Learn with ABHI Course Completion Certificates for a candidate.
+ * Accessible to the owning candidate, verified employers, and recruitment/support admins
+ * under firestore.rules (`userId == candidateUid && status == 'valid'`).
+ */
+export async function loadVerifiedCandidateCertificatesForEmployer(
+  candidateUid: string | null | undefined
+): Promise<CourseCertificateRecord[]> {
+  const cleanUid = (candidateUid || '').trim();
+  if (!cleanUid || !firebaseAuth.currentUser) {
+    return [];
+  }
+
+  try {
+    const colRef = collection(db, 'users', cleanUid, 'certificates');
+    const q = query(
+      colRef,
+      where('userId', '==', cleanUid),
+      where('status', '==', 'valid')
+    );
+    const snap = await getDocs(q);
+    const results: CourseCertificateRecord[] = [];
+    snap.forEach((docSnap) => {
+      const normalized = normalizeCertificateRecord(
+        { ...docSnap.data(), courseId: docSnap.id, userId: cleanUid },
+        cleanUid
+      );
+      if (normalized && normalized.status === 'valid') {
+        results.push(normalized);
+      }
+    });
+    return results.sort(
+      (a, b) => new Date(b.issuedAt).getTime() - new Date(a.issuedAt).getTime()
+    );
+  } catch {
+    return [];
+  }
+}
+

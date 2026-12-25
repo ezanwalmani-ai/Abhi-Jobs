@@ -155,21 +155,21 @@ const SectionCard: React.FC<{
 }> = ({ id, code, title, subtitle, icon, rightSlot, children }) => (
   <section
     id={id}
-    className="bg-white rounded-xl border border-[#E5EAF0] shadow-[0_1px_2px_rgba(16,43,78,0.03)] overflow-hidden scroll-mt-24"
+    className="bg-white rounded-xl border border-[#DCE6FF] shadow-[0_1px_2px_rgba(11,67,230,0.03)] overflow-hidden scroll-mt-24"
   >
-    <div className="px-4 sm:px-5 py-3.5 border-b border-[#E5EAF0] bg-[#FAFBFD] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div className="px-4 sm:px-5 py-3.5 border-b border-[#DCE6FF] bg-[#F7F9FF] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div className="flex items-center gap-2.5 min-w-0">
-        <div className="w-8 h-8 rounded-lg bg-[#102B4E]/8 text-[#102B4E] flex items-center justify-center shrink-0">
+        <div className="w-8 h-8 rounded-lg bg-[#0B43E6]/8 text-[#0B43E6] flex items-center justify-center shrink-0">
           {icon}
         </div>
         <div className="min-w-0">
           <div className="flex items-center gap-2 min-w-0">
             {code && (
-              <span className="text-[11px] font-mono font-bold text-[#F47A24] uppercase tracking-wider shrink-0">
+              <span className="text-[11px] font-mono font-bold text-[#0B43E6] uppercase tracking-wider shrink-0">
                 {code}
               </span>
             )}
-            <h3 className="text-sm sm:text-[15px] font-bold text-[#081D36] truncate">{title}</h3>
+            <h3 className="text-sm sm:text-[15px] font-bold text-[#0A2A73] truncate">{title}</h3>
           </div>
           {subtitle && <p className="text-[11px] text-[#64748B] truncate">{subtitle}</p>}
         </div>
@@ -188,7 +188,7 @@ const FieldRow: React.FC<{ label: string; value?: React.ReactNode; mono?: boolea
   <div className="min-w-0">
     <dt className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">{label}</dt>
     <dd
-      className={`mt-0.5 text-xs sm:text-[13.5px] text-[#081D36] break-words ${
+      className={`mt-0.5 text-xs sm:text-[13.5px] text-[#0A2A73] break-words ${
         mono ? 'font-mono tabular-nums' : 'font-medium'
       }`}
     >
@@ -541,12 +541,12 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
   return (
     <div className="space-y-5">
       {/* Top Navigation + Candidate Hero Header */}
-      <div className="bg-white rounded-xl border border-[#E5EAF0] shadow-[0_1px_2px_rgba(16,43,78,0.03)] p-4 sm:p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5EAF0]">
+      <div className="bg-white rounded-xl border border-[#DCE6FF] shadow-[0_1px_2px_rgba(11,67,230,0.03)] p-4 sm:p-6 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#DCE6FF]">
           <button
             type="button"
             onClick={onBack}
-            className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#102B4E] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
+            className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#0B43E6] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-4 h-4 shrink-0" />
             <span>Back to Candidates</span>
@@ -559,12 +559,12 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                   type="button"
                   onClick={() => handlePreviewDocument(latestResumeDoc)}
                   disabled={loadingDocId === latestResumeDoc.id}
-                  className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#102B4E] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#0B43E6] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   {loadingDocId === latestResumeDoc.id ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   ) : (
-                    <Eye className="w-3.5 h-3.5 text-[#F47A24]" />
+                    <Eye className="w-3.5 h-3.5 text-[#0B43E6]" />
                   )}
                   <span>Preview Resume</span>
                 </button>
@@ -572,7 +572,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                   type="button"
                   onClick={() => handleDownloadDocument(latestResumeDoc)}
                   disabled={loadingDocId === latestResumeDoc.id}
-                  className="min-h-[44px] px-3.5 py-2 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[44px] px-3.5 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Resume</span>
@@ -582,9 +582,9 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
             <button
               type="button"
               onClick={() => notesSectionRef.current?.scrollIntoView({ behavior: 'smooth' })}
-              className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#102B4E] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2 rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#0B43E6] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <MessageSquarePlus className="w-3.5 h-3.5 text-[#102B4E]" />
+              <MessageSquarePlus className="w-3.5 h-3.5 text-[#0B43E6]" />
               <span>Internal Notes ({dossier.internalNotes.length})</span>
             </button>
           </div>
@@ -593,7 +593,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
         {/* Identity Row */}
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div className="flex items-start gap-3.5 min-w-0">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#102B4E] text-white font-bold text-base sm:text-lg flex items-center justify-center shrink-0 overflow-hidden">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#0B43E6] text-white font-bold text-base sm:text-lg flex items-center justify-center shrink-0 overflow-hidden">
               {candidate.avatar ? (
                 <img
                   src={candidate.avatar}
@@ -607,7 +607,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
 
             <div className="min-w-0 space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg sm:text-xl font-bold text-[#081D36] tracking-[-0.015em] break-words">
+                <h2 className="text-lg sm:text-xl font-bold text-[#0A2A73] tracking-[-0.015em] break-words">
                   {candidate.name || 'Unnamed Candidate'}
                 </h2>
                 <span
@@ -626,8 +626,8 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
               </p>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#475569] pt-0.5">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#102B4E] bg-[#F1F5FA] border border-[#D4DCE6] px-2.5 py-1 rounded-md">
-                  <Hash className="w-3.5 h-3.5 text-[#F47A24]" />
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#0B43E6] bg-[#EEF3FF] border border-[#C2D4FF] px-2.5 py-1 rounded-md">
+                  <Hash className="w-3.5 h-3.5 text-[#0B43E6]" />
                   <span>{CANDIDATE_ID_LABEL}:</span>
                   <span className="font-mono tabular-nums font-bold">
                     {candidateCode || 'Unassigned'}
@@ -638,7 +638,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                     type="button"
                     onClick={handleAssignMissingId}
                     disabled={assigningCode}
-                    className="min-h-[32px] px-2.5 py-1 rounded-md bg-[#F47A24] hover:bg-[#e06916] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    className="min-h-[32px] px-2.5 py-1 rounded-md bg-[#0B43E6] hover:bg-[#e06916] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                   >
                     {assigningCode && <Loader2 className="w-3 h-3 animate-spin" />}
                     <span>Assign Candidate ID</span>
@@ -670,7 +670,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
           </div>
 
           {/* Permitted Admin Recruitment Status Control */}
-          <div className="bg-[#FAFBFD] border border-[#E5EAF0] rounded-xl p-3.5 w-full lg:w-[270px] shrink-0 space-y-2">
+          <div className="bg-[#F7F9FF] border border-[#DCE6FF] rounded-xl p-3.5 w-full lg:w-[270px] shrink-0 space-y-2">
             <label
               htmlFor="admin-candidate-recruitment-status"
               className="block text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]"
@@ -682,7 +682,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                 id="admin-candidate-recruitment-status"
                 value={currentRecruitmentStatus}
                 onChange={(e) => handleStatusChange(e.target.value as CandidateRecruitmentStatus)}
-                className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#D4DCE6] bg-white text-xs sm:text-sm font-semibold text-[#081D36] focus:outline-none focus:border-[#102B4E]"
+                className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#C2D4FF] bg-white text-xs sm:text-sm font-semibold text-[#0A2A73] focus:outline-none focus:border-[#0B43E6]"
               >
                 {RECRUITMENT_STATUS_OPTIONS.map((status) => (
                   <option key={status} value={status}>
@@ -691,7 +691,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                 ))}
               </select>
             ) : (
-              <div className="text-sm font-semibold text-[#102B4E]">{currentRecruitmentStatus}</div>
+              <div className="text-sm font-semibold text-[#0B43E6]">{currentRecruitmentStatus}</div>
             )}
             <p className="text-[11px] text-[#64748B] leading-snug flex items-start gap-1.5">
               <Lock className="w-3.5 h-3.5 text-[#64748B] shrink-0 mt-0.5" />
@@ -701,14 +701,14 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
         </div>
 
         {/* Profile Status Summary Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-4 border-t border-[#E5EAF0]">
-          <div className="rounded-lg border border-[#E5EAF0] bg-[#FAFBFD] p-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-4 border-t border-[#DCE6FF]">
+          <div className="rounded-lg border border-[#DCE6FF] bg-[#F7F9FF] p-3">
             <div className="text-[11px] font-semibold text-[#64748B]">Profile Completion</div>
             <div className="mt-1 flex items-baseline justify-between gap-1">
-              <span className="text-lg font-bold font-mono tabular-nums text-[#081D36]">
+              <span className="text-lg font-bold font-mono tabular-nums text-[#0A2A73]">
                 {completionReport.percentage}%
               </span>
-              <span className="text-[11px] font-semibold text-[#102B4E]">
+              <span className="text-[11px] font-semibold text-[#0B43E6]">
                 {completionReport.percentage >= 80 ? 'Completed' : 'Incomplete'}
               </span>
             </div>
@@ -726,7 +726,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#E5EAF0] bg-[#FAFBFD] p-3">
+          <div className="rounded-lg border border-[#DCE6FF] bg-[#F7F9FF] p-3">
             <div className="text-[11px] font-semibold text-[#64748B]">Resume Status</div>
             <div
               className={`mt-1 text-sm font-bold ${
@@ -742,17 +742,17 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#E5EAF0] bg-[#FAFBFD] p-3">
+          <div className="rounded-lg border border-[#DCE6FF] bg-[#F7F9FF] p-3">
             <div className="text-[11px] font-semibold text-[#64748B]">Registered On</div>
-            <div className="mt-1 text-sm font-bold font-mono tabular-nums text-[#081D36]">
+            <div className="mt-1 text-sm font-bold font-mono tabular-nums text-[#0A2A73]">
               {formatDateTime(userRecord?.createdAt || candidate.createdAt)}
             </div>
             <div className="text-[11px] text-[#64748B] mt-0.5">Account creation</div>
           </div>
 
-          <div className="rounded-lg border border-[#E5EAF0] bg-[#FAFBFD] p-3">
+          <div className="rounded-lg border border-[#DCE6FF] bg-[#F7F9FF] p-3">
             <div className="text-[11px] font-semibold text-[#64748B]">Last Profile Updated</div>
-            <div className="mt-1 text-sm font-bold font-mono tabular-nums text-[#081D36]">
+            <div className="mt-1 text-sm font-bold font-mono tabular-nums text-[#0A2A73]">
               {formatDateTime(candidate.updatedAt || candidate.lastActive)}
             </div>
             <div className="text-[11px] text-[#64748B] mt-0.5">
@@ -760,7 +760,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#E5EAF0] bg-[#FAFBFD] p-3">
+          <div className="rounded-lg border border-[#DCE6FF] bg-[#F7F9FF] p-3">
             <div className="text-[11px] font-semibold text-[#64748B]">Career Assessment</div>
             <div
               className={`mt-1 text-sm font-bold ${
@@ -780,9 +780,9 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#E5EAF0] bg-[#FAFBFD] p-3">
+          <div className="rounded-lg border border-[#DCE6FF] bg-[#F7F9FF] p-3">
             <div className="text-[11px] font-semibold text-[#64748B]">Learning & Certs</div>
-            <div className="mt-1 text-sm font-bold font-mono tabular-nums text-[#081D36]">
+            <div className="mt-1 text-sm font-bold font-mono tabular-nums text-[#0A2A73]">
               {candidateEnrolments.length} Course{candidateEnrolments.length === 1 ? '' : 's'}
             </div>
             <div className="text-[11px] text-[#64748B] mt-0.5">
@@ -857,7 +857,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
             />
           </dl>
 
-          <div className="pt-3 border-t border-[#E5EAF0] grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="pt-3 border-t border-[#DCE6FF] grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
                 Profile Summary / About
@@ -891,13 +891,13 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
             No employment entries submitted by this candidate.
           </p>
         ) : (
-          <div className="divide-y divide-[#E5EAF0]">
+          <div className="divide-y divide-[#DCE6FF]">
             {sortedExperiences.map((exp) => (
               <div key={exp.id} className="py-4 first:pt-0 last:pb-0 space-y-2">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h4 className="text-sm font-bold text-[#081D36]">
+                      <h4 className="text-sm font-bold text-[#0A2A73]">
                         {exp.jobTitle || 'Role not specified'}
                       </h4>
                       {exp.current && (
@@ -907,7 +907,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                       )}
                     </div>
                     <div className="text-xs sm:text-[13px] text-[#475569] mt-0.5">
-                      <span className="font-semibold text-[#102B4E]">
+                      <span className="font-semibold text-[#0B43E6]">
                         {exp.company || 'Company not specified'}
                       </span>
                       {exp.employmentType ? ` · ${exp.employmentType}` : ''}
@@ -953,7 +953,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                     {exp.skillsUsed.map((sk) => (
                       <span
                         key={sk}
-                        className="px-2 py-0.5 rounded bg-[#F1F5FA] border border-[#E5EAF0] text-[11px] font-medium text-[#102B4E]"
+                        className="px-2 py-0.5 rounded bg-[#EEF3FF] border border-[#DCE6FF] text-[11px] font-medium text-[#0B43E6]"
                       >
                         {sk}
                       </span>
@@ -979,14 +979,14 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
             No education entries submitted by this candidate.
           </p>
         ) : (
-          <div className="divide-y divide-[#E5EAF0]">
+          <div className="divide-y divide-[#DCE6FF]">
             {sortedEducation.map((edu) => (
               <div
                 key={edu.id}
                 className="py-3.5 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-start justify-between gap-2"
               >
                 <div className="min-w-0 space-y-0.5">
-                  <div className="text-sm font-bold text-[#081D36]">
+                  <div className="text-sm font-bold text-[#0A2A73]">
                     {edu.qualification || 'Qualification not specified'}
                     {edu.fieldOfStudy ? ` — ${edu.fieldOfStudy}` : ''}
                   </div>
@@ -999,12 +999,12 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                     {edu.grade && (
                       <span>
                         Score / CGPA:{' '}
-                        <strong className="text-[#081D36] font-mono">{edu.grade}</strong>
+                        <strong className="text-[#0A2A73] font-mono">{edu.grade}</strong>
                       </span>
                     )}
                     {edu.status && (
                       <span>
-                        Status: <strong className="text-[#081D36]">{edu.status}</strong>
+                        Status: <strong className="text-[#0A2A73]">{edu.status}</strong>
                       </span>
                     )}
                   </div>
@@ -1041,7 +1041,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                   {primarySkills.map((sk) => (
                     <div
                       key={sk.name}
-                      className="px-3 py-1.5 rounded-lg bg-[#102B4E] text-white text-xs font-semibold inline-flex items-center gap-2"
+                      className="px-3 py-1.5 rounded-lg bg-[#0B43E6] text-white text-xs font-semibold inline-flex items-center gap-2"
                     >
                       <span>{sk.name}</span>
                       <span className="text-[10px] font-normal text-slate-200 border-l border-white/25 pl-2">
@@ -1063,10 +1063,10 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                   {secondarySkills.map((sk) => (
                     <div
                       key={sk.name}
-                      className="px-3 py-1.5 rounded-lg bg-[#FAFBFD] border border-[#D4DCE6] text-[#081D36] text-xs font-medium inline-flex items-center gap-2"
+                      className="px-3 py-1.5 rounded-lg bg-[#F7F9FF] border border-[#C2D4FF] text-[#0A2A73] text-xs font-medium inline-flex items-center gap-2"
                     >
                       <span>{sk.name}</span>
-                      <span className="text-[10px] text-[#64748B] border-l border-[#D4DCE6] pl-2">
+                      <span className="text-[10px] text-[#64748B] border-l border-[#C2D4FF] pl-2">
                         {sk.proficiency}
                         {sk.category ? ` · ${sk.category}` : ''}
                       </span>
@@ -1094,10 +1094,10 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
               <span>Loading private candidate documents...</span>
             </div>
           ) : latestResumeDoc ? (
-            <div className="rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-xl border border-[#C2D4FF] bg-[#F7F9FF] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-bold text-[#081D36] break-all">
+                  <span className="text-sm font-bold text-[#0A2A73] break-all">
                     {latestResumeDoc.originalFilename}
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-mono font-semibold">
@@ -1116,12 +1116,12 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                   type="button"
                   onClick={() => handlePreviewDocument(latestResumeDoc)}
                   disabled={loadingDocId === latestResumeDoc.id}
-                  className="min-h-[40px] px-3 py-1.5 rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F1F5FA] text-[#102B4E] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[40px] px-3 py-1.5 rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#EEF3FF] text-[#0B43E6] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   {loadingDocId === latestResumeDoc.id ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   ) : (
-                    <Eye className="w-3.5 h-3.5 text-[#F47A24]" />
+                    <Eye className="w-3.5 h-3.5 text-[#0B43E6]" />
                   )}
                   <span>Preview</span>
                 </button>
@@ -1129,7 +1129,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                   type="button"
                   onClick={() => handleDownloadDocument(latestResumeDoc)}
                   disabled={loadingDocId === latestResumeDoc.id}
-                  className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download</span>
@@ -1158,9 +1158,9 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
               <div className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
                 Resume Version History ({resumeDocuments.length} versions)
               </div>
-              <div className="overflow-x-auto border border-[#E5EAF0] rounded-lg">
+              <div className="overflow-x-auto border border-[#DCE6FF] rounded-lg">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#FAFBFD] border-b border-[#E5EAF0] text-[11px] font-semibold uppercase text-[#64748B]">
+                  <thead className="bg-[#F7F9FF] border-b border-[#DCE6FF] text-[11px] font-semibold uppercase text-[#64748B]">
                     <tr>
                       <th className="px-3 py-2">Version</th>
                       <th className="px-3 py-2">Filename</th>
@@ -1169,14 +1169,14 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                       <th className="px-3 py-2 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5EAF0]">
+                  <tbody className="divide-y divide-[#DCE6FF]">
                     {resumeDocuments.map((docItem) => (
                       <tr key={docItem.id}>
-                        <td className="px-3 py-2 font-mono font-semibold text-[#102B4E]">
+                        <td className="px-3 py-2 font-mono font-semibold text-[#0B43E6]">
                           v{docItem.versionNumber}
                           {docItem.isLatest ? ' (Latest)' : ''}
                         </td>
-                        <td className="px-3 py-2 text-[#081D36] break-all">
+                        <td className="px-3 py-2 text-[#0A2A73] break-all">
                           {docItem.originalFilename}
                         </td>
                         <td className="px-3 py-2 font-mono text-[#64748B]">
@@ -1189,14 +1189,14 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                           <button
                             type="button"
                             onClick={() => handlePreviewDocument(docItem)}
-                            className="text-[#102B4E] hover:underline font-semibold mr-3 cursor-pointer"
+                            className="text-[#0B43E6] hover:underline font-semibold mr-3 cursor-pointer"
                           >
                             Preview
                           </button>
                           <button
                             type="button"
                             onClick={() => handleDownloadDocument(docItem)}
-                            className="text-[#F47A24] hover:underline font-semibold cursor-pointer"
+                            className="text-[#0B43E6] hover:underline font-semibold cursor-pointer"
                           >
                             Download
                           </button>
@@ -1211,18 +1211,18 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
 
           {/* Other Uploaded Certificates / Supporting Documents */}
           {otherDocuments.length > 0 && (
-            <div className="space-y-2 pt-2 border-t border-[#E5EAF0]">
+            <div className="space-y-2 pt-2 border-t border-[#DCE6FF]">
               <div className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
                 Uploaded Certificates & Supporting Documents ({otherDocuments.length})
               </div>
-              <div className="divide-y divide-[#E5EAF0] border border-[#E5EAF0] rounded-lg">
+              <div className="divide-y divide-[#DCE6FF] border border-[#DCE6FF] rounded-lg">
                 {otherDocuments.map((docItem) => (
                   <div
                     key={docItem.id}
                     className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0">
-                      <div className="font-semibold text-[#081D36] break-all">
+                      <div className="font-semibold text-[#0A2A73] break-all">
                         {docItem.originalFilename}
                       </div>
                       <div className="text-[11px] text-[#64748B]">
@@ -1234,14 +1234,14 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                       <button
                         type="button"
                         onClick={() => handlePreviewDocument(docItem)}
-                        className="px-2.5 py-1 rounded border border-[#D4DCE6] text-[#102B4E] font-semibold hover:bg-[#F6F8FB] cursor-pointer"
+                        className="px-2.5 py-1 rounded border border-[#C2D4FF] text-[#0B43E6] font-semibold hover:bg-[#F3F6FF] cursor-pointer"
                       >
                         Preview
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDownloadDocument(docItem)}
-                        className="px-2.5 py-1 rounded bg-[#102B4E] text-white font-semibold hover:bg-[#081D36] cursor-pointer"
+                        className="px-2.5 py-1 rounded bg-[#0B43E6] text-white font-semibold hover:bg-[#0A2A73] cursor-pointer"
                       >
                         Download
                       </button>
@@ -1254,7 +1254,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
 
           {/* Structured Resumes built inside ABHI JOBS Resume Builder */}
           {dossier.structuredResumes.length > 0 && (
-            <div className="space-y-2 pt-2 border-t border-[#E5EAF0]">
+            <div className="space-y-2 pt-2 border-t border-[#DCE6FF]">
               <div className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
                 Structured Resumes Built in ABHI JOBS ({dossier.structuredResumes.length})
               </div>
@@ -1262,9 +1262,9 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                 {dossier.structuredResumes.map((sr) => (
                   <div
                     key={sr.id}
-                    className="rounded-lg border border-[#E5EAF0] bg-[#FAFBFD] px-3.5 py-2.5 text-xs"
+                    className="rounded-lg border border-[#DCE6FF] bg-[#F7F9FF] px-3.5 py-2.5 text-xs"
                   >
-                    <div className="font-semibold text-[#081D36]">{sr.title}</div>
+                    <div className="font-semibold text-[#0A2A73]">{sr.title}</div>
                     <div className="text-[11px] text-[#64748B] mt-0.5">
                       {sr.targetRole ? `Target: ${sr.targetRole} · ` : ''}
                       {sr.template ? `Template: ${sr.template} · ` : ''}
@@ -1290,12 +1290,12 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
           {(candidate.certifications || []).length === 0 ? (
             <p className="text-xs sm:text-sm text-[#64748B]">No certifications submitted.</p>
           ) : (
-            <div className="divide-y divide-[#E5EAF0]">
+            <div className="divide-y divide-[#DCE6FF]">
               {(candidate.certifications || []).map((cert) => {
                 const safeUrl = sanitizeExternalUrl(cert.credentialUrl);
                 return (
                   <div key={cert.id} className="py-3 first:pt-0 last:pb-0 space-y-1 text-xs">
-                    <div className="font-bold text-[#081D36] text-[13.5px]">{cert.title}</div>
+                    <div className="font-bold text-[#0A2A73] text-[13.5px]">{cert.title}</div>
                     <div className="text-[#475569]">
                       {cert.issuer || 'Issuing organization not specified'}
                     </div>
@@ -1309,7 +1309,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                         href={safeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#102B4E] font-semibold hover:underline pt-0.5"
+                        className="inline-flex items-center gap-1 text-[#0B43E6] font-semibold hover:underline pt-0.5"
                       >
                         <span>Verify Credential</span>
                         <ExternalLink className="w-3 h-3" />
@@ -1332,13 +1332,13 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
           {(candidate.projects || []).length === 0 ? (
             <p className="text-xs sm:text-sm text-[#64748B]">No projects submitted.</p>
           ) : (
-            <div className="divide-y divide-[#E5EAF0]">
+            <div className="divide-y divide-[#DCE6FF]">
               {(candidate.projects || []).map((proj) => {
                 const safeUrl = sanitizeExternalUrl(proj.url);
                 return (
                   <div key={proj.id} className="py-3 first:pt-0 last:pb-0 space-y-1.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="font-bold text-[#081D36] text-[13.5px]">{proj.title}</div>
+                      <div className="font-bold text-[#0A2A73] text-[13.5px]">{proj.title}</div>
                       {(proj.startDate || proj.endDate || proj.ongoing) && (
                         <span className="text-[11px] font-mono text-[#64748B]">
                           {formatDisplayDate(proj.startDate) || '—'} –{' '}
@@ -1346,7 +1346,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                         </span>
                       )}
                     </div>
-                    {proj.role && <div className="font-medium text-[#102B4E]">Role: {proj.role}</div>}
+                    {proj.role && <div className="font-medium text-[#0B43E6]">Role: {proj.role}</div>}
                     {proj.description && (
                       <p className="text-[#475569] leading-relaxed whitespace-pre-line">
                         {proj.description}
@@ -1357,7 +1357,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                         {proj.technologies.map((tech) => (
                           <span
                             key={tech}
-                            className="px-2 py-0.5 rounded bg-[#F1F5FA] border border-[#E5EAF0] text-[11px] text-[#102B4E] font-medium"
+                            className="px-2 py-0.5 rounded bg-[#EEF3FF] border border-[#DCE6FF] text-[11px] text-[#0B43E6] font-medium"
                           >
                             {tech}
                           </span>
@@ -1369,7 +1369,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                         href={safeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[#102B4E] font-semibold hover:underline pt-0.5"
+                        className="inline-flex items-center gap-1 text-[#0B43E6] font-semibold hover:underline pt-0.5"
                       >
                         <span>Open Project Link</span>
                         <ExternalLink className="w-3 h-3" />
@@ -1397,7 +1397,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#E5EAF0] text-[11px] uppercase text-[#64748B]">
+                <thead className="border-b border-[#DCE6FF] text-[11px] uppercase text-[#64748B]">
                   <tr>
                     <th className="py-2 pr-3">Language</th>
                     <th className="py-2 px-3">Proficiency</th>
@@ -1406,10 +1406,10 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                     <th className="py-2 pl-2 text-center">Speak</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5EAF0]">
+                <tbody className="divide-y divide-[#DCE6FF]">
                   {(candidate.languages || []).map((lang) => (
                     <tr key={lang.id}>
-                      <td className="py-2.5 pr-3 font-semibold text-[#081D36]">{lang.language}</td>
+                      <td className="py-2.5 pr-3 font-semibold text-[#0A2A73]">{lang.language}</td>
                       <td className="py-2.5 px-3 text-[#475569]">{lang.proficiency}</td>
                       <td className="py-2.5 px-2 text-center">
                         {lang.canRead ? 'Yes' : 'No'}
@@ -1458,21 +1458,21 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
             }
 
             return (
-              <div className="divide-y divide-[#E5EAF0]">
+              <div className="divide-y divide-[#DCE6FF]">
                 {linksList.map((lnk, idx) => (
                   <div
                     key={`${lnk.label}-${idx}`}
                     className="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-3 text-xs"
                   >
                     <div className="min-w-0">
-                      <div className="font-semibold text-[#081D36]">{lnk.label}</div>
+                      <div className="font-semibold text-[#0A2A73]">{lnk.label}</div>
                       <div className="text-[#64748B] truncate">{lnk.url}</div>
                     </div>
                     <a
                       href={lnk.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[36px] px-2.5 py-1 rounded-lg border border-[#D4DCE6] hover:bg-[#F6F8FB] text-[#102B4E] font-semibold inline-flex items-center gap-1 shrink-0"
+                      className="min-h-[36px] px-2.5 py-1 rounded-lg border border-[#C2D4FF] hover:bg-[#F3F6FF] text-[#0B43E6] font-semibold inline-flex items-center gap-1 shrink-0"
                     >
                       <span>Open</span>
                       <ExternalLink className="w-3 h-3" />
@@ -1547,7 +1547,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
           <button
             type="button"
             onClick={() => onNavigateModule('recruitment-applications')}
-            className="text-xs font-semibold text-[#102B4E] hover:underline cursor-pointer"
+            className="text-xs font-semibold text-[#0B43E6] hover:underline cursor-pointer"
           >
             Open Applications Queue →
           </button>
@@ -1560,7 +1560,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#E5EAF0] bg-[#FAFBFD] text-[11px] font-semibold uppercase text-[#64748B]">
+              <thead className="border-b border-[#DCE6FF] bg-[#F7F9FF] text-[11px] font-semibold uppercase text-[#64748B]">
                 <tr>
                   <th className="px-3 py-2.5">Applied Job</th>
                   <th className="px-3 py-2.5">Company</th>
@@ -1570,18 +1570,18 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                   <th className="px-3 py-2.5">Notes</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5EAF0]">
+              <tbody className="divide-y divide-[#DCE6FF]">
                 {candidateApplications.map((app) => {
                   const iv = candidateInterviewsByAppId.get(app.id);
                   return (
-                    <tr key={app.id} className="hover:bg-[#FAFBFD]">
-                      <td className="px-3 py-2.5 font-semibold text-[#081D36]">{app.jobTitle}</td>
+                    <tr key={app.id} className="hover:bg-[#F7F9FF]">
+                      <td className="px-3 py-2.5 font-semibold text-[#0A2A73]">{app.jobTitle}</td>
                       <td className="px-3 py-2.5 text-[#475569]">{app.companyName}</td>
                       <td className="px-3 py-2.5 font-mono text-[#64748B] whitespace-nowrap">
                         {formatDateTime(app.appliedAt || app.appliedDate)}
                       </td>
                       <td className="px-3 py-2.5">
-                        <span className="font-semibold text-[#102B4E]">{app.status}</span>
+                        <span className="font-semibold text-[#0B43E6]">{app.status}</span>
                       </td>
                       <td className="px-3 py-2.5 text-[#475569]">
                         {iv ? `${iv.status} (${iv.date})` : 'Not scheduled'}
@@ -1622,14 +1622,14 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
               No career assessments started or completed by this candidate yet.
             </p>
           ) : (
-            <div className="divide-y divide-[#E5EAF0]">
+            <div className="divide-y divide-[#DCE6FF]">
               {dossier.careerAssessments.map((asmt) => (
                 <div key={asmt.id} className="py-3 first:pt-0 last:pb-0 space-y-1.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-[#081D36] capitalize">
+                    <span className="font-bold text-[#0A2A73] capitalize">
                       {asmt.recommendedCategory || `Assessment #${asmt.id.slice(0, 8)}`}
                     </span>
-                    <span className="font-mono font-semibold text-[#102B4E] capitalize">
+                    <span className="font-mono font-semibold text-[#0B43E6] capitalize">
                       {asmt.status}
                       {typeof asmt.readinessScore === 'number' ? ` · ${asmt.readinessScore}%` : ''}
                     </span>
@@ -1658,14 +1658,14 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
               <button
                 type="button"
                 onClick={() => onNavigateModule('learning-enrolments')}
-                className="text-xs font-semibold text-[#102B4E] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#0B43E6] hover:underline cursor-pointer"
               >
                 Enrolments
               </button>
               <button
                 type="button"
                 onClick={() => onNavigateModule('learning-certificates')}
-                className="text-xs font-semibold text-[#102B4E] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#0B43E6] hover:underline cursor-pointer"
               >
                 Certificates
               </button>
@@ -1679,14 +1679,14 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
           ) : (
             <div className="space-y-4">
               {candidateEnrolments.length > 0 && (
-                <div className="divide-y divide-[#E5EAF0]">
+                <div className="divide-y divide-[#DCE6FF]">
                   {candidateEnrolments.map((en) => (
                     <div key={en.id} className="py-2.5 first:pt-0 last:pb-0 text-xs space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-[#081D36]">
+                        <span className="font-semibold text-[#0A2A73]">
                           {en.courseTitle || en.courseId}
                         </span>
-                        <span className="font-mono font-bold text-[#102B4E] tabular-nums">
+                        <span className="font-mono font-bold text-[#0B43E6] tabular-nums">
                           {en.progressPercent}%
                         </span>
                       </div>
@@ -1704,25 +1704,25 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
               )}
 
               {candidateAttempts.length > 0 && (
-                <div className="text-xs text-[#64748B] pt-2 border-t border-[#E5EAF0]">
+                <div className="text-xs text-[#64748B] pt-2 border-t border-[#DCE6FF]">
                   Total Quiz / Assessment Attempts Recorded:{' '}
-                  <strong className="text-[#081D36] font-mono">{candidateAttempts.length}</strong> (
+                  <strong className="text-[#0A2A73] font-mono">{candidateAttempts.length}</strong> (
                   {candidateAttempts.filter((a) => a.passed).length} passed)
                 </div>
               )}
 
               {candidateCertificates.length > 0 && (
-                <div className="space-y-2 pt-2 border-t border-[#E5EAF0]">
+                <div className="space-y-2 pt-2 border-t border-[#DCE6FF]">
                   <div className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
                     Issued Certificates ({candidateCertificates.length})
                   </div>
                   {candidateCertificates.map((cert) => (
                     <div
                       key={cert.certificateId}
-                      className="rounded-lg border border-[#E5EAF0] bg-[#FAFBFD] px-3 py-2 flex items-center justify-between gap-2 text-xs"
+                      className="rounded-lg border border-[#DCE6FF] bg-[#F7F9FF] px-3 py-2 flex items-center justify-between gap-2 text-xs"
                     >
                       <div className="min-w-0">
-                        <div className="font-semibold text-[#081D36] truncate">
+                        <div className="font-semibold text-[#0A2A73] truncate">
                           {cert.courseTitle}
                         </div>
                         <div className="text-[11px] font-mono text-[#64748B]">
@@ -1766,7 +1766,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                     id="candidate-note-category"
                     value={noteCategory}
                     onChange={(e) => setNoteCategory(e.target.value)}
-                    className="min-h-[38px] px-2.5 py-1 rounded-lg border border-[#D4DCE6] bg-white text-xs font-semibold text-[#081D36]"
+                    className="min-h-[38px] px-2.5 py-1 rounded-lg border border-[#C2D4FF] bg-white text-xs font-semibold text-[#0A2A73]"
                   >
                     {NOTE_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -1781,12 +1781,12 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                   value={noteText}
                   onChange={(e) => setNoteText(e.target.value)}
                   placeholder="Record screening observations, verification notes, or interview coordination details..."
-                  className="w-full p-3 rounded-lg border border-[#D4DCE6] bg-white text-xs sm:text-sm text-[#081D36] focus:outline-none focus:border-[#102B4E]"
+                  className="w-full p-3 rounded-lg border border-[#C2D4FF] bg-white text-xs sm:text-sm text-[#0A2A73] focus:outline-none focus:border-[#0B43E6]"
                 />
                 <button
                   type="submit"
                   disabled={savingNote || !noteText.trim()}
-                  className="min-h-[44px] px-4 py-2 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="min-h-[44px] px-4 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {savingNote && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>Save Private Note</span>
@@ -1797,13 +1797,13 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
             {dossier.internalNotes.length === 0 ? (
               <p className="text-xs text-[#64748B]">No private internal notes recorded yet.</p>
             ) : (
-              <div className="divide-y divide-[#E5EAF0] border-t border-[#E5EAF0] pt-2">
+              <div className="divide-y divide-[#DCE6FF] border-t border-[#DCE6FF] pt-2">
                 {dossier.internalNotes.map((note) => (
                   <div key={note.id} className="py-3 first:pt-1 last:pb-0 space-y-1 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-[#081D36]">{note.authorName}</span>
-                        <span className="px-2 py-0.5 rounded bg-[#F1F5FA] text-[10px] font-semibold text-[#102B4E]">
+                        <span className="font-semibold text-[#0A2A73]">{note.authorName}</span>
+                        <span className="px-2 py-0.5 rounded bg-[#EEF3FF] text-[10px] font-semibold text-[#0B43E6]">
                           {note.category || 'General'}
                         </span>
                       </div>
@@ -1832,11 +1832,11 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
           ) : dossier.auditHistory.length === 0 ? (
             <p className="text-xs text-[#64748B]">No audit entries logged for this candidate yet.</p>
           ) : (
-            <div className="divide-y divide-[#E5EAF0] max-h-[360px] overflow-y-auto">
+            <div className="divide-y divide-[#DCE6FF] max-h-[360px] overflow-y-auto">
               {dossier.auditHistory.map((item) => (
                 <div key={item.id} className="py-2.5 first:pt-0 last:pb-0 text-xs space-y-0.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-[#081D36]">{item.summary}</span>
+                    <span className="font-semibold text-[#0A2A73]">{item.summary}</span>
                     <span className="text-[10px] font-mono text-[#64748B] shrink-0">
                       {formatDateTimeFull(item.createdAt)}
                     </span>
@@ -1854,13 +1854,13 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
       {/* Secure Authenticated Document Preview Modal */}
       {previewDoc && (
         <div
-          className="fixed inset-0 z-50 bg-[#081D36]/65 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0A2A73]/65 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-label={`Preview ${previewDoc.doc.originalFilename}`}
         >
-          <div className="bg-white rounded-2xl border border-[#D4DCE6] shadow-2xl w-full max-w-[min(960px,calc(100vw-2rem))] h-[min(86vh,780px)] flex flex-col overflow-hidden">
-            <div className="px-4 sm:px-5 py-3.5 bg-[#081D36] text-white flex items-center justify-between gap-3 shrink-0">
+          <div className="bg-white rounded-2xl border border-[#C2D4FF] shadow-2xl w-full max-w-[min(960px,calc(100vw-2rem))] h-[min(86vh,780px)] flex flex-col overflow-hidden">
+            <div className="px-4 sm:px-5 py-3.5 bg-[#0A2A73] text-white flex items-center justify-between gap-3 shrink-0">
               <div className="min-w-0">
                 <h3 className="text-sm font-bold truncate">{previewDoc.doc.originalFilename}</h3>
                 <p className="text-[11px] text-slate-300 truncate">
@@ -1871,7 +1871,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                 <button
                   type="button"
                   onClick={() => handleDownloadDocument(previewDoc.doc)}
-                  className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F47A24] hover:bg-[#e06916] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#0B43E6] hover:bg-[#e06916] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Download</span>
@@ -1902,8 +1902,8 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                 />
               ) : (
                 <div className="p-8 text-center max-w-md space-y-3">
-                  <FileText className="w-10 h-10 text-[#102B4E] mx-auto" />
-                  <p className="text-sm font-semibold text-[#081D36]">
+                  <FileText className="w-10 h-10 text-[#0B43E6] mx-auto" />
+                  <p className="text-sm font-semibold text-[#0A2A73]">
                     Inline browser preview is not supported for {previewDoc.doc.extension.toUpperCase()} files.
                   </p>
                   <p className="text-xs text-[#64748B]">
@@ -1912,7 +1912,7 @@ export const AdminCandidateDetailView: React.FC<AdminCandidateDetailViewProps> =
                   <button
                     type="button"
                     onClick={() => handleDownloadDocument(previewDoc.doc)}
-                    className="min-h-[44px] px-4 py-2 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer"
+                    className="min-h-[44px] px-4 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     <span>Download {previewDoc.doc.originalFilename}</span>

@@ -160,10 +160,10 @@ export const AdminCmsAndSettingsPanel: React.FC<AdminCmsAndSettingsPanelProps> =
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-[#102B4E] flex items-center gap-2">
-            <FileText className="w-5 h-5 text-[#F47A24]" />
+          <h2 className="text-base sm:text-lg font-bold text-[#0B43E6] flex items-center gap-2">
+            <FileText className="w-5 h-5 text-[#0B43E6]" />
             <span>Website CMS &amp; Public Settings</span>
           </h2>
           <p className="text-xs text-[#778397] mt-0.5">
@@ -174,7 +174,7 @@ export const AdminCmsAndSettingsPanel: React.FC<AdminCmsAndSettingsPanelProps> =
           type="button"
           onClick={loadAll}
           disabled={loading}
-          className="min-h-[44px] px-4 py-2 rounded-xl border border-[#E5EAF0] bg-white hover:bg-[#F6F8FB] text-[#102B4E] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer shrink-0"
+          className="min-h-[44px] px-4 py-2 rounded-xl border border-[#DCE6FF] bg-white hover:bg-[#F3F6FF] text-[#0B43E6] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer shrink-0"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           <span>Refresh</span>
@@ -183,30 +183,30 @@ export const AdminCmsAndSettingsPanel: React.FC<AdminCmsAndSettingsPanelProps> =
 
       {/* CMS Editor */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 space-y-4">
-          <h3 className="text-sm font-bold text-[#102B4E] flex items-center gap-2">
-            <Plus className="w-4 h-4 text-[#F47A24]" />
+        <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 space-y-4">
+          <h3 className="text-sm font-bold text-[#0B43E6] flex items-center gap-2">
+            <Plus className="w-4 h-4 text-[#0B43E6]" />
             <span>Create / Edit Website Content Block</span>
           </h3>
           <form onSubmit={handleSaveCms} className="space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#102B4E] mb-1">Key *</label>
+                <label className="block text-xs font-semibold text-[#0B43E6] mb-1">Key *</label>
                 <input
                   type="text"
                   required
                   value={cmsKey}
                   onChange={(e) => setCmsKey(e.target.value)}
                   placeholder="e.g. homepage_banner_2026"
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm focus:outline-none focus:border-[#102B4E]"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm focus:outline-none focus:border-[#0B43E6]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#102B4E] mb-1">Section *</label>
+                <label className="block text-xs font-semibold text-[#0B43E6] mb-1">Section *</label>
                 <select
                   value={cmsSection}
                   onChange={(e) => setCmsSection(e.target.value as WebsiteContentRecord['section'])}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm bg-white focus:outline-none focus:border-[#102B4E]"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm bg-white focus:outline-none focus:border-[#0B43E6]"
                 >
                   {CMS_SECTIONS.map((sec) => (
                     <option key={sec} value={sec}>
@@ -218,35 +218,35 @@ export const AdminCmsAndSettingsPanel: React.FC<AdminCmsAndSettingsPanelProps> =
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#102B4E] mb-1">Title *</label>
+              <label className="block text-xs font-semibold text-[#0B43E6] mb-1">Title *</label>
               <input
                 type="text"
                 required
                 value={cmsTitle}
                 onChange={(e) => setCmsTitle(e.target.value)}
                 placeholder="Headline for this CMS block"
-                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm focus:outline-none focus:border-[#102B4E]"
+                className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm focus:outline-none focus:border-[#0B43E6]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#102B4E] mb-1">Body Copy</label>
+              <label className="block text-xs font-semibold text-[#0B43E6] mb-1">Body Copy</label>
               <textarea
                 rows={4}
                 value={cmsBody}
                 onChange={(e) => setCmsBody(e.target.value)}
                 placeholder="Plain text or structured announcement content..."
-                className="w-full p-3 rounded-xl border border-[#E5EAF0] text-sm focus:outline-none focus:border-[#102B4E]"
+                className="w-full p-3 rounded-xl border border-[#DCE6FF] text-sm focus:outline-none focus:border-[#0B43E6]"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#102B4E] mb-1">Status</label>
+                <label className="block text-xs font-semibold text-[#0B43E6] mb-1">Status</label>
                 <select
                   value={cmsStatus}
                   onChange={(e) => setCmsStatus(e.target.value as WebsiteContentRecord['status'])}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm bg-white"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm bg-white"
                 >
                   <option value="published">Published</option>
                   <option value="draft">Draft</option>
@@ -254,24 +254,24 @@ export const AdminCmsAndSettingsPanel: React.FC<AdminCmsAndSettingsPanelProps> =
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#102B4E] mb-1">Sort Order</label>
+                <label className="block text-xs font-semibold text-[#0B43E6] mb-1">Sort Order</label>
                 <input
                   type="number"
                   min={0}
                   max={1000}
                   value={cmsSortOrder}
                   onChange={(e) => setCmsSortOrder(Number(e.target.value))}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#102B4E] mb-1">CTA Label</label>
+                <label className="block text-xs font-semibold text-[#0B43E6] mb-1">CTA Label</label>
                 <input
                   type="text"
                   value={cmsCtaLabel}
                   onChange={(e) => setCmsCtaLabel(e.target.value)}
                   placeholder="Optional"
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm"
                 />
               </div>
             </div>
@@ -279,7 +279,7 @@ export const AdminCmsAndSettingsPanel: React.FC<AdminCmsAndSettingsPanelProps> =
             <button
               type="submit"
               disabled={savingCms}
-              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
             >
               {savingCms ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
               <span>Save CMS Block</span>
@@ -288,49 +288,49 @@ export const AdminCmsAndSettingsPanel: React.FC<AdminCmsAndSettingsPanelProps> =
         </div>
 
         {/* Public Settings Editor */}
-        <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 space-y-4">
-          <h3 className="text-sm font-bold text-[#102B4E] flex items-center gap-2">
-            <Settings className="w-4 h-4 text-[#F47A24]" />
+        <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 space-y-4">
+          <h3 className="text-sm font-bold text-[#0B43E6] flex items-center gap-2">
+            <Settings className="w-4 h-4 text-[#0B43E6]" />
             <span>Public Site Settings (/public_settings)</span>
           </h3>
           <form onSubmit={handleSaveSetting} className="space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#102B4E] mb-1">Setting Key *</label>
+                <label className="block text-xs font-semibold text-[#0B43E6] mb-1">Setting Key *</label>
                 <input
                   type="text"
                   required
                   value={settingKey}
                   onChange={(e) => setSettingKey(e.target.value)}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm font-mono"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm font-mono"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#102B4E] mb-1">Label *</label>
+                <label className="block text-xs font-semibold text-[#0B43E6] mb-1">Label *</label>
                 <input
                   type="text"
                   required
                   value={settingLabel}
                   onChange={(e) => setSettingLabel(e.target.value)}
-                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm"
+                  className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#102B4E] mb-1">
+              <label className="block text-xs font-semibold text-[#0B43E6] mb-1">
                 Public JSON Value (NEVER store secrets here)
               </label>
               <textarea
                 rows={6}
                 value={settingJson}
                 onChange={(e) => setSettingJson(e.target.value)}
-                className="w-full p-3 rounded-xl border border-[#E5EAF0] text-xs font-mono focus:outline-none focus:border-[#102B4E]"
+                className="w-full p-3 rounded-xl border border-[#DCE6FF] text-xs font-mono focus:outline-none focus:border-[#0B43E6]"
               />
             </div>
             <button
               type="submit"
               disabled={savingSetting}
-              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
             >
               {savingSetting && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>Save Public Setting</span>
@@ -338,7 +338,7 @@ export const AdminCmsAndSettingsPanel: React.FC<AdminCmsAndSettingsPanelProps> =
           </form>
 
           {settingsItems.length > 0 && (
-            <div className="pt-3 border-t border-[#E5EAF0] space-y-2">
+            <div className="pt-3 border-t border-[#DCE6FF] space-y-2">
               <p className="text-xs font-semibold text-[#778397] uppercase tracking-wider">
                 Stored Public Settings ({settingsItems.length})
               </p>
@@ -351,10 +351,10 @@ export const AdminCmsAndSettingsPanel: React.FC<AdminCmsAndSettingsPanelProps> =
                     setSettingLabel(s.label);
                     setSettingJson(JSON.stringify(s.value, null, 2));
                   }}
-                  className="w-full text-left p-3 rounded-xl bg-[#F6F8FB] hover:bg-slate-100 border border-[#E5EAF0] text-xs flex items-center justify-between gap-2 cursor-pointer"
+                  className="w-full text-left p-3 rounded-xl bg-[#F3F6FF] hover:bg-slate-100 border border-[#DCE6FF] text-xs flex items-center justify-between gap-2 cursor-pointer"
                 >
                   <div>
-                    <span className="font-bold text-[#102B4E]">{s.label}</span>{' '}
+                    <span className="font-bold text-[#0B43E6]">{s.label}</span>{' '}
                     <span className="font-mono text-[#778397]">({s.key})</span>
                   </div>
                   <Edit3 className="w-3.5 h-3.5 text-[#778397]" />
@@ -366,13 +366,13 @@ export const AdminCmsAndSettingsPanel: React.FC<AdminCmsAndSettingsPanelProps> =
       </div>
 
       {/* Stored CMS Content List */}
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#E5EAF0] bg-[#F6F8FB]">
-          <h3 className="text-sm font-bold text-[#102B4E]">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#DCE6FF] bg-[#F3F6FF]">
+          <h3 className="text-sm font-bold text-[#0B43E6]">
             Website Content Blocks ({contentItems.length})
           </h3>
         </div>
-        <div className="divide-y divide-[#E5EAF0]">
+        <div className="divide-y divide-[#DCE6FF]">
           {contentItems.map((item) => (
             <div
               key={item.key}
@@ -380,15 +380,15 @@ export const AdminCmsAndSettingsPanel: React.FC<AdminCmsAndSettingsPanelProps> =
             >
               <div className="min-w-0 space-y-0.5">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-sm font-bold text-[#102B4E]">{item.title}</span>
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F6F8FB] border border-[#E5EAF0] text-[#566479]">
+                  <span className="text-sm font-bold text-[#0B43E6]">{item.title}</span>
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F3F6FF] border border-[#DCE6FF] text-[#566479]">
                     {item.section} / {item.key}
                   </span>
                   <span
                     className={`text-[11px] font-semibold px-2 py-0.5 rounded border capitalize ${
                       item.status === 'published'
                         ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                        : 'bg-slate-100 text-[#778397] border-[#E5EAF0]'
+                        : 'bg-slate-100 text-[#778397] border-[#DCE6FF]'
                     }`}
                   >
                     {item.status}
@@ -410,7 +410,7 @@ export const AdminCmsAndSettingsPanel: React.FC<AdminCmsAndSettingsPanelProps> =
                     setCmsSortOrder(item.sortOrder);
                     setCmsStatus(item.status);
                   }}
-                  className="min-h-[38px] px-3 py-1.5 rounded-lg border border-[#E5EAF0] hover:bg-[#F6F8FB] text-xs font-semibold text-[#102B4E] cursor-pointer"
+                  className="min-h-[38px] px-3 py-1.5 rounded-lg border border-[#DCE6FF] hover:bg-[#F3F6FF] text-xs font-semibold text-[#0B43E6] cursor-pointer"
                 >
                   Edit
                 </button>

@@ -23,10 +23,10 @@ export const ResumeHeaderActions: React.FC<ResumeHeaderActionsProps> = ({
   return (
     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#F47A24] mb-1">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0B43E6] mb-1">
           Resume Builder
         </p>
-        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#102B4E] tracking-tight">
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B43E6] tracking-tight">
           Build Your Resume
         </h1>
         <p className="text-xs sm:text-sm text-[#778397] mt-1 max-w-xl">
@@ -36,7 +36,7 @@ export const ResumeHeaderActions: React.FC<ResumeHeaderActionsProps> = ({
 
       <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 self-start md:self-auto">
         {/* Smooth Real-time Save Status Transition */}
-        <div className="flex items-center px-3 py-2 min-h-[40px] rounded-xl border border-[#E5EAF0] bg-white text-xs font-semibold shadow-2xs min-w-[116px] justify-center">
+        <div className="flex items-center px-3 py-2 min-h-[40px] rounded-xl border border-[#DCE6FF] bg-white text-xs font-semibold shadow-2xs min-w-[116px] justify-center">
           <AnimatePresence mode="wait" initial={false}>
             {saveStatus === 'saved' && (
               <motion.span
@@ -58,9 +58,9 @@ export const ResumeHeaderActions: React.FC<ResumeHeaderActionsProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.18, ease: EASE_PREMIUM }}
-                className="flex items-center gap-1.5 text-[#102B4E]"
+                className="flex items-center gap-1.5 text-[#0B43E6]"
               >
-                <RefreshCw className="w-3.5 h-3.5 text-[#F47A24] animate-spin" />
+                <RefreshCw className="w-3.5 h-3.5 text-[#0B43E6] animate-spin" />
                 <span>Saving...</span>
               </motion.span>
             )}
@@ -85,9 +85,9 @@ export const ResumeHeaderActions: React.FC<ResumeHeaderActionsProps> = ({
           type="button"
           whileTap={{ scale: 0.97 }}
           onClick={onOpenImportModal}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#E5EAF0] hover:border-[#102B4E]/35 bg-white hover:bg-[#F6F8FB] text-[#102B4E] text-xs sm:text-sm font-semibold shadow-2xs transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-[#DCE6FF] hover:border-[#0B43E6]/35 bg-white hover:bg-[#F3F6FF] text-[#0B43E6] text-xs sm:text-sm font-semibold shadow-2xs transition-colors cursor-pointer"
         >
-          <ArrowDownToLine className="w-4 h-4 text-[#F47A24]" />
+          <ArrowDownToLine className="w-4 h-4 text-[#0B43E6]" />
           <span>Import from Profile</span>
         </motion.button>
 
@@ -97,7 +97,7 @@ export const ResumeHeaderActions: React.FC<ResumeHeaderActionsProps> = ({
           whileTap={{ scale: 0.97 }}
           onClick={onSave}
           disabled={saveStatus === 'saving'}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl border border-[#E5EAF0] hover:border-[#102B4E]/35 bg-white hover:bg-[#F6F8FB] text-[#102B4E] text-xs sm:text-sm font-bold shadow-2xs transition-colors cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl border border-[#DCE6FF] hover:border-[#0B43E6]/35 bg-white hover:bg-[#F3F6FF] text-[#0B43E6] text-xs sm:text-sm font-bold shadow-2xs transition-colors cursor-pointer disabled:opacity-60"
         >
           <Save className="w-4 h-4 text-[#778397]" />
           <span>Save Resume</span>
@@ -110,7 +110,7 @@ export const ResumeHeaderActions: React.FC<ResumeHeaderActionsProps> = ({
           whileTap={{ scale: 0.97 }}
           onClick={onDownloadPdf}
           disabled={isDownloading}
-          className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition-all cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition-all cursor-pointer disabled:opacity-60"
         >
           <AnimatedTextSwap stateKey={isDownloading ? 'pdf-busy' : 'pdf-ready'}>
             {isDownloading ? (

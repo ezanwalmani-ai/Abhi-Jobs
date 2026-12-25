@@ -16,9 +16,9 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 /**
  * Unified ABHI JOBS Button System
  * Strictly enforces:
- * - Primary: #F47A24 (Red-Orange)
+ * - Primary: #0B43E6 (Red-Orange)
  * - Secondary: #FFFFFF with #E4E7EC border
- * - Dark: #102B4E (Navy)
+ * - Dark: #0B43E6 (Navy)
  * - Ghost: transparent with subtle slate hover
  * - Minimum 44px height for standard touch targets (accessibility)
  */
@@ -41,13 +41,13 @@ export const Button: React.FC<ButtonProps> = ({
   // Official ABHI JOBS Corporate Palette Variants
   const variantStyles: Record<ButtonVariant, string> = {
     primary:
-      'bg-[#F47A24] hover:bg-[#DE6816] active:bg-[#C75A10] text-white border border-[#F47A24] hover:border-[#DE6816] shadow-2xs hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F47A24] focus-visible:ring-offset-2',
+      'bg-[#0B43E6] hover:bg-[#0835BA] active:bg-[#062894] text-white border border-[#0B43E6] hover:border-[#0835BA] shadow-2xs hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6] focus-visible:ring-offset-2',
     secondary:
-      'bg-white hover:bg-[#F6F8FB] active:bg-[#EDF1F7] text-[#102B4E] border border-[#D4DCE6] hover:border-[#102B4E]/45 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102B4E] focus-visible:ring-offset-2',
+      'bg-white hover:bg-[#F3F6FF] active:bg-[#EDF1F7] text-[#0B43E6] border border-[#C2D4FF] hover:border-[#0B43E6]/45 shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6] focus-visible:ring-offset-2',
     ghost:
-      'bg-transparent hover:bg-[#F6F8FB] active:bg-[#E5EAF0] text-[#475569] hover:text-[#102B4E] border border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102B4E]/30 focus-visible:ring-offset-2',
+      'bg-transparent hover:bg-[#F3F6FF] active:bg-[#DCE6FF] text-[#475569] hover:text-[#0B43E6] border border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6]/30 focus-visible:ring-offset-2',
     dark:
-      'bg-[#102B4E] hover:bg-[#081D36] active:bg-[#051427] text-white border border-[#102B4E] shadow-2xs hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102B4E] focus-visible:ring-offset-2',
+      'bg-[#0B43E6] hover:bg-[#0A2A73] active:bg-[#051427] text-white border border-[#0B43E6] shadow-2xs hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6] focus-visible:ring-offset-2',
   };
 
   // Consistent corporate button dimensions (8px radius, comfortable touch targets)

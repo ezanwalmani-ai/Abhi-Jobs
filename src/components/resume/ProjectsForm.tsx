@@ -38,7 +38,7 @@ export const ProjectsForm: React.FC<ProjectsFormProps> = ({ projects, onChange }
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
         <div>
           <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
-            <FolderGit2 className="w-4 h-4 text-[#102B4E]" />
+            <FolderGit2 className="w-4 h-4 text-[#0B43E6]" />
             Projects (Optional)
           </h3>
           <p className="text-xs text-slate-500">
@@ -49,7 +49,7 @@ export const ProjectsForm: React.FC<ProjectsFormProps> = ({ projects, onChange }
         <button
           type="button"
           onClick={handleAddProject}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Add Project</span>
@@ -66,7 +66,7 @@ export const ProjectsForm: React.FC<ProjectsFormProps> = ({ projects, onChange }
           <button
             type="button"
             onClick={handleAddProject}
-            className="mt-2.5 inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#F1F5FA] hover:bg-[#E5EAF0] text-[#102B4E] text-xs font-semibold border border-[#D4DCE6] cursor-pointer"
+            className="mt-2.5 inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#EEF3FF] hover:bg-[#DCE6FF] text-[#0B43E6] text-xs font-semibold border border-[#C2D4FF] cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Project</span>
@@ -88,7 +88,7 @@ export const ProjectsForm: React.FC<ProjectsFormProps> = ({ projects, onChange }
                   >
                     <ChevronRight
                       className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${
-                        isExpanded ? 'rotate-90 text-[#102B4E]' : ''
+                        isExpanded ? 'rotate-90 text-[#0B43E6]' : ''
                       }`}
                     />
                     <div className="min-w-0 truncate">
@@ -123,7 +123,7 @@ export const ProjectsForm: React.FC<ProjectsFormProps> = ({ projects, onChange }
                           value={proj.name}
                           onChange={(e) => handleUpdate(proj.id, { name: e.target.value })}
                           placeholder="e.g. Warehouse Inventory Automation"
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#102B4E]/20"
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0B43E6]/20"
                         />
                       </div>
 
@@ -136,7 +136,7 @@ export const ProjectsForm: React.FC<ProjectsFormProps> = ({ projects, onChange }
                           value={proj.role}
                           onChange={(e) => handleUpdate(proj.id, { role: e.target.value })}
                           placeholder="e.g. Lead Coordinator / Developer"
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#102B4E]/20"
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0B43E6]/20"
                         />
                       </div>
 
@@ -149,7 +149,7 @@ export const ProjectsForm: React.FC<ProjectsFormProps> = ({ projects, onChange }
                           value={proj.technologies}
                           onChange={(e) => handleUpdate(proj.id, { technologies: e.target.value })}
                           placeholder="e.g. Python, SQL, ERP Systems"
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#102B4E]/20"
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0B43E6]/20"
                         />
                       </div>
 
@@ -162,7 +162,7 @@ export const ProjectsForm: React.FC<ProjectsFormProps> = ({ projects, onChange }
                           value={proj.url}
                           onChange={(e) => handleUpdate(proj.id, { url: e.target.value })}
                           placeholder="https://github.com/user/project"
-                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#102B4E]/20"
+                          className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0B43E6]/20"
                         />
                       </div>
                     </div>
@@ -176,7 +176,7 @@ export const ProjectsForm: React.FC<ProjectsFormProps> = ({ projects, onChange }
                         value={proj.description}
                         onChange={(e) => handleUpdate(proj.id, { description: e.target.value })}
                         placeholder="Brief summary of the objective, implementation, and quantified outcome"
-                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#102B4E]/20 resize-y"
+                        className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0B43E6]/20 resize-y"
                       />
                     </div>
                   </div>

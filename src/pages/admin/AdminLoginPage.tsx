@@ -161,13 +161,13 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
   const denial = adminSession?.denialReason;
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] flex flex-col justify-between text-[#1E293B]">
+    <div className="min-h-screen bg-[#F3F6FF] flex flex-col justify-between text-[#1E293B]">
       {/* Subtle Top Bar */}
       <header className="w-full px-4 sm:px-8 py-4 flex items-center justify-between max-w-6xl mx-auto">
         <button
           type="button"
           onClick={onNavigateHome}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#102B4E] hover:text-[#F47A24] transition-colors min-h-[44px] cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0B43E6] hover:text-[#0B43E6] transition-colors min-h-[44px] cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to ABHI JOBS</span>
@@ -179,11 +179,11 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
 
       {/* Main Centered Login Card */}
       <main className="flex-1 flex items-center justify-center px-4 py-8">
-        <div className="w-full max-w-[450px] bg-white rounded-xl border border-[#E5EAF0] shadow-[0_4px_24px_-8px_rgba(16,43,78,0.08)] overflow-hidden">
+        <div className="w-full max-w-[450px] bg-white rounded-xl border border-[#DCE6FF] shadow-[0_4px_24px_-8px_rgba(11,67,230,0.08)] overflow-hidden">
           {/* Branded Header */}
-          <div className="bg-[#081D36] px-6 py-6 text-white border-b border-[#102B4E]">
+          <div className="bg-[#0A2A73] px-6 py-6 text-white border-b border-[#0B43E6]">
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-lg bg-white text-[#081D36] font-extrabold text-sm flex items-center justify-center shrink-0 tracking-tight">
+              <div className="w-10 h-10 rounded-lg bg-white text-[#0A2A73] font-extrabold text-sm flex items-center justify-center shrink-0 tracking-tight">
                 AJ
               </div>
               <div className="min-w-0">
@@ -200,7 +200,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
           <div className="p-6 sm:p-7 space-y-5">
             {checking ? (
               <div className="py-10 flex flex-col items-center justify-center gap-3 text-slate-500 text-sm">
-                <Loader2 className="w-6 h-6 animate-spin text-[#102B4E]" />
+                <Loader2 className="w-6 h-6 animate-spin text-[#0B43E6]" />
                 <span>Verifying Firebase session &amp; administrator permissions...</span>
               </div>
             ) : denial === 'email_unverified' ? (
@@ -222,7 +222,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={handleResendVerification}
-                    className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] disabled:opacity-60 text-white text-sm font-semibold cursor-pointer"
+                    className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] disabled:opacity-60 text-white text-sm font-semibold cursor-pointer"
                   >
                     Resend Verification Email
                   </button>
@@ -230,7 +230,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={handleReloadAndCheck}
-                    className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-[#081D36] text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-[#0A2A73] text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <RefreshCw className={`w-4 h-4 ${busy ? 'animate-spin' : ''}`} />
                     <span>Re-check Status</span>
@@ -263,7 +263,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={handleSignOut}
-                  className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#081D36] hover:bg-[#102B4E] text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#0A2A73] hover:bg-[#0B43E6] text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Sign Out</span>
@@ -289,7 +289,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                     type="button"
                     disabled={busy}
                     onClick={handleSignOut}
-                    className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>Sign Out</span>
@@ -297,7 +297,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                   <button
                     type="button"
                     onClick={onNavigateHome}
-                    className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-[#081D36] text-sm font-semibold cursor-pointer"
+                    className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-[#0A2A73] text-sm font-semibold cursor-pointer"
                   >
                     Return to Website
                   </button>
@@ -306,8 +306,8 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
             ) : showResetMode ? (
               <form onSubmit={handlePasswordReset} className="space-y-4">
                 <div className="space-y-1">
-                  <h2 className="text-sm font-bold text-[#081D36] flex items-center gap-2">
-                    <KeyRound className="w-4 h-4 text-[#102B4E]" />
+                  <h2 className="text-sm font-bold text-[#0A2A73] flex items-center gap-2">
+                    <KeyRound className="w-4 h-4 text-[#0B43E6]" />
                     <span>Reset Administrator Password</span>
                   </h2>
                   <p className="text-xs text-slate-500">
@@ -317,7 +317,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                 <div>
                   <label
                     htmlFor="admin-reset-email"
-                    className="block text-xs font-semibold text-[#081D36] mb-1.5"
+                    className="block text-xs font-semibold text-[#0A2A73] mb-1.5"
                   >
                     Administrator Email
                   </label>
@@ -328,7 +328,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="admin@abhijobs.careers"
-                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 text-sm text-[#081D36] focus:outline-none focus:border-[#102B4E]"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 text-sm text-[#0A2A73] focus:outline-none focus:border-[#0B43E6]"
                   />
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -345,7 +345,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                   <button
                     type="submit"
                     disabled={busy}
-                    className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {busy && <Loader2 className="w-4 h-4 animate-spin" />}
                     <span>Send Reset Link</span>
@@ -358,29 +358,29 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={handleGoogleSignIn}
-                  className="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-[#102B4E] hover:bg-[#081D36] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2.5 shadow-2xs transition-colors cursor-pointer"
+                  className="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2.5 shadow-2xs transition-colors cursor-pointer"
                 >
                   {busy ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
-                    <ShieldCheck className="w-4 h-4 text-[#F47A24]" />
+                    <ShieldCheck className="w-4 h-4 text-[#0B43E6]" />
                   )}
                   <span>Sign in with Authorized Google Account</span>
                 </button>
 
                 <div className="relative flex items-center py-0.5">
-                  <div className="flex-grow border-t border-[#E5EAF0]" />
+                  <div className="flex-grow border-t border-[#DCE6FF]" />
                   <span className="shrink mx-3 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
                     or email &amp; password
                   </span>
-                  <div className="flex-grow border-t border-[#E5EAF0]" />
+                  <div className="flex-grow border-t border-[#DCE6FF]" />
                 </div>
 
                 <form onSubmit={handleEmailSignIn} className="space-y-4">
                   <div>
                     <label
                       htmlFor="admin-login-email"
-                      className="block text-xs font-semibold text-[#102B4E] mb-1.5"
+                      className="block text-xs font-semibold text-[#0B43E6] mb-1.5"
                     >
                       Administrator Email
                     </label>
@@ -392,14 +392,14 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@abhijobs.careers"
-                      className="w-full min-h-[42px] px-3.5 py-2 rounded-lg border border-[#D4DCE6] bg-white text-sm text-[#081D36] placeholder:text-[#64748B] focus:outline-none focus:border-[#102B4E]"
+                      className="w-full min-h-[42px] px-3.5 py-2 rounded-lg border border-[#C2D4FF] bg-white text-sm text-[#0A2A73] placeholder:text-[#64748B] focus:outline-none focus:border-[#0B43E6]"
                     />
                   </div>
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
                       <label
                         htmlFor="admin-login-password"
-                        className="block text-xs font-semibold text-[#102B4E]"
+                        className="block text-xs font-semibold text-[#0B43E6]"
                       >
                         Password
                       </label>
@@ -409,7 +409,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                           setShowResetMode(true);
                           setErrorMsg('');
                         }}
-                        className="text-xs font-medium text-[#102B4E] hover:text-[#F47A24] transition-colors cursor-pointer"
+                        className="text-xs font-medium text-[#0B43E6] hover:text-[#0B43E6] transition-colors cursor-pointer"
                       >
                         Forgot password?
                       </button>
@@ -422,22 +422,22 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter your password"
-                      className="w-full min-h-[42px] px-3.5 py-2 rounded-lg border border-[#D4DCE6] bg-white text-sm text-[#081D36] placeholder:text-[#64748B] focus:outline-none focus:border-[#102B4E]"
+                      className="w-full min-h-[42px] px-3.5 py-2 rounded-lg border border-[#C2D4FF] bg-white text-sm text-[#0A2A73] placeholder:text-[#64748B] focus:outline-none focus:border-[#0B43E6]"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={busy}
-                    className="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-2xs transition-colors cursor-pointer"
+                    className="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-2xs transition-colors cursor-pointer"
                   >
                     {busy && <Loader2 className="w-4 h-4 animate-spin" />}
                     <span>Sign In to Admin Portal</span>
                   </button>
                 </form>
 
-                <p className="text-[11px] text-[#64748B] leading-relaxed pt-3 border-t border-[#E5EAF0]">
+                <p className="text-[11px] text-[#64748B] leading-relaxed pt-3 border-t border-[#DCE6FF]">
                   Access is restricted to verified Firebase accounts assigned an active role in{' '}
-                  <code className="font-mono text-[#102B4E]">/admin_roles</code>. Public admin
+                  <code className="font-mono text-[#0B43E6]">/admin_roles</code>. Public admin
                   registration is disabled.
                 </p>
               </>

@@ -641,7 +641,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
               >
                 <span
                   aria-hidden="true"
-                  className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#F47A24] shrink-0"
+                  className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#0B43E6] shrink-0"
                 />
                 <span>{line.replace(/^([•\-*]|\d+\.)\s+/, '')}</span>
               </li>
@@ -699,8 +699,8 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
             : hasFailedAttempt
             ? 'bg-amber-50/60 border-amber-200'
             : modQuizUnlocked
-            ? 'bg-[#FFF8F2] border-[#F47A24]/40'
-            : 'bg-white border-[#E5EAF0]'
+            ? 'bg-[#FFF8F2] border-[#0B43E6]/40'
+            : 'bg-white border-[#DCE6FF]'
         }`}
       >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -723,7 +723,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                   </span>
                 </span>
               ) : modQuizUnlocked ? (
-                <span className="inline-flex items-center gap-1.5 text-[#F47A24]">
+                <span className="inline-flex items-center gap-1.5 text-[#0B43E6]">
                   <Unlock className="w-4 h-4" />
                   <span>Video Completed — Quiz Unlocked</span>
                 </span>
@@ -735,7 +735,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
               )}
             </div>
 
-            <h2 className="font-display text-lg sm:text-xl font-bold text-[#102B4E]">
+            <h2 className="font-display text-lg sm:text-xl font-bold text-[#0B43E6]">
               Module {fmtMod(activeModOrder)} Quiz: {qCount} Questions (Pass {passPct}%+)
             </h2>
 
@@ -766,7 +766,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                     nextModFlatMatch.globalIndex
                   )
                 }
-                className="min-h-[42px] px-4 py-2 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                className="min-h-[42px] px-4 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
               >
                 <span>Continue to Module {fmtMod(nextModOrder)}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
@@ -780,12 +780,12 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
               }
               className={`min-h-[42px] px-4 py-2 rounded-lg text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                 modQuizUnlocked
-                  ? 'bg-[#102B4E] hover:bg-[#081D36] text-white'
+                  ? 'bg-[#0B43E6] hover:bg-[#0A2A73] text-white'
                   : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
               }`}
             >
               {!modQuizUnlocked && <Lock className="w-4 h-4 shrink-0" />}
-              <ClipboardCheck className="w-4 h-4 shrink-0 text-[#F47A24]" />
+              <ClipboardCheck className="w-4 h-4 shrink-0 text-[#0B43E6]" />
               <span>
                 {modPassed
                   ? `Retake Module ${fmtMod(activeModOrder)} Quiz`
@@ -816,7 +816,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
     <div className="flex flex-col flex-auto min-h-0 overflow-hidden">
       {/* Fixed Non-Overlapping Course Sidebar Header */}
       <div
-        className={`shrink-0 bg-white border-b border-[#E5EAF0] ${
+        className={`shrink-0 bg-white border-b border-[#DCE6FF] ${
           isMobileDrawer ? 'px-4 py-3 space-y-2.5' : 'px-4 py-3.5 sm:px-5 sm:py-4 space-y-3'
         }`}
       >
@@ -824,7 +824,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
           <button
             type="button"
             onClick={handleSidebarBack}
-            className="min-h-[36px] -ml-1.5 px-2 py-1 rounded-lg text-xs font-semibold text-[#566479] hover:text-[#102B4E] hover:bg-[#F6F8FB] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="min-h-[36px] -ml-1.5 px-2 py-1 rounded-lg text-xs font-semibold text-[#566479] hover:text-[#0B43E6] hover:bg-[#F3F6FF] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
             <span>Back to Dashboard</span>
@@ -836,8 +836,8 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
               onClick={selectIntro}
               className={`min-h-[36px] px-2 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${
                 activeId === INTRO_VIEW_ID
-                  ? 'bg-[#102B4E] text-white'
-                  : 'text-[#566479] hover:text-[#102B4E] hover:bg-[#F6F8FB]'
+                  ? 'bg-[#0B43E6] text-white'
+                  : 'text-[#566479] hover:text-[#0B43E6] hover:bg-[#F3F6FF]'
               }`}
               title="Course Introduction"
             >
@@ -850,7 +850,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                 type="button"
                 onClick={() => setMobileDrawerOpen(false)}
                 aria-label="Close course outline"
-                className="min-w-[40px] min-h-[40px] -mr-1.5 rounded-lg flex items-center justify-center text-[#566479] hover:text-[#102B4E] hover:bg-[#F6F8FB] cursor-pointer transition-colors shrink-0"
+                className="min-w-[40px] min-h-[40px] -mr-1.5 rounded-lg flex items-center justify-center text-[#566479] hover:text-[#0B43E6] hover:bg-[#F3F6FF] cursor-pointer transition-colors shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -860,10 +860,10 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
 
         <div className="space-y-2">
           <div className="flex items-start justify-between gap-2">
-            <h2 className="font-display text-sm font-bold text-[#102B4E] leading-snug line-clamp-2 min-w-0">
+            <h2 className="font-display text-sm font-bold text-[#0B43E6] leading-snug line-clamp-2 min-w-0">
               {course.title}
             </h2>
-            <span className="font-display text-xs font-extrabold text-[#102B4E] tabular-nums shrink-0 pt-0.5">
+            <span className="font-display text-xs font-extrabold text-[#0B43E6] tabular-nums shrink-0 pt-0.5">
               {progressPercent}%
             </span>
           </div>
@@ -878,7 +878,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
           >
             <div
               className={`h-full rounded-full transition-all duration-300 ${
-                completionState.isCourseCompleted ? 'bg-emerald-600' : 'bg-[#F47A24]'
+                completionState.isCourseCompleted ? 'bg-emerald-600' : 'bg-[#0B43E6]'
               }`}
               style={{ width: `${progressPercent}%` }}
             />
@@ -972,7 +972,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                 className={`w-full min-h-[48px] px-3 py-2.5 rounded-xl text-left flex items-start gap-2.5 transition-colors cursor-pointer border ${
                   isPlaceholderUnlocked
                     ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
-                    : 'bg-[#FAFBFD] border-[#E5EAF0] text-[#778397]'
+                    : 'bg-[#F7F9FF] border-[#DCE6FF] text-[#778397]'
                 }`}
               >
                 <span className="mt-0.5 shrink-0" aria-hidden="true">
@@ -983,7 +983,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                   )}
                 </span>
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <p className="text-[13px] font-bold leading-snug text-[#102B4E]">
+                  <p className="text-[13px] font-bold leading-snug text-[#0B43E6]">
                     {formatModuleDisplayTitle(
                       mod.order,
                       mod.title || (isPlaceholderUnlocked ? 'Ready Next' : 'Upcoming Module')
@@ -1052,10 +1052,10 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
               key={mod.id}
               className={`rounded-xl border transition-colors ${
                 isActiveModule
-                  ? 'border-[#102B4E]/25 bg-[#F4F7FC]'
+                  ? 'border-[#0B43E6]/25 bg-[#F4F7FC]'
                   : isExpanded
-                  ? 'border-[#D4DCE6] bg-[#FAFBFD]'
-                  : 'border-transparent bg-white hover:border-[#E5EAF0] hover:bg-[#FAFBFD]'
+                  ? 'border-[#C2D4FF] bg-[#F7F9FF]'
+                  : 'border-transparent bg-white hover:border-[#DCE6FF] hover:bg-[#F7F9FF]'
               }`}
             >
               {/* Module Header (Click expands this module and collapses others) */}
@@ -1070,7 +1070,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                     {progressSummary.isModuleCompleted ? (
                       <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     ) : isActiveModule ? (
-                      <PlayCircle className="w-4 h-4 text-[#F47A24]" />
+                      <PlayCircle className="w-4 h-4 text-[#0B43E6]" />
                     ) : isModuleLocked ? (
                       <Lock className="w-3.5 h-3.5 text-[#9AA6B8] mt-0.5" />
                     ) : (
@@ -1082,7 +1082,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                     <p
                       className={`text-[13px] font-bold leading-snug break-words ${
                         isActiveModule || !isModuleLocked
-                          ? 'text-[#102B4E]'
+                          ? 'text-[#0B43E6]'
                           : 'text-[#566479]'
                       }`}
                     >
@@ -1108,7 +1108,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                                 : quizSidebarState.status === 'failed'
                                 ? 'font-semibold text-amber-700'
                                 : quizSidebarState.status === 'available'
-                                ? 'font-semibold text-[#F47A24]'
+                                ? 'font-semibold text-[#0B43E6]'
                                 : 'text-[#778397]'
                             }
                           >
@@ -1122,7 +1122,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
 
                 <span className="mt-0.5 shrink-0 text-[#778397]" aria-hidden="true">
                   {isExpanded ? (
-                    <ChevronUp className="w-4 h-4 text-[#102B4E]" />
+                    <ChevronUp className="w-4 h-4 text-[#0B43E6]" />
                   ) : (
                     <ChevronDown className="w-4 h-4" />
                   )}
@@ -1131,7 +1131,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
 
               {/* Expanded Module Content: Lessons followed by Associated Module Quiz */}
               {isExpanded && (
-                <div className="px-2 pb-2.5 pt-1.5 mx-1 border-t border-[#E5EAF0]/90 space-y-1">
+                <div className="px-2 pb-2.5 pt-1.5 mx-1 border-t border-[#DCE6FF]/90 space-y-1">
                   {orderedLessons.map((lesson) => {
                     const flatMatch = flatLessons.find(
                       (f) => f.lesson.id === lesson.id
@@ -1154,7 +1154,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                         aria-current={isCurrent ? 'step' : undefined}
                         className={`w-full min-h-[44px] px-2.5 py-2 rounded-lg text-left flex items-start gap-2.5 transition-colors cursor-pointer ${
                           isCurrent
-                            ? 'bg-[#102B4E] text-white'
+                            ? 'bg-[#0B43E6] text-white'
                             : unlocked
                             ? 'text-[#253449] hover:bg-white'
                             : 'text-[#8B97A8] hover:bg-white/70'
@@ -1172,13 +1172,13 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                           ) : hasVideo ? (
                             <PlayCircle
                               className={`w-4 h-4 ${
-                                isCurrent ? 'text-[#F47A24]' : 'text-[#566479]'
+                                isCurrent ? 'text-[#0B43E6]' : 'text-[#566479]'
                               }`}
                             />
                           ) : (
                             <Circle
                               className={`w-4 h-4 ${
-                                isCurrent ? 'text-[#F47A24]' : 'text-[#9AA6B8]'
+                                isCurrent ? 'text-[#0B43E6]' : 'text-[#9AA6B8]'
                               }`}
                             />
                           )}
@@ -1190,7 +1190,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                               isCurrent
                                 ? 'text-white'
                                 : unlocked
-                                ? 'text-[#102B4E]'
+                                ? 'text-[#0B43E6]'
                                 : 'text-[#778397]'
                             }`}
                           >
@@ -1205,7 +1205,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                             {isCurrent && (
                               <>
                                 <span aria-hidden="true">·</span>
-                                <span className="font-semibold text-[#F47A24]">Current</span>
+                                <span className="font-semibold text-[#0B43E6]">Current</span>
                               </>
                             )}
                             {!isCurrent && completed && (
@@ -1228,20 +1228,20 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
 
                   {/* Associated Module Quiz (belongs visually & functionally inside its module) */}
                   {modQuiz && quizSidebarState && (
-                    <div className="pt-1.5 mt-1.5 border-t border-[#E5EAF0]">
+                    <div className="pt-1.5 mt-1.5 border-t border-[#DCE6FF]">
                       <button
                         type="button"
                         onClick={() => selectModuleQuiz(mod.id, mod.title)}
                         aria-current={isCurrentQuiz ? 'step' : undefined}
                         className={`w-full min-h-[44px] px-2.5 py-2 rounded-lg text-left flex items-start gap-2.5 transition-colors cursor-pointer ${
                           isCurrentQuiz
-                            ? 'bg-[#102B4E] text-white'
+                            ? 'bg-[#0B43E6] text-white'
                             : quizSidebarState.status === 'available'
-                            ? 'bg-white border border-[#F47A24]/40 hover:border-[#F47A24] text-[#102B4E]'
+                            ? 'bg-white border border-[#0B43E6]/40 hover:border-[#0B43E6] text-[#0B43E6]'
                             : quizSidebarState.status === 'passed'
-                            ? 'bg-emerald-50/70 border border-emerald-200/80 hover:border-emerald-300 text-[#102B4E]'
+                            ? 'bg-emerald-50/70 border border-emerald-200/80 hover:border-emerald-300 text-[#0B43E6]'
                             : quizSidebarState.status === 'failed'
-                            ? 'bg-amber-50/70 border border-amber-200/80 hover:border-amber-300 text-[#102B4E]'
+                            ? 'bg-amber-50/70 border border-amber-200/80 hover:border-amber-300 text-[#0B43E6]'
                             : 'text-[#8B97A8] hover:bg-white/70'
                         }`}
                       >
@@ -1259,7 +1259,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                               }`}
                             />
                           ) : quizSidebarState.status === 'available' ? (
-                            <ClipboardCheck className="w-4 h-4 text-[#F47A24]" />
+                            <ClipboardCheck className="w-4 h-4 text-[#0B43E6]" />
                           ) : (
                             <Lock className="w-3.5 h-3.5 text-[#9AA6B8] mt-0.5" />
                           )}
@@ -1272,7 +1272,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                                 isCurrentQuiz
                                   ? 'text-white'
                                   : quizSidebarState.status !== 'locked'
-                                  ? 'text-[#102B4E]'
+                                  ? 'text-[#0B43E6]'
                                   : 'text-[#778397]'
                               }`}
                             >
@@ -1285,13 +1285,13 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                                     ? 'text-emerald-300'
                                     : quizSidebarState.status === 'failed'
                                     ? 'text-amber-300'
-                                    : 'text-[#F47A24]'
+                                    : 'text-[#0B43E6]'
                                   : quizSidebarState.status === 'passed'
                                   ? 'text-emerald-700'
                                   : quizSidebarState.status === 'failed'
                                   ? 'text-amber-700'
                                   : quizSidebarState.status === 'available'
-                                  ? 'text-[#F47A24]'
+                                  ? 'text-[#0B43E6]'
                                   : 'text-[#778397]'
                               }`}
                             >
@@ -1311,10 +1311,10 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                                 <span
                                   className={`font-semibold ${
                                     isCurrentQuiz
-                                      ? 'text-[#F47A24]'
+                                      ? 'text-[#0B43E6]'
                                       : quizSidebarState.status === 'available'
-                                      ? 'text-[#F47A24]'
-                                      : 'text-[#102B4E]'
+                                      ? 'text-[#0B43E6]'
+                                      : 'text-[#0B43E6]'
                                   }`}
                                 >
                                   {quizSidebarState.actionLabel}
@@ -1334,17 +1334,17 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
 
         {/* Final Course Assessment Entry (shown only when configured) */}
         {assessmentOverview?.finalAssessment && (
-          <div className="pt-2 mt-2 border-t border-[#E5EAF0]">
+          <div className="pt-2 mt-2 border-t border-[#DCE6FF]">
             <button
               type="button"
               onClick={selectFinalAssessment}
               aria-current={isViewingFinalAssessment ? 'step' : undefined}
               className={`w-full min-h-[50px] px-3 py-2.5 rounded-xl text-left flex items-start gap-2.5 transition-colors cursor-pointer ${
                 isViewingFinalAssessment
-                  ? 'bg-[#102B4E] text-white'
+                  ? 'bg-[#0B43E6] text-white'
                   : isFinalAssessmentUnlocked
-                  ? 'bg-[#FFF8F2] border border-[#F47A24]/40 hover:border-[#F47A24] text-[#102B4E]'
-                  : 'bg-[#FAFBFD] border border-[#E5EAF0] text-[#778397] hover:border-[#CBD5E1]'
+                  ? 'bg-[#FFF8F2] border border-[#0B43E6]/40 hover:border-[#0B43E6] text-[#0B43E6]'
+                  : 'bg-[#F7F9FF] border border-[#DCE6FF] text-[#778397] hover:border-[#CBD5E1]'
               }`}
             >
               <span className="mt-0.5 shrink-0" aria-hidden="true">
@@ -1357,7 +1357,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                 ) : !isFinalAssessmentUnlocked ? (
                   <Lock className="w-4 h-4 text-[#9AA6B8]" />
                 ) : (
-                  <Award className="w-4 h-4 text-[#F47A24]" />
+                  <Award className="w-4 h-4 text-[#0B43E6]" />
                 )}
               </span>
               <div className="min-w-0 flex-1 space-y-0.5">
@@ -1366,7 +1366,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                     isViewingFinalAssessment
                       ? 'text-white'
                       : isFinalAssessmentUnlocked
-                      ? 'text-[#102B4E]'
+                      ? 'text-[#0B43E6]'
                       : 'text-[#566479]'
                   }`}
                 >
@@ -1392,7 +1392,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                       Passed{bestFinalScore ? ` (${bestFinalScore}%)` : ''}
                     </span>
                   ) : isFinalAssessmentUnlocked ? (
-                    <span className="font-semibold text-[#F47A24]">
+                    <span className="font-semibold text-[#0B43E6]">
                       Available · Start
                     </span>
                   ) : (
@@ -1408,23 +1408,23 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
   );
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] text-[#253449]">
+    <div className="min-h-screen bg-[#F3F6FF] text-[#253449]">
       {/* Minimal Distraction-Free Player Toolbar */}
-      <div className="bg-white border-b border-[#E5EAF0]">
+      <div className="bg-white border-b border-[#DCE6FF]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={onBackToCourseDetails}
-              className="min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-[#566479] hover:text-[#102B4E] hover:bg-[#F6F8FB] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-[#566479] hover:text-[#0B43E6] hover:bg-[#F3F6FF] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span className="hidden sm:inline">Course Overview</span>
               <span className="sm:hidden">Back</span>
             </button>
-            <span className="h-5 w-px bg-[#E5EAF0] shrink-0" aria-hidden="true" />
+            <span className="h-5 w-px bg-[#DCE6FF] shrink-0" aria-hidden="true" />
             <div className="min-w-0">
-              <p className="text-sm sm:text-[15px] font-bold text-[#102B4E] truncate">
+              <p className="text-sm sm:text-[15px] font-bold text-[#0B43E6] truncate">
                 {course.title}
               </p>
               <p className="hidden md:block text-xs text-[#778397] truncate">
@@ -1451,9 +1451,9 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenAdminContentManager}
-                className="min-h-[38px] px-3 py-1.5 rounded-lg border border-[#D4DCE6] bg-white hover:border-[#102B4E] text-[#102B4E] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                className="min-h-[38px] px-3 py-1.5 rounded-lg border border-[#C2D4FF] bg-white hover:border-[#0B43E6] text-[#0B43E6] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
-                <Settings2 className="w-3.5 h-3.5 text-[#F47A24]" />
+                <Settings2 className="w-3.5 h-3.5 text-[#0B43E6]" />
                 <span className="hidden sm:inline">Manage Course</span>
               </button>
             )}
@@ -1461,9 +1461,9 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(true)}
-              className="lg:hidden min-h-[44px] px-3.5 py-2 rounded-lg bg-[#102B4E] text-white text-xs font-semibold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+              className="lg:hidden min-h-[44px] px-3.5 py-2 rounded-lg bg-[#0B43E6] text-white text-xs font-semibold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <List className="w-4 h-4 text-[#F47A24]" />
+              <List className="w-4 h-4 text-[#0B43E6]" />
               <span className="tabular-nums">Outline · {progressPercent}%</span>
             </button>
           </div>
@@ -1476,7 +1476,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
           {/* Desktop Sidebar (310px fixed width, clean header + scrollable modules accordion) */}
           <aside
             aria-label="Course curriculum"
-            className="hidden lg:flex lg:flex-col lg:w-[310px] lg:shrink-0 bg-white rounded-xl border border-[#E5EAF0] overflow-hidden lg:sticky lg:top-[84px] lg:max-h-[calc(100vh-6rem)]"
+            className="hidden lg:flex lg:flex-col lg:w-[310px] lg:shrink-0 bg-white rounded-xl border border-[#DCE6FF] overflow-hidden lg:sticky lg:top-[84px] lg:max-h-[calc(100vh-6rem)]"
           >
             {renderSidebarContent(false)}
           </aside>
@@ -1491,7 +1491,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                     <Award className="w-5 h-5 text-[#C59B43]" />
                   </div>
                   <div className="space-y-0.5 min-w-0">
-                    <p className="text-sm font-bold text-[#102B4E]">
+                    <p className="text-sm font-bold text-[#0B43E6]">
                       {certificate
                         ? 'Course Completed — Official Certificate Ready'
                         : `Course Completed — Congratulations on Finishing ${course.title}!`}
@@ -1501,7 +1501,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                         ? `You completed all ${totalLessons} lessons, passed all required module quizzes, and passed the Final Course Assessment${bestFinalScore ? ` with ${bestFinalScore}%` : ''}.`
                         : `You completed all ${totalLessons} modules and passed all ${requiredModuleQuizIds.length} module quizzes (70%+).`}
                       {certificate ? (
-                        <span className="font-semibold text-[#102B4E] tabular-nums">
+                        <span className="font-semibold text-[#0B43E6] tabular-nums">
                           {' '}
                           Certificate ID: {certificate.certificateId}
                         </span>
@@ -1517,7 +1517,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onViewCertificate(certificate)}
-                          className="min-h-[40px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                          className="min-h-[40px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                         >
                           <Eye className="w-3.5 h-3.5 text-[#C59B43]" />
                           <span>View Certificate</span>
@@ -1527,7 +1527,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                         <button
                           type="button"
                           onClick={() => void onDownloadCertificate(certificate)}
-                          className="min-h-[40px] px-4 py-2 rounded-xl bg-white border border-[#D4DCE6] hover:border-[#102B4E] text-[#102B4E] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                          className="min-h-[40px] px-4 py-2 rounded-xl bg-white border border-[#C2D4FF] hover:border-[#0B43E6] text-[#0B43E6] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>Download PDF</span>
@@ -1539,7 +1539,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                       type="button"
                       disabled={isIssuingCertificate}
                       onClick={() => void onRequestCertificate()}
-                      className="min-h-[40px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-60"
+                      className="min-h-[40px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-60"
                     >
                       {isIssuingCertificate ? (
                         <>
@@ -1558,7 +1558,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                   <button
                     type="button"
                     onClick={onBackToCourseDetails}
-                    className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] text-[#566479] hover:text-[#102B4E] text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                    className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] text-[#566479] hover:text-[#0B43E6] text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
                   >
                     Course Summary
                   </button>
@@ -1630,18 +1630,18 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
             ) : isViewingFinalAssessment ? (
               /* VIEW B: FINAL COURSE ASSESSMENT (LOCKED CHECKLIST OR RUNNER) */
               !isFinalAssessmentUnlocked ? (
-                <section className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 space-y-5">
-                  <div className="space-y-2 border-b border-[#E5EAF0] pb-4">
-                    <p className="text-xs font-semibold text-[#F47A24] inline-flex items-center gap-1.5">
+                <section className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 space-y-5">
+                  <div className="space-y-2 border-b border-[#DCE6FF] pb-4">
+                    <p className="text-xs font-semibold text-[#0B43E6] inline-flex items-center gap-1.5">
                       <Lock className="w-3.5 h-3.5" />
                       <span>Prerequisites Required</span>
                     </p>
-                    <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#102B4E]">
+                    <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B43E6]">
                       Final Course Assessment
                     </h1>
                     <p className="text-sm sm:text-base text-[#566479] leading-relaxed max-w-[66ch]">
                       Complete all required lessons and module quizzes below to unlock the Final Course Assessment. You must score at least{' '}
-                      <strong className="text-[#102B4E]">
+                      <strong className="text-[#0B43E6]">
                         {assessmentOverview?.finalAssessment?.passPercentage ?? 70}%
                       </strong>{' '}
                       to complete this course.
@@ -1649,7 +1649,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                   </div>
 
                   <div className="space-y-3">
-                    <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] flex items-center justify-between gap-3">
+                    <div className="p-4 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
                         {completionState.allLessonsCompleted ? (
                           <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
@@ -1657,7 +1657,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                           <Circle className="w-5 h-5 text-[#9AA6B8] shrink-0" />
                         )}
                         <div className="min-w-0">
-                          <p className="text-sm font-bold text-[#102B4E]">
+                          <p className="text-sm font-bold text-[#0B43E6]">
                             1. Complete all required lessons
                           </p>
                           <p className="text-xs text-[#778397] tabular-nums">
@@ -1676,7 +1676,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                       </span>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] flex items-center justify-between gap-3">
+                    <div className="p-4 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
                         {completionState.allRequiredQuizzesPassed ? (
                           <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
@@ -1684,7 +1684,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                           <Circle className="w-5 h-5 text-[#9AA6B8] shrink-0" />
                         )}
                         <div className="min-w-0">
-                          <p className="text-sm font-bold text-[#102B4E]">
+                          <p className="text-sm font-bold text-[#0B43E6]">
                             2. Pass all required module quizzes
                           </p>
                           <p className="text-xs text-[#778397] tabular-nums">
@@ -1703,11 +1703,11 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                       </span>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] flex items-center justify-between gap-3">
+                    <div className="p-4 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
-                        <Award className="w-5 h-5 text-[#F47A24] shrink-0" />
+                        <Award className="w-5 h-5 text-[#0B43E6] shrink-0" />
                         <div className="min-w-0">
-                          <p className="text-sm font-bold text-[#102B4E]">
+                          <p className="text-sm font-bold text-[#0B43E6]">
                             3. Pass the Final Course Assessment ({assessmentOverview?.finalAssessment?.passPercentage ?? 70}%+)
                           </p>
                           <p className="text-xs text-[#778397]">
@@ -1747,7 +1747,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                           );
                         }
                       }}
-                      className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
+                      className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
                     >
                       <span>Resume Next Required Step</span>
                       <ArrowRight className="w-4 h-4" />
@@ -1777,7 +1777,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                   }}
                 />
               ) : (
-                <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 text-center text-sm text-[#566479]">
+                <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 text-center text-sm text-[#566479]">
                   Loading Final Course Assessment...
                 </div>
               )
@@ -1788,11 +1788,11 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, ease: EASE_PREMIUM }}
-                className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 space-y-6"
+                className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 space-y-6"
               >
-                <div className="space-y-2.5 border-b border-[#E5EAF0] pb-5">
+                <div className="space-y-2.5 border-b border-[#DCE6FF] pb-5">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-[#778397]">
-                    <span className="font-semibold text-[#F47A24]">Course Introduction</span>
+                    <span className="font-semibold text-[#0B43E6]">Course Introduction</span>
                     <span aria-hidden="true">·</span>
                     <span>{course.modules.length} modules</span>
                     <span aria-hidden="true">·</span>
@@ -1800,7 +1800,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                     <span aria-hidden="true">·</span>
                     <span>Module Quizzes &amp; Final Assessment</span>
                   </div>
-                  <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#102B4E] leading-tight [text-wrap:balance]">
+                  <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B43E6] leading-tight [text-wrap:balance]">
                     {course.courseIntroduction.headline}
                   </h1>
                   <p className="text-sm sm:text-[15px] text-[#566479] leading-[1.65] max-w-[68ch]">
@@ -1810,27 +1810,27 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-3">
-                    <h2 className="font-display text-base sm:text-lg font-bold text-[#102B4E]">
+                    <h2 className="font-display text-base sm:text-lg font-bold text-[#0B43E6]">
                       How to Complete This Course
                     </h2>
                     <ul className="space-y-2.5">
                       <li className="flex items-start gap-2.5 text-sm text-[#253449] leading-relaxed">
-                        <CheckCircle2 className="w-4 h-4 text-[#F47A24] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0B43E6] shrink-0 mt-0.5" />
                         <span>Study and complete all {totalLessons} structured lessons.</span>
                       </li>
                       <li className="flex items-start gap-2.5 text-sm text-[#253449] leading-relaxed">
-                        <CheckCircle2 className="w-4 h-4 text-[#F47A24] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0B43E6] shrink-0 mt-0.5" />
                         <span>Complete the quiz at the end of each module with instant feedback.</span>
                       </li>
                       <li className="flex items-start gap-2.5 text-sm text-[#253449] leading-relaxed">
-                        <CheckCircle2 className="w-4 h-4 text-[#F47A24] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#0B43E6] shrink-0 mt-0.5" />
                         <span>Pass the Final Course Assessment with at least 70% (retakes allowed).</span>
                       </li>
                     </ul>
                   </div>
 
                   <div className="space-y-3">
-                    <h2 className="font-display text-base sm:text-lg font-bold text-[#102B4E]">
+                    <h2 className="font-display text-base sm:text-lg font-bold text-[#0B43E6]">
                       Before You Begin
                     </h2>
                     <p className="text-sm text-[#566479] leading-relaxed">
@@ -1842,7 +1842,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#E5EAF0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="pt-4 border-t border-[#DCE6FF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="text-xs sm:text-sm text-[#566479]">
                     Ready to begin? Start with Lesson 1 below.
                   </div>
@@ -1850,7 +1850,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                     type="button"
                     onClick={handleNext}
                     disabled={!flatLessons[0]}
-                    className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-50"
+                    className="min-h-[46px] px-6 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-50"
                   >
                     <span>
                       {validCompletedSet.size > 0
@@ -1874,24 +1874,24 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                 {activeLesson.videos && activeLesson.videos.length > 0 ? (
                   <div className="space-y-5">
                     {/* Module Title & Metadata Banner */}
-                    <section className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 space-y-2.5">
+                    <section className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 space-y-2.5">
                       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#778397] tabular-nums">
                         {activeModule && (
-                          <span className="font-bold text-[#F47A24]">
+                          <span className="font-bold text-[#0B43E6]">
                             Module {fmtMod(activeModule.order)}
                           </span>
                         )}
                         {activeModule?.level && (
                           <>
                             <span aria-hidden="true">·</span>
-                            <span className="font-semibold text-[#102B4E]">
+                            <span className="font-semibold text-[#0B43E6]">
                               {activeModule.level}
                             </span>
                           </>
                         )}
                         <span aria-hidden="true">·</span>
                         <span className="inline-flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5 text-[#F47A24]" />
+                          <Clock className="w-3.5 h-3.5 text-[#0B43E6]" />
                           <span>Est. {activeLesson.estimatedMinutes} min</span>
                         </span>
                         {activeModule && passedModuleQuizSet.has(activeModule.id) && (
@@ -1905,7 +1905,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                         )}
                       </div>
 
-                      <h1 className="font-display text-xl sm:text-[24px] font-extrabold text-[#102B4E] leading-tight [text-wrap:balance]">
+                      <h1 className="font-display text-xl sm:text-[24px] font-extrabold text-[#0B43E6] leading-tight [text-wrap:balance]">
                         {activeModule ? activeModule.title : activeLesson.title}
                       </h1>
 
@@ -1938,8 +1938,8 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                         studyGuide={activeLesson.studyGuide}
                       />
                     ) : (
-                      <section className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-4">
-                        <h2 className="font-display text-base sm:text-lg font-bold text-[#102B4E]">
+                      <section className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-4">
+                        <h2 className="font-display text-base sm:text-lg font-bold text-[#0B43E6]">
                           Lesson Notes
                         </h2>
                         <div className="space-y-4">
@@ -1950,7 +1950,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                   </div>
                 ) : (
                   /* Legacy non-tracked lesson rendering preserved for any future written lessons */
-                  <section className="bg-white rounded-2xl border border-[#E5EAF0] overflow-hidden">
+                  <section className="bg-white rounded-2xl border border-[#DCE6FF] overflow-hidden">
                     {parsedVideo && parsedVideo.kind !== 'invalid' && (
                       <div className="w-full bg-[#0B1726]">
                         <div className="relative w-full aspect-video">
@@ -1975,10 +1975,10 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                     )}
 
                     <div className="p-5 sm:p-6 space-y-5">
-                      <div className="space-y-2.5 border-b border-[#E5EAF0] pb-5">
+                      <div className="space-y-2.5 border-b border-[#DCE6FF] pb-5">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#778397] tabular-nums">
                           {activeModule && (
-                            <span className="font-semibold text-[#102B4E]">
+                            <span className="font-semibold text-[#0B43E6]">
                               Module {fmtMod(activeModule.order)}: {activeModule.title}
                             </span>
                           )}
@@ -1988,12 +1988,12 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                           </span>
                           <span aria-hidden="true">·</span>
                           <span className="inline-flex items-center gap-1">
-                            <Clock className="w-3.5 h-3.5 text-[#F47A24]" />
+                            <Clock className="w-3.5 h-3.5 text-[#0B43E6]" />
                             <span>Est. {activeLesson.estimatedMinutes} min</span>
                           </span>
                         </div>
 
-                        <h1 className="font-display text-xl sm:text-[24px] font-extrabold text-[#102B4E] leading-tight [text-wrap:balance]">
+                        <h1 className="font-display text-xl sm:text-[24px] font-extrabold text-[#0B43E6] leading-tight [text-wrap:balance]">
                           {activeLesson.title}
                         </h1>
 
@@ -2005,7 +2005,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                       </div>
 
                       <div className="space-y-4 max-w-[68ch]">
-                        <h2 className="font-display text-base sm:text-lg font-bold text-[#102B4E]">
+                        <h2 className="font-display text-base sm:text-lg font-bold text-[#0B43E6]">
                           Lesson Explanation
                         </h2>
                         <div className="space-y-4">
@@ -2018,9 +2018,9 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
 
                 {/* Downloadable Resources */}
                 {activeLesson.attachments && activeLesson.attachments.length > 0 && (
-                  <section className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 space-y-4">
+                  <section className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 space-y-4">
                     <div className="space-y-1">
-                      <h2 className="font-display text-lg font-bold text-[#102B4E]">
+                      <h2 className="font-display text-lg font-bold text-[#0B43E6]">
                         Downloadable Resources
                       </h2>
                       <p className="text-xs sm:text-sm text-[#778397]">
@@ -2028,16 +2028,16 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                       </p>
                     </div>
 
-                    <div className="divide-y divide-[#E5EAF0] border-y border-[#E5EAF0]">
+                    <div className="divide-y divide-[#DCE6FF] border-y border-[#DCE6FF]">
                       {activeLesson.attachments.map((att) => (
                         <div
                           key={att.id}
                           className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                         >
                           <div className="flex items-start gap-3 min-w-0">
-                            <FileText className="w-4 h-4 text-[#F47A24] shrink-0 mt-0.5" />
+                            <FileText className="w-4 h-4 text-[#0B43E6] shrink-0 mt-0.5" />
                             <div className="min-w-0">
-                              <p className="text-sm font-semibold text-[#102B4E] break-words">
+                              <p className="text-sm font-semibold text-[#0B43E6] break-words">
                                 {att.title}
                               </p>
                               <p className="text-xs text-[#778397]">
@@ -2052,7 +2052,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                             onClick={() =>
                               downloadLessonResource(course.title, activeLesson.title, att)
                             }
-                            className="min-h-[44px] px-4 py-2 rounded-lg border border-[#D4DCE6] bg-white hover:border-[#102B4E] hover:bg-[#102B4E] text-[#102B4E] hover:text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                            className="min-h-[44px] px-4 py-2 rounded-lg border border-[#C2D4FF] bg-white hover:border-[#0B43E6] hover:bg-[#0B43E6] text-[#0B43E6] hover:text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                           >
                             <Download className="w-3.5 h-3.5" />
                             <span>Download {att.url ? att.fileType : 'PDF'}</span>
@@ -2067,11 +2067,11 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                 {activeModule && renderActiveModuleQuizCard()}
 
                 {/* Lesson Completion Status & Navigation Controls */}
-                <section className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 space-y-4">
+                <section className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 space-y-4">
                   {activeLesson.videos && activeLesson.videos.length > 0 ? (
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="space-y-0.5">
-                        <p className="text-sm font-bold text-[#102B4E]">
+                        <p className="text-sm font-bold text-[#0B43E6]">
                           {isCurrentLessonCompleted
                             ? 'Video requirement completed'
                             : 'Complete the embedded video to unlock the quiz'}
@@ -2106,7 +2106,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                   ) : (
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="space-y-0.5">
-                        <p className="text-sm font-bold text-[#102B4E]">
+                        <p className="text-sm font-bold text-[#0B43E6]">
                           {isCurrentLessonCompleted
                             ? 'Lesson completed'
                             : 'Finished studying this lesson?'}
@@ -2127,7 +2127,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                         className={`min-h-[46px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors disabled:opacity-60 ${
                           isCurrentLessonCompleted
                             ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                            : 'bg-[#F47A24] hover:bg-[#DE6816] text-white'
+                            : 'bg-[#0B43E6] hover:bg-[#0835BA] text-white'
                         }`}
                       >
                         <CheckCircle2 className="w-4 h-4" />
@@ -2140,12 +2140,12 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                     </div>
                   )}
 
-                  <div className="pt-4 border-t border-[#E5EAF0] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                  <div className="pt-4 border-t border-[#DCE6FF] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={handlePrevious}
                       disabled={!hasPrevious}
-                      className="min-h-[44px] px-4 py-2.5 rounded-xl border border-[#D4DCE6] bg-white hover:border-[#102B4E] text-[#102B4E] text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="min-h-[44px] px-4 py-2.5 rounded-xl border border-[#C2D4FF] bg-white hover:border-[#0B43E6] text-[#0B43E6] text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       <span>
@@ -2165,14 +2165,14 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                         }
                         className={`min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors ${
                           isModuleQuizUnlocked(activeModule.id)
-                            ? 'bg-[#102B4E] hover:bg-[#081D36] text-white'
+                            ? 'bg-[#0B43E6] hover:bg-[#0A2A73] text-white'
                             : 'bg-[#E8EEF5] text-[#566479] hover:bg-[#DCE5F0]'
                         }`}
                       >
                         {!isModuleQuizUnlocked(activeModule.id) && (
                           <Lock className="w-4 h-4 shrink-0" />
                         )}
-                        <ClipboardCheck className="w-4 h-4 shrink-0 text-[#F47A24]" />
+                        <ClipboardCheck className="w-4 h-4 shrink-0 text-[#0B43E6]" />
                         <span>Take Module {fmtMod(activeModule.order)} Quiz</span>
                         <ArrowRight className="w-4 h-4 shrink-0" />
                       </button>
@@ -2183,7 +2183,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                         className={`min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors ${
                           isNextLocked
                             ? 'bg-[#E8EEF5] text-[#566479] hover:bg-[#DCE5F0]'
-                            : 'bg-[#102B4E] hover:bg-[#081D36] text-white'
+                            : 'bg-[#0B43E6] hover:bg-[#0A2A73] text-white'
                         }`}
                       >
                         {isNextLocked && <Lock className="w-4 h-4 shrink-0" />}
@@ -2194,9 +2194,9 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
                       <button
                         type="button"
                         onClick={selectFinalAssessment}
-                        className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                        className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
                       >
-                        <Award className="w-4 h-4 text-[#F47A24]" />
+                        <Award className="w-4 h-4 text-[#0B43E6]" />
                         <span>Go to Final Assessment</span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
@@ -2218,7 +2218,7 @@ export const CoursePlayerView: React.FC<CoursePlayerViewProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileDrawerOpen(false)}
-              className="fixed inset-0 bg-[#102B4E]/45 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-[#0B43E6]/45 backdrop-blur-[2px]"
             />
             <motion.aside
               initial={{ x: '-100%' }}

@@ -149,14 +149,14 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
     : null;
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F3F6FF] py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-[1200px] mx-auto space-y-6">
         {/* Top Row: Back Link + Optional Admin Shortcut */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={onBackToCatalogue}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#566479] hover:text-[#102B4E] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#566479] hover:text-[#0B43E6] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Course Catalogue</span>
@@ -166,9 +166,9 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
             <button
               type="button"
               onClick={onOpenAdminContentManager}
-              className="min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#D4DCE6] bg-white hover:border-[#102B4E] text-[#102B4E] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#C2D4FF] bg-white hover:border-[#0B43E6] text-[#0B43E6] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
             >
-              <Settings2 className="w-3.5 h-3.5 text-[#F47A24]" />
+              <Settings2 className="w-3.5 h-3.5 text-[#0B43E6]" />
               <span>Manage Course &amp; Quizzes</span>
             </button>
           )}
@@ -179,17 +179,17 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: EASE_PREMIUM }}
-          className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-7"
+          className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-7"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Left: Course Identity & Description */}
             <div className="lg:col-span-8 space-y-3.5">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-[13px] text-[#778397]">
-                <span className="font-semibold text-[#102B4E]">{course.categoryName}</span>
+                <span className="font-semibold text-[#0B43E6]">{course.categoryName}</span>
                 <span aria-hidden="true">·</span>
                 <span>{course.level}</span>
                 <span aria-hidden="true">·</span>
-                <span className="font-semibold text-[#F47A24]">Free</span>
+                <span className="font-semibold text-[#0B43E6]">Free</span>
                 {isEnrolled && (
                   <>
                     <span aria-hidden="true">·</span>
@@ -204,7 +204,7 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                 )}
               </div>
 
-              <h1 className="font-display text-2xl sm:text-[32px] lg:text-[34px] font-extrabold text-[#102B4E] tracking-tight leading-tight [text-wrap:balance]">
+              <h1 className="font-display text-2xl sm:text-[32px] lg:text-[34px] font-extrabold text-[#0B43E6] tracking-tight leading-tight [text-wrap:balance]">
                 {course.title}
               </h1>
 
@@ -214,11 +214,11 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
 
               <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#253449] tabular-nums">
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-[#F47A24]" />
+                  <Clock className="w-4 h-4 text-[#0B43E6]" />
                   <span>{course.estimatedDuration}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Layers className="w-4 h-4 text-[#F47A24]" />
+                  <Layers className="w-4 h-4 text-[#0B43E6]" />
                   <span>
                     {course.modules.filter((m) => !m.isUpcomingPlaceholder).length} active{' '}
                     {course.modules.filter((m) => !m.isUpcomingPlaceholder).length === 1
@@ -228,7 +228,7 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                   </span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-[#F47A24]" />
+                  <Award className="w-4 h-4 text-[#0B43E6]" />
                   <span>
                     {assessmentOverview?.finalAssessment
                       ? `Module Quizzes & Final Assessment (${assessmentOverview.finalAssessment.passPercentage}% pass)`
@@ -239,10 +239,10 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
             </div>
 
             {/* Right: Enrolment & Learning Progress Box */}
-            <div className="lg:col-span-4 lg:border-l lg:border-[#E5EAF0] lg:pl-8 space-y-4">
+            <div className="lg:col-span-4 lg:border-l lg:border-[#DCE6FF] lg:pl-8 space-y-4">
               <div className="space-y-1">
                 <p className="text-xs font-semibold text-[#778397]">Course Access</p>
-                <p className="font-display text-2xl font-extrabold text-[#102B4E]">
+                <p className="font-display text-2xl font-extrabold text-[#0B43E6]">
                   100% Free
                 </p>
                 <p className="text-xs text-[#778397]">
@@ -252,22 +252,22 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
 
               {isEnrolled ? (
                 <div className="space-y-3.5">
-                  <div className="p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] space-y-2">
+                  <div className="p-3.5 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-[#102B4E] inline-flex items-center gap-1.5">
+                      <span className="font-semibold text-[#0B43E6] inline-flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                         <span>
                           {completionEval.isCourseCompleted ? 'Course Completed' : 'Your Progress'}
                         </span>
                       </span>
-                      <span className="font-bold text-[#102B4E] tabular-nums">
+                      <span className="font-bold text-[#0B43E6] tabular-nums">
                         {progressPercent}%
                       </span>
                     </div>
-                    <div className="h-1.5 w-full rounded-full bg-[#E5EAF0] overflow-hidden">
+                    <div className="h-1.5 w-full rounded-full bg-[#DCE6FF] overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
-                          completionEval.isCourseCompleted ? 'bg-emerald-600' : 'bg-[#F47A24]'
+                          completionEval.isCourseCompleted ? 'bg-emerald-600' : 'bg-[#0B43E6]'
                         }`}
                         style={{ width: `${progressPercent}%` }}
                       />
@@ -289,7 +289,7 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onStartLearning(course)}
-                    className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                    className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
                   >
                     <span>
                       {completionEval.isCourseCompleted
@@ -309,7 +309,7 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                             <button
                               type="button"
                               onClick={() => onViewCertificate(certificate)}
-                              className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                              className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                             >
                               <Eye className="w-4 h-4 text-[#C59B43]" />
                               <span>View Certificate</span>
@@ -319,7 +319,7 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                             <button
                               type="button"
                               onClick={() => void onDownloadCertificate(certificate)}
-                              className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-white border border-[#D4DCE6] hover:border-[#102B4E] text-[#102B4E] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                              className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-white border border-[#C2D4FF] hover:border-[#0B43E6] text-[#0B43E6] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                             >
                               <Download className="w-3.5 h-3.5" />
                               <span>Download Certificate PDF</span>
@@ -334,7 +334,7 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                           type="button"
                           disabled={isIssuingCertificate}
                           onClick={() => void onRequestCertificate()}
-                          className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-60"
+                          className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-60"
                         >
                           {isIssuingCertificate ? (
                             <>
@@ -358,7 +358,7 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                     type="button"
                     disabled={isEnrolling}
                     onClick={() => void onEnrol(course)}
-                    className="w-full min-h-[48px] px-6 py-3 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] active:scale-[0.98] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-all disabled:opacity-60"
+                    className="w-full min-h-[48px] px-6 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] active:scale-[0.98] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-all disabled:opacity-60"
                   >
                     {isEnrolling ? (
                       <>
@@ -381,7 +381,7 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                   <button
                     type="button"
                     onClick={onNavigateLogin}
-                    className="w-full min-h-[48px] px-6 py-3 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                    className="w-full min-h-[48px] px-6 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
                   >
                     <LogIn className="w-4 h-4" />
                     <span>Sign In to Enrol</span>
@@ -396,12 +396,12 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
         </motion.section>
 
         {/* Course Introduction */}
-        <section className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 space-y-2.5">
-          <p className="text-xs font-semibold text-[#F47A24] inline-flex items-center gap-1.5">
+        <section className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 space-y-2.5">
+          <p className="text-xs font-semibold text-[#0B43E6] inline-flex items-center gap-1.5">
             <BookOpen className="w-3.5 h-3.5" />
             <span>Course Introduction</span>
           </p>
-          <h2 className="font-display text-lg sm:text-xl font-bold text-[#102B4E]">
+          <h2 className="font-display text-lg sm:text-xl font-bold text-[#0B43E6]">
             {course.courseIntroduction.headline}
           </h2>
           <p className="text-sm sm:text-[15px] text-[#566479] leading-relaxed max-w-[72ch]">
@@ -415,8 +415,8 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
 
         {/* What You Will Learn & Skills You Will Develop */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 space-y-3.5">
-            <h2 className="font-display text-lg sm:text-xl font-bold text-[#102B4E]">
+          <div className="lg:col-span-7 bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 space-y-3.5">
+            <h2 className="font-display text-lg sm:text-xl font-bold text-[#0B43E6]">
               What You Will Learn
             </h2>
             <ul className="space-y-2.5">
@@ -425,24 +425,24 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                   key={idx}
                   className="flex items-start gap-2.5 text-sm text-[#253449] leading-relaxed"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[#F47A24] shrink-0 mt-1" />
+                  <CheckCircle2 className="w-4 h-4 text-[#0B43E6] shrink-0 mt-1" />
                   <span>{outcome}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="lg:col-span-5 bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 space-y-3.5">
-            <h2 className="font-display text-lg sm:text-xl font-bold text-[#102B4E]">
+          <div className="lg:col-span-5 bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 space-y-3.5">
+            <h2 className="font-display text-lg sm:text-xl font-bold text-[#0B43E6]">
               Skills You Will Develop
             </h2>
-            <ul className="divide-y divide-[#E5EAF0] border-y border-[#E5EAF0]">
+            <ul className="divide-y divide-[#DCE6FF] border-y border-[#DCE6FF]">
               {course.skillsDeveloped.map((skill, idx) => (
                 <li
                   key={skill}
                   className="py-2.5 flex items-center gap-3 text-sm font-medium text-[#253449]"
                 >
-                  <span className="font-display text-xs font-bold text-[#F47A24] tabular-nums">
+                  <span className="font-display text-xs font-bold text-[#0B43E6] tabular-nums">
                     0{idx + 1}
                   </span>
                   <span>{skill}</span>
@@ -455,14 +455,14 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
         {/* Structured Course Modules & Lessons */}
         <section
           id="course-modules-section"
-          className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 space-y-5 scroll-mt-24"
+          className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 space-y-5 scroll-mt-24"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div className="space-y-1">
-              <p className="text-xs font-semibold text-[#F47A24]">
+              <p className="text-xs font-semibold text-[#0B43E6]">
                 Structured Curriculum
               </p>
-              <h2 className="font-display text-lg sm:text-xl font-bold text-[#102B4E]">
+              <h2 className="font-display text-lg sm:text-xl font-bold text-[#0B43E6]">
                 Course Modules &amp; Lessons
               </h2>
             </div>
@@ -478,7 +478,7 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
             </span>
           </div>
 
-          <div className="divide-y divide-[#E5EAF0] border-y border-[#E5EAF0]">
+          <div className="divide-y divide-[#DCE6FF] border-y border-[#DCE6FF]">
             {sortedModules.map((mod) => {
                 const modQuizMeta = assessmentOverview?.moduleQuizzes.find(
                   (q) => q.moduleId === mod.id
@@ -497,7 +497,7 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                           {String(mod.order).padStart(2, '0')}
                         </span>
                         <div className="space-y-1 min-w-0">
-                          <h3 className="font-display text-base font-bold text-[#102B4E]">
+                          <h3 className="font-display text-base font-bold text-[#0B43E6]">
                             {mod.title}
                           </h3>
                           <p className="text-sm text-[#566479] leading-relaxed">
@@ -533,12 +533,12 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                 return (
                   <div key={mod.id} className="py-5 space-y-3.5">
                     <div className="flex items-start gap-4">
-                      <span className="font-display text-sm font-bold text-[#F47A24] tabular-nums pt-0.5 shrink-0">
+                      <span className="font-display text-sm font-bold text-[#0B43E6] tabular-nums pt-0.5 shrink-0">
                         {String(mod.order).padStart(2, '0')}
                       </span>
                       <div className="space-y-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-display text-base font-bold text-[#102B4E]">
+                          <h3 className="font-display text-base font-bold text-[#0B43E6]">
                             {mod.title}
                           </h3>
                           {mod.level && (
@@ -572,17 +572,17 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                           return (
                             <div
                               key={lesson.id}
-                              className="py-2 px-3 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm"
+                              className="py-2 px-3 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm"
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
                                 {completed ? (
                                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                                 ) : hasVideo ? (
-                                  <PlayCircle className="w-4 h-4 text-[#F47A24] shrink-0" />
+                                  <PlayCircle className="w-4 h-4 text-[#0B43E6] shrink-0" />
                                 ) : (
                                   <FileText className="w-4 h-4 text-[#566479] shrink-0" />
                                 )}
-                                <span className="font-semibold text-[#102B4E] truncate">
+                                <span className="font-semibold text-[#0B43E6] truncate">
                                   {lesson.title}
                                 </span>
                               </div>
@@ -604,12 +604,12 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                           );
                         })}
 
-                      <div className="py-2 px-3 rounded-xl bg-white border border-[#E5EAF0] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs">
-                        <span className="inline-flex items-center gap-2 font-semibold text-[#102B4E]">
+                      <div className="py-2 px-3 rounded-xl bg-white border border-[#DCE6FF] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs">
+                        <span className="inline-flex items-center gap-2 font-semibold text-[#0B43E6]">
                           {quizPassed ? (
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                           ) : (
-                            <ClipboardCheck className="w-3.5 h-3.5 text-[#F47A24] shrink-0" />
+                            <ClipboardCheck className="w-3.5 h-3.5 text-[#0B43E6] shrink-0" />
                           )}
                           <span>Module {String(mod.order).padStart(2, '0')} Quiz</span>
                         </span>
@@ -633,9 +633,9 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
             {assessmentOverview?.finalAssessment && (
               <div className="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <Award className="w-5 h-5 text-[#F47A24] shrink-0 mt-0.5" />
+                  <Award className="w-5 h-5 text-[#0B43E6] shrink-0 mt-0.5" />
                   <div className="space-y-0.5">
-                    <h3 className="font-display text-base font-bold text-[#102B4E]">
+                    <h3 className="font-display text-base font-bold text-[#0B43E6]">
                       Final Course Assessment
                     </h3>
                     <p className="text-xs sm:text-sm text-[#566479]">
@@ -644,7 +644,7 @@ export const CourseDetailsView: React.FC<CourseDetailsViewProps> = ({
                   </div>
                 </div>
                 <div className="text-xs text-[#566479] tabular-nums sm:text-right shrink-0 pl-8 sm:pl-0">
-                  <p className="font-semibold text-[#102B4E]">
+                  <p className="font-semibold text-[#0B43E6]">
                     {assessmentOverview.finalAssessment.questionCount} randomized questions ·{' '}
                     {assessmentOverview.finalAssessment.passPercentage}% to pass
                   </p>

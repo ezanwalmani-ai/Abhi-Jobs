@@ -161,16 +161,16 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#081D36]/55 backdrop-blur-[2px] flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#0A2A73]/55 backdrop-blur-[2px] flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="resume-review-title"
     >
-      <div className="bg-white rounded-2xl border border-[#D4DCE6] shadow-2xl w-full max-w-[min(880px,calc(100vw-2rem))] max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-white rounded-2xl border border-[#C2D4FF] shadow-2xl w-full max-w-[min(880px,calc(100vw-2rem))] max-h-[90vh] flex flex-col overflow-hidden">
         {/* Sticky Header */}
-        <div className="px-5 py-4 sm:px-6 border-b border-[#E5EAF0] flex items-start justify-between gap-4 shrink-0">
+        <div className="px-5 py-4 sm:px-6 border-b border-[#DCE6FF] flex items-start justify-between gap-4 shrink-0">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#DE6816]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#0835BA]">
               <FileText className="w-4 h-4 shrink-0" />
               <span className="truncate">
                 {draft.fileName} · {draft.fileSize}
@@ -178,7 +178,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
             </div>
             <h2
               id="resume-review-title"
-              className="text-lg sm:text-xl font-bold text-[#102B4E] mt-1 tracking-tight"
+              className="text-lg sm:text-xl font-bold text-[#0B43E6] mt-1 tracking-tight"
             >
               Review Extracted Resume Details
             </h2>
@@ -190,20 +190,20 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close review modal"
-            className="p-2 min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg text-[#64748B] hover:text-[#102B4E] hover:bg-[#F6F8FB] transition-colors cursor-pointer shrink-0"
+            className="p-2 min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg text-[#64748B] hover:text-[#0B43E6] hover:bg-[#F3F6FF] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Scrollable Review Body */}
-        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6 space-y-5 bg-[#FAFBFD]">
+        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6 space-y-5 bg-[#F7F9FF]">
           {/* Merge Strategy Safety Guard */}
-          <div className="bg-white rounded-xl border border-[#D4DCE6] p-4 space-y-3">
+          <div className="bg-white rounded-xl border border-[#C2D4FF] p-4 space-y-3">
             <div className="flex items-start gap-2.5">
-              <ShieldAlert className="w-4 h-4 text-[#102B4E] mt-0.5 shrink-0" />
+              <ShieldAlert className="w-4 h-4 text-[#0B43E6] mt-0.5 shrink-0" />
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-semibold text-[#102B4E]">
+                <p className="text-xs sm:text-sm font-semibold text-[#0B43E6]">
                   How should extracted details be applied?
                 </p>
                 <p className="text-xs text-[#64748B] mt-0.5">
@@ -220,11 +220,11 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                 onClick={() => setOverwriteExisting(false)}
                 className={`text-left p-3 rounded-lg border transition-colors cursor-pointer ${
                   !overwriteExisting
-                    ? 'border-[#102B4E] bg-[#F1F5FA]'
-                    : 'border-[#E5EAF0] bg-white hover:bg-[#FAFBFD]'
+                    ? 'border-[#0B43E6] bg-[#EEF3FF]'
+                    : 'border-[#DCE6FF] bg-white hover:bg-[#F7F9FF]'
                 }`}
               >
-                <p className="text-xs font-semibold text-[#102B4E]">
+                <p className="text-xs font-semibold text-[#0B43E6]">
                   Merge Safely (Recommended)
                 </p>
                 <p className="text-[11px] text-[#64748B] mt-0.5">
@@ -237,8 +237,8 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                 onClick={() => setOverwriteExisting(true)}
                 className={`text-left p-3 rounded-lg border transition-colors cursor-pointer ${
                   overwriteExisting
-                    ? 'border-[#DE6816] bg-[#FFF7F1]'
-                    : 'border-[#E5EAF0] bg-white hover:bg-[#FAFBFD]'
+                    ? 'border-[#0835BA] bg-[#FFF7F1]'
+                    : 'border-[#DCE6FF] bg-white hover:bg-[#F7F9FF]'
                 }`}
               >
                 <p className="text-xs font-semibold text-[#0F172A]">
@@ -252,16 +252,16 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
           </div>
 
           {/* 1. Personal Details */}
-          <div className="bg-white rounded-xl border border-[#E5EAF0] p-4 sm:p-5 space-y-3.5">
+          <div className="bg-white rounded-xl border border-[#DCE6FF] p-4 sm:p-5 space-y-3.5">
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <span className="flex items-center gap-2.5">
                 <input
                   type="checkbox"
                   checked={selected.personal}
                   onChange={() => toggleSection('personal')}
-                  className="w-4 h-4 rounded accent-[#102B4E]"
+                  className="w-4 h-4 rounded accent-[#0B43E6]"
                 />
-                <span className="text-sm font-semibold text-[#102B4E]">Personal Details</span>
+                <span className="text-sm font-semibold text-[#0B43E6]">Personal Details</span>
               </span>
               <span className="text-[11px] text-[#64748B]">Headline, location, phone &amp; experience</span>
             </label>
@@ -276,7 +276,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                     onChange={(e) =>
                       setDraft({ ...draft, personal: { ...draft.personal, name: e.target.value } })
                     }
-                    className="w-full px-3 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#102B4E]"
+                    className="w-full px-3 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#0B43E6]"
                   />
                 </div>
                 <div>
@@ -288,7 +288,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                     onChange={(e) =>
                       setDraft({ ...draft, personal: { ...draft.personal, headline: e.target.value } })
                     }
-                    className="w-full px-3 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#102B4E]"
+                    className="w-full px-3 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#0B43E6]"
                   />
                 </div>
                 <div>
@@ -299,7 +299,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                     onChange={(e) =>
                       setDraft({ ...draft, personal: { ...draft.personal, phone: e.target.value } })
                     }
-                    className="w-full px-3 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#102B4E]"
+                    className="w-full px-3 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#0B43E6]"
                   />
                 </div>
                 <div>
@@ -311,7 +311,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                     onChange={(e) =>
                       setDraft({ ...draft, personal: { ...draft.personal, location: e.target.value } })
                     }
-                    className="w-full px-3 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#102B4E]"
+                    className="w-full px-3 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#0B43E6]"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -328,7 +328,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                           },
                         })
                       }
-                      className="w-full px-2.5 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#102B4E]"
+                      className="w-full px-2.5 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#0B43E6]"
                     >
                       {EXPERIENCE_LEVELS.map((lvl) => (
                         <option key={lvl} value={lvl}>
@@ -354,7 +354,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                           },
                         })
                       }
-                      className="w-full px-3 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#102B4E]"
+                      className="w-full px-3 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#0B43E6]"
                     />
                   </div>
                 </div>
@@ -368,7 +368,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                         personal: { ...draft.personal, workStatus: e.target.value },
                       })
                     }
-                    className="w-full px-2.5 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#102B4E]"
+                    className="w-full px-2.5 py-2 min-h-[40px] text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#0B43E6]"
                   >
                     <option value="Working">Working</option>
                     <option value="Looking for a job">Looking for a job</option>
@@ -381,16 +381,16 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
           </div>
 
           {/* 2. Profile Summary */}
-          <div className="bg-white rounded-xl border border-[#E5EAF0] p-4 sm:p-5 space-y-3">
+          <div className="bg-white rounded-xl border border-[#DCE6FF] p-4 sm:p-5 space-y-3">
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <span className="flex items-center gap-2.5">
                 <input
                   type="checkbox"
                   checked={selected.summary}
                   onChange={() => toggleSection('summary')}
-                  className="w-4 h-4 rounded accent-[#102B4E]"
+                  className="w-4 h-4 rounded accent-[#0B43E6]"
                 />
-                <span className="text-sm font-semibold text-[#102B4E]">Professional Summary</span>
+                <span className="text-sm font-semibold text-[#0B43E6]">Professional Summary</span>
               </span>
               <span className="text-[11px] text-[#64748B] tabular-nums">
                 {draft.summary.length} chars
@@ -403,22 +403,22 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                 value={draft.summary}
                 onChange={(e) => setDraft({ ...draft, summary: e.target.value })}
                 placeholder="No summary detected — you can type or paste one here."
-                className="w-full px-3 py-2 text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#102B4E]"
+                className="w-full px-3 py-2 text-sm bg-white rounded-lg border border-[#CBD5E1] focus:outline-hidden focus:border-[#0B43E6]"
               />
             )}
           </div>
 
           {/* 3. Work Experience */}
-          <div className="bg-white rounded-xl border border-[#E5EAF0] p-4 sm:p-5 space-y-3.5">
+          <div className="bg-white rounded-xl border border-[#DCE6FF] p-4 sm:p-5 space-y-3.5">
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <span className="flex items-center gap-2.5">
                 <input
                   type="checkbox"
                   checked={selected.employment}
                   onChange={() => toggleSection('employment')}
-                  className="w-4 h-4 rounded accent-[#102B4E]"
+                  className="w-4 h-4 rounded accent-[#0B43E6]"
                 />
-                <span className="text-sm font-semibold text-[#102B4E]">
+                <span className="text-sm font-semibold text-[#0B43E6]">
                   Work Experience ({draft.experiences.length})
                 </span>
               </span>
@@ -435,7 +435,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                   draft.experiences.map((exp, idx) => (
                     <div
                       key={exp.id}
-                      className="p-3.5 rounded-lg border border-[#E5EAF0] bg-[#FAFBFD] space-y-2.5"
+                      className="p-3.5 rounded-lg border border-[#DCE6FF] bg-[#F7F9FF] space-y-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold text-[#334155]">
@@ -537,7 +537,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                                 };
                                 setDraft({ ...draft, experiences: next });
                               }}
-                              className="accent-[#102B4E]"
+                              className="accent-[#0B43E6]"
                             />
                             <span>Current</span>
                           </label>
@@ -562,16 +562,16 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
           </div>
 
           {/* 4. Key Skills */}
-          <div className="bg-white rounded-xl border border-[#E5EAF0] p-4 sm:p-5 space-y-3">
+          <div className="bg-white rounded-xl border border-[#DCE6FF] p-4 sm:p-5 space-y-3">
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <span className="flex items-center gap-2.5">
                 <input
                   type="checkbox"
                   checked={selected.skills}
                   onChange={() => toggleSection('skills')}
-                  className="w-4 h-4 rounded accent-[#102B4E]"
+                  className="w-4 h-4 rounded accent-[#0B43E6]"
                 />
-                <span className="text-sm font-semibold text-[#102B4E]">
+                <span className="text-sm font-semibold text-[#0B43E6]">
                   Key Skills ({draft.skills.length})
                 </span>
               </span>
@@ -596,7 +596,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                   <button
                     type="button"
                     onClick={handleAddSkill}
-                    className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-[#102B4E] text-white text-xs font-semibold cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-[#0B43E6] text-white text-xs font-semibold cursor-pointer shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add</span>
@@ -610,7 +610,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                     {draft.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F1F5FA] border border-[#D4DCE6] text-xs font-medium text-[#102B4E]"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#EEF3FF] border border-[#C2D4FF] text-xs font-medium text-[#0B43E6]"
                       >
                         <span>{skill}</span>
                         <button
@@ -638,16 +638,16 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
           </div>
 
           {/* 5. Education */}
-          <div className="bg-white rounded-xl border border-[#E5EAF0] p-4 sm:p-5 space-y-3">
+          <div className="bg-white rounded-xl border border-[#DCE6FF] p-4 sm:p-5 space-y-3">
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <span className="flex items-center gap-2.5">
                 <input
                   type="checkbox"
                   checked={selected.education}
                   onChange={() => toggleSection('education')}
-                  className="w-4 h-4 rounded accent-[#102B4E]"
+                  className="w-4 h-4 rounded accent-[#0B43E6]"
                 />
-                <span className="text-sm font-semibold text-[#102B4E]">
+                <span className="text-sm font-semibold text-[#0B43E6]">
                   Education ({draft.education.length})
                 </span>
               </span>
@@ -662,7 +662,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                   draft.education.map((edu, idx) => (
                     <div
                       key={edu.id}
-                      className="p-3 rounded-lg border border-[#E5EAF0] bg-[#FAFBFD] grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+                      className="p-3 rounded-lg border border-[#DCE6FF] bg-[#F7F9FF] grid grid-cols-1 sm:grid-cols-2 gap-2.5"
                     >
                       <input
                         type="text"
@@ -744,16 +744,16 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
           </div>
 
           {/* 6. Career Preferences */}
-          <div className="bg-white rounded-xl border border-[#E5EAF0] p-4 sm:p-5 space-y-3">
+          <div className="bg-white rounded-xl border border-[#DCE6FF] p-4 sm:p-5 space-y-3">
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <span className="flex items-center gap-2.5">
                 <input
                   type="checkbox"
                   checked={selected.preferences}
                   onChange={() => toggleSection('preferences')}
-                  className="w-4 h-4 rounded accent-[#102B4E]"
+                  className="w-4 h-4 rounded accent-[#0B43E6]"
                 />
-                <span className="text-sm font-semibold text-[#102B4E]">Career Preferences</span>
+                <span className="text-sm font-semibold text-[#0B43E6]">Career Preferences</span>
               </span>
               <span className="text-[11px] text-[#64748B]">Target role, city &amp; industry</span>
             </label>
@@ -811,15 +811,15 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
 
           {/* 7. Certifications, Projects, Languages & Links */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-white rounded-xl border border-[#E5EAF0] p-4 space-y-2.5">
+            <div className="bg-white rounded-xl border border-[#DCE6FF] p-4 space-y-2.5">
               <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={selected.certifications}
                   onChange={() => toggleSection('certifications')}
-                  className="w-4 h-4 rounded accent-[#102B4E]"
+                  className="w-4 h-4 rounded accent-[#0B43E6]"
                 />
-                <span className="text-sm font-semibold text-[#102B4E]">
+                <span className="text-sm font-semibold text-[#0B43E6]">
                   Certifications ({draft.certifications.length})
                 </span>
               </label>
@@ -851,15 +851,15 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
               )}
             </div>
 
-            <div className="bg-white rounded-xl border border-[#E5EAF0] p-4 space-y-2.5">
+            <div className="bg-white rounded-xl border border-[#DCE6FF] p-4 space-y-2.5">
               <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={selected.projects}
                   onChange={() => toggleSection('projects')}
-                  className="w-4 h-4 rounded accent-[#102B4E]"
+                  className="w-4 h-4 rounded accent-[#0B43E6]"
                 />
-                <span className="text-sm font-semibold text-[#102B4E]">
+                <span className="text-sm font-semibold text-[#0B43E6]">
                   Projects ({draft.projects.length})
                 </span>
               </label>
@@ -888,15 +888,15 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
               )}
             </div>
 
-            <div className="bg-white rounded-xl border border-[#E5EAF0] p-4 space-y-2.5">
+            <div className="bg-white rounded-xl border border-[#DCE6FF] p-4 space-y-2.5">
               <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={selected.languages}
                   onChange={() => toggleSection('languages')}
-                  className="w-4 h-4 rounded accent-[#102B4E]"
+                  className="w-4 h-4 rounded accent-[#0B43E6]"
                 />
-                <span className="text-sm font-semibold text-[#102B4E]">
+                <span className="text-sm font-semibold text-[#0B43E6]">
                   Languages ({draft.languages.length})
                 </span>
               </label>
@@ -917,7 +917,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
                 <button
                   type="button"
                   onClick={handleAddLanguage}
-                  className="px-2.5 py-1.5 rounded-md bg-[#102B4E] text-white text-xs font-semibold cursor-pointer shrink-0"
+                  className="px-2.5 py-1.5 rounded-md bg-[#0B43E6] text-white text-xs font-semibold cursor-pointer shrink-0"
                 >
                   Add
                 </button>
@@ -968,15 +968,15 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
               )}
             </div>
 
-            <div className="bg-white rounded-xl border border-[#E5EAF0] p-4 space-y-2.5">
+            <div className="bg-white rounded-xl border border-[#DCE6FF] p-4 space-y-2.5">
               <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={selected.links}
                   onChange={() => toggleSection('links')}
-                  className="w-4 h-4 rounded accent-[#102B4E]"
+                  className="w-4 h-4 rounded accent-[#0B43E6]"
                 />
-                <span className="text-sm font-semibold text-[#102B4E]">Professional Links</span>
+                <span className="text-sm font-semibold text-[#0B43E6]">Professional Links</span>
               </label>
               {selected.links ? (
                 <div className="space-y-2">
@@ -1016,7 +1016,7 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
         </div>
 
         {/* Sticky Footer */}
-        <div className="px-5 py-4 sm:px-6 border-t border-[#E5EAF0] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+        <div className="px-5 py-4 sm:px-6 border-t border-[#DCE6FF] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2 text-xs text-[#475569]">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span className="tabular-nums">
@@ -1028,14 +1028,14 @@ export const ResumeParseReviewModal: React.FC<ResumeParseReviewModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 min-h-[44px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
+              className="px-4 py-2.5 min-h-[44px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] text-[#334155] text-xs sm:text-sm font-semibold cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={() => onConfirmSave(draft, selected, overwriteExisting)}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
             >
               <Check className="w-4 h-4" />
               <span>Confirm &amp; Save to Profile</span>

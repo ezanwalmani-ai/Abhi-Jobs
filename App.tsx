@@ -33,7 +33,6 @@ import { JobSeekerOnboardingPage } from './pages/jobSeeker/JobSeekerOnboardingPa
 import { JobSeekerSettingsPage } from './pages/jobSeeker/JobSeekerSettingsPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RoleSelectionPage } from './pages/auth/RoleSelectionPage';
-import { PasswordCheckerDemoPage } from './pages/PasswordCheckerDemoPage';
 
 // Settings & Common Pages
 import { SettingsPage } from './pages/SettingsPage';
@@ -152,8 +151,7 @@ function AppContent() {
       route === '/contact' ||
       route === '/privacy' ||
       route === '/terms' ||
-      route === '/how-it-works' ||
-      route === '/password-checker-demo'
+      route === '/how-it-works'
     ) {
       return false;
     }
@@ -356,10 +354,6 @@ function AppContent() {
 
       case '/register/employer':
         return <EmployerRegisterPage navigate={navigate} />;
-
-      case '/password-checker':
-      case '/security/password-checker':
-        return <PasswordCheckerDemoPage navigate={navigate} />;
 
       case '/job-seeker/onboarding':
         return <JobSeekerOnboardingPage navigate={navigate} />;

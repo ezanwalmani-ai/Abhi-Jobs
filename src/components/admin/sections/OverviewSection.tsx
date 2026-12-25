@@ -289,7 +289,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
       <div className="space-y-5">
         <div className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-[#081D36]">CSV Reports</h2>
+            <h2 className="text-base font-semibold text-[#0A2A73]">CSV Reports</h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Export live Firestore records as clean UTF-8 CSV files.
             </p>
@@ -298,7 +298,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             <button
               type="button"
               onClick={() => onOpenCsvExport('jobs')}
-              className="min-h-[40px] px-4 py-2 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              className="min-h-[40px] px-4 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
             >
               <Download className="w-4 h-4" />
               <span>Export Center</span>
@@ -316,7 +316,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-[#081D36]">{card.title}</h3>
+                  <h3 className="text-sm font-semibold text-[#0A2A73]">{card.title}</h3>
                   <span className="text-xs font-mono tabular-nums text-slate-500">
                     {card.count}
                   </span>
@@ -327,7 +327,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 type="button"
                 disabled={!adminSession.permissions?.canExportCsv}
                 onClick={() => onOpenCsvExport(card.dataset)}
-                className="w-full min-h-[38px] px-3 py-2 rounded-lg border border-slate-200 hover:border-[#102B4E] hover:bg-slate-50 disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold text-[#081D36] flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full min-h-[38px] px-3 py-2 rounded-lg border border-slate-200 hover:border-[#0B43E6] hover:bg-slate-50 disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold text-[#0A2A73] flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download CSV</span>
@@ -358,7 +358,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
       <div className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-[#081D36]">Analytics</h2>
+            <h2 className="text-base font-semibold text-[#0A2A73]">Analytics</h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Calculated directly from live Firestore records.
             </p>
@@ -369,7 +369,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 type="button"
                 onClick={() => setTrendWindowDays(14)}
                 className={`px-3 py-1.5 rounded-md font-medium cursor-pointer ${
-                  trendWindowDays === 14 ? 'bg-[#102B4E] text-white' : 'text-slate-600'
+                  trendWindowDays === 14 ? 'bg-[#0B43E6] text-white' : 'text-slate-600'
                 }`}
               >
                 14 Days
@@ -378,7 +378,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 type="button"
                 onClick={() => setTrendWindowDays(30)}
                 className={`px-3 py-1.5 rounded-md font-medium cursor-pointer ${
-                  trendWindowDays === 30 ? 'bg-[#102B4E] text-white' : 'text-slate-600'
+                  trendWindowDays === 30 ? 'bg-[#0B43E6] text-white' : 'text-slate-600'
                 }`}
               >
                 30 Days
@@ -388,7 +388,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               type="button"
               onClick={onRefresh}
               disabled={loading}
-              className="min-h-[36px] px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-[#081D36] inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[36px] px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-[#0A2A73] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -399,7 +399,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="bg-white rounded-xl border border-slate-200 p-5">
             <div className="text-xs text-slate-500">Verified Employers</div>
-            <div className="text-2xl font-bold font-mono tabular-nums text-[#081D36] mt-1">
+            <div className="text-2xl font-bold font-mono tabular-nums text-[#0A2A73] mt-1">
               {employerVerifiedRate}%
             </div>
             <div className="text-xs text-slate-500 mt-1 font-mono tabular-nums">
@@ -408,7 +408,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           </div>
           <div className="bg-white rounded-xl border border-slate-200 p-5">
             <div className="text-xs text-slate-500">Applications per Active Job</div>
-            <div className="text-2xl font-bold font-mono tabular-nums text-[#081D36] mt-1">
+            <div className="text-2xl font-bold font-mono tabular-nums text-[#0A2A73] mt-1">
               {appsPerJob}
             </div>
             <div className="text-xs text-slate-500 mt-1 font-mono tabular-nums">
@@ -417,7 +417,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           </div>
           <div className="bg-white rounded-xl border border-slate-200 p-5">
             <div className="text-xs text-slate-500">Course Completion Certificates</div>
-            <div className="text-2xl font-bold font-mono tabular-nums text-[#081D36] mt-1">
+            <div className="text-2xl font-bold font-mono tabular-nums text-[#0A2A73] mt-1">
               {certRate}%
             </div>
             <div className="text-xs text-slate-500 mt-1 font-mono tabular-nums">
@@ -431,13 +431,13 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             title="New Users"
             subtitle={`Last ${trendWindowDays} days`}
             points={userTrends}
-            accentColor="#102B4E"
+            accentColor="#0B43E6"
           />
           <AdminTrendChart
             title="Job Postings"
             subtitle={`Last ${trendWindowDays} days`}
             points={jobTrends}
-            accentColor="#F47A24"
+            accentColor="#0B43E6"
           />
           <AdminTrendChart
             title="Applications"
@@ -457,14 +457,14 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
           title: 'User Signups',
           subtitle: `New accounts over the last ${trendWindowDays} days`,
           points: userTrends,
-          color: '#102B4E',
+          color: '#0B43E6',
         }
       : trendSeries === 'applications'
       ? {
           title: 'Job Applications',
           subtitle: `Submitted applications over the last ${trendWindowDays} days`,
           points: applicationTrends,
-          color: '#F47A24',
+          color: '#0B43E6',
         }
       : {
           title: 'Course Enrolments',
@@ -480,15 +480,15 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         <button
           type="button"
           onClick={() => onNavigateModule('people-users')}
-          className="text-left bg-white rounded-xl border border-[#E5EAF0] hover:border-[#102B4E]/35 shadow-[0_1px_2px_rgba(16,43,78,0.03)] p-5 transition-colors cursor-pointer group"
+          className="text-left bg-white rounded-xl border border-[#DCE6FF] hover:border-[#0B43E6]/35 shadow-[0_1px_2px_rgba(11,67,230,0.03)] p-5 transition-colors cursor-pointer group"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[#64748B]">Users</span>
-            <span className="w-8 h-8 rounded-lg bg-[#F1F5FA] text-[#102B4E] flex items-center justify-center group-hover:bg-[#102B4E] group-hover:text-white transition-colors">
+            <span className="w-8 h-8 rounded-lg bg-[#EEF3FF] text-[#0B43E6] flex items-center justify-center group-hover:bg-[#0B43E6] group-hover:text-white transition-colors">
               <Users className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-[28px] font-bold font-mono tabular-nums text-[#102B4E] mt-2 leading-tight">
+          <div className="text-[28px] font-bold font-mono tabular-nums text-[#0B43E6] mt-2 leading-tight">
             {totalUsersCount.toLocaleString()}
           </div>
           <div className="text-xs text-[#64748B] mt-1.5">
@@ -499,15 +499,15 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         <button
           type="button"
           onClick={() => onNavigateModule('recruitment-jobs-all')}
-          className="text-left bg-white rounded-xl border border-[#E5EAF0] hover:border-[#102B4E]/35 shadow-[0_1px_2px_rgba(16,43,78,0.03)] p-5 transition-colors cursor-pointer group"
+          className="text-left bg-white rounded-xl border border-[#DCE6FF] hover:border-[#0B43E6]/35 shadow-[0_1px_2px_rgba(11,67,230,0.03)] p-5 transition-colors cursor-pointer group"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[#64748B]">Active Jobs</span>
-            <span className="w-8 h-8 rounded-lg bg-[#FFF4EC] text-[#F47A24] flex items-center justify-center group-hover:bg-[#F47A24] group-hover:text-white transition-colors">
+            <span className="w-8 h-8 rounded-lg bg-[#EEF3FF] text-[#0B43E6] flex items-center justify-center group-hover:bg-[#0B43E6] group-hover:text-white transition-colors">
               <Briefcase className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-[28px] font-bold font-mono tabular-nums text-[#102B4E] mt-2 leading-tight">
+          <div className="text-[28px] font-bold font-mono tabular-nums text-[#0B43E6] mt-2 leading-tight">
             {activeJobsCount.toLocaleString()}
           </div>
           <div className="text-xs text-[#64748B] mt-1.5">
@@ -518,15 +518,15 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         <button
           type="button"
           onClick={() => onNavigateModule('recruitment-applications')}
-          className="text-left bg-white rounded-xl border border-[#E5EAF0] hover:border-[#102B4E]/35 shadow-[0_1px_2px_rgba(16,43,78,0.03)] p-5 transition-colors cursor-pointer group"
+          className="text-left bg-white rounded-xl border border-[#DCE6FF] hover:border-[#0B43E6]/35 shadow-[0_1px_2px_rgba(11,67,230,0.03)] p-5 transition-colors cursor-pointer group"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[#64748B]">Applications</span>
-            <span className="w-8 h-8 rounded-lg bg-[#F1F5FA] text-[#102B4E] flex items-center justify-center group-hover:bg-[#102B4E] group-hover:text-white transition-colors">
+            <span className="w-8 h-8 rounded-lg bg-[#EEF3FF] text-[#0B43E6] flex items-center justify-center group-hover:bg-[#0B43E6] group-hover:text-white transition-colors">
               <FileText className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-[28px] font-bold font-mono tabular-nums text-[#102B4E] mt-2 leading-tight">
+          <div className="text-[28px] font-bold font-mono tabular-nums text-[#0B43E6] mt-2 leading-tight">
             {totalApplicationsCount.toLocaleString()}
           </div>
           <div className="text-xs text-[#64748B] mt-1.5">
@@ -537,15 +537,15 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         <button
           type="button"
           onClick={() => onNavigateModule('learning-enrolments')}
-          className="text-left bg-white rounded-xl border border-[#E5EAF0] hover:border-[#102B4E]/35 shadow-[0_1px_2px_rgba(16,43,78,0.03)] p-5 transition-colors cursor-pointer group"
+          className="text-left bg-white rounded-xl border border-[#DCE6FF] hover:border-[#0B43E6]/35 shadow-[0_1px_2px_rgba(11,67,230,0.03)] p-5 transition-colors cursor-pointer group"
         >
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-[#64748B]">Course Enrolments</span>
-            <span className="w-8 h-8 rounded-lg bg-[#FFF4EC] text-[#F47A24] flex items-center justify-center group-hover:bg-[#F47A24] group-hover:text-white transition-colors">
+            <span className="w-8 h-8 rounded-lg bg-[#EEF3FF] text-[#0B43E6] flex items-center justify-center group-hover:bg-[#0B43E6] group-hover:text-white transition-colors">
               <GraduationCap className="w-4 h-4" />
             </span>
           </div>
-          <div className="text-[28px] font-bold font-mono tabular-nums text-[#102B4E] mt-2 leading-tight">
+          <div className="text-[28px] font-bold font-mono tabular-nums text-[#0B43E6] mt-2 leading-tight">
             {totalEnrolmentsCount.toLocaleString()}
           </div>
           <div className="text-xs text-[#64748B] mt-1.5">
@@ -558,10 +558,10 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
       {actionItems.length > 0 && (
         <section
           aria-label="Needs attention"
-          className="bg-white rounded-xl border border-[#E5EAF0] px-5 py-3.5 flex flex-wrap items-center gap-x-6 gap-y-2"
+          className="bg-white rounded-xl border border-[#DCE6FF] px-5 py-3.5 flex flex-wrap items-center gap-x-6 gap-y-2"
         >
-          <span className="text-xs font-semibold text-[#102B4E] flex items-center gap-1.5 shrink-0">
-            <Clock className="w-3.5 h-3.5 text-[#F47A24]" />
+          <span className="text-xs font-semibold text-[#0B43E6] flex items-center gap-1.5 shrink-0">
+            <Clock className="w-3.5 h-3.5 text-[#0B43E6]" />
             <span>Needs review</span>
           </span>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
@@ -570,9 +570,9 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                 key={item.label}
                 type="button"
                 onClick={() => onNavigateModule(item.target)}
-                className="text-xs text-[#475569] hover:text-[#102B4E] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="text-xs text-[#475569] hover:text-[#0B43E6] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <span className="font-mono font-semibold tabular-nums text-[#102B4E]">
+                <span className="font-mono font-semibold tabular-nums text-[#0B43E6]">
                   {item.count}
                 </span>
                 <span>{item.label}</span>
@@ -592,8 +592,8 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
         >
           <div className="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-semibold text-[#081D36] flex items-center gap-2">
-                <Activity className="w-4 h-4 text-[#102B4E]" />
+              <h2 className="text-sm font-semibold text-[#0A2A73] flex items-center gap-2">
+                <Activity className="w-4 h-4 text-[#0B43E6]" />
                 <span>Live Website Activity</span>
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -617,8 +617,8 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                   onClick={() => setActivityFilter(tab.id)}
                   className={`px-2.5 py-1 rounded-md font-medium whitespace-nowrap cursor-pointer transition-colors ${
                     activityFilter === tab.id
-                      ? 'bg-white text-[#081D36] shadow-xs'
-                      : 'text-slate-600 hover:text-[#081D36]'
+                      ? 'bg-white text-[#0A2A73] shadow-xs'
+                      : 'text-slate-600 hover:text-[#0A2A73]'
                   }`}
                 >
                   {tab.label}
@@ -638,11 +638,11 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                   className="w-full px-5 py-3.5 hover:bg-slate-50/80 flex items-start justify-between gap-3 text-left transition-colors cursor-pointer"
                 >
                   <div className="flex items-start gap-3 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-slate-100 text-[#102B4E] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-lg bg-slate-100 text-[#0B43E6] flex items-center justify-center shrink-0 mt-0.5">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-medium text-[#081D36] truncate">
+                      <div className="text-sm font-medium text-[#0A2A73] truncate">
                         {item.title}
                       </div>
                       <div className="text-xs text-slate-500 truncate mt-0.5">
@@ -660,7 +660,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
 
             {filteredFeed.length === 0 && (
               <div className="px-6 py-12 text-center space-y-1.5">
-                <p className="text-sm font-medium text-[#081D36]">No activity recorded yet</p>
+                <p className="text-sm font-medium text-[#0A2A73]">No activity recorded yet</p>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
                   When someone signs up, applies for a job, enrols in a course, or submits an enquiry on ABHI JOBS, it will appear here automatically.
                 </p>
@@ -687,8 +687,8 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                     onClick={() => setTrendSeries(s.id)}
                     className={`px-2.5 py-1 rounded-md font-medium cursor-pointer ${
                       trendSeries === s.id
-                        ? 'bg-[#102B4E] text-white'
-                        : 'text-slate-600 hover:text-[#081D36]'
+                        ? 'bg-[#0B43E6] text-white'
+                        : 'text-slate-600 hover:text-[#0A2A73]'
                     }`}
                   >
                     {s.label}
@@ -701,7 +701,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                   type="button"
                   onClick={() => setTrendWindowDays(14)}
                   className={`px-2 py-1 rounded-md font-medium cursor-pointer ${
-                    trendWindowDays === 14 ? 'bg-slate-100 text-[#081D36]' : 'text-slate-500'
+                    trendWindowDays === 14 ? 'bg-slate-100 text-[#0A2A73]' : 'text-slate-500'
                   }`}
                 >
                   14d
@@ -710,7 +710,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                   type="button"
                   onClick={() => setTrendWindowDays(30)}
                   className={`px-2 py-1 rounded-md font-medium cursor-pointer ${
-                    trendWindowDays === 30 ? 'bg-slate-100 text-[#081D36]' : 'text-slate-500'
+                    trendWindowDays === 30 ? 'bg-slate-100 text-[#0A2A73]' : 'text-slate-500'
                   }`}
                 >
                   30d
@@ -732,11 +732,11 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             className="bg-white rounded-xl border border-slate-200 overflow-hidden"
           >
             <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold text-[#081D36]">Recent Users</h3>
+              <h3 className="text-sm font-semibold text-[#0A2A73]">Recent Users</h3>
               <button
                 type="button"
                 onClick={() => onNavigateModule('people-users')}
-                className="text-xs font-medium text-[#102B4E] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs font-medium text-[#0B43E6] hover:underline inline-flex items-center gap-1 cursor-pointer"
               >
                 <span>View all</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -758,11 +758,11 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                   className="w-full px-5 py-3 hover:bg-slate-50 flex items-center justify-between gap-3 text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-8 h-8 rounded-full bg-slate-100 text-[#102B4E] text-xs font-semibold flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-slate-100 text-[#0B43E6] text-xs font-semibold flex items-center justify-center shrink-0">
                       {(u.name || u.email || 'U').charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-medium text-[#081D36] truncate">{u.name || u.email || u.id}</div>
+                      <div className="text-sm font-medium text-[#0A2A73] truncate">{u.name || u.email || u.id}</div>
                       <div className="text-xs text-slate-500 truncate">
                         {u.email || u.id} · {(u.role || 'job_seeker').replace('_', ' ')}
                       </div>

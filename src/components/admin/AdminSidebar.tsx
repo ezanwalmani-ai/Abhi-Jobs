@@ -168,14 +168,14 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
     return (
       <div className="flex flex-col h-full bg-white text-[#475569] select-none">
         {/* Brand Header */}
-        <div className="h-16 px-4 border-b border-[#E5EAF0] flex items-center justify-between gap-2 shrink-0">
+        <div className="h-16 px-4 border-b border-[#DCE6FF] flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-[#102B4E] text-white font-bold text-xs flex items-center justify-center shrink-0 tracking-tight">
+            <div className="w-8 h-8 rounded-lg bg-[#0B43E6] text-white font-bold text-xs flex items-center justify-center shrink-0 tracking-tight">
               AJ
             </div>
             {!isCompact && (
               <div className="min-w-0">
-                <div className="text-sm font-bold text-[#102B4E] tracking-[-0.015em] truncate">
+                <div className="text-sm font-bold text-[#0B43E6] tracking-[-0.015em] truncate">
                   ABHI JOBS
                 </div>
                 <div className="text-[11px] font-medium text-[#64748B] truncate">Admin Console</div>
@@ -188,7 +188,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
               type="button"
               onClick={onCloseMobile}
               aria-label="Close navigation menu"
-              className="min-w-[44px] min-h-[44px] -mr-2 rounded-lg text-[#64748B] hover:text-[#102B4E] hover:bg-[#F6F8FB] flex items-center justify-center cursor-pointer shrink-0"
+              className="min-w-[44px] min-h-[44px] -mr-2 rounded-lg text-[#64748B] hover:text-[#0B43E6] hover:bg-[#F3F6FF] flex items-center justify-center cursor-pointer shrink-0"
             >
               <X className="w-5 h-5" />
             </button>
@@ -198,7 +198,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
               onClick={onToggleCollapse}
               title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
               aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              className="min-w-[34px] min-h-[34px] rounded-lg text-[#64748B] hover:text-[#102B4E] hover:bg-[#F6F8FB] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              className="min-w-[34px] min-h-[34px] rounded-lg text-[#64748B] hover:text-[#0B43E6] hover:bg-[#F3F6FF] flex items-center justify-center transition-colors cursor-pointer shrink-0"
             >
               {collapsed ? (
                 <PanelLeftOpen className="w-4 h-4" />
@@ -232,14 +232,14 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                   isCompact ? 'justify-center px-0' : 'justify-between gap-2.5'
                 } ${
                   isActive
-                    ? 'bg-[#102B4E] text-white font-semibold shadow-2xs'
-                    : 'text-[#475569] hover:bg-[#F6F8FB] hover:text-[#102B4E] font-medium'
+                    ? 'bg-[#0B43E6] text-white font-semibold shadow-2xs'
+                    : 'text-[#475569] hover:bg-[#F3F6FF] hover:text-[#0B43E6] font-medium'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
                   <Icon
                     className={`w-[18px] h-[18px] shrink-0 ${
-                      isActive ? 'text-[#F47A24]' : 'text-[#64748B]'
+                      isActive ? 'text-[#0B43E6]' : 'text-[#64748B]'
                     }`}
                   />
                   {!isCompact && <span className="truncate">{item.label}</span>}
@@ -260,10 +260,10 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         </nav>
 
         {/* Minimal Footer */}
-        <div className="p-3 border-t border-[#E5EAF0] space-y-1 shrink-0 bg-[#FAFBFD]">
+        <div className="p-3 border-t border-[#DCE6FF] space-y-1 shrink-0 bg-[#F7F9FF]">
           {!isCompact && (
             <div className="px-2.5 py-2 mb-1">
-              <div className="text-xs font-semibold text-[#102B4E] truncate">
+              <div className="text-xs font-semibold text-[#0B43E6] truncate">
                 {adminSession.displayName || 'Administrator'}
               </div>
               <div className="text-[11px] text-[#64748B] truncate">
@@ -276,7 +276,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
             type="button"
             onClick={onOpenPublicSite}
             title="View Website"
-            className={`w-full min-h-[38px] px-2.5 rounded-lg text-xs font-medium text-[#475569] hover:text-[#102B4E] hover:bg-white flex items-center gap-2.5 transition-colors cursor-pointer ${
+            className={`w-full min-h-[38px] px-2.5 rounded-lg text-xs font-medium text-[#475569] hover:text-[#0B43E6] hover:bg-white flex items-center gap-2.5 transition-colors cursor-pointer ${
               isCompact ? 'justify-center px-0' : ''
             }`}
           >
@@ -304,7 +304,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
     <>
       {/* Desktop Sticky Sidebar */}
       <aside
-        className={`hidden lg:flex flex-col shrink-0 h-screen sticky top-0 border-r border-[#E5EAF0] bg-white transition-all duration-200 ${
+        className={`hidden lg:flex flex-col shrink-0 h-screen sticky top-0 border-r border-[#DCE6FF] bg-white transition-all duration-200 ${
           collapsed ? 'w-[68px]' : 'w-[236px]'
         }`}
       >
@@ -315,11 +315,11 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-[#081D36]/40 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-[#0A2A73]/40 backdrop-blur-[1px]"
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-[264px] max-w-[82vw] h-full shadow-xl border-r border-[#E5EAF0] bg-white">
+          <aside className="relative z-10 w-[264px] max-w-[82vw] h-full shadow-xl border-r border-[#DCE6FF] bg-white">
             {renderSidebarInner(true)}
           </aside>
         </div>

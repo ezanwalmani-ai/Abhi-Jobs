@@ -19,7 +19,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ navigate }
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-10">
       {/* Hero Header */}
-      <header className="bg-[#102B4E] text-white border-b border-slate-800 pt-10 pb-12 sm:pt-14 sm:pb-10 relative overflow-hidden">
+      <header className="bg-[#0B43E6] text-white border-b border-slate-800 pt-10 pb-12 sm:pt-14 sm:pb-10 relative overflow-hidden">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollReveal direction="up" distance={16}>
             <div className="mb-6">
@@ -34,7 +34,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ navigate }
 
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold mb-3">
-                <Shield className="w-3.5 h-3.5 text-[#F47A24]" />
+                <Shield className="w-3.5 h-3.5 text-[#0B43E6]" />
                 <span>Data Protection &amp; Confidentiality</span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight text-white mb-3">
@@ -54,10 +54,10 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ navigate }
       {/* Content Body */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-8">
         <ScrollReveal direction="up" delay={0.06} distance={18}>
-          <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 shadow-xs space-y-6">
+          <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 shadow-xs space-y-6">
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-[#101828] flex items-center gap-2">
-                <Lock className="w-5 h-5 text-[#102B4E]" />
+                <Lock className="w-5 h-5 text-[#0B43E6]" />
                 <span>1. Overview &amp; Scope</span>
               </h2>
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
@@ -67,7 +67,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ navigate }
 
             <section className="space-y-3 border-t border-slate-100 pt-6">
               <h2 className="text-xl font-bold text-[#101828] flex items-center gap-2">
-                <Eye className="w-5 h-5 text-[#102B4E]" />
+                <Eye className="w-5 h-5 text-[#0B43E6]" />
                 <span>2. Information We Collect</span>
               </h2>
               <ul className="space-y-2 text-sm sm:text-base text-slate-700 list-disc list-outside pl-5 leading-relaxed">
@@ -80,7 +80,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ navigate }
 
             <section className="space-y-3 border-t border-slate-100 pt-6">
               <h2 className="text-xl font-bold text-[#101828] flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#102B4E]" />
+                <CheckCircle2 className="w-5 h-5 text-[#0B43E6]" />
                 <span>3. How We Use Your Information</span>
               </h2>
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
@@ -96,7 +96,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ navigate }
 
             <section className="space-y-3 border-t border-slate-100 pt-6">
               <h2 className="text-xl font-bold text-[#101828] flex items-center gap-2">
-                <Shield className="w-5 h-5 text-[#102B4E]" />
+                <Shield className="w-5 h-5 text-[#0B43E6]" />
                 <span>4. Data Security &amp; Sharing</span>
               </h2>
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
@@ -106,7 +106,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ navigate }
 
             <section className="space-y-3 border-t border-slate-100 pt-6">
               <h2 className="text-xl font-bold text-[#101828] flex items-center gap-2">
-                <Mail className="w-5 h-5 text-[#102B4E]" />
+                <Mail className="w-5 h-5 text-[#0B43E6]" />
                 <span>5. Contact Privacy Officer</span>
               </h2>
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
@@ -114,7 +114,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ navigate }
               </p>
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800">
                 <p className="font-bold text-[#101828]">ABHI JOBS Data Privacy Office</p>
-                <p>Email: <a href="mailto:privacy@abhijobs.in" className="text-[#F47A24] hover:underline">privacy@abhijobs.in</a></p>
+                <p>Email: <a href="mailto:privacy@abhijobs.in" className="text-[#0B43E6] hover:underline">privacy@abhijobs.in</a></p>
                 <p>Platform: ABHI JOBS Platform Technologies</p>
               </div>
             </section>
@@ -122,13 +122,13 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ navigate }
             <div className="pt-4 flex items-center gap-4">
               <button
                 onClick={() => navigate('/terms-and-conditions')}
-                className="px-4 py-2.5 rounded-xl bg-[#F47A24] text-white text-xs font-bold hover:bg-[#DE6816] transition-colors cursor-pointer min-h-[44px]"
+                className="px-4 py-2.5 rounded-xl bg-[#0B43E6] text-white text-xs font-bold hover:bg-[#0835BA] transition-colors cursor-pointer min-h-[44px]"
               >
                 View Terms &amp; Conditions
               </button>
               <button
                 onClick={() => navigate('/')}
-                className="px-4 py-2.5 rounded-xl border border-[#D4DCE6] text-[#101828] text-xs font-bold hover:bg-slate-50 transition-colors cursor-pointer min-h-[44px]"
+                className="px-4 py-2.5 rounded-xl border border-[#C2D4FF] text-[#101828] text-xs font-bold hover:bg-slate-50 transition-colors cursor-pointer min-h-[44px]"
               >
                 Back to Home
               </button>

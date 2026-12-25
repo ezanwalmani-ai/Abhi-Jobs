@@ -109,8 +109,8 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
   const [tplSubtitle, setTplSubtitle] = useState('Awarded for successfully completing the verified curriculum');
   const [tplSigName, setTplSigName] = useState('ABHI JOBS Academic Board');
   const [tplSigRole, setTplSigRole] = useState('Director of Career Readiness');
-  const [tplPrimary, setTplPrimary] = useState('#102B4E');
-  const [tplAccent, setTplAccent] = useState('#F47A24');
+  const [tplPrimary, setTplPrimary] = useState('#0B43E6');
+  const [tplAccent, setTplAccent] = useState('#0B43E6');
   const [tplDefault, setTplDefault] = useState(true);
   const [savingTpl, setSavingTpl] = useState(false);
 
@@ -169,7 +169,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
       <div className="space-y-4">
         <div className="bg-white rounded-xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div>
-            <span className="font-bold text-[#081D36]">
+            <span className="font-bold text-[#0A2A73]">
               Learn with ABHI Curriculum ({LEARNING_CATALOGUE_COURSES.length} core courses)
             </span>
             <span className="text-slate-500 ml-2">
@@ -182,7 +182,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
           <button
             type="button"
             onClick={() => onNavigatePublic('/learning')}
-            className="text-xs font-semibold text-[#102B4E] hover:underline shrink-0 cursor-pointer"
+            className="text-xs font-semibold text-[#0B43E6] hover:underline shrink-0 cursor-pointer"
           >
             Open Learner Portal →
           </button>
@@ -202,7 +202,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
     return (
       <div className="space-y-4">
         <div className="bg-white rounded-xl border border-slate-200 p-4 text-xs text-slate-600">
-          <span className="font-bold text-[#081D36]">Protected Quiz Answer Keys: </span>
+          <span className="font-bold text-[#0A2A73]">Protected Quiz Answer Keys: </span>
           Answer keys inside <code className="font-mono">/learning_courses/&#123;id&#125;/quiz_configs</code> are strictly denied to learners by Firestore security rules.
         </div>
         <AdminAssessmentManager onNotify={onNotify} />
@@ -228,7 +228,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
           <button
             type="button"
             onClick={loadLearningRecords}
-            className="min-h-[36px] px-3 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-[#081D36] inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[36px] px-3 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-[#0A2A73] inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -245,7 +245,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
             ],
             render: (e) => (
               <div>
-                <div className="font-semibold text-[#081D36]">{e.courseTitle}</div>
+                <div className="font-semibold text-[#0A2A73]">{e.courseTitle}</div>
                 <div className="text-[11px] font-mono text-slate-500">UID: {e.userId}</div>
               </div>
             ),
@@ -261,7 +261,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
                   e.status === 'completed'
                     ? 'text-emerald-700'
                     : e.status === 'in_progress'
-                    ? 'text-[#102B4E]'
+                    ? 'text-[#0B43E6]'
                     : 'text-slate-600'
                 }`}
               >
@@ -276,7 +276,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
             sortValue: (e) => e.progressPercent,
             csvValue: (e) => `${e.progressPercent}%`,
             render: (e) => (
-              <span className="font-mono tabular-nums font-semibold text-[#081D36]">
+              <span className="font-mono tabular-nums font-semibold text-[#0A2A73]">
                 {e.progressPercent}%
               </span>
             ),
@@ -345,7 +345,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
             ],
             render: (a) => (
               <div>
-                <div className="font-semibold text-[#081D36]">{a.assessmentTitle}</div>
+                <div className="font-semibold text-[#0A2A73]">{a.assessmentTitle}</div>
                 <div className="text-[11px] text-slate-500">
                   {a.courseTitle} · UID: <span className="font-mono">{a.userId}</span>
                 </div>
@@ -376,7 +376,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
               { header: 'Total Questions', value: (a) => a.totalQuestions },
             ],
             render: (a) => (
-              <span className="font-mono tabular-nums font-semibold text-[#081D36]">
+              <span className="font-mono tabular-nums font-semibold text-[#0A2A73]">
                 {a.scorePercent}% ({a.correctAnswers}/{a.totalQuestions})
               </span>
             ),
@@ -446,7 +446,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
             ],
             render: (v) => (
               <div>
-                <div className="font-semibold text-[#081D36] font-mono text-xs">
+                <div className="font-semibold text-[#0A2A73] font-mono text-xs">
                   {v.courseId} / {v.lessonId}
                 </div>
                 <div className="text-[11px] font-mono text-slate-500">
@@ -462,7 +462,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
             sortValue: (v) => v.maxPercentWatched,
             csvValue: (v) => `${Math.round(v.maxPercentWatched)}%`,
             render: (v) => (
-              <span className="font-mono tabular-nums font-semibold text-[#081D36]">
+              <span className="font-mono tabular-nums font-semibold text-[#0A2A73]">
                 {Math.round(v.maxPercentWatched)}%
               </span>
             ),
@@ -549,7 +549,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
         <AdminCertificateQueuePanel adminUid={adminSession.uid || ''} onNotify={onNotify} />
 
         <div className="space-y-3">
-          <h3 className="text-sm font-bold text-[#081D36]">
+          <h3 className="text-sm font-bold text-[#0A2A73]">
             Issued Public Certificates Registry (/public_certificates)
           </h3>
           <AdminDataTable<AdminIssuedCertificateRecord>
@@ -569,7 +569,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
                 header: 'Certificate ID',
                 csvValue: (c) => c.certificateId,
                 render: (c) => (
-                  <span className="font-mono text-xs font-bold text-[#102B4E]">
+                  <span className="font-mono text-xs font-bold text-[#0B43E6]">
                     {c.certificateId}
                   </span>
                 ),
@@ -583,7 +583,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
                 ],
                 render: (c) => (
                   <div>
-                    <div className="font-semibold text-[#081D36]">{c.candidateName}</div>
+                    <div className="font-semibold text-[#0A2A73]">{c.candidateName}</div>
                     <div className="text-[11px] text-slate-500">{c.courseTitle}</div>
                   </div>
                 ),
@@ -693,13 +693,13 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
           onSubmit={handleSaveTemplate}
           className="bg-white rounded-xl border border-slate-200 p-5 space-y-3.5"
         >
-          <h3 className="text-sm font-bold text-[#081D36] flex items-center gap-2">
-            <Plus className="w-4 h-4 text-[#102B4E]" />
+          <h3 className="text-sm font-bold text-[#0A2A73] flex items-center gap-2">
+            <Plus className="w-4 h-4 text-[#0B43E6]" />
             <span>Create / Edit Certificate Template (/certificate_templates)</span>
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#081D36] mb-1">Template ID *</label>
+              <label className="block text-xs font-semibold text-[#0A2A73] mb-1">Template ID *</label>
               <input
                 type="text"
                 required
@@ -709,7 +709,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#081D36] mb-1">Template Name *</label>
+              <label className="block text-xs font-semibold text-[#0A2A73] mb-1">Template Name *</label>
               <input
                 type="text"
                 required
@@ -719,7 +719,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#081D36] mb-1">Organization *</label>
+              <label className="block text-xs font-semibold text-[#0A2A73] mb-1">Organization *</label>
               <input
                 type="text"
                 required
@@ -729,7 +729,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#081D36] mb-1">Certificate Title *</label>
+              <label className="block text-xs font-semibold text-[#0A2A73] mb-1">Certificate Title *</label>
               <input
                 type="text"
                 required
@@ -739,7 +739,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#081D36] mb-1">Signatory Name</label>
+              <label className="block text-xs font-semibold text-[#0A2A73] mb-1">Signatory Name</label>
               <input
                 type="text"
                 value={tplSigName}
@@ -748,7 +748,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#081D36] mb-1">Designation</label>
+              <label className="block text-xs font-semibold text-[#0A2A73] mb-1">Designation</label>
               <input
                 type="text"
                 value={tplSigRole}
@@ -757,7 +757,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#081D36] mb-1">Primary Color</label>
+              <label className="block text-xs font-semibold text-[#0A2A73] mb-1">Primary Color</label>
               <input
                 type="text"
                 value={tplPrimary}
@@ -766,7 +766,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#081D36] mb-1">Accent Color</label>
+              <label className="block text-xs font-semibold text-[#0A2A73] mb-1">Accent Color</label>
               <input
                 type="text"
                 value={tplAccent}
@@ -776,7 +776,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
             </div>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#081D36] mb-1">Subtitle</label>
+            <label className="block text-xs font-semibold text-[#0A2A73] mb-1">Subtitle</label>
             <input
               type="text"
               value={tplSubtitle}
@@ -795,7 +795,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
           <button
             type="submit"
             disabled={savingTpl}
-            className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
           >
             {savingTpl ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
             <span>Save Template</span>
@@ -804,7 +804,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
 
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
           <div className="px-4 py-3 border-b border-slate-200 bg-slate-50/70">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#081D36]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#0A2A73]">
               Stored Templates ({templates.length})
             </h3>
           </div>
@@ -812,7 +812,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
             {templates.map((t) => (
               <div key={t.id} className="p-4 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="text-sm font-bold text-[#081D36] truncate">
+                  <div className="text-sm font-bold text-[#0A2A73] truncate">
                     {t.name} {t.isDefault ? '· Default' : ''}
                   </div>
                   <div className="text-xs text-slate-500 truncate">
@@ -834,7 +834,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
                       setTplAccent(t.accentColor);
                       setTplDefault(t.isDefault);
                     }}
-                    className="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-[#102B4E] cursor-pointer"
+                    className="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-[#0B43E6] cursor-pointer"
                   >
                     Edit
                   </button>
@@ -886,7 +886,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
           className="bg-white rounded-xl border border-slate-200 p-5 space-y-4"
         >
           <div>
-            <h3 className="text-sm font-bold text-[#081D36]">
+            <h3 className="text-sm font-bold text-[#0A2A73]">
               Public Certificate Registry Verification
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -903,13 +903,13 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
                 value={verifyInput}
                 onChange={(e) => setVerifyInput(e.target.value)}
                 placeholder="Enter Certificate ID (e.g. ABHI-2026-XXXXXXXX)"
-                className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-sm font-mono uppercase focus:outline-none focus:border-[#102B4E]"
+                className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-sm font-mono uppercase focus:outline-none focus:border-[#0B43E6]"
               />
             </div>
             <button
               type="submit"
               disabled={verifying}
-              className="min-h-[44px] px-5 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="min-h-[44px] px-5 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               {verifying && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>Verify ID</span>
@@ -925,7 +925,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
                 : 'bg-rose-50 border-rose-200'
             }`}
           >
-            <div className="flex items-center gap-2 font-bold text-sm text-[#081D36]">
+            <div className="flex items-center gap-2 font-bold text-sm text-[#0A2A73]">
               {verifyResult.cert.status === 'valid' ? (
                 <ShieldCheck className="w-5 h-5 text-emerald-600" />
               ) : (
@@ -973,10 +973,10 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
         <button
           type="button"
           onClick={() => onNavigateModule('learning-courses')}
-          className="text-left bg-white rounded-xl border border-slate-200 hover:border-[#102B4E]/50 p-4 cursor-pointer"
+          className="text-left bg-white rounded-xl border border-slate-200 hover:border-[#0B43E6]/50 p-4 cursor-pointer"
         >
           <div className="text-xs text-slate-500 font-medium">Catalog Courses</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-[#081D36] mt-1">
+          <div className="text-2xl font-bold font-mono tabular-nums text-[#0A2A73] mt-1">
             {LEARNING_CATALOGUE_COURSES.length}
           </div>
           <div className="text-[11px] text-slate-400 mt-0.5">Learn with ABHI curriculum</div>
@@ -984,10 +984,10 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
         <button
           type="button"
           onClick={() => onNavigateModule('learning-enrolments')}
-          className="text-left bg-white rounded-xl border border-slate-200 hover:border-[#102B4E]/50 p-4 cursor-pointer"
+          className="text-left bg-white rounded-xl border border-slate-200 hover:border-[#0B43E6]/50 p-4 cursor-pointer"
         >
           <div className="text-xs text-slate-500 font-medium">Loaded Enrolments</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-[#081D36] mt-1">
+          <div className="text-2xl font-bold font-mono tabular-nums text-[#0A2A73] mt-1">
             {enrolments.length}
           </div>
           <div className="text-[11px] text-slate-400 mt-0.5">
@@ -997,10 +997,10 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
         <button
           type="button"
           onClick={() => onNavigateModule('learning-attempts')}
-          className="text-left bg-white rounded-xl border border-slate-200 hover:border-[#102B4E]/50 p-4 cursor-pointer"
+          className="text-left bg-white rounded-xl border border-slate-200 hover:border-[#0B43E6]/50 p-4 cursor-pointer"
         >
           <div className="text-xs text-slate-500 font-medium">Assessment Pass Rate</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-[#081D36] mt-1">
+          <div className="text-2xl font-bold font-mono tabular-nums text-[#0A2A73] mt-1">
             {passRate}%
           </div>
           <div className="text-[11px] text-slate-400 mt-0.5">
@@ -1010,10 +1010,10 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
         <button
           type="button"
           onClick={() => onNavigateModule('learning-certificates')}
-          className="text-left bg-white rounded-xl border border-slate-200 hover:border-[#102B4E]/50 p-4 cursor-pointer"
+          className="text-left bg-white rounded-xl border border-slate-200 hover:border-[#0B43E6]/50 p-4 cursor-pointer"
         >
           <div className="text-xs text-slate-500 font-medium">Public Certificates</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-[#081D36] mt-1">
+          <div className="text-2xl font-bold font-mono tabular-nums text-[#0A2A73] mt-1">
             {issuedCerts.filter((c) => c.status === 'valid').length}
           </div>
           <div className="text-[11px] text-slate-400 mt-0.5">
@@ -1023,8 +1023,8 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
       </div>
 
       <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-3">
-        <h3 className="text-sm font-bold text-[#081D36] flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-[#102B4E]" />
+        <h3 className="text-sm font-bold text-[#0A2A73] flex items-center gap-2">
+          <BookOpen className="w-4 h-4 text-[#0B43E6]" />
           <span>Learn with ABHI Active Course Catalog</span>
         </h3>
         <div className="divide-y divide-slate-100">
@@ -1033,7 +1033,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
             return (
               <div key={course.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                 <div>
-                  <div className="font-semibold text-[#081D36]">{course.title}</div>
+                  <div className="font-semibold text-[#0A2A73]">{course.title}</div>
                   <div className="text-slate-500">
                     {course.categoryName} · {course.level} · {course.modules.length} modules · {course.estimatedDuration}
                   </div>
@@ -1043,7 +1043,7 @@ export const LearningSection: React.FC<LearningSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigateModule('learning-lessons')}
-                    className="text-[#102B4E] font-semibold hover:underline cursor-pointer"
+                    className="text-[#0B43E6] font-semibold hover:underline cursor-pointer"
                   >
                     Manage Content
                   </button>

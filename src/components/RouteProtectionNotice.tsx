@@ -53,7 +53,7 @@ export const RouteProtectionNotice: React.FC<RouteProtectionNoticeProps> = ({
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
           <button
             onClick={onRedirectToAllowed}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#102B4E] hover:bg-[#0d1e3d] text-white text-xs sm:text-sm font-bold shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0d1e3d] text-white text-xs sm:text-sm font-bold shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>Go to My {currentRole === 'employer' ? 'Employer Portal' : 'Job Seeker Portal'}</span>
             <ArrowRight className="w-4 h-4" />
@@ -62,7 +62,7 @@ export const RouteProtectionNotice: React.FC<RouteProtectionNoticeProps> = ({
           {onSignOut && (
             <button
               onClick={onSignOut}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white border border-[#E5EAF0] hover:border-slate-300 text-[#101828] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white border border-[#DCE6FF] hover:border-slate-300 text-[#101828] text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <LogIn className="w-3.5 h-3.5 text-[#667085]" />
               <span>Sign In with Another Account</span>

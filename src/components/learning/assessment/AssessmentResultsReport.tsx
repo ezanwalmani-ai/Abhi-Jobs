@@ -53,14 +53,14 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
     : 'Just now';
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F3F6FF] py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-8">
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={onBackToLearn}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#566479] hover:text-[#102B4E] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#566479] hover:text-[#0B43E6] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Learn with ABHI</span>
@@ -69,7 +69,7 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
           <button
             type="button"
             onClick={onRetakeAssessment}
-            className="min-h-[40px] px-4 py-2 rounded-xl bg-white border border-[#D4DCE6] hover:border-[#102B4E] text-[#102B4E] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
+            className="min-h-[40px] px-4 py-2 rounded-xl bg-white border border-[#C2D4FF] hover:border-[#0B43E6] text-[#0B43E6] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Take New Assessment</span>
@@ -81,11 +81,11 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: EASE_PREMIUM }}
-          className="bg-[#102B4E] text-white rounded-2xl p-5 sm:p-6 space-y-6"
+          className="bg-[#0B43E6] text-white rounded-2xl p-5 sm:p-6 space-y-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
             <span>
-              <strong className="text-[#F47A24]">Personalised Career Readiness Report</strong>
+              <strong className="text-[#0B43E6]">Personalised Career Readiness Report</strong>
               {' · '}Completed {submittedDate}
             </span>
             <span>
@@ -112,7 +112,7 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
                 <p className="font-display text-3xl sm:text-4xl font-extrabold text-white tabular-nums">
                   {report.overallPracticalCorrect}/{report.overallPracticalTotal}
                 </p>
-                <p className="text-xs text-[#F47A24] font-semibold tabular-nums">
+                <p className="text-xs text-[#0B43E6] font-semibold tabular-nums">
                   {report.overallPracticalPercent}% accurate
                 </p>
               </div>
@@ -132,17 +132,17 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
         </motion.section>
 
         {/* 2. Candidate Profile + Education & Experience Summary */}
-        <section className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6">
+        <section className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
             {/* Candidate Profile Summary */}
             <div className="space-y-4">
-              <h2 className="font-display text-lg font-bold text-[#102B4E]">
+              <h2 className="font-display text-lg font-bold text-[#0B43E6]">
                 Candidate Profile Summary
               </h2>
-              <dl className="divide-y divide-[#E5EAF0] text-sm">
+              <dl className="divide-y divide-[#DCE6FF] text-sm">
                 <div className="py-2.5 flex justify-between gap-4">
                   <dt className="text-[#778397]">Full Name</dt>
-                  <dd className="font-semibold text-[#102B4E] text-right">
+                  <dd className="font-semibold text-[#0B43E6] text-right">
                     {record.basicInfo.fullName}
                   </dd>
                 </div>
@@ -160,7 +160,7 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
                 </div>
                 <div className="py-2.5 flex justify-between gap-4">
                   <dt className="text-[#778397]">Career Goal</dt>
-                  <dd className="font-semibold text-[#F47A24] text-right">
+                  <dd className="font-semibold text-[#0B43E6] text-right">
                     {CAREER_GOAL_LABELS[record.careerPreferences.careerGoal] || 'Career Growth'}
                   </dd>
                 </div>
@@ -174,14 +174,14 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
             </div>
 
             {/* Education & Experience Summary */}
-            <div className="space-y-4 lg:border-l lg:border-[#E5EAF0] lg:pl-10">
-              <h2 className="font-display text-lg font-bold text-[#102B4E]">
+            <div className="space-y-4 lg:border-l lg:border-[#DCE6FF] lg:pl-10">
+              <h2 className="font-display text-lg font-bold text-[#0B43E6]">
                 Education &amp; Experience Summary
               </h2>
-              <dl className="divide-y divide-[#E5EAF0] text-sm">
+              <dl className="divide-y divide-[#DCE6FF] text-sm">
                 <div className="py-2.5 flex justify-between gap-4">
                   <dt className="text-[#778397]">Qualification</dt>
-                  <dd className="font-semibold text-[#102B4E] text-right">
+                  <dd className="font-semibold text-[#0B43E6] text-right">
                     {record.education.highestQualification} in {record.education.fieldOfStudy}
                   </dd>
                 </div>
@@ -194,7 +194,7 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
                 </div>
                 <div className="py-2.5 flex justify-between gap-4">
                   <dt className="text-[#778397]">Experience Level</dt>
-                  <dd className="font-semibold text-[#102B4E] text-right capitalize">
+                  <dd className="font-semibold text-[#0B43E6] text-right capitalize">
                     {record.experience.experienceType} ({record.experience.totalWorkExperience})
                   </dd>
                 </div>
@@ -224,12 +224,12 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
         </section>
 
         {/* 3. Skill Assessment Results & Practical Domain Breakdown */}
-        <section className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-8">
+        <section className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
             {/* Self-Evaluated Skills */}
             <div className="lg:col-span-7 space-y-4">
               <div>
-                <h2 className="font-display text-lg font-bold text-[#102B4E]">
+                <h2 className="font-display text-lg font-bold text-[#0B43E6]">
                   Skill Assessment Results
                 </h2>
                 <p className="text-xs text-[#778397] mt-0.5">
@@ -245,8 +245,8 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
                       <span
                         className={`font-semibold tabular-nums ${
                           skill.level === 'Advanced' || skill.level === 'Intermediate'
-                            ? 'text-[#102B4E]'
-                            : 'text-[#F47A24]'
+                            ? 'text-[#0B43E6]'
+                            : 'text-[#0B43E6]'
                         }`}
                       >
                         {skill.level}
@@ -257,8 +257,8 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
                         style={{ width: `${skill.scorePercent}%` }}
                         className={`h-full rounded-full transition-all duration-300 ${
                           skill.level === 'Advanced' || skill.level === 'Intermediate'
-                            ? 'bg-[#102B4E]'
-                            : 'bg-[#F47A24]'
+                            ? 'bg-[#0B43E6]'
+                            : 'bg-[#0B43E6]'
                         }`}
                       />
                     </div>
@@ -268,9 +268,9 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
             </div>
 
             {/* Practical Knowledge Domain Results */}
-            <div className="lg:col-span-5 lg:border-l lg:border-[#E5EAF0] lg:pl-8 space-y-4">
+            <div className="lg:col-span-5 lg:border-l lg:border-[#DCE6FF] lg:pl-8 space-y-4">
               <div>
-                <h2 className="font-display text-lg font-bold text-[#102B4E]">
+                <h2 className="font-display text-lg font-bold text-[#0B43E6]">
                   Practical Knowledge Score
                 </h2>
                 <p className="text-xs text-[#778397] mt-0.5">
@@ -278,7 +278,7 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
                 </p>
               </div>
 
-              <div className="divide-y divide-[#E5EAF0]">
+              <div className="divide-y divide-[#DCE6FF]">
                 {report.practicalDomainScores.map((domain) => (
                   <div
                     key={domain.domain}
@@ -287,7 +287,7 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
                     <span className="text-[#253449] font-medium">{domain.label}</span>
                     <span
                       className={`font-bold tabular-nums shrink-0 ${
-                        domain.correct === domain.total ? 'text-emerald-700' : 'text-[#F47A24]'
+                        domain.correct === domain.total ? 'text-emerald-700' : 'text-[#0B43E6]'
                       }`}
                     >
                       {domain.correct}/{domain.total} ({domain.percent}%)
@@ -299,7 +299,7 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
               <button
                 type="button"
                 onClick={() => setShowScenarioReview((prev) => !prev)}
-                className="w-full min-h-[42px] px-4 py-2 rounded-xl border border-[#E5EAF0] hover:border-[#102B4E] text-xs font-semibold text-[#102B4E] inline-flex items-center justify-between cursor-pointer transition-colors"
+                className="w-full min-h-[42px] px-4 py-2 rounded-xl border border-[#DCE6FF] hover:border-[#0B43E6] text-xs font-semibold text-[#0B43E6] inline-flex items-center justify-between cursor-pointer transition-colors"
               >
                 <span>
                   {showScenarioReview
@@ -317,11 +317,11 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
 
           {/* Expandable Practical Scenario Review */}
           {showScenarioReview && (
-            <div className="pt-6 border-t border-[#E5EAF0] space-y-4">
-              <h3 className="font-display text-base font-bold text-[#102B4E]">
+            <div className="pt-6 border-t border-[#DCE6FF] space-y-4">
+              <h3 className="font-display text-base font-bold text-[#0B43E6]">
                 Practical Scenario Review
               </h3>
-              <div className="divide-y divide-[#E5EAF0]">
+              <div className="divide-y divide-[#DCE6FF]">
                 {PRACTICAL_KNOWLEDGE_QUESTIONS.map((q, idx) => {
                   const chosen = record.practicalAnswers[q.id];
                   const isCorrect = chosen === q.correctOptionId;
@@ -332,7 +332,7 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
                   return (
                     <div key={q.id} className="py-4 space-y-1.5 text-xs sm:text-sm">
                       <div className="flex items-start justify-between gap-3">
-                        <p className="font-semibold text-[#102B4E]">
+                        <p className="font-semibold text-[#0B43E6]">
                           {idx + 1}. {q.question}
                         </p>
                         <span
@@ -362,8 +362,8 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
 
         {/* 4. Strengths & Areas Requiring Improvement */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-4">
-            <h2 className="font-display text-lg font-bold text-[#102B4E]">Strengths</h2>
+          <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-4">
+            <h2 className="font-display text-lg font-bold text-[#0B43E6]">Strengths</h2>
             <ul className="space-y-3">
               {report.strengths.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2.5 text-sm text-[#253449]">
@@ -374,14 +374,14 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
             </ul>
           </div>
 
-          <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-4">
-            <h2 className="font-display text-lg font-bold text-[#102B4E]">
+          <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-4">
+            <h2 className="font-display text-lg font-bold text-[#0B43E6]">
               Areas Requiring Improvement
             </h2>
             <ul className="space-y-3">
               {report.areasForImprovement.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2.5 text-sm text-[#253449]">
-                  <AlertCircle className="w-4 h-4 text-[#F47A24] shrink-0 mt-0.5" />
+                  <AlertCircle className="w-4 h-4 text-[#0B43E6] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -390,25 +390,25 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
         </section>
 
         {/* 5. Recommended Courses */}
-        <section className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-6">
+        <section className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div className="space-y-1">
-              <p className="text-xs font-semibold text-[#F47A24]">Personalised Learning Path</p>
-              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#102B4E]">
+              <p className="text-xs font-semibold text-[#0B43E6]">Personalised Learning Path</p>
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0B43E6]">
                 Recommended Courses for You
               </h2>
             </div>
             <button
               type="button"
               onClick={onExploreCourses}
-              className="text-sm font-semibold text-[#102B4E] hover:text-[#F47A24] inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+              className="text-sm font-semibold text-[#0B43E6] hover:text-[#0B43E6] inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
             >
               <span>Browse Full Catalogue</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="divide-y divide-[#E5EAF0] border-t border-[#E5EAF0]">
+          <div className="divide-y divide-[#DCE6FF] border-t border-[#DCE6FF]">
             {report.recommendedCourses.map((course) => (
               <div
                 key={course.id}
@@ -416,11 +416,11 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
               >
                 <div className="space-y-1.5 min-w-0">
                   <p className="text-xs text-[#778397]">
-                    <span className="font-semibold text-[#102B4E]">{course.categoryName}</span>
+                    <span className="font-semibold text-[#0B43E6]">{course.categoryName}</span>
                     <span aria-hidden="true"> · </span>
-                    <span className="text-[#F47A24] font-semibold">{course.priority}</span>
+                    <span className="text-[#0B43E6] font-semibold">{course.priority}</span>
                   </p>
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#102B4E]">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-[#0B43E6]">
                     {course.title}
                   </h3>
                   <p className="text-sm text-[#566479] leading-relaxed">{course.reason}</p>
@@ -429,9 +429,9 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
                 <button
                   type="button"
                   onClick={onExploreCourses}
-                  className="min-h-[42px] px-4 py-2 rounded-xl border border-[#D4DCE6] hover:border-[#102B4E] text-[#102B4E] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                  className="min-h-[42px] px-4 py-2 rounded-xl border border-[#C2D4FF] hover:border-[#0B43E6] text-[#0B43E6] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-[#F47A24]" />
+                  <BookOpen className="w-3.5 h-3.5 text-[#0B43E6]" />
                   <span>Explore Category</span>
                 </button>
               </div>
@@ -440,15 +440,15 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
         </section>
 
         {/* 6. Suggested Next Steps & Consent Record */}
-        <section className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-6">
-          <h2 className="font-display text-xl font-extrabold text-[#102B4E]">
+        <section className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-6">
+          <h2 className="font-display text-xl font-extrabold text-[#0B43E6]">
             Suggested Next Steps
           </h2>
 
           <ol className="space-y-3">
             {report.suggestedNextSteps.map((step, idx) => (
               <li key={idx} className="flex items-start gap-3 text-sm text-[#253449]">
-                <span className="font-display text-xs font-bold text-[#F47A24] tabular-nums pt-0.5 shrink-0">
+                <span className="font-display text-xs font-bold text-[#0B43E6] tabular-nums pt-0.5 shrink-0">
                   0{idx + 1}
                 </span>
                 <span>{step}</span>
@@ -456,11 +456,11 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
             ))}
           </ol>
 
-          <div className="pt-4 border-t border-[#E5EAF0] flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+          <div className="pt-4 border-t border-[#DCE6FF] flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
             <button
               type="button"
               onClick={onExploreCourses}
-              className="min-h-[46px] px-6 py-3 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+              className="min-h-[46px] px-6 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
             >
               <span>Explore Free Courses</span>
               <ArrowRight className="w-4 h-4" />
@@ -468,22 +468,22 @@ export const AssessmentResultsReport: React.FC<AssessmentResultsReportProps> = (
             <button
               type="button"
               onClick={onNavigateResume}
-              className="min-h-[46px] px-5 py-3 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors"
+              className="min-h-[46px] px-5 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors"
             >
               Open Resume Builder
             </button>
             <button
               type="button"
               onClick={onNavigateJobs}
-              className="min-h-[46px] px-5 py-3 rounded-xl border border-[#D4DCE6] hover:border-[#102B4E] text-[#102B4E] text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors"
+              className="min-h-[46px] px-5 py-3 rounded-xl border border-[#C2D4FF] hover:border-[#0B43E6] text-[#0B43E6] text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors"
             >
               Browse Open Jobs
             </button>
           </div>
 
           {/* Transparent Consent Record */}
-          <div className="p-4 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] flex items-start gap-2.5 text-xs text-[#566479]">
-            <ShieldCheck className="w-4 h-4 text-[#102B4E] shrink-0 mt-0.5" />
+          <div className="p-4 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] flex items-start gap-2.5 text-xs text-[#566479]">
+            <ShieldCheck className="w-4 h-4 text-[#0B43E6] shrink-0 mt-0.5" />
             <span>
               <strong>Consent preferences recorded:</strong> Learning recommendations enabled · Recruitment consultant review:{' '}
               <strong>{record.recruitmentConsent ? 'Opted in' : 'Not shared (learning only)'}</strong>.

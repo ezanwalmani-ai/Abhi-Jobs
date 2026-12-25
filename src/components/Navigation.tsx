@@ -166,7 +166,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
       .toUpperCase() || 'A';
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E5EAF0] shadow-[0_1px_2px_rgba(16,43,78,0.03)]">
+    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E0E8FA] shadow-[0_1px_3px_rgba(10,42,115,0.04)]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 lg:h-[70px] gap-3 sm:gap-5 min-w-0">
           {/* LEFT: Official Exact abhi Jobs Logo */}
@@ -174,7 +174,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
             <button
               type="button"
               onClick={handleLogoClick}
-              className="flex items-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#102B4E]/30 rounded-lg py-1 transition-opacity hover:opacity-90"
+              className="flex items-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6]/30 rounded-lg py-1 transition-opacity hover:opacity-90"
               aria-label="ABHI JOBS Home"
             >
               <AbhiJobsLogo variant="horizontal" theme="color" size="sm" showTagline={false} />
@@ -189,10 +189,10 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                 type="button"
                 whileTap={{ scale: 0.98 }}
                 onClick={() => navigate(link.path)}
-                className={`group relative px-3.5 py-2.5 text-[14px] tracking-[-0.005em] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#102B4E]/25 ${
+                className={`group relative px-3.5 py-2.5 text-[14px] tracking-[-0.005em] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6]/25 ${
                   link.isActive
-                    ? 'text-[#102B4E] font-semibold'
-                    : 'text-[#475569] hover:text-[#102B4E] font-medium'
+                    ? 'text-[#0A2A73] font-bold'
+                    : 'text-[#3F527E] hover:text-[#0A2A73] font-semibold'
                 }`}
               >
                 <span>{link.label}</span>
@@ -200,10 +200,10 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                   <motion.span
                     layoutId="nav-active-underline"
                     transition={{ duration: 0.2, ease: EASE_PREMIUM }}
-                    className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#F47A24] rounded-full"
+                    className="absolute bottom-0 left-3.5 right-3.5 h-[3px] bg-[#FF4D00] rounded-full"
                   />
                 ) : (
-                  <span className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#102B4E]/30 rounded-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-150 ease-out" />
+                  <span className="absolute bottom-0 left-3.5 right-3.5 h-[3px] bg-[#0B43E6]/30 rounded-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-150 ease-out" />
                 )}
               </motion.button>
             ))}
@@ -225,11 +225,11 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                           : '/dashboard'
                     )
                   }
-                  className="hidden md:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg text-[13px] font-semibold text-[#102B4E] bg-[#FAFBFD] hover:bg-[#F1F5FA] border border-[#D4DCE6] hover:border-[#102B4E]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102B4E]/25"
+                  className="hidden md:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg text-[13px] font-semibold text-[#0B43E6] bg-[#F7F9FF] hover:bg-[#EEF3FF] border border-[#C2D4FF] hover:border-[#0B43E6]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6]/25"
                 >
                   {isAdmin ? (
                     <>
-                      <Shield className="w-3.5 h-3.5 text-[#F47A24]" />
+                      <Shield className="w-3.5 h-3.5 text-[#0B43E6]" />
                       <span>Admin Console</span>
                     </>
                   ) : isEmployer ? (
@@ -247,7 +247,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                       setNotifOpen((prev) => !prev);
                       setUserMenuOpen(false);
                     }}
-                    className="relative w-10 h-10 rounded-lg border border-[#E5EAF0] bg-white hover:bg-[#F6F8FB] hover:border-[#D4DCE6] flex items-center justify-center text-[#1E293B] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102B4E]/25"
+                    className="relative w-10 h-10 rounded-lg border border-[#DCE6FF] bg-white hover:bg-[#F3F6FF] hover:border-[#C2D4FF] flex items-center justify-center text-[#1E293B] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6]/25"
                     aria-label="Notifications"
                   >
                     <Bell className="w-4 h-4" />
@@ -259,7 +259,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                           animate={{ scale: 1, opacity: 1 }}
                           exit={{ scale: 0.5, opacity: 0 }}
                           transition={{ duration: 0.18, ease: EASE_PREMIUM }}
-                          className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F47A24] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white tabular-nums"
+                          className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF4D00] text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white tabular-nums"
                         >
                           {unreadCount > 9 ? '9+' : unreadCount}
                         </motion.span>
@@ -274,24 +274,24 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 6, scale: 0.98 }}
                         transition={{ duration: 0.16, ease: EASE_PREMIUM }}
-                        className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-xl border border-[#E5EAF0] shadow-lg overflow-hidden z-50"
+                        className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-white rounded-xl border border-[#DCE6FF] shadow-lg overflow-hidden z-50"
                       >
-                        <div className="px-4 py-3 border-b border-[#E5EAF0] flex items-center justify-between bg-[#F6F8FB]">
-                          <span className="text-xs font-bold text-[#102B4E] uppercase tracking-wider">
+                        <div className="px-4 py-3 border-b border-[#DCE6FF] flex items-center justify-between bg-[#F3F6FF]">
+                          <span className="text-xs font-bold text-[#0B43E6] uppercase tracking-wider">
                             Notifications
                           </span>
                           {unreadCount > 0 && (
                             <button
                               type="button"
                               onClick={markAllNotificationsAsRead}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#F47A24] hover:text-[#DE6816] cursor-pointer"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0B43E6] hover:text-[#0A2A73] cursor-pointer"
                             >
                               <CheckCheck className="w-3.5 h-3.5" />
                               Mark all read
                             </button>
                           )}
                         </div>
-                        <div className="max-h-72 overflow-y-auto divide-y divide-[#E5EAF0]">
+                        <div className="max-h-72 overflow-y-auto divide-y divide-[#DCE6FF]">
                           {roleNotifications.length === 0 ? (
                             <div className="px-4 py-8 text-center text-xs text-[#778397]">
                               You have no new notifications.
@@ -306,16 +306,16 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                                   setNotifOpen(false);
                                   if (n.link) navigate(n.link);
                                 }}
-                                className={`w-full text-left px-4 py-3 hover:bg-[#F6F8FB] transition-colors cursor-pointer ${
-                                  !n.read ? 'bg-[#FFF4EC]/50' : ''
+                                className={`w-full text-left px-4 py-3 hover:bg-[#F3F6FF] transition-colors cursor-pointer ${
+                                  !n.read ? 'bg-[#EEF3FF]/65' : ''
                                 }`}
                               >
                                 <div className="flex items-start justify-between gap-2">
-                                  <p className="text-xs font-semibold text-[#102B4E] leading-snug">
+                                  <p className="text-xs font-semibold text-[#0B43E6] leading-snug">
                                     {n.title}
                                   </p>
                                   {!n.read && (
-                                    <span className="w-2 h-2 rounded-full bg-[#F47A24] shrink-0 mt-1" />
+                                    <span className="w-2 h-2 rounded-full bg-[#FF4D00] shrink-0 mt-1" />
                                   )}
                                 </div>
                                 <p className="text-xs text-[#778397] mt-0.5 line-clamp-2 leading-relaxed">
@@ -341,17 +341,17 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                       setUserMenuOpen((prev) => !prev);
                       setNotifOpen(false);
                     }}
-                    className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-lg border border-[#E5EAF0] bg-white hover:bg-[#F6F8FB] transition-colors cursor-pointer h-10"
+                    className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-lg border border-[#DCE6FF] bg-white hover:bg-[#F3F6FF] transition-colors cursor-pointer h-10"
                     aria-label="Account menu"
                   >
                     {currentUser?.avatar ? (
                       <img
                         src={currentUser.avatar}
                         alt={displayName}
-                        className="w-7 h-7 rounded-md object-cover border border-[#E5EAF0]"
+                        className="w-7 h-7 rounded-md object-cover border border-[#DCE6FF]"
                       />
                     ) : (
-                      <div className="w-7 h-7 rounded-md bg-[#102B4E] text-white text-xs font-bold flex items-center justify-center">
+                      <div className="w-7 h-7 rounded-md bg-[#0B43E6] text-white text-xs font-bold flex items-center justify-center">
                         {userInitials}
                       </div>
                     )}
@@ -360,7 +360,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                     </span>
                     <ChevronDown
                       className={`w-3.5 h-3.5 text-[#778397] transition-transform duration-200 ${
-                        userMenuOpen ? 'rotate-180 text-[#102B4E]' : ''
+                        userMenuOpen ? 'rotate-180 text-[#0B43E6]' : ''
                       }`}
                     />
                   </button>
@@ -372,10 +372,10 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 6, scale: 0.98 }}
                         transition={{ duration: 0.16, ease: EASE_PREMIUM }}
-                        className="absolute right-0 mt-2 w-60 max-w-[calc(100vw-2rem)] bg-white rounded-xl border border-[#E5EAF0] shadow-lg overflow-hidden z-50"
+                        className="absolute right-0 mt-2 w-60 max-w-[calc(100vw-2rem)] bg-white rounded-xl border border-[#DCE6FF] shadow-lg overflow-hidden z-50"
                       >
-                        <div className="px-4 py-3 border-b border-[#E5EAF0] bg-[#F6F8FB]">
-                          <p className="text-sm font-bold text-[#102B4E] truncate">{displayName}</p>
+                        <div className="px-4 py-3 border-b border-[#DCE6FF] bg-[#F3F6FF]">
+                          <p className="text-sm font-bold text-[#0B43E6] truncate">{displayName}</p>
                           <p className="text-xs text-[#778397] truncate">{currentUser?.email}</p>
                         </div>
 
@@ -387,9 +387,9 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                                 setUserMenuOpen(false);
                                 navigate('/admin');
                               }}
-                              className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F6F8FB] hover:text-[#102B4E] flex items-center gap-2.5 cursor-pointer"
+                              className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F3F6FF] hover:text-[#0B43E6] flex items-center gap-2.5 cursor-pointer"
                             >
-                              <Shield className="w-4 h-4 text-[#F47A24]" />
+                              <Shield className="w-4 h-4 text-[#0B43E6]" />
                               <span>Admin &amp; Recruiter Console</span>
                             </button>
                           ) : isEmployer ? (
@@ -400,7 +400,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                                   setUserMenuOpen(false);
                                   navigate('/employer/dashboard');
                                 }}
-                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F6F8FB] hover:text-[#102B4E] flex items-center gap-2.5 cursor-pointer"
+                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F3F6FF] hover:text-[#0B43E6] flex items-center gap-2.5 cursor-pointer"
                               >
                                 <LayoutDashboard className="w-4 h-4 text-[#778397]" />
                                 <span>Employer Hub</span>
@@ -412,7 +412,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                                   setUserMenuOpen(false);
                                   navigate('/employer/profile');
                                 }}
-                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F6F8FB] hover:text-[#102B4E] flex items-center gap-2.5 cursor-pointer"
+                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F3F6FF] hover:text-[#0B43E6] flex items-center gap-2.5 cursor-pointer"
                               >
                                 <Building2 className="w-4 h-4 text-[#778397]" />
                                 <span>Company Profile</span>
@@ -424,7 +424,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                                   setUserMenuOpen(false);
                                   navigate('/employer/jobs');
                                 }}
-                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F6F8FB] hover:text-[#102B4E] flex items-center gap-2.5 cursor-pointer"
+                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F3F6FF] hover:text-[#0B43E6] flex items-center gap-2.5 cursor-pointer"
                               >
                                 <Briefcase className="w-4 h-4 text-[#778397]" />
                                 <span>Manage Jobs</span>
@@ -438,7 +438,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                                   setUserMenuOpen(false);
                                   navigate('/profile');
                                 }}
-                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F6F8FB] hover:text-[#102B4E] flex items-center gap-2.5 cursor-pointer"
+                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F3F6FF] hover:text-[#0B43E6] flex items-center gap-2.5 cursor-pointer"
                               >
                                 <User className="w-4 h-4 text-[#778397]" />
                                 <span>My Profile</span>
@@ -450,7 +450,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                                   setUserMenuOpen(false);
                                   navigate('/dashboard');
                                 }}
-                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F6F8FB] hover:text-[#102B4E] flex items-center gap-2.5 cursor-pointer"
+                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F3F6FF] hover:text-[#0B43E6] flex items-center gap-2.5 cursor-pointer"
                               >
                                 <LayoutDashboard className="w-4 h-4 text-[#778397]" />
                                 <span>My Dashboard</span>
@@ -462,7 +462,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                                   setUserMenuOpen(false);
                                   navigate('/resume');
                                 }}
-                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F6F8FB] hover:text-[#102B4E] flex items-center gap-2.5 cursor-pointer"
+                                className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F3F6FF] hover:text-[#0B43E6] flex items-center gap-2.5 cursor-pointer"
                               >
                                 <FileText className="w-4 h-4 text-[#778397]" />
                                 <span>Resume Builder</span>
@@ -476,14 +476,14 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                               setUserMenuOpen(false);
                               navigate(isEmployer ? '/employer/settings' : '/settings');
                             }}
-                            className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F6F8FB] hover:text-[#102B4E] flex items-center gap-2.5 cursor-pointer"
+                            className="w-full px-4 py-2.5 text-left text-sm text-[#253449] hover:bg-[#F3F6FF] hover:text-[#0B43E6] flex items-center gap-2.5 cursor-pointer"
                           >
                             <Settings className="w-4 h-4 text-[#778397]" />
                             <span>Settings</span>
                           </button>
                         </div>
 
-                        <div className="border-t border-[#E5EAF0] py-1.5">
+                        <div className="border-t border-[#DCE6FF] py-1.5">
                           <button
                             type="button"
                             onClick={handleSignOut}
@@ -503,14 +503,14 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                 <button
                   type="button"
                   onClick={() => navigate('/login')}
-                  className="px-4 py-2 rounded-lg text-sm font-semibold text-[#102B4E] hover:bg-[#F6F8FB] transition-colors cursor-pointer whitespace-nowrap"
+                  className="px-4 py-2 rounded-lg text-sm font-semibold text-[#0B43E6] hover:bg-[#F3F6FF] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Login
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('/register/job-seeker')}
-                  className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#F47A24] hover:bg-[#DE6816] text-white shadow-xs transition-colors cursor-pointer whitespace-nowrap"
+                  className="px-4 py-2 rounded-lg text-sm font-semibold bg-[#FF4D00] hover:bg-[#E04300] text-white shadow-xs transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Register
                 </button>
@@ -521,7 +521,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden w-11 h-11 rounded-lg border border-[#E5EAF0] bg-white hover:bg-[#F6F8FB] flex items-center justify-center text-[#102B4E] cursor-pointer shrink-0"
+              className="lg:hidden w-11 h-11 rounded-lg border border-[#DCE6FF] bg-white hover:bg-[#F3F6FF] flex items-center justify-center text-[#0B43E6] cursor-pointer shrink-0"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
             >
@@ -539,7 +539,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: EASE_PREMIUM }}
-            className="lg:hidden bg-white border-t border-[#E5EAF0] overflow-hidden"
+            className="lg:hidden bg-white border-t border-[#DCE6FF] overflow-hidden"
           >
             <div className="px-4 py-4 space-y-1">
               {navLinks.map((link) => (
@@ -552,16 +552,16 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                   }}
                   className={`w-full text-left px-3.5 py-3 rounded-lg text-sm font-medium transition-colors cursor-pointer flex items-center justify-between ${
                     link.isActive
-                      ? 'bg-[#FFF4EC] text-[#102B4E] font-semibold'
-                      : 'text-[#253449] hover:bg-[#F6F8FB]'
+                      ? 'bg-[#EEF3FF] text-[#0A2A73] font-bold'
+                      : 'text-[#253449] hover:bg-[#F3F6FF]'
                   }`}
                 >
                   <span>{link.label}</span>
-                  {link.isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#F47A24]" />}
+                  {link.isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00]" />}
                 </button>
               ))}
 
-              <div className="pt-3 mt-3 border-t border-[#E5EAF0] space-y-2">
+              <div className="pt-3 mt-3 border-t border-[#DCE6FF] space-y-2">
                 {isAuthenticated ? (
                   <>
                     <button
@@ -576,7 +576,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                               : '/dashboard'
                         );
                       }}
-                      className="w-full py-3 px-3.5 rounded-lg bg-[#102B4E] text-white text-sm font-semibold text-center cursor-pointer"
+                      className="w-full py-3 px-3.5 rounded-lg bg-[#0B43E6] text-white text-sm font-semibold text-center cursor-pointer"
                     >
                       {isAdmin ? 'Admin Console' : isEmployer ? 'Employer Hub' : 'My Dashboard'}
                     </button>
@@ -588,7 +588,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                             setMobileMenuOpen(false);
                             navigate('/employer/profile');
                           }}
-                          className="py-2.5 px-3 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#102B4E] cursor-pointer"
+                          className="py-2.5 px-3 rounded-lg border border-[#DCE6FF] text-xs font-semibold text-[#0B43E6] cursor-pointer"
                         >
                           Company Profile
                         </button>
@@ -598,7 +598,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                             setMobileMenuOpen(false);
                             navigate('/employer/post-job');
                           }}
-                          className="py-2.5 px-3 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#102B4E] cursor-pointer"
+                          className="py-2.5 px-3 rounded-lg border border-[#DCE6FF] text-xs font-semibold text-[#0B43E6] cursor-pointer"
                         >
                           Post a Job
                         </button>
@@ -612,7 +612,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                             setMobileMenuOpen(false);
                             navigate('/profile');
                           }}
-                          className="py-2.5 px-3 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#102B4E] cursor-pointer"
+                          className="py-2.5 px-3 rounded-lg border border-[#DCE6FF] text-xs font-semibold text-[#0B43E6] cursor-pointer"
                         >
                           My Profile
                         </button>
@@ -622,7 +622,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                             setMobileMenuOpen(false);
                             navigate('/resume');
                           }}
-                          className="py-2.5 px-3 rounded-lg border border-[#E5EAF0] text-xs font-semibold text-[#102B4E] cursor-pointer"
+                          className="py-2.5 px-3 rounded-lg border border-[#DCE6FF] text-xs font-semibold text-[#0B43E6] cursor-pointer"
                         >
                           Resume Builder
                         </button>
@@ -644,7 +644,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                         setMobileMenuOpen(false);
                         navigate('/login');
                       }}
-                      className="py-3 px-4 rounded-lg border border-[#E5EAF0] text-[#102B4E] text-sm font-semibold text-center cursor-pointer"
+                      className="py-3 px-4 rounded-lg border border-[#DCE6FF] text-[#0B43E6] text-sm font-semibold text-center cursor-pointer"
                     >
                       Login
                     </button>
@@ -654,7 +654,7 @@ export const Navigation: React.FC<NavigationProps> = ({ currentRoute, navigate }
                         setMobileMenuOpen(false);
                         navigate('/register/job-seeker');
                       }}
-                      className="py-3 px-4 rounded-lg bg-[#F47A24] text-white text-sm font-semibold text-center cursor-pointer"
+                      className="py-3 px-4 rounded-lg bg-[#FF4D00] text-white text-sm font-semibold text-center cursor-pointer"
                     >
                       Register
                     </button>

@@ -33,12 +33,12 @@ export const ProfileSectionShell: React.FC<ProfileSectionShellProps> = ({
   return (
     <section
       id={`profile-section-${id}`}
-      className="scroll-mt-24 bg-white rounded-xl border border-[#E5EAF0] transition-colors"
+      className="scroll-mt-24 bg-white rounded-xl border border-[#DCE6FF] transition-colors"
     >
       <div className="px-5 py-4 sm:px-6 sm:py-5 border-b border-[#EEF2F6] flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h2 className="text-base sm:text-[17px] font-semibold text-[#102B4E] tracking-tight">
+            <h2 className="text-base sm:text-[17px] font-semibold text-[#0B43E6] tracking-tight">
               {title}
             </h2>
             {countLabel && (
@@ -58,7 +58,7 @@ export const ProfileSectionShell: React.FC<ProfileSectionShellProps> = ({
               <button
                 type="button"
                 onClick={onAdd}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] sm:min-h-[36px] rounded-lg border border-[#F47A24]/35 bg-[#FFF7F1] hover:bg-[#FFF0E4] text-[#DE6816] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] sm:min-h-[36px] rounded-lg border border-[#0B43E6]/35 bg-[#FFF7F1] hover:bg-[#FFF0E4] text-[#0835BA] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5 shrink-0" />
                 <span>{addLabel}</span>
@@ -68,7 +68,7 @@ export const ProfileSectionShell: React.FC<ProfileSectionShellProps> = ({
               <button
                 type="button"
                 onClick={onEdit}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] sm:min-h-[36px] rounded-lg border border-[#D4DCE6] bg-white hover:bg-[#F6F8FB] hover:border-[#102B4E]/35 text-[#102B4E] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] sm:min-h-[36px] rounded-lg border border-[#C2D4FF] bg-white hover:bg-[#F3F6FF] hover:border-[#0B43E6]/35 text-[#0B43E6] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Pencil className="w-3.5 h-3.5 shrink-0" />
                 <span>{editLabel}</span>

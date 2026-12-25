@@ -199,13 +199,13 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
     return (
       <div className="min-h-[85vh] flex items-center justify-center px-4 py-12 bg-slate-50">
         <div className="max-w-md w-full bg-white rounded-xl p-5 sm:p-6 border border-slate-200 shadow-xl text-center space-y-6 animate-in zoom-in-95 duration-200">
-          <div className="w-20 h-20 rounded-2xl bg-[#F1F5FA] border border-[#D4DCE6] text-[#102B4E] flex items-center justify-center mx-auto shadow-sm">
-            <CheckCircle2 className="w-10 h-10 text-[#102B4E]" />
+          <div className="w-20 h-20 rounded-2xl bg-[#EEF3FF] border border-[#C2D4FF] text-[#0B43E6] flex items-center justify-center mx-auto shadow-sm">
+            <CheckCircle2 className="w-10 h-10 text-[#0B43E6]" />
           </div>
 
           <div className="space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EAF0] text-[#102B4E] text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5 text-[#102B4E]" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCE6FF] text-[#0B43E6] text-xs font-semibold">
+              <Sparkles className="w-3.5 h-3.5 text-[#0B43E6]" />
               Account Created Successfully
             </span>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -218,7 +218,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
 
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left text-xs text-slate-600 space-y-2">
             <div className="flex items-center gap-2 font-semibold text-slate-900">
-              <ShieldCheck className="w-4 h-4 text-[#102B4E]" />
+              <ShieldCheck className="w-4 h-4 text-[#0B43E6]" />
               <span>Job Seeker Credentials Registered</span>
             </div>
             <p className="text-slate-500">
@@ -229,7 +229,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
           <div className="space-y-3 pt-2">
             <button
               onClick={() => navigate('/job-seeker/onboarding')}
-              className="w-full py-3.5 px-6 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group cursor-pointer"
+              className="w-full py-3.5 px-6 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group cursor-pointer"
             >
               <span>Complete My Profile</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -237,7 +237,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
 
             <button
               onClick={() => navigate('/jobs')}
-              className="w-full py-3 px-6 rounded-xl bg-white border border-[#E5EAF0] hover:border-[#102B4E]/40 text-[#253449] font-semibold text-sm transition-all cursor-pointer"
+              className="w-full py-3 px-6 rounded-xl bg-white border border-[#DCE6FF] hover:border-[#0B43E6]/40 text-[#253449] font-semibold text-sm transition-all cursor-pointer"
             >
               Explore Jobs First
             </button>
@@ -248,7 +248,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] py-8 sm:py-14 px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+    <div className="min-h-screen bg-[#F3F6FF] py-8 sm:py-14 px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
       <ScrollProgress />
       <div className="max-w-xl w-full mx-auto space-y-8">
         {/* Header Title Section */}
@@ -262,12 +262,12 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
             >
               <AbhiJobsLogo variant="horizontal" theme="color" size="lg" className="mx-auto" />
             </button>
-            <div className="text-xs font-semibold uppercase tracking-widest text-[#F47A24]">
+            <div className="text-xs font-semibold uppercase tracking-widest text-[#0B43E6]">
               Candidate Registration
             </div>
             <TextMaskReveal
               as="h1"
-              className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#102B4E] tracking-tight"
+              className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0B43E6] tracking-tight"
               delay={0.1}
               duration={0.65}
             >
@@ -281,7 +281,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
 
         {/* Card Container */}
         <ScrollReveal direction="up" delay={0.06} distance={18}>
-          <div className="bg-white rounded-2xl p-5 sm:p-6 border border-[#E5EAF0] shadow-sm space-y-6">
+          <div className="bg-white rounded-2xl p-5 sm:p-6 border border-[#DCE6FF] shadow-sm space-y-6">
           {/* General Error Banner */}
           {errors.general && (
             <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-start gap-2.5">
@@ -344,7 +344,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
                   if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: '' }));
                 }}
                 placeholder="Enter your full name"
-                className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#102B4E] transition-all ${
+                className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B43E6] transition-all ${
                   errors.fullName ? 'border-red-400 bg-red-50/20' : 'border-slate-300'
                 }`}
               />
@@ -364,7 +364,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
                   if (errors.email) setErrors((prev) => ({ ...prev, email: '' }));
                 }}
                 placeholder="Enter your email address"
-                className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#102B4E] transition-all ${
+                className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B43E6] transition-all ${
                   errors.email ? 'border-red-400 bg-red-50/20' : 'border-slate-300'
                 }`}
               />
@@ -380,7 +380,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-xs font-semibold text-[#102B4E] hover:text-[#102B4E] flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-semibold text-[#0B43E6] hover:text-[#0B43E6] flex items-center gap-1 cursor-pointer"
                 >
                   {showPassword ? (
                     <>
@@ -405,7 +405,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
                     if (errors.password) setErrors((prev) => ({ ...prev, password: '' }));
                   }}
                   placeholder="Create a password"
-                  className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#102B4E] transition-all ${
+                  className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B43E6] transition-all ${
                     errors.password ? 'border-red-400 bg-red-50/20' : 'border-slate-300'
                   }`}
                 />
@@ -429,7 +429,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
               <label className="block text-xs font-bold text-slate-800 uppercase tracking-wide">
                 Mobile Number <span className="text-red-500">*</span>
               </label>
-              <div className="flex rounded-xl border border-slate-300 overflow-hidden focus-within:ring-2 focus-within:ring-[#102B4E] transition-all">
+              <div className="flex rounded-xl border border-slate-300 overflow-hidden focus-within:ring-2 focus-within:ring-[#0B43E6] transition-all">
                 <div className="bg-slate-100 border-r border-slate-300 px-3 py-3 flex items-center text-xs sm:text-sm font-semibold text-slate-700">
                   {countryCode}
                 </div>
@@ -456,7 +456,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
               <select
                 value={workStatus}
                 onChange={(e) => setWorkStatus(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#102B4E] cursor-pointer"
+                className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#0B43E6] cursor-pointer"
               >
                 <option value="Working">Working</option>
                 <option value="Looking for a job">Looking for a job</option>
@@ -476,21 +476,21 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
                   onClick={() => setExperienceLevel('experienced')}
                   className={`p-4 rounded-2xl border text-left transition-all flex items-start gap-3.5 cursor-pointer ${
                     experienceLevel === 'experienced'
-                      ? 'border-[#F47A24] bg-[#F47A24]/5 ring-2 ring-[#F47A24]'
-                      : 'border-[#E5EAF0] hover:border-[#102B4E]/40 bg-white'
+                      ? 'border-[#0B43E6] bg-[#0B43E6]/5 ring-2 ring-[#0B43E6]'
+                      : 'border-[#DCE6FF] hover:border-[#0B43E6]/40 bg-white'
                   }`}
                 >
                   <div
                     className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
                       experienceLevel === 'experienced'
-                        ? 'bg-[#102B4E] text-white'
-                        : 'bg-[#F6F8FB] text-[#778397]'
+                        ? 'bg-[#0B43E6] text-white'
+                        : 'bg-[#F3F6FF] text-[#778397]'
                     }`}
                   >
                     <Briefcase className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-[#102B4E]">I'm Experienced</div>
+                    <div className="text-sm font-bold text-[#0B43E6]">I'm Experienced</div>
                     <div className="text-xs text-[#778397] mt-0.5">I have worked in a corporate or professional role</div>
                   </div>
                 </button>
@@ -500,21 +500,21 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
                   onClick={() => setExperienceLevel('fresher')}
                   className={`p-4 rounded-2xl border text-left transition-all flex items-start gap-3.5 cursor-pointer ${
                     experienceLevel === 'fresher'
-                      ? 'border-[#F47A24] bg-[#F47A24]/5 ring-2 ring-[#F47A24]'
-                      : 'border-[#E5EAF0] hover:border-[#102B4E]/40 bg-white'
+                      ? 'border-[#0B43E6] bg-[#0B43E6]/5 ring-2 ring-[#0B43E6]'
+                      : 'border-[#DCE6FF] hover:border-[#0B43E6]/40 bg-white'
                   }`}
                 >
                   <div
                     className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
                       experienceLevel === 'fresher'
-                        ? 'bg-[#102B4E] text-white'
-                        : 'bg-[#F6F8FB] text-[#778397]'
+                        ? 'bg-[#0B43E6] text-white'
+                        : 'bg-[#F3F6FF] text-[#778397]'
                     }`}
                   >
                     <GraduationCap className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-[#102B4E]">I'm a Fresher</div>
+                    <div className="text-sm font-bold text-[#0B43E6]">I'm a Fresher</div>
                     <div className="text-xs text-[#778397] mt-0.5">I am a student or recent graduate seeking first job</div>
                   </div>
                 </button>
@@ -536,7 +536,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
                     if (errors.currentCity) setErrors((prev) => ({ ...prev, currentCity: '' }));
                   }}
                   placeholder="Enter your current city"
-                  className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#102B4E] transition-all ${
+                  className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B43E6] transition-all ${
                     errors.currentCity ? 'border-red-400 bg-red-50/20' : 'border-slate-300'
                   }`}
                 />
@@ -584,12 +584,12 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
                             setStateSearchQuery('');
                             if (errors.currentState) setErrors((prev) => ({ ...prev, currentState: '' }));
                           }}
-                          className={`w-full text-left px-4 py-2.5 text-xs hover:bg-[#F1F5FA] hover:text-[#102B4E] transition-colors flex items-center justify-between cursor-pointer ${
-                            currentState === st ? 'bg-[#F1F5FA] font-bold text-[#102B4E]' : 'text-slate-700'
+                          className={`w-full text-left px-4 py-2.5 text-xs hover:bg-[#EEF3FF] hover:text-[#0B43E6] transition-colors flex items-center justify-between cursor-pointer ${
+                            currentState === st ? 'bg-[#EEF3FF] font-bold text-[#0B43E6]' : 'text-slate-700'
                           }`}
                         >
                           <span>{st}</span>
-                          {currentState === st && <Check className="w-3.5 h-3.5 text-[#102B4E]" />}
+                          {currentState === st && <Check className="w-3.5 h-3.5 text-[#0B43E6]" />}
                         </button>
                       ))}
                       {filteredStates.length === 0 && (
@@ -609,7 +609,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
                   type="checkbox"
                   checked={marketingConsent}
                   onChange={(e) => setMarketingConsent(e.target.checked)}
-                  className="mt-1 h-4 w-4 rounded border-slate-300 text-[#102B4E] focus:ring-[#102B4E] cursor-pointer"
+                  className="mt-1 h-4 w-4 rounded border-slate-300 text-[#0B43E6] focus:ring-[#0B43E6] cursor-pointer"
                 />
                 <span className="text-xs text-slate-700 leading-relaxed">
                   Send me important updates &amp; promotions via SMS, email, and{' '}
@@ -636,14 +636,14 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
                     setTermsAccepted(e.target.checked);
                     if (errors.terms) setErrors((prev) => ({ ...prev, terms: '' }));
                   }}
-                  className="mt-1 h-4 w-4 rounded border-slate-300 text-[#102B4E] focus:ring-[#102B4E] cursor-pointer"
+                  className="mt-1 h-4 w-4 rounded border-slate-300 text-[#0B43E6] focus:ring-[#0B43E6] cursor-pointer"
                 />
                 <span className="text-xs text-slate-700 leading-relaxed">
                   By clicking Register, you agree to ABHI JOBS's{' '}
                   <button
                     type="button"
                     onClick={() => navigate('/terms')}
-                    className="font-bold text-[#102B4E] hover:underline cursor-pointer"
+                    className="font-bold text-[#0B43E6] hover:underline cursor-pointer"
                   >
                     Terms and Conditions
                   </button>{' '}
@@ -651,7 +651,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
                   <button
                     type="button"
                     onClick={() => navigate('/privacy')}
-                    className="font-bold text-[#102B4E] hover:underline cursor-pointer"
+                    className="font-bold text-[#0B43E6] hover:underline cursor-pointer"
                   >
                     Privacy Policy
                   </button>
@@ -668,7 +668,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
                 disabled={!termsAccepted || isSubmitting}
                 className={`w-full min-h-[46px] py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base shadow-sm transition-all flex items-center justify-center gap-2 ${
                   termsAccepted && !isSubmitting
-                    ? 'bg-[#F47A24] hover:bg-[#DE6816] text-white hover:shadow-md active:scale-[0.99] cursor-pointer'
+                    ? 'bg-[#0B43E6] hover:bg-[#0835BA] text-white hover:shadow-md active:scale-[0.99] cursor-pointer'
                     : 'bg-slate-200 text-slate-400 cursor-not-allowed border border-slate-200'
                 }`}
               >
@@ -702,13 +702,13 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
           </form>
 
           {/* 6. Existing Account & Hiring Enquiry */}
-          <div className="pt-4 border-t border-[#E5EAF0] text-center space-y-2 text-xs sm:text-sm text-[#778397]">
+          <div className="pt-4 border-t border-[#DCE6FF] text-center space-y-2 text-xs sm:text-sm text-[#778397]">
             <div>
               <span>Already have an account? </span>
               <button
                 type="button"
                 onClick={() => navigate('/login')}
-                className="font-bold text-[#102B4E] hover:underline cursor-pointer"
+                className="font-bold text-[#0B43E6] hover:underline cursor-pointer"
               >
                 Sign In
               </button>
@@ -718,7 +718,7 @@ export const JobSeekerRegisterPage: React.FC<JobSeekerRegisterPageProps> = ({ na
               <button
                 type="button"
                 onClick={() => navigate('/hire-talent')}
-                className="font-semibold text-[#F47A24] hover:underline cursor-pointer"
+                className="font-semibold text-[#0B43E6] hover:underline cursor-pointer"
               >
                 Submit a Hiring Requirement
               </button>

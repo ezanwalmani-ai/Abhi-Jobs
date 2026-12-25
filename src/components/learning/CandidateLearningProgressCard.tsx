@@ -250,8 +250,8 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
     <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5 min-w-0">
       <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div className="flex items-center gap-2 min-w-0">
-          <GraduationCap className="w-4 h-4 text-[#F47A24] shrink-0" />
-          <h2 className="text-sm sm:text-base font-bold text-[#102B4E] truncate">
+          <GraduationCap className="w-4 h-4 text-[#0B43E6] shrink-0" />
+          <h2 className="text-sm sm:text-base font-bold text-[#0B43E6] truncate">
             My Learning Progress
           </h2>
         </div>
@@ -259,7 +259,7 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
         <button
           type="button"
           onClick={() => navigate('/learning')}
-          className="text-xs font-bold text-[#102B4E] hover:text-[#F47A24] transition-colors cursor-pointer shrink-0 min-h-[32px]"
+          className="text-xs font-bold text-[#0B43E6] hover:text-[#0B43E6] transition-colors cursor-pointer shrink-0 min-h-[32px]"
         >
           Courses &rarr;
         </button>
@@ -273,28 +273,28 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
         <div className="space-y-5">
           {/* Responsive Summary Metric Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="rounded-xl border border-[#E5EAF0] bg-[#FAFBFD] p-3 min-w-0">
+            <div className="rounded-xl border border-[#DCE6FF] bg-[#F7F9FF] p-3 min-w-0">
               <p className="text-[11px] font-medium text-[#566479] truncate">Enrolled</p>
-              <p className="text-lg font-extrabold text-[#102B4E] tabular-nums leading-tight mt-0.5">
+              <p className="text-lg font-extrabold text-[#0B43E6] tabular-nums leading-tight mt-0.5">
                 {enrolments.length}
               </p>
             </div>
-            <div className="rounded-xl border border-[#E5EAF0] bg-[#FAFBFD] p-3 min-w-0">
+            <div className="rounded-xl border border-[#DCE6FF] bg-[#F7F9FF] p-3 min-w-0">
               <p className="text-[11px] font-medium text-[#566479] truncate">Lessons Done</p>
-              <p className="text-lg font-extrabold text-[#102B4E] tabular-nums leading-tight mt-0.5">
+              <p className="text-lg font-extrabold text-[#0B43E6] tabular-nums leading-tight mt-0.5">
                 {totalCompletedLessons}
               </p>
             </div>
-            <div className="rounded-xl border border-[#E5EAF0] bg-[#FAFBFD] p-3 min-w-0">
+            <div className="rounded-xl border border-[#DCE6FF] bg-[#F7F9FF] p-3 min-w-0">
               <p className="text-[11px] font-medium text-[#566479] truncate">Passed Quizzes</p>
               <p className="text-lg font-extrabold text-emerald-700 tabular-nums leading-tight mt-0.5">
                 {passedAssessmentsCount}
               </p>
             </div>
-            <div className="rounded-xl border border-[#E5EAF0] bg-[#FAFBFD] p-3 min-w-0">
+            <div className="rounded-xl border border-[#DCE6FF] bg-[#F7F9FF] p-3 min-w-0">
               <p className="text-[11px] font-medium text-[#566479] truncate">Certificates</p>
               <div className="flex items-baseline gap-1.5 mt-0.5">
-                <p className="text-lg font-extrabold text-[#102B4E] tabular-nums leading-tight">
+                <p className="text-lg font-extrabold text-[#0B43E6] tabular-nums leading-tight">
                   {certificates.length}
                 </p>
                 {pendingCertRequestsCount > 0 && (
@@ -339,7 +339,7 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <h3 className="text-xs sm:text-sm font-bold text-[#102B4E] break-words">
+                          <h3 className="text-xs sm:text-sm font-bold text-[#0B43E6] break-words">
                             {course.courseTitle}
                           </h3>
                           <p className="text-[11px] text-emerald-800 font-medium tabular-nums mt-0.5">
@@ -389,7 +389,7 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
                             <button
                               type="button"
                               onClick={() => setViewingCert(cert)}
-                              className="flex-1 min-h-[40px] px-3 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                              className="flex-1 min-h-[40px] px-3 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                             >
                               <Eye className="w-3.5 h-3.5 text-[#C59B43]" />
                               <span>View Certificate</span>
@@ -397,7 +397,7 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
                             <button
                               type="button"
                               onClick={() => void downloadCertificatePdf(cert)}
-                              className="min-h-[40px] px-3 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-white border border-emerald-200 hover:border-[#102B4E] text-[#102B4E] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                              className="min-h-[40px] px-3 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-white border border-emerald-200 hover:border-[#0B43E6] text-[#0B43E6] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                               aria-label={`Download PDF certificate for ${course.courseTitle}`}
                             >
                               <Download className="w-3.5 h-3.5" />
@@ -409,7 +409,7 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
                             type="button"
                             disabled={isRequestingThis}
                             onClick={() => void handleRequestCertificateReview(course)}
-                            className="flex-1 min-h-[40px] px-3 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                            className="flex-1 min-h-[40px] px-3 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
                           >
                             {isRequestingThis ? (
                               <>
@@ -428,7 +428,7 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
                         <button
                           type="button"
                           onClick={() => navigate(`/learning/courses/${course.courseSlug}/learn`)}
-                          className="w-full sm:w-auto flex-1 min-h-[40px] px-3 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-white border border-emerald-200 hover:border-[#102B4E] text-[#102B4E] text-xs font-semibold transition-colors cursor-pointer"
+                          className="w-full sm:w-auto flex-1 min-h-[40px] px-3 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-white border border-emerald-200 hover:border-[#0B43E6] text-[#0B43E6] text-xs font-semibold transition-colors cursor-pointer"
                         >
                           <span>Review Course</span>
                           <ArrowRight className="w-3 h-3" />
@@ -456,11 +456,11 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
                   return (
                     <div
                       key={course.courseId}
-                      className="p-3.5 rounded-2xl border border-[#E5EAF0] bg-[#FAFBFD] space-y-2.5 min-w-0"
+                      className="p-3.5 rounded-2xl border border-[#DCE6FF] bg-[#F7F9FF] space-y-2.5 min-w-0"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <h3 className="text-xs sm:text-sm font-bold text-[#102B4E] truncate">
+                          <h3 className="text-xs sm:text-sm font-bold text-[#0B43E6] truncate">
                             {course.courseTitle}
                           </h3>
                           <div className="text-[11px] text-[#778397] mt-0.5 tabular-nums">
@@ -473,14 +473,14 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
                               : ''}
                           </div>
                         </div>
-                        <span className="text-xs font-extrabold text-[#102B4E] tabular-nums shrink-0">
+                        <span className="text-xs font-extrabold text-[#0B43E6] tabular-nums shrink-0">
                           {course.progressPercent}%
                         </span>
                       </div>
 
-                      <div className="w-full bg-[#E5EAF0] rounded-full h-1.5 overflow-hidden">
+                      <div className="w-full bg-[#DCE6FF] rounded-full h-1.5 overflow-hidden">
                         <div
-                          className="bg-[#F47A24] h-1.5 rounded-full transition-all duration-300"
+                          className="bg-[#0B43E6] h-1.5 rounded-full transition-all duration-300"
                           style={{ width: `${course.progressPercent}%` }}
                         />
                       </div>
@@ -488,7 +488,7 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
                       <button
                         type="button"
                         onClick={() => navigate(`/learning/courses/${course.courseSlug}/learn`)}
-                        className="w-full min-h-[40px] inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-white border border-[#D4DCE6] hover:border-[#102B4E] text-[#102B4E] text-xs font-semibold transition-colors cursor-pointer"
+                        className="w-full min-h-[40px] inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-white border border-[#C2D4FF] hover:border-[#0B43E6] text-[#0B43E6] text-xs font-semibold transition-colors cursor-pointer"
                       >
                         <span>Continue Learning</span>
                         <ArrowRight className="w-3 h-3" />
@@ -504,18 +504,18 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
           {assessmentSummaries.length > 0 && (
             <div className="space-y-2.5 pt-1 border-t border-slate-100">
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#778397] flex items-center gap-1.5 pt-2">
-                <ClipboardCheck className="w-3.5 h-3.5 text-[#F47A24]" />
+                <ClipboardCheck className="w-3.5 h-3.5 text-[#0B43E6]" />
                 <span>Quiz &amp; Assessment Results</span>
               </p>
 
-              <div className="divide-y divide-[#E5EAF0] border-y border-[#E5EAF0]">
+              <div className="divide-y divide-[#DCE6FF] border-y border-[#DCE6FF]">
                 {assessmentSummaries.slice(0, 6).map((row) => (
                   <div
                     key={row.key}
                     className="py-3 flex items-start justify-between gap-3"
                   >
                     <div className="min-w-0 space-y-0.5">
-                      <p className="text-xs font-bold text-[#102B4E] truncate">
+                      <p className="text-xs font-bold text-[#0B43E6] truncate">
                         {row.assessmentTitle}
                       </p>
                       <p className="text-[11px] text-[#778397] truncate">
@@ -538,7 +538,7 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
                               onClick={() =>
                                 navigate(`/learning/courses/${row.courseSlug}/learn`)
                               }
-                              className="font-semibold text-[#102B4E] hover:text-[#F47A24] underline underline-offset-2 cursor-pointer"
+                              className="font-semibold text-[#0B43E6] hover:text-[#0B43E6] underline underline-offset-2 cursor-pointer"
                             >
                               Open
                             </button>
@@ -548,7 +548,7 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
                     </div>
 
                     <div className="text-right shrink-0 space-y-0.5">
-                      <p className="text-xs font-extrabold text-[#102B4E] tabular-nums">
+                      <p className="text-xs font-extrabold text-[#0B43E6] tabular-nums">
                         {row.latestScorePercent}%
                       </p>
                       <span
@@ -577,11 +577,11 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
         </div>
       ) : (
         <div className="p-6 rounded-2xl border border-dashed border-slate-200 text-center space-y-3 bg-slate-50/50">
-          <div className="w-10 h-10 mx-auto rounded-2xl bg-[#FFF4EC] border border-[#F47A24]/20 flex items-center justify-center text-[#F47A24]">
+          <div className="w-10 h-10 mx-auto rounded-2xl bg-[#EEF3FF] border border-[#0B43E6]/20 flex items-center justify-center text-[#0B43E6]">
             <GraduationCap className="w-5 h-5" />
           </div>
           <div className="space-y-1">
-            <div className="text-xs sm:text-sm font-bold text-[#102B4E]">
+            <div className="text-xs sm:text-sm font-bold text-[#0B43E6]">
               Your learning journey starts here.
             </div>
             <p className="text-[11px] text-[#566479] max-w-xs mx-auto">
@@ -591,7 +591,7 @@ export const CandidateLearningProgressCard: React.FC<CandidateLearningProgressCa
           <button
             type="button"
             onClick={() => navigate('/learning')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer min-h-[42px]"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer min-h-[42px]"
           >
             <span>Explore Learn with ABHI</span>
             <ArrowRight className="w-3.5 h-3.5" />

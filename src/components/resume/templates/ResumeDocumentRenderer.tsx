@@ -197,7 +197,7 @@ export const ResumeDocumentRenderer: React.FC<ResumeDocumentRendererProps> = ({
             {title}
           </h2>
           <div className="flex items-center gap-1 mt-1">
-            <span style={{ backgroundColor: '#F47A24' }} className="h-[2.5px] w-8 inline-block" />
+            <span style={{ backgroundColor: '#0B43E6' }} className="h-[2.5px] w-8 inline-block" />
             <span style={{ backgroundColor: accent }} className="h-px flex-1 opacity-25 inline-block" />
           </div>
         </div>
@@ -212,7 +212,7 @@ export const ResumeDocumentRenderer: React.FC<ResumeDocumentRendererProps> = ({
             className="w-2 h-2 rounded-xs shrink-0 inline-block"
           />
           <h2
-            style={{ color: '#102B4E', fontSize: `${typeScale.heading}px` }}
+            style={{ color: '#0B43E6', fontSize: `${typeScale.heading}px` }}
             className="font-extrabold uppercase tracking-wider"
           >
             {title}
@@ -265,7 +265,7 @@ export const ResumeDocumentRenderer: React.FC<ResumeDocumentRendererProps> = ({
             {renderSectionHeading(getSectionTitle('summary'), inSidebar)}
             <p
               className={`text-slate-700 whitespace-pre-line ${
-                isExecutive ? 'bg-slate-50/90 border-l-2 border-[#102B4E] pl-3.5 py-2.5 rounded-r-lg' : ''
+                isExecutive ? 'bg-slate-50/90 border-l-2 border-[#0B43E6] pl-3.5 py-2.5 rounded-r-lg' : ''
               }`}
             >
               {resume.summary}
@@ -620,13 +620,13 @@ export const ResumeDocumentRenderer: React.FC<ResumeDocumentRendererProps> = ({
   const renderHeaderBlock = () => {
     // 1. Modern Corporate & Sales/Marketing — Bold Colored Banner Header
     if (isBannerHeader) {
-      const bannerBg = templateId === 'sales-marketing' ? '#102B4E' : accent;
+      const bannerBg = templateId === 'sales-marketing' ? '#0B43E6' : accent;
       return (
         <header
           style={{
             backgroundColor: bannerBg,
             padding: '32px 44px',
-            borderBottom: templateId === 'sales-marketing' ? `4px solid ${accent}` : '4px solid #F47A24',
+            borderBottom: templateId === 'sales-marketing' ? `4px solid ${accent}` : '4px solid #0B43E6',
           }}
           className="text-white"
         >
@@ -643,7 +643,7 @@ export const ResumeDocumentRenderer: React.FC<ResumeDocumentRendererProps> = ({
               {displayTitle && (
                 <p
                   style={{ fontSize: `${typeScale.title}px` }}
-                  className="font-semibold text-[#F47A24]"
+                  className="font-semibold text-[#0B43E6]"
                 >
                   {displayTitle}
                 </p>
@@ -728,7 +728,7 @@ export const ResumeDocumentRenderer: React.FC<ResumeDocumentRendererProps> = ({
               </h1>
             )}
             {displayTitle && (
-              <p style={{ fontSize: `${typeScale.title}px` }} className="font-semibold text-[#F47A24]">
+              <p style={{ fontSize: `${typeScale.title}px` }} className="font-semibold text-[#0B43E6]">
                 {displayTitle}
               </p>
             )}
@@ -752,7 +752,7 @@ export const ResumeDocumentRenderer: React.FC<ResumeDocumentRendererProps> = ({
           <div className="space-y-1.5 min-w-0">
             {displayName && (
               <h1
-                style={{ color: '#102B4E', fontSize: `${typeScale.name + 2}px`, lineHeight: 1.1 }}
+                style={{ color: '#0B43E6', fontSize: `${typeScale.name + 2}px`, lineHeight: 1.1 }}
                 className="font-black tracking-tight"
               >
                 {displayName}
@@ -922,7 +922,7 @@ export const ResumeDocumentRenderer: React.FC<ResumeDocumentRendererProps> = ({
                 </h1>
               )}
               {displayTitle && (
-                <p className="font-semibold text-[#F47A24] mt-1" style={{ fontSize: `${typeScale.title - 1}px` }}>
+                <p className="font-semibold text-[#0B43E6] mt-1" style={{ fontSize: `${typeScale.title - 1}px` }}>
                   {displayTitle}
                 </p>
               )}

@@ -110,7 +110,7 @@ export const DEFAULT_DESIGN_SETTINGS: ResumeDesignSettings = {
   fontSize: 'standard',
   lineSpacing: 'normal',
   margins: 'standard',
-  accentColor: '#102B4E',
+  accentColor: '#0B43E6',
   sectionOrder: [...DEFAULT_SECTION_ORDER],
   sectionTitles: {},
   hiddenSections: [],

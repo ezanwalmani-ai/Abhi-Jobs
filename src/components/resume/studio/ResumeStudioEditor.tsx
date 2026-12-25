@@ -366,14 +366,14 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
   return (
     <div className="space-y-4">
       {/* 1. Top Studio Header Bar */}
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] px-3.5 py-3 sm:px-5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] px-3.5 py-3 sm:px-5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
         {/* Left: Back + Editable Title */}
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <button
             type="button"
             onClick={onBackToLanding}
             title="Back to Saved Resumes"
-            className="min-h-[40px] min-w-[40px] rounded-xl border border-[#E5EAF0] hover:bg-[#F6F8FB] text-[#102B4E] inline-flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+            className="min-h-[40px] min-w-[40px] rounded-xl border border-[#DCE6FF] hover:bg-[#F3F6FF] text-[#0B43E6] inline-flex items-center justify-center shrink-0 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
@@ -385,10 +385,10 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
               onChange={(e) => onChange({ title: e.target.value })}
               placeholder="Untitled Resume"
               aria-label="Resume title"
-              className="w-full text-sm sm:text-base font-extrabold text-[#102B4E] bg-transparent border border-transparent hover:border-[#E5EAF0] focus:border-[#102B4E] focus:bg-[#F6F8FB] rounded-lg px-2 py-1 focus:outline-none truncate"
+              className="w-full text-sm sm:text-base font-extrabold text-[#0B43E6] bg-transparent border border-transparent hover:border-[#DCE6FF] focus:border-[#0B43E6] focus:bg-[#F3F6FF] rounded-lg px-2 py-1 focus:outline-none truncate"
             />
             <div className="flex items-center gap-2 px-2 text-[11px] text-[#778397]">
-              <span className="font-semibold text-[#102B4E]">{completion.total}% complete</span>
+              <span className="font-semibold text-[#0B43E6]">{completion.total}% complete</span>
               <span>·</span>
               <span className="truncate">{templateSpec.name}</span>
             </div>
@@ -404,7 +404,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                 : saveStatus === 'saving'
                 ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                : 'bg-[#F6F8FB] text-[#778397] border border-[#E5EAF0]'
+                : 'bg-[#F3F6FF] text-[#778397] border border-[#DCE6FF]'
             }`}
           >
             {saveStatus === 'saving' ? (
@@ -425,16 +425,16 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
           <button
             type="button"
             onClick={() => onOpenWizard(1)}
-            className="min-h-[40px] px-3 py-2 rounded-xl border border-[#E5EAF0] hover:border-[#102B4E]/30 hover:bg-[#F6F8FB] text-[#253449] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[40px] px-3 py-2 rounded-xl border border-[#DCE6FF] hover:border-[#0B43E6]/30 hover:bg-[#F3F6FF] text-[#253449] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <ListChecks className="w-3.5 h-3.5 text-[#F47A24]" />
+            <ListChecks className="w-3.5 h-3.5 text-[#0B43E6]" />
             <span className="hidden sm:inline">Guided Steps</span>
           </button>
 
           <button
             type="button"
             onClick={onManualSave}
-            className="min-h-[40px] px-3.5 py-2 rounded-xl border border-[#E5EAF0] hover:border-[#102B4E]/30 hover:bg-[#F6F8FB] text-[#102B4E] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[40px] px-3.5 py-2 rounded-xl border border-[#DCE6FF] hover:border-[#0B43E6]/30 hover:bg-[#F3F6FF] text-[#0B43E6] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" />
             <span>Save</span>
@@ -443,7 +443,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
           <button
             type="button"
             onClick={onOpenPdfPreview}
-            className="min-h-[40px] px-4 py-2 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-bold shadow-xs inline-flex items-center gap-1.5 transition-all cursor-pointer"
+            className="min-h-[40px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs font-bold shadow-xs inline-flex items-center gap-1.5 transition-all cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download PDF</span>
@@ -452,7 +452,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
       </div>
 
       {/* 2. Mobile / Tablet Segmented Mode Switcher */}
-      <div className="xl:hidden grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white border border-[#E5EAF0] shadow-2xs">
+      <div className="xl:hidden grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white border border-[#DCE6FF] shadow-2xs">
         {[
           { id: 'edit' as const, label: 'Edit', icon: Edit3 },
           { id: 'design' as const, label: 'Design', icon: Palette },
@@ -467,11 +467,11 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
               onClick={() => setMobileMode(mode.id)}
               className={`min-h-[44px] rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 active
-                  ? 'bg-[#102B4E] text-white shadow-xs'
-                  : 'text-[#778397] hover:bg-[#F6F8FB] hover:text-[#102B4E]'
+                  ? 'bg-[#0B43E6] text-white shadow-xs'
+                  : 'text-[#778397] hover:bg-[#F3F6FF] hover:text-[#0B43E6]'
               }`}
             >
-              <Icon className={`w-4 h-4 ${active ? 'text-[#F47A24]' : ''}`} />
+              <Icon className={`w-4 h-4 ${active ? 'text-[#0B43E6]' : ''}`} />
               <span>{mode.label}</span>
             </button>
           );
@@ -482,19 +482,19 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
         {/* LEFT PANE: Content Editor & Quality Assistant */}
         <section
-          className={`xl:col-span-4 bg-white rounded-2xl border border-[#E5EAF0] shadow-2xs overflow-hidden flex flex-col xl:max-h-[calc(100vh-12rem)] ${
+          className={`xl:col-span-4 bg-white rounded-2xl border border-[#DCE6FF] shadow-2xs overflow-hidden flex flex-col xl:max-h-[calc(100vh-12rem)] ${
             mobileMode === 'edit' ? 'flex' : 'hidden xl:flex'
           }`}
         >
           {/* Left Pane Top Tab Bar */}
-          <div className="p-3 border-b border-[#E5EAF0] bg-[#FAFBFD] grid grid-cols-2 gap-1.5 shrink-0">
+          <div className="p-3 border-b border-[#DCE6FF] bg-[#F7F9FF] grid grid-cols-2 gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => setLeftTab('content')}
               className={`min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 leftTab === 'content'
-                  ? 'bg-[#102B4E] text-white shadow-2xs'
-                  : 'text-[#778397] hover:text-[#102B4E] hover:bg-white'
+                  ? 'bg-[#0B43E6] text-white shadow-2xs'
+                  : 'text-[#778397] hover:text-[#0B43E6] hover:bg-white'
               }`}
             >
               <Edit3 className="w-3.5 h-3.5" />
@@ -505,8 +505,8 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
               onClick={() => setLeftTab('quality')}
               className={`min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 leftTab === 'quality'
-                  ? 'bg-[#102B4E] text-white shadow-2xs'
-                  : 'text-[#778397] hover:text-[#102B4E] hover:bg-white'
+                  ? 'bg-[#0B43E6] text-white shadow-2xs'
+                  : 'text-[#778397] hover:text-[#0B43E6] hover:bg-white'
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -530,8 +530,8 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                         onClick={() => setActiveSection(sec.id)}
                         className={`min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                           isActive
-                            ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs'
-                            : 'bg-[#F6F8FB] text-[#253449] border-[#E5EAF0] hover:border-[#102B4E]/30'
+                            ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs'
+                            : 'bg-[#F3F6FF] text-[#253449] border-[#DCE6FF] hover:border-[#0B43E6]/30'
                         }`}
                       >
                         {sec.label}
@@ -542,7 +542,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
 
                 {/* Custom Section Heading Rename (for standard sections) */}
                 {activeSectionKey && (
-                  <div className="p-3 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] flex items-center justify-between gap-2">
+                  <div className="p-3 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] flex items-center justify-between gap-2">
                     <label className="text-[11px] font-bold text-[#778397] shrink-0">
                       Heading:
                     </label>
@@ -560,7 +560,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                           },
                         })
                       }
-                      className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white border border-[#E5EAF0] text-xs font-semibold text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                      className="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white border border-[#DCE6FF] text-xs font-semibold text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                     />
                   </div>
                 )}
@@ -578,7 +578,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                           value={resume.fullName}
                           onChange={(e) => onChange({ fullName: e.target.value })}
                           placeholder="e.g. Ananya Sharma"
-                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-xs sm:text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-xs sm:text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                         />
                       </div>
 
@@ -591,7 +591,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                           value={resume.professionalTitle}
                           onChange={(e) => onChange({ professionalTitle: e.target.value })}
                           placeholder="e.g. Senior Financial Analyst"
-                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-xs sm:text-sm text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-xs sm:text-sm text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                         />
                       </div>
 
@@ -604,7 +604,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                           value={resume.email}
                           onChange={(e) => onChange({ email: e.target.value })}
                           placeholder="name@email.com"
-                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-xs text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-xs text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                         />
                       </div>
 
@@ -617,7 +617,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                           value={resume.phone}
                           onChange={(e) => onChange({ phone: e.target.value })}
                           placeholder="+91 98765 43210"
-                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-xs text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-xs text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                         />
                       </div>
 
@@ -630,7 +630,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                           value={resume.city}
                           onChange={(e) => onChange({ city: e.target.value })}
                           placeholder="Bengaluru"
-                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-xs text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-xs text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                         />
                       </div>
 
@@ -643,7 +643,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                           value={resume.state}
                           onChange={(e) => onChange({ state: e.target.value })}
                           placeholder="Karnataka"
-                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-xs text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-xs text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                         />
                       </div>
 
@@ -656,7 +656,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                           value={resume.linkedIn}
                           onChange={(e) => onChange({ linkedIn: e.target.value })}
                           placeholder="linkedin.com/in/yourname"
-                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-xs text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-xs text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                         />
                       </div>
 
@@ -669,27 +669,27 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                           value={resume.portfolio}
                           onChange={(e) => onChange({ portfolio: e.target.value })}
                           placeholder="yourportfolio.com"
-                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-xs text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                          className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-xs text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                         />
                       </div>
                     </div>
 
                     {/* Optional Photo Block */}
-                    <div className="p-3 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] flex items-center justify-between gap-3">
+                    <div className="p-3 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5 min-w-0">
                         {resume.photoUrl ? (
                           <img
                             src={resume.photoUrl}
                             alt="Profile"
-                            className="w-10 h-10 rounded-full object-cover border border-[#E5EAF0] shrink-0"
+                            className="w-10 h-10 rounded-full object-cover border border-[#DCE6FF] shrink-0"
                           />
                         ) : (
-                          <div className="w-10 h-10 rounded-full bg-white border border-[#E5EAF0] flex items-center justify-center text-[#778397] shrink-0">
+                          <div className="w-10 h-10 rounded-full bg-white border border-[#DCE6FF] flex items-center justify-center text-[#778397] shrink-0">
                             <Upload className="w-4 h-4" />
                           </div>
                         )}
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-[#102B4E]">
+                          <div className="text-xs font-bold text-[#0B43E6]">
                             Profile Photo (Optional)
                           </div>
                           <label className="inline-flex items-center gap-1.5 text-[11px] text-[#778397] cursor-pointer mt-0.5">
@@ -697,13 +697,13 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                               type="checkbox"
                               checked={resume.showPhoto}
                               onChange={(e) => onChange({ showPhoto: e.target.checked })}
-                              className="accent-[#102B4E]"
+                              className="accent-[#0B43E6]"
                             />
                             <span>Show on resume</span>
                           </label>
                         </div>
                       </div>
-                      <label className="px-3 py-1.5 rounded-lg bg-white border border-[#E5EAF0] hover:border-[#102B4E] text-[11px] font-bold text-[#102B4E] cursor-pointer shrink-0">
+                      <label className="px-3 py-1.5 rounded-lg bg-white border border-[#DCE6FF] hover:border-[#0B43E6] text-[11px] font-bold text-[#0B43E6] cursor-pointer shrink-0">
                         Upload
                         <input
                           type="file"
@@ -724,13 +724,13 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                       value={resume.summary}
                       onChange={(e) => onChange({ summary: e.target.value })}
                       placeholder="Write a 2–4 sentence professional summary grounded in your actual experience and target role..."
-                      className="w-full p-3 rounded-xl border border-[#E5EAF0] text-xs sm:text-sm text-[#102B4E] leading-relaxed focus:outline-none focus:border-[#102B4E]"
+                      className="w-full p-3 rounded-xl border border-[#DCE6FF] text-xs sm:text-sm text-[#0B43E6] leading-relaxed focus:outline-none focus:border-[#0B43E6]"
                     />
 
                     {/* Fact-safe AI writing buttons */}
-                    <div className="p-3 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] space-y-2.5">
-                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#102B4E]">
-                        <Sparkles className="w-3.5 h-3.5 text-[#F47A24]" />
+                    <div className="p-3 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] space-y-2.5">
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0B43E6]">
+                        <Sparkles className="w-3.5 h-3.5 text-[#0B43E6]" />
                         <span>AI Writing Assistance (Fact-Safe)</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -748,7 +748,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                             onClick={() =>
                               setSummarySuggestion(generateSummarySuggestion(resume, btn.id))
                             }
-                            className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E5EAF0] hover:border-[#F47A24] text-[11px] font-semibold text-[#102B4E] cursor-pointer transition-colors"
+                            className="px-2.5 py-1.5 rounded-lg bg-white border border-[#DCE6FF] hover:border-[#0B43E6] text-[11px] font-semibold text-[#0B43E6] cursor-pointer transition-colors"
                           >
                             {btn.label}
                           </button>
@@ -756,7 +756,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                       </div>
 
                       {summarySuggestion && (
-                        <div className="p-3 rounded-xl bg-white border border-[#F47A24]/40 space-y-2">
+                        <div className="p-3 rounded-xl bg-white border border-[#0B43E6]/40 space-y-2">
                           <p className="text-xs text-[#253449] leading-relaxed">
                             {summarySuggestion.text}
                           </p>
@@ -768,14 +768,14 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                 onChange({ summary: summarySuggestion.text });
                                 setSummarySuggestion(null);
                               }}
-                              className="px-3 py-1.5 rounded-lg bg-[#102B4E] text-white text-[11px] font-bold cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg bg-[#0B43E6] text-white text-[11px] font-bold cursor-pointer"
                             >
                               Apply Suggestion
                             </button>
                             <button
                               type="button"
                               onClick={() => setSummarySuggestion(null)}
-                              className="px-3 py-1.5 rounded-lg border border-[#E5EAF0] text-[#778397] text-[11px] font-semibold cursor-pointer"
+                              className="px-3 py-1.5 rounded-lg border border-[#DCE6FF] text-[#778397] text-[11px] font-semibold cursor-pointer"
                             >
                               Dismiss
                             </button>
@@ -792,14 +792,14 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                     <button
                       type="button"
                       onClick={addExperience}
-                      className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <Plus className="w-4 h-4 text-[#F47A24]" />
+                      <Plus className="w-4 h-4 text-[#0B43E6]" />
                       <span>Add Experience Entry</span>
                     </button>
 
                     {resume.experiences.length === 0 ? (
-                      <div className="p-5 rounded-xl bg-[#F6F8FB] border border-dashed border-[#CBD5E1] text-center text-xs text-[#778397]">
+                      <div className="p-5 rounded-xl bg-[#F3F6FF] border border-dashed border-[#CBD5E1] text-center text-xs text-[#778397]">
                         No work experience entries yet. Add your roles or internships above.
                       </div>
                     ) : (
@@ -807,10 +807,10 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                         {resume.experiences.map((exp, expIdx) => (
                           <div
                             key={exp.id}
-                            className="p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] space-y-2.5"
+                            className="p-3.5 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] space-y-2.5"
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs font-extrabold text-[#102B4E] truncate">
+                              <span className="text-xs font-extrabold text-[#0B43E6] truncate">
                                 {exp.jobTitle || `Role #${expIdx + 1}`}
                               </span>
                               <div className="flex items-center gap-1 shrink-0">
@@ -819,7 +819,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                   onClick={() => moveExperience(expIdx, -1)}
                                   disabled={expIdx === 0}
                                   title="Move up"
-                                  className="p-1.5 rounded-lg border border-[#E5EAF0] bg-white text-[#253449] disabled:opacity-35 cursor-pointer"
+                                  className="p-1.5 rounded-lg border border-[#DCE6FF] bg-white text-[#253449] disabled:opacity-35 cursor-pointer"
                                 >
                                   <ArrowUp className="w-3 h-3" />
                                 </button>
@@ -828,7 +828,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                   onClick={() => moveExperience(expIdx, 1)}
                                   disabled={expIdx === resume.experiences.length - 1}
                                   title="Move down"
-                                  className="p-1.5 rounded-lg border border-[#E5EAF0] bg-white text-[#253449] disabled:opacity-35 cursor-pointer"
+                                  className="p-1.5 rounded-lg border border-[#DCE6FF] bg-white text-[#253449] disabled:opacity-35 cursor-pointer"
                                 >
                                   <ArrowDown className="w-3 h-3" />
                                 </button>
@@ -836,7 +836,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                   type="button"
                                   onClick={() => duplicateExperience(exp.id)}
                                   title="Duplicate entry"
-                                  className="p-1.5 rounded-lg border border-[#E5EAF0] bg-white text-[#102B4E] hover:bg-[#F6F8FB] cursor-pointer"
+                                  className="p-1.5 rounded-lg border border-[#DCE6FF] bg-white text-[#0B43E6] hover:bg-[#F3F6FF] cursor-pointer"
                                 >
                                   <Copy className="w-3 h-3" />
                                 </button>
@@ -859,7 +859,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                   updateExperience(exp.id, { jobTitle: e.target.value })
                                 }
                                 placeholder="Job Title"
-                                className="px-2.5 py-2 rounded-lg bg-white border border-[#E5EAF0] text-xs text-[#102B4E]"
+                                className="px-2.5 py-2 rounded-lg bg-white border border-[#DCE6FF] text-xs text-[#0B43E6]"
                               />
                               <input
                                 type="text"
@@ -868,7 +868,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                   updateExperience(exp.id, { companyName: e.target.value })
                                 }
                                 placeholder="Company Name"
-                                className="px-2.5 py-2 rounded-lg bg-white border border-[#E5EAF0] text-xs text-[#102B4E]"
+                                className="px-2.5 py-2 rounded-lg bg-white border border-[#DCE6FF] text-xs text-[#0B43E6]"
                               />
                               <input
                                 type="text"
@@ -877,7 +877,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                   updateExperience(exp.id, { location: e.target.value })
                                 }
                                 placeholder="Location"
-                                className="px-2.5 py-2 rounded-lg bg-white border border-[#E5EAF0] text-xs text-[#102B4E]"
+                                className="px-2.5 py-2 rounded-lg bg-white border border-[#DCE6FF] text-xs text-[#0B43E6]"
                               />
                               <select
                                 value={exp.employmentType}
@@ -886,7 +886,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                     employmentType: e.target.value as any,
                                   })
                                 }
-                                className="px-2.5 py-2 rounded-lg bg-white border border-[#E5EAF0] text-xs text-[#102B4E]"
+                                className="px-2.5 py-2 rounded-lg bg-white border border-[#DCE6FF] text-xs text-[#0B43E6]"
                               >
                                 <option value="Full-time">Full-time</option>
                                 <option value="Part-time">Part-time</option>
@@ -915,7 +915,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                   }
                                 }}
                                 placeholder="Start (e.g. Jan 2022)"
-                                className="px-2.5 py-2 rounded-lg bg-white border border-[#E5EAF0] text-xs text-[#102B4E]"
+                                className="px-2.5 py-2 rounded-lg bg-white border border-[#DCE6FF] text-xs text-[#0B43E6]"
                               />
                               <input
                                 type="text"
@@ -940,7 +940,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                   }
                                 }}
                                 placeholder="End (e.g. Dec 2024)"
-                                className="px-2.5 py-2 rounded-lg bg-white border border-[#E5EAF0] text-xs text-[#102B4E] disabled:opacity-50"
+                                className="px-2.5 py-2 rounded-lg bg-white border border-[#DCE6FF] text-xs text-[#0B43E6] disabled:opacity-50"
                               />
                             </div>
 
@@ -953,7 +953,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                     currentlyWorking: e.target.checked,
                                   })
                                 }
-                                className="accent-[#102B4E]"
+                                className="accent-[#0B43E6]"
                               />
                               <span>I currently work here</span>
                             </label>
@@ -971,7 +971,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                       responsibilities: [...exp.responsibilities, ''],
                                     })
                                   }
-                                  className="text-[11px] font-bold text-[#F47A24] hover:underline cursor-pointer"
+                                  className="text-[11px] font-bold text-[#0B43E6] hover:underline cursor-pointer"
                                 >
                                   + Bullet
                                 </button>
@@ -989,7 +989,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                         updateExperience(exp.id, { responsibilities: next });
                                       }}
                                       placeholder="Describe an authentic responsibility or achievement..."
-                                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#E5EAF0] text-xs text-[#102B4E] leading-relaxed"
+                                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#DCE6FF] text-xs text-[#0B43E6] leading-relaxed"
                                     />
                                     <div className="flex flex-col gap-1">
                                       <button
@@ -1008,7 +1008,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                             note: res.note,
                                           });
                                         }}
-                                        className="p-1.5 rounded-lg bg-[#F47A24]/10 text-[#F47A24] hover:bg-[#F47A24]/20 cursor-pointer"
+                                        className="p-1.5 rounded-lg bg-[#0B43E6]/10 text-[#0B43E6] hover:bg-[#0B43E6]/20 cursor-pointer"
                                       >
                                         <Sparkles className="w-3 h-3" />
                                       </button>
@@ -1022,7 +1022,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                             ),
                                           })
                                         }
-                                        className="p-1.5 rounded-lg bg-white border border-[#E5EAF0] text-rose-500 cursor-pointer"
+                                        className="p-1.5 rounded-lg bg-white border border-[#DCE6FF] text-rose-500 cursor-pointer"
                                       >
                                         <Trash2 className="w-3 h-3" />
                                       </button>
@@ -1033,8 +1033,8 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                     bulletSuggestion.expId === exp.id &&
                                     bulletSuggestion.field === 'responsibilities' &&
                                     bulletSuggestion.idx === bIdx && (
-                                      <div className="p-2.5 rounded-lg bg-white border border-[#F47A24]/40 space-y-1.5">
-                                        <p className="text-[11px] text-[#102B4E]">
+                                      <div className="p-2.5 rounded-lg bg-white border border-[#0B43E6]/40 space-y-1.5">
+                                        <p className="text-[11px] text-[#0B43E6]">
                                           {bulletSuggestion.text}
                                         </p>
                                         <p className="text-[10px] text-[#778397]">
@@ -1051,14 +1051,14 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                                               });
                                               setBulletSuggestion(null);
                                             }}
-                                            className="px-2.5 py-1 rounded-md bg-[#102B4E] text-white text-[10px] font-bold cursor-pointer"
+                                            className="px-2.5 py-1 rounded-md bg-[#0B43E6] text-white text-[10px] font-bold cursor-pointer"
                                           >
                                             Apply
                                           </button>
                                           <button
                                             type="button"
                                             onClick={() => setBulletSuggestion(null)}
-                                            className="px-2.5 py-1 rounded-md border border-[#E5EAF0] text-[#778397] text-[10px] cursor-pointer"
+                                            className="px-2.5 py-1 rounded-md border border-[#DCE6FF] text-[#778397] text-[10px] cursor-pointer"
                                           >
                                             Dismiss
                                           </button>
@@ -1081,19 +1081,19 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                     <button
                       type="button"
                       onClick={addEducation}
-                      className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                     >
-                      <Plus className="w-4 h-4 text-[#F47A24]" />
+                      <Plus className="w-4 h-4 text-[#0B43E6]" />
                       <span>Add Education Entry</span>
                     </button>
 
                     {resume.education.map((edu, eduIdx) => (
                       <div
                         key={edu.id}
-                        className="p-3.5 rounded-xl bg-[#FAFBFD] border border-[#E5EAF0] space-y-2"
+                        className="p-3.5 rounded-xl bg-[#F7F9FF] border border-[#DCE6FF] space-y-2"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-extrabold text-[#102B4E] truncate">
+                          <span className="text-xs font-extrabold text-[#0B43E6] truncate">
                             {edu.degree || `Education #${eduIdx + 1}`}
                           </span>
                           <div className="flex items-center gap-1 shrink-0">
@@ -1101,7 +1101,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                               type="button"
                               onClick={() => moveEducation(eduIdx, -1)}
                               disabled={eduIdx === 0}
-                              className="p-1.5 rounded-lg border border-[#E5EAF0] bg-white disabled:opacity-35 cursor-pointer"
+                              className="p-1.5 rounded-lg border border-[#DCE6FF] bg-white disabled:opacity-35 cursor-pointer"
                             >
                               <ArrowUp className="w-3 h-3" />
                             </button>
@@ -1109,7 +1109,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                               type="button"
                               onClick={() => moveEducation(eduIdx, 1)}
                               disabled={eduIdx === resume.education.length - 1}
-                              className="p-1.5 rounded-lg border border-[#E5EAF0] bg-white disabled:opacity-35 cursor-pointer"
+                              className="p-1.5 rounded-lg border border-[#DCE6FF] bg-white disabled:opacity-35 cursor-pointer"
                             >
                               <ArrowDown className="w-3 h-3" />
                             </button>
@@ -1117,7 +1117,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                               type="button"
                               onClick={() => duplicateEducation(edu.id)}
                               title="Duplicate"
-                              className="p-1.5 rounded-lg border border-[#E5EAF0] bg-white cursor-pointer"
+                              className="p-1.5 rounded-lg border border-[#DCE6FF] bg-white cursor-pointer"
                             >
                               <Copy className="w-3 h-3" />
                             </button>
@@ -1138,7 +1138,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                             value={edu.degree}
                             onChange={(e) => updateEducation(edu.id, { degree: e.target.value })}
                             placeholder="Degree (e.g. B.Tech)"
-                            className="px-2.5 py-2 rounded-lg bg-white border border-[#E5EAF0] text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-white border border-[#DCE6FF] text-xs"
                           />
                           <input
                             type="text"
@@ -1147,7 +1147,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                               updateEducation(edu.id, { fieldOfStudy: e.target.value })
                             }
                             placeholder="Field of Study"
-                            className="px-2.5 py-2 rounded-lg bg-white border border-[#E5EAF0] text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-white border border-[#DCE6FF] text-xs"
                           />
                           <input
                             type="text"
@@ -1156,7 +1156,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                               updateEducation(edu.id, { institution: e.target.value })
                             }
                             placeholder="University / Institution"
-                            className="sm:col-span-2 px-2.5 py-2 rounded-lg bg-white border border-[#E5EAF0] text-xs"
+                            className="sm:col-span-2 px-2.5 py-2 rounded-lg bg-white border border-[#DCE6FF] text-xs"
                           />
                           <input
                             type="text"
@@ -1165,21 +1165,21 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                               updateEducation(edu.id, { startDate: e.target.value })
                             }
                             placeholder="Start Year"
-                            className="px-2.5 py-2 rounded-lg bg-white border border-[#E5EAF0] text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-white border border-[#DCE6FF] text-xs"
                           />
                           <input
                             type="text"
                             value={edu.endDate}
                             onChange={(e) => updateEducation(edu.id, { endDate: e.target.value })}
                             placeholder="End Year"
-                            className="px-2.5 py-2 rounded-lg bg-white border border-[#E5EAF0] text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-white border border-[#DCE6FF] text-xs"
                           />
                           <input
                             type="text"
                             value={edu.grade || ''}
                             onChange={(e) => updateEducation(edu.id, { grade: e.target.value })}
                             placeholder="Grade / CGPA (Optional)"
-                            className="px-2.5 py-2 rounded-lg bg-white border border-[#E5EAF0] text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-white border border-[#DCE6FF] text-xs"
                           />
                           <input
                             type="text"
@@ -1188,7 +1188,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                               updateEducation(edu.id, { location: e.target.value })
                             }
                             placeholder="Location"
-                            className="px-2.5 py-2 rounded-lg bg-white border border-[#E5EAF0] text-xs"
+                            className="px-2.5 py-2 rounded-lg bg-white border border-[#DCE6FF] text-xs"
                           />
                         </div>
                       </div>
@@ -1208,8 +1208,8 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                             onClick={() => setActiveSkillCat(cat)}
                             className={`px-2.5 py-2 rounded-xl text-[11px] font-bold border transition-all cursor-pointer ${
                               activeSkillCat === cat
-                                ? 'bg-[#102B4E] text-white border-[#102B4E]'
-                                : 'bg-[#F6F8FB] text-[#253449] border-[#E5EAF0]'
+                                ? 'bg-[#0B43E6] text-white border-[#0B43E6]'
+                                : 'bg-[#F3F6FF] text-[#253449] border-[#DCE6FF]'
                             }`}
                           >
                             {SKILL_CATEGORY_LABELS[cat]} ({(skillCategories[cat] || []).length})
@@ -1230,18 +1230,18 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                           }
                         }}
                         placeholder="Type skill(s), comma separated..."
-                        className="flex-1 min-h-[40px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-xs text-[#102B4E] focus:outline-none focus:border-[#102B4E]"
+                        className="flex-1 min-h-[40px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-xs text-[#0B43E6] focus:outline-none focus:border-[#0B43E6]"
                       />
                       <button
                         type="button"
                         onClick={handleAddSkill}
-                        className="px-3.5 min-h-[40px] rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-bold cursor-pointer shrink-0"
+                        className="px-3.5 min-h-[40px] rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs font-bold cursor-pointer shrink-0"
                       >
                         Add
                       </button>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5 min-h-[48px] p-3 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0]">
+                    <div className="flex flex-wrap gap-1.5 min-h-[48px] p-3 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF]">
                       {(skillCategories[activeSkillCat] || []).length === 0 ? (
                         <span className="text-[11px] text-[#778397]">
                           No skills added in {SKILL_CATEGORY_LABELS[activeSkillCat]} yet.
@@ -1250,13 +1250,13 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                         (skillCategories[activeSkillCat] || []).map((skill, sIdx) => (
                           <span
                             key={`${skill}-${sIdx}`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-[#E5EAF0] text-xs font-semibold text-[#102B4E]"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-[#DCE6FF] text-xs font-semibold text-[#0B43E6]"
                           >
                             <button
                               type="button"
                               onClick={() => moveSkill(activeSkillCat, sIdx, -1)}
                               disabled={sIdx === 0}
-                              className="text-[#778397] hover:text-[#102B4E] disabled:opacity-30 cursor-pointer"
+                              className="text-[#778397] hover:text-[#0B43E6] disabled:opacity-30 cursor-pointer"
                             >
                               <ChevronLeft className="w-3 h-3" />
                             </button>
@@ -1265,7 +1265,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                               type="button"
                               onClick={() => moveSkill(activeSkillCat, sIdx, 1)}
                               disabled={sIdx === (skillCategories[activeSkillCat] || []).length - 1}
-                              className="text-[#778397] hover:text-[#102B4E] disabled:opacity-30 cursor-pointer"
+                              className="text-[#778397] hover:text-[#0B43E6] disabled:opacity-30 cursor-pointer"
                             >
                               <ChevronRight className="w-3 h-3" />
                             </button>
@@ -1306,12 +1306,12 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
           }`}
         >
           {/* Preview Controls Bar */}
-          <div className="px-4 py-2.5 bg-white border-b border-[#E5EAF0] flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div className="px-4 py-2.5 bg-white border-b border-[#DCE6FF] flex flex-wrap items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="text-xs font-extrabold text-[#102B4E] truncate">
+              <span className="text-xs font-extrabold text-[#0B43E6] truncate">
                 Live A4 Preview
               </span>
-              <span className="px-2 py-0.5 rounded-md bg-[#F6F8FB] border border-[#E5EAF0] text-[10px] font-bold text-[#253449]">
+              <span className="px-2 py-0.5 rounded-md bg-[#F3F6FF] border border-[#DCE6FF] text-[10px] font-bold text-[#253449]">
                 {templateSpec.name}
               </span>
             </div>
@@ -1322,7 +1322,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                 onClick={() => setZoomIndex((z) => Math.max(0, z - 1))}
                 disabled={zoomIndex === 0}
                 aria-label="Zoom out"
-                className="p-1.5 rounded-lg border border-[#E5EAF0] bg-white text-[#102B4E] disabled:opacity-35 cursor-pointer"
+                className="p-1.5 rounded-lg border border-[#DCE6FF] bg-white text-[#0B43E6] disabled:opacity-35 cursor-pointer"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
@@ -1334,16 +1334,16 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                 onClick={() => setZoomIndex((z) => Math.min(ZOOM_LEVELS.length - 1, z + 1))}
                 disabled={zoomIndex === ZOOM_LEVELS.length - 1}
                 aria-label="Zoom in"
-                className="p-1.5 rounded-lg border border-[#E5EAF0] bg-white text-[#102B4E] disabled:opacity-35 cursor-pointer"
+                className="p-1.5 rounded-lg border border-[#DCE6FF] bg-white text-[#0B43E6] disabled:opacity-35 cursor-pointer"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
                 onClick={() => setShowFullGalleryModal(true)}
-                className="ml-1 px-2.5 py-1.5 rounded-lg bg-[#102B4E] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                className="ml-1 px-2.5 py-1.5 rounded-lg bg-[#0B43E6] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
               >
-                <LayoutGrid className="w-3 h-3 text-[#F47A24]" />
+                <LayoutGrid className="w-3 h-3 text-[#0B43E6]" />
                 <span className="hidden sm:inline">All 12</span>
               </button>
             </div>
@@ -1376,19 +1376,19 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
           </div>
 
           {/* Honest ATS Guidance Footer */}
-          <div className="px-4 py-2 bg-white border-t border-[#E5EAF0] text-[11px] text-[#778397] flex items-center justify-between gap-2 shrink-0">
+          <div className="px-4 py-2 bg-white border-t border-[#DCE6FF] text-[11px] text-[#778397] flex items-center justify-between gap-2 shrink-0">
             <span className="truncate">{templateSpec.atsGuidance}</span>
           </div>
         </section>
 
         {/* RIGHT PANE: Templates, Typography, Colors, Spacing & Section Order */}
         <section
-          className={`xl:col-span-3 bg-white rounded-2xl border border-[#E5EAF0] shadow-2xs overflow-hidden flex flex-col xl:max-h-[calc(100vh-12rem)] ${
+          className={`xl:col-span-3 bg-white rounded-2xl border border-[#DCE6FF] shadow-2xs overflow-hidden flex flex-col xl:max-h-[calc(100vh-12rem)] ${
             mobileMode === 'design' ? 'flex' : 'hidden xl:flex'
           }`}
         >
           {/* Right Pane Tabs */}
-          <div className="p-3 border-b border-[#E5EAF0] bg-[#FAFBFD] grid grid-cols-3 gap-1 shrink-0">
+          <div className="p-3 border-b border-[#DCE6FF] bg-[#F7F9FF] grid grid-cols-3 gap-1 shrink-0">
             {[
               { id: 'templates' as const, label: 'Templates', icon: LayoutGrid },
               { id: 'styling' as const, label: 'Style', icon: Palette },
@@ -1403,8 +1403,8 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                   onClick={() => setRightTab(tab.id)}
                   className={`min-h-[38px] px-2 py-1.5 rounded-xl text-[11px] font-bold inline-flex items-center justify-center gap-1 transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#102B4E] text-white shadow-2xs'
-                      : 'text-[#778397] hover:text-[#102B4E] hover:bg-white'
+                      ? 'bg-[#0B43E6] text-white shadow-2xs'
+                      : 'text-[#778397] hover:text-[#0B43E6] hover:bg-white'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -1419,13 +1419,13 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
             {rightTab === 'templates' && (
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold text-[#102B4E]">
+                  <span className="text-xs font-extrabold text-[#0B43E6]">
                     12 Studio Templates
                   </span>
                   <button
                     type="button"
                     onClick={() => setShowFullGalleryModal(true)}
-                    className="text-[11px] font-bold text-[#F47A24] hover:underline cursor-pointer"
+                    className="text-[11px] font-bold text-[#0B43E6] hover:underline cursor-pointer"
                   >
                     Full Gallery
                   </button>
@@ -1445,8 +1445,8 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                         onClick={() => applyTemplate(spec)}
                         className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-2 ${
                           isSelected
-                            ? 'border-[#F47A24] bg-[#F47A24]/[0.05] ring-1 ring-[#F47A24]/30'
-                            : 'border-[#E5EAF0] bg-white hover:border-[#102B4E]/30 hover:bg-[#F6F8FB]'
+                            ? 'border-[#0B43E6] bg-[#0B43E6]/[0.05] ring-1 ring-[#0B43E6]/30'
+                            : 'border-[#DCE6FF] bg-white hover:border-[#0B43E6]/30 hover:bg-[#F3F6FF]'
                         }`}
                       >
                         <div className="min-w-0">
@@ -1455,7 +1455,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                               style={{ backgroundColor: spec.defaultAccent }}
                               className="w-2.5 h-2.5 rounded-full shrink-0"
                             />
-                            <span className="text-xs font-bold text-[#102B4E] truncate">
+                            <span className="text-xs font-bold text-[#0B43E6] truncate">
                               {spec.name}
                             </span>
                           </div>
@@ -1464,7 +1464,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                           </div>
                         </div>
                         {isSelected && (
-                          <span className="w-5 h-5 rounded-full bg-[#F47A24] text-white flex items-center justify-center shrink-0">
+                          <span className="w-5 h-5 rounded-full bg-[#0B43E6] text-white flex items-center justify-center shrink-0">
                             <Check className="w-3 h-3" />
                           </span>
                         )}
@@ -1480,7 +1480,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
               <div className="space-y-5">
                 {/* Accent Color */}
                 <div className="space-y-2">
-                  <label className="block text-xs font-extrabold text-[#102B4E]">
+                  <label className="block text-xs font-extrabold text-[#0B43E6]">
                     Accent Color
                   </label>
                   <div className="flex flex-wrap items-center gap-2">
@@ -1496,7 +1496,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                           style={{ backgroundColor: preset.hex }}
                           className={`w-8 h-8 rounded-full transition-transform cursor-pointer flex items-center justify-center ${
                             active
-                              ? 'ring-2 ring-offset-2 ring-[#F47A24] scale-105'
+                              ? 'ring-2 ring-offset-2 ring-[#0B43E6] scale-105'
                               : 'hover:scale-105'
                           }`}
                         >
@@ -1507,7 +1507,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
 
                     <label
                       title="Custom accent color"
-                      className="w-8 h-8 rounded-full border border-dashed border-[#94A3B8] flex items-center justify-center text-[10px] font-bold text-[#102B4E] cursor-pointer overflow-hidden"
+                      className="w-8 h-8 rounded-full border border-dashed border-[#94A3B8] flex items-center justify-center text-[10px] font-bold text-[#0B43E6] cursor-pointer overflow-hidden"
                     >
                       <input
                         type="color"
@@ -1521,7 +1521,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
 
                 {/* Font Family */}
                 <div className="space-y-2">
-                  <label className="block text-xs font-extrabold text-[#102B4E]">
+                  <label className="block text-xs font-extrabold text-[#0B43E6]">
                     Font Family
                   </label>
                   <div className="space-y-1.5">
@@ -1534,8 +1534,8 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                           onClick={() => updateDesign({ fontFamily: font.id })}
                           className={`w-full px-3 py-2 rounded-xl border text-left flex items-center justify-between text-xs cursor-pointer transition-all ${
                             active
-                              ? 'border-[#102B4E] bg-[#102B4E] text-white font-bold'
-                              : 'border-[#E5EAF0] bg-white text-[#253449] hover:bg-[#F6F8FB]'
+                              ? 'border-[#0B43E6] bg-[#0B43E6] text-white font-bold'
+                              : 'border-[#DCE6FF] bg-white text-[#253449] hover:bg-[#F3F6FF]'
                           }`}
                         >
                           <span>{font.label}</span>
@@ -1554,7 +1554,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
 
                 {/* Font Size */}
                 <div className="space-y-2">
-                  <label className="block text-xs font-extrabold text-[#102B4E]">
+                  <label className="block text-xs font-extrabold text-[#0B43E6]">
                     Text Size
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -1565,8 +1565,8 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                         onClick={() => updateDesign({ fontSize: sz })}
                         className={`py-2 rounded-xl text-[11px] font-bold capitalize border cursor-pointer ${
                           design.fontSize === sz
-                            ? 'bg-[#102B4E] text-white border-[#102B4E]'
-                            : 'bg-[#F6F8FB] text-[#253449] border-[#E5EAF0]'
+                            ? 'bg-[#0B43E6] text-white border-[#0B43E6]'
+                            : 'bg-[#F3F6FF] text-[#253449] border-[#DCE6FF]'
                         }`}
                       >
                         {sz}
@@ -1577,7 +1577,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
 
                 {/* Line Spacing */}
                 <div className="space-y-2">
-                  <label className="block text-xs font-extrabold text-[#102B4E]">
+                  <label className="block text-xs font-extrabold text-[#0B43E6]">
                     Line Spacing
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -1588,8 +1588,8 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                         onClick={() => updateDesign({ lineSpacing: sp })}
                         className={`py-2 rounded-xl text-[11px] font-bold capitalize border cursor-pointer ${
                           design.lineSpacing === sp
-                            ? 'bg-[#102B4E] text-white border-[#102B4E]'
-                            : 'bg-[#F6F8FB] text-[#253449] border-[#E5EAF0]'
+                            ? 'bg-[#0B43E6] text-white border-[#0B43E6]'
+                            : 'bg-[#F3F6FF] text-[#253449] border-[#DCE6FF]'
                         }`}
                       >
                         {sp}
@@ -1600,7 +1600,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
 
                 {/* Page Margins */}
                 <div className="space-y-2">
-                  <label className="block text-xs font-extrabold text-[#102B4E]">
+                  <label className="block text-xs font-extrabold text-[#0B43E6]">
                     Page Margins
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -1611,8 +1611,8 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                         onClick={() => updateDesign({ margins: mg })}
                         className={`py-2 rounded-xl text-[11px] font-bold capitalize border cursor-pointer ${
                           design.margins === mg
-                            ? 'bg-[#102B4E] text-white border-[#102B4E]'
-                            : 'bg-[#F6F8FB] text-[#253449] border-[#E5EAF0]'
+                            ? 'bg-[#0B43E6] text-white border-[#0B43E6]'
+                            : 'bg-[#F3F6FF] text-[#253449] border-[#DCE6FF]'
                         }`}
                       >
                         {mg}
@@ -1632,7 +1632,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                       accentColor: templateSpec.defaultAccent,
                     })
                   }
-                  className="w-full py-2 rounded-xl border border-[#E5EAF0] hover:bg-[#F6F8FB] text-[11px] font-bold text-[#778397] hover:text-[#102B4E] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2 rounded-xl border border-[#DCE6FF] hover:bg-[#F3F6FF] text-[11px] font-bold text-[#778397] hover:text-[#0B43E6] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Reset Style to Template Defaults</span>
@@ -1658,11 +1658,11 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                         key={secKey}
                         className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 ${
                           isHidden
-                            ? 'bg-[#F8FAFC] border-[#E5EAF0] opacity-60'
-                            : 'bg-white border-[#E5EAF0]'
+                            ? 'bg-[#F8FAFC] border-[#DCE6FF] opacity-60'
+                            : 'bg-white border-[#DCE6FF]'
                         }`}
                       >
-                        <span className="text-[11px] font-bold text-[#102B4E] truncate">
+                        <span className="text-[11px] font-bold text-[#0B43E6] truncate">
                           {label}
                         </span>
                         <div className="flex items-center gap-1 shrink-0">
@@ -1671,7 +1671,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                             onClick={() => moveSectionOrder(idx, -1)}
                             disabled={idx === 0}
                             title="Move section up"
-                            className="p-1 rounded-md border border-[#E5EAF0] text-[#253449] disabled:opacity-30 cursor-pointer"
+                            className="p-1 rounded-md border border-[#DCE6FF] text-[#253449] disabled:opacity-30 cursor-pointer"
                           >
                             <ArrowUp className="w-3 h-3" />
                           </button>
@@ -1680,7 +1680,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                             onClick={() => moveSectionOrder(idx, 1)}
                             disabled={idx === design.sectionOrder.length - 1}
                             title="Move section down"
-                            className="p-1 rounded-md border border-[#E5EAF0] text-[#253449] disabled:opacity-30 cursor-pointer"
+                            className="p-1 rounded-md border border-[#DCE6FF] text-[#253449] disabled:opacity-30 cursor-pointer"
                           >
                             <ArrowDown className="w-3 h-3" />
                           </button>
@@ -1692,8 +1692,8 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                             }
                             className={`p-1 rounded-md border cursor-pointer ${
                               hasBreak
-                                ? 'bg-[#F47A24] text-white border-[#F47A24]'
-                                : 'border-[#E5EAF0] text-[#778397] hover:text-[#102B4E]'
+                                ? 'bg-[#0B43E6] text-white border-[#0B43E6]'
+                                : 'border-[#DCE6FF] text-[#778397] hover:text-[#0B43E6]'
                             }`}
                           >
                             <Scissors className="w-3 h-3" />
@@ -1705,7 +1705,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                             className={`p-1 rounded-md border cursor-pointer ${
                               isHidden
                                 ? 'bg-rose-50 text-rose-600 border-rose-200'
-                                : 'border-[#E5EAF0] text-[#102B4E]'
+                                : 'border-[#DCE6FF] text-[#0B43E6]'
                             }`}
                           >
                             {isHidden ? (
@@ -1733,7 +1733,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setShowFullGalleryModal(false)}
-            className="fixed inset-0 z-50 bg-[#081D36]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
+            className="fixed inset-0 z-50 bg-[#0A2A73]/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
             role="dialog"
             aria-modal="true"
           >
@@ -1743,11 +1743,11 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.22, ease: EASE_PREMIUM }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[calc(100vw-1.5rem)] xl:max-w-6xl max-h-[92vh] bg-[#F6F8FB] rounded-xl border border-[#E5EAF0] shadow-2xl flex flex-col overflow-hidden"
+              className="w-full max-w-[calc(100vw-1.5rem)] xl:max-w-6xl max-h-[92vh] bg-[#F3F6FF] rounded-xl border border-[#DCE6FF] shadow-2xl flex flex-col overflow-hidden"
             >
-              <div className="px-5 py-4 bg-white border-b border-[#E5EAF0] flex items-center justify-between gap-3 shrink-0">
+              <div className="px-5 py-4 bg-white border-b border-[#DCE6FF] flex items-center justify-between gap-3 shrink-0">
                 <div>
-                  <h3 className="text-base sm:text-lg font-extrabold text-[#102B4E]">
+                  <h3 className="text-base sm:text-lg font-extrabold text-[#0B43E6]">
                     Switch Resume Template
                   </h3>
                   <p className="text-xs text-[#778397]">
@@ -1758,7 +1758,7 @@ export const ResumeStudioEditor: React.FC<ResumeStudioEditorProps> = ({
                   type="button"
                   onClick={() => setShowFullGalleryModal(false)}
                   aria-label="Close gallery"
-                  className="min-h-[40px] min-w-[40px] rounded-xl border border-[#E5EAF0] hover:bg-[#F6F8FB] text-[#102B4E] flex items-center justify-center cursor-pointer"
+                  className="min-h-[40px] min-w-[40px] rounded-xl border border-[#DCE6FF] hover:bg-[#F3F6FF] text-[#0B43E6] flex items-center justify-center cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>

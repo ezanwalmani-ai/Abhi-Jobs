@@ -77,7 +77,7 @@ export const ExploreCoursesSection: React.FC<ExploreCoursesSectionProps> = ({
     <section
       id="explore-courses"
       aria-labelledby="explore-courses-heading"
-      className="py-10 sm:py-12 bg-white border-b border-[#E5EAF0] scroll-mt-20"
+      className="py-10 sm:py-12 bg-white border-b border-[#DCE6FF] scroll-mt-20"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-7">
         {/* Section Header */}
@@ -89,12 +89,12 @@ export const ExploreCoursesSection: React.FC<ExploreCoursesSectionProps> = ({
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-3"
         >
           <div className="space-y-1.5 max-w-2xl">
-            <p className="text-xs font-semibold tracking-wide text-[#F47A24]">
+            <p className="text-xs font-semibold tracking-wide text-[#0B43E6]">
               Course Catalogue
             </p>
             <h2
               id="explore-courses-heading"
-              className="font-display text-2xl sm:text-[28px] font-bold text-[#102B4E] tracking-tight leading-snug [text-wrap:balance]"
+              className="font-display text-2xl sm:text-[28px] font-bold text-[#0B43E6] tracking-tight leading-snug [text-wrap:balance]"
             >
               Learn Something That Moves You Forward
             </h2>
@@ -103,11 +103,11 @@ export const ExploreCoursesSection: React.FC<ExploreCoursesSectionProps> = ({
           {!isCatalogueEmpty && (
             <p className="text-xs sm:text-[13px] text-[#566479] max-w-sm lg:text-right tabular-nums">
               Showing{' '}
-              <span className="font-semibold text-[#102B4E]">
+              <span className="font-semibold text-[#0B43E6]">
                 {visibleCourses.length}
               </span>{' '}
               of{' '}
-              <span className="font-semibold text-[#102B4E]">
+              <span className="font-semibold text-[#0B43E6]">
                 {publishedCoursesCount}
               </span>{' '}
               {publishedCoursesCount === 1 ? 'course' : 'courses'} from Learn with ABHI
@@ -116,8 +116,8 @@ export const ExploreCoursesSection: React.FC<ExploreCoursesSectionProps> = ({
         </motion.div>
 
         {isCatalogueEmpty ? (
-          <div className="rounded-xl border border-[#E5EAF0] bg-[#FAFBFD] p-6 text-center space-y-2.5">
-            <h3 className="font-display text-lg font-bold text-[#102B4E]">
+          <div className="rounded-xl border border-[#DCE6FF] bg-[#F7F9FF] p-6 text-center space-y-2.5">
+            <h3 className="font-display text-lg font-bold text-[#0B43E6]">
               No courses available yet. New courses are coming soon.
             </h3>
             <p className="text-sm text-[#566479] max-w-md mx-auto leading-relaxed">
@@ -137,14 +137,14 @@ export const ExploreCoursesSection: React.FC<ExploreCoursesSectionProps> = ({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search courses by title, category, or skill..."
                   aria-label="Search courses"
-                  className="w-full min-h-[44px] pl-10 pr-9 py-2.5 rounded-lg border border-[#D4DCE6] bg-white text-sm text-[#102B4E] placeholder:text-[#778397] focus:outline-none focus:border-[#102B4E]"
+                  className="w-full min-h-[44px] pl-10 pr-9 py-2.5 rounded-lg border border-[#C2D4FF] bg-white text-sm text-[#0B43E6] placeholder:text-[#778397] focus:outline-none focus:border-[#0B43E6]"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear course search"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#778397] hover:text-[#102B4E] cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#778397] hover:text-[#0B43E6] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -155,7 +155,7 @@ export const ExploreCoursesSection: React.FC<ExploreCoursesSectionProps> = ({
               <div
                 role="group"
                 aria-label="Filter by difficulty level"
-                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F6F8FB] border border-[#E5EAF0] self-start md:self-auto"
+                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F3F6FF] border border-[#DCE6FF] self-start md:self-auto"
               >
                 {(['all', 'Beginner', 'Intermediate', 'Advanced'] as const).map((level) => {
                   const active = selectedDifficulty === level;
@@ -166,8 +166,8 @@ export const ExploreCoursesSection: React.FC<ExploreCoursesSectionProps> = ({
                       onClick={() => setSelectedDifficulty(level)}
                       className={`min-h-[38px] px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#102B4E] text-white'
-                          : 'text-[#566479] hover:text-[#102B4E]'
+                          ? 'bg-[#0B43E6] text-white'
+                          : 'text-[#566479] hover:text-[#0B43E6]'
                       }`}
                     >
                       {level === 'all' ? 'All Levels' : level}
@@ -181,17 +181,17 @@ export const ExploreCoursesSection: React.FC<ExploreCoursesSectionProps> = ({
             <div
               role="tablist"
               aria-label="Course categories"
-              className="flex flex-wrap items-center gap-2 pb-3 border-b border-[#E5EAF0]"
+              className="flex flex-wrap items-center gap-2 pb-3 border-b border-[#DCE6FF]"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={selectedCategory === 'all'}
                 onClick={() => setSelectedCategory('all')}
-                className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102B4E] ${
+                className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6] ${
                   selectedCategory === 'all'
-                    ? 'bg-[#102B4E] text-white'
-                    : 'text-[#566479] hover:text-[#102B4E] hover:bg-[#F6F8FB]'
+                    ? 'bg-[#0B43E6] text-white'
+                    : 'text-[#566479] hover:text-[#0B43E6] hover:bg-[#F3F6FF]'
                 }`}
               >
                 All Categories
@@ -206,10 +206,10 @@ export const ExploreCoursesSection: React.FC<ExploreCoursesSectionProps> = ({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedCategory(category.id)}
-                    className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102B4E] ${
+                    className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6] ${
                       active
-                        ? 'bg-[#102B4E] text-white'
-                        : 'text-[#566479] hover:text-[#102B4E] hover:bg-[#F6F8FB]'
+                        ? 'bg-[#0B43E6] text-white'
+                        : 'text-[#566479] hover:text-[#0B43E6] hover:bg-[#F3F6FF]'
                     }`}
                   >
                     {category.name}
@@ -220,8 +220,8 @@ export const ExploreCoursesSection: React.FC<ExploreCoursesSectionProps> = ({
 
             {/* Responsive Coursera-Inspired Course Catalogue Grid */}
             {visibleCourses.length === 0 ? (
-              <div className="rounded-xl border border-[#E5EAF0] bg-[#FAFBFD] p-6 text-center space-y-3.5">
-                <h3 className="font-display text-lg font-bold text-[#102B4E]">
+              <div className="rounded-xl border border-[#DCE6FF] bg-[#F7F9FF] p-6 text-center space-y-3.5">
+                <h3 className="font-display text-lg font-bold text-[#0B43E6]">
                   No courses match your current filters
                 </h3>
                 <p className="text-sm text-[#566479] max-w-md mx-auto">
@@ -235,7 +235,7 @@ export const ExploreCoursesSection: React.FC<ExploreCoursesSectionProps> = ({
                       setSelectedCategory('all');
                       setSelectedDifficulty('all');
                     }}
-                    className="min-h-[40px] px-4 py-2 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold cursor-pointer transition-colors"
+                    className="min-h-[40px] px-4 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold cursor-pointer transition-colors"
                   >
                     Reset Filters
                   </button>

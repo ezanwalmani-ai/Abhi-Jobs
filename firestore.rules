@@ -137,6 +137,21 @@ service cloud.firestore {
              get(/databases/$(database)/documents/applications/$(applicationId)).data.employerOwnerUid == request.auth.uid;
     }
 
+    function isParentApplicationCandidate(applicationId) {
+      return isSignedIn() &&
+             exists(/databases/$(database)/documents/applications/$(applicationId)) &&
+             get(/databases/$(database)/documents/applications/$(applicationId)).data.candidateId == request.auth.uid;
+    }
+
+    function isParentApplicationParticipant(applicationId) {
+      return isSignedIn() &&
+             exists(/databases/$(database)/documents/applications/$(applicationId)) &&
+             (
+               get(/databases/$(database)/documents/applications/$(applicationId)).data.candidateId == request.auth.uid ||
+               get(/databases/$(database)/documents/applications/$(applicationId)).data.employerOwnerUid == request.auth.uid
+             );
+    }
+
     // Relational sync single-get() helpers for applications and interviews
     function matchesPublishedJob(jobData, appData) {
       return jobData.status == 'published' &&
@@ -1628,6 +1643,35 @@ service cloud.firestore {
              data.text is string && data.text.size() > 0 && data.text.size() <= 2000;
     }
 
+    function isValidApplicationMessage(data, applicationId, messageId) {
+      return data.keys().hasAll([
+               'id',
+               'applicationId',
+               'senderUid',
+               'senderName',
+               'senderRole',
+               'text',
+               'createdAt'
+             ]) &&
+             data.keys().hasOnly([
+               'id',
+               'applicationId',
+               'senderUid',
+               'senderName',
+               'senderRole',
+               'text',
+               'createdAt'
+             ]) &&
+             data.id == messageId &&
+             isValidId(data.id) &&
+             data.applicationId == applicationId &&
+             isValidId(data.applicationId) &&
+             isValidId(data.senderUid) &&
+             data.senderName is string && data.senderName.size() > 0 && data.senderName.size() <= 120 &&
+             data.senderRole is string && (data.senderRole in ['candidate', 'employer', 'admin']) &&
+             data.text is string && data.text.size() > 0 && data.text.size() <= 1500;
+    }
+
     function isValidInterviewSchedule(data, interviewId) {
       return data.keys().hasAll([
                'id',
@@ -2242,8 +2286,16 @@ service cloud.firestore {
       // Supports preserved server_hmac certificates AND Starter-tier Admin-Approved certificates
       // (strictly admin-issued with atomic /public_certificates/{certificateId} sync).
       match /certificates/{courseId} {
-        allow get: if (isOwner(userId) || isAdmin()) && isValidId(userId) && isValidId(courseId);
-        allow list: if (isOwner(userId) && resource.data.userId == request.auth.uid) || isAdmin();
+        allow get: if isValidId(userId) && isValidId(courseId) && (
+          isOwner(userId) ||
+          isAdmin() ||
+          ((isVerifiedEmployer() || isRecruitmentAdmin() || isSupportAdmin()) && resource.data.status == 'valid')
+        );
+        allow list: if (isOwner(userId) && resource.data.userId == request.auth.uid) ||
+                       isAdmin() ||
+                       ((isVerifiedEmployer() || isRecruitmentAdmin() || isSupportAdmin()) &&
+                        resource.data.userId == userId &&
+                        resource.data.status == 'valid');
 
         allow create: if isAdmin() &&
                          isValidId(userId) &&
@@ -2926,6 +2978,37 @@ service cloud.firestore {
           (isParentApplicationEmployer(applicationId) && existing().authorUid == request.auth.uid) ||
           isRecruitmentAdmin()
         );
+      }
+
+      // Real-time immutable application chat messages (Master Gate via parent /applications/{applicationId})
+      // Strictly scoped to the applicant candidate, owning employer, and recruitment/support admins.
+      match /messages/{messageId} {
+        allow get: if isValidId(applicationId) && isValidId(messageId) && (
+          isParentApplicationParticipant(applicationId) ||
+          isRecruitmentAdmin() ||
+          isSupportAdmin()
+        );
+        allow list: if isValidId(applicationId) && (
+          isParentApplicationParticipant(applicationId) ||
+          isRecruitmentAdmin() ||
+          isSupportAdmin()
+        );
+
+        allow create: if isVerifiedUser() &&
+                         isValidId(applicationId) &&
+                         isValidId(messageId) &&
+                         isValidApplicationMessage(incoming(), applicationId, messageId) &&
+                         incoming().senderUid == request.auth.uid &&
+                         incoming().createdAt == request.time &&
+                         (
+                           (isParentApplicationCandidate(applicationId) && incoming().senderRole == 'candidate') ||
+                           (isParentApplicationEmployer(applicationId) && incoming().senderRole == 'employer') ||
+                           ((isRecruitmentAdmin() || isSupportAdmin()) && incoming().senderRole == 'admin')
+                         );
+
+        allow update: if false;
+
+        allow delete: if isSuperAdmin() && isValidId(applicationId) && isValidId(messageId);
       }
     }
 

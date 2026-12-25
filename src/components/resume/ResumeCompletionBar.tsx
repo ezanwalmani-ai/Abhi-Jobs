@@ -25,19 +25,19 @@ export const ResumeCompletionBar: React.FC<ResumeCompletionBarProps> = ({
   ];
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 shadow-xs space-y-3.5">
+    <div className="bg-white rounded-2xl border border-[#DCE6FF] p-4 sm:p-5 shadow-xs space-y-3.5">
       {/* Top Row: Title, Animated Percentage, and Status */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#102B4E]/8 text-[#102B4E] flex items-center justify-center shrink-0">
-            <Award className="w-5 h-5 text-[#F47A24]" />
+          <div className="w-9 h-9 rounded-xl bg-[#0B43E6]/8 text-[#0B43E6] flex items-center justify-center shrink-0">
+            <Award className="w-5 h-5 text-[#0B43E6]" />
           </div>
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="text-sm font-extrabold text-[#102B4E] tracking-tight">
+              <span className="text-sm font-extrabold text-[#0B43E6] tracking-tight">
                 Resume Completion
               </span>
-              <span className="text-xs font-bold font-mono tabular-nums text-[#F47A24]">
+              <span className="text-xs font-bold font-mono tabular-nums text-[#0B43E6]">
                 {total}%
               </span>
             </div>
@@ -56,8 +56,8 @@ export const ResumeCompletionBar: React.FC<ResumeCompletionBarProps> = ({
         ) : nextRecommendation ? (
           <AnimatedStatusBadge
             status={`Next: ${nextRecommendation.section} (+${nextRecommendation.points}%)`}
-            icon={<TrendingUp className="w-3.5 h-3.5 text-[#F47A24]" />}
-            className="px-3 py-1.5 rounded-lg bg-[#F6F8FB] text-[#102B4E] border border-[#E5EAF0] text-xs font-semibold self-start sm:self-auto shrink-0"
+            icon={<TrendingUp className="w-3.5 h-3.5 text-[#0B43E6]" />}
+            className="px-3 py-1.5 rounded-lg bg-[#F3F6FF] text-[#0B43E6] border border-[#DCE6FF] text-xs font-semibold self-start sm:self-auto shrink-0"
           />
         ) : null}
       </div>
@@ -79,7 +79,7 @@ export const ResumeCompletionBar: React.FC<ResumeCompletionBarProps> = ({
       </div>
 
       {/* Interactive Section Jump Controls */}
-      <div className="pt-2.5 border-t border-[#E5EAF0] flex flex-wrap items-center gap-2">
+      <div className="pt-2.5 border-t border-[#DCE6FF] flex flex-wrap items-center gap-2">
         <span className="text-[11px] font-semibold text-[#778397] mr-1">
           Jump to section:
         </span>
@@ -93,7 +93,7 @@ export const ResumeCompletionBar: React.FC<ResumeCompletionBarProps> = ({
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
               item.complete
                 ? 'bg-emerald-50/70 border-emerald-200 text-emerald-800 hover:bg-emerald-100/70'
-                : 'bg-[#F6F8FB] border-[#E5EAF0] text-[#253449] hover:border-[#102B4E]/30 hover:bg-white'
+                : 'bg-[#F3F6FF] border-[#DCE6FF] text-[#253449] hover:border-[#0B43E6]/30 hover:bg-white'
             }`}
           >
             {item.complete && (

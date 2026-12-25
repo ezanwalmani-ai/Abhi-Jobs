@@ -13,7 +13,7 @@ export interface ScrollProgressProps {
  */
 export const ScrollProgress: React.FC<ScrollProgressProps> = ({
   className = '',
-  color = 'bg-[#F47A24]',
+  color = 'bg-gradient-to-r from-[#0A2A73] to-[#0B43E6]',
 }) => {
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();

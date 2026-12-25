@@ -38,7 +38,7 @@ export function validateResumeForPdf(resume: ResumeData): PdfValidationResult {
 }
 
 function hexToRgb(hex: string): [number, number, number] {
-  const cleaned = (hex || '#102B4E').replace('#', '');
+  const cleaned = (hex || '#0B43E6').replace('#', '');
   const full =
     cleaned.length === 3
       ? cleaned

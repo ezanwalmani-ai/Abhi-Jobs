@@ -95,10 +95,10 @@ export const AdminCertificateQueuePanel: React.FC<AdminCertificateQueuePanelProp
 
   return (
     <div className="space-y-5">
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1">
-          <h3 className="text-base font-bold text-[#102B4E] flex items-center gap-2">
-            <Award className="w-5 h-5 text-[#F47A24]" />
+          <h3 className="text-base font-bold text-[#0B43E6] flex items-center gap-2">
+            <Award className="w-5 h-5 text-[#0B43E6]" />
             <span>Admin-Approved Certificate Issuance Queue ({pendingCount} Pending)</span>
           </h3>
           <p className="text-xs text-[#778397] leading-relaxed">
@@ -112,7 +112,7 @@ export const AdminCertificateQueuePanel: React.FC<AdminCertificateQueuePanelProp
           type="button"
           onClick={loadRequests}
           disabled={loading}
-          className="min-h-[44px] px-4 py-2 rounded-xl border border-[#E5EAF0] bg-white hover:bg-[#F6F8FB] text-[#102B4E] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer shrink-0"
+          className="min-h-[44px] px-4 py-2 rounded-xl border border-[#DCE6FF] bg-white hover:bg-[#F3F6FF] text-[#0B43E6] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer shrink-0"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           <span>Refresh Queue</span>
@@ -125,12 +125,12 @@ export const AdminCertificateQueuePanel: React.FC<AdminCertificateQueuePanelProp
           return (
             <div
               key={req.id}
-              className="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 space-y-3"
+              className="bg-white rounded-2xl border border-[#DCE6FF] p-4 sm:p-5 space-y-3"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-sm font-bold text-[#102B4E]">{req.candidateName}</span>
+                    <span className="text-sm font-bold text-[#0B43E6]">{req.candidateName}</span>
                     <span
                       className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border capitalize ${
                         req.status === 'approved'
@@ -143,19 +143,19 @@ export const AdminCertificateQueuePanel: React.FC<AdminCertificateQueuePanelProp
                       {req.status}
                     </span>
                     {req.issuedCertificateId && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 text-[#102B4E] border border-blue-200 text-[11px] font-mono">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 text-[#0B43E6] border border-blue-200 text-[11px] font-mono">
                         <ShieldCheck className="w-3 h-3" />
                         {req.issuedCertificateId}
                       </span>
                     )}
                   </div>
-                  <p className="text-xs font-semibold text-[#F47A24]">{req.courseTitle}</p>
+                  <p className="text-xs font-semibold text-[#0B43E6]">{req.courseTitle}</p>
                   <p className="text-xs text-[#778397]">
                     UID: <span className="font-mono">{req.userId}</span> &middot; Completed lessons:{' '}
                     {req.completedLessonsCount} &middot; Requested: {(req.requestedAt || '').slice(0, 10) || '—'}
                   </p>
                   {req.candidateNote && (
-                    <p className="text-xs text-[#253449] bg-[#F6F8FB] p-2.5 rounded-lg border border-[#E5EAF0] mt-1">
+                    <p className="text-xs text-[#253449] bg-[#F3F6FF] p-2.5 rounded-lg border border-[#DCE6FF] mt-1">
                       Learner note: {req.candidateNote}
                     </p>
                   )}
@@ -170,7 +170,7 @@ export const AdminCertificateQueuePanel: React.FC<AdminCertificateQueuePanelProp
                         setReviewNotes((prev) => ({ ...prev, [req.id]: e.target.value }))
                       }
                       placeholder="Review note (required for rejection)"
-                      className="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-[#E5EAF0] text-xs text-[#253449] focus:outline-none focus:border-[#102B4E]"
+                      className="w-full min-h-[40px] px-3 py-1.5 rounded-xl border border-[#DCE6FF] text-xs text-[#253449] focus:outline-none focus:border-[#0B43E6]"
                     />
                     <div className="flex items-center gap-2">
                       <button
@@ -200,7 +200,7 @@ export const AdminCertificateQueuePanel: React.FC<AdminCertificateQueuePanelProp
                 )}
               </div>
               {req.reviewNote && req.status !== 'pending' && (
-                <p className="text-xs text-[#566479] border-t border-[#E5EAF0] pt-2">
+                <p className="text-xs text-[#566479] border-t border-[#DCE6FF] pt-2">
                   Review note: {req.reviewNote}
                 </p>
               )}
@@ -209,7 +209,7 @@ export const AdminCertificateQueuePanel: React.FC<AdminCertificateQueuePanelProp
         })}
 
         {requests.length === 0 && (
-          <div className="bg-white rounded-2xl border border-[#E5EAF0] p-6 text-center text-xs text-[#778397]">
+          <div className="bg-white rounded-2xl border border-[#DCE6FF] p-6 text-center text-xs text-[#778397]">
             No pending or historical certificate approval requests found in <code className="font-mono">/certificate_requests</code>.
           </div>
         )}

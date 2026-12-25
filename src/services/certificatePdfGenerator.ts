@@ -17,7 +17,7 @@ export async function generateCertificateQrDataUrl(certificateId: string): Promi
     margin: 1,
     errorCorrectionLevel: 'M',
     color: {
-      dark: '#102B4E',
+      dark: '#0B43E6',
       light: '#FFFFFF',
     },
   });
@@ -54,7 +54,7 @@ export async function downloadCertificatePdf(
   const pageH = 210;
   const centerX = pageW / 2;
 
-  // Colors: Crisp White Canvas, Deep Corporate Navy (#102B4E), Subtle Antique Gold (#C59B43)
+  // Colors: Crisp White Canvas, Deep Corporate Navy (#0B43E6), Subtle Antique Gold (#C59B43)
   const NAVY: [number, number, number] = [16, 43, 78];
   const GOLD: [number, number, number] = [197, 155, 67];
   const GOLD_SOFT: [number, number, number] = [233, 219, 185];

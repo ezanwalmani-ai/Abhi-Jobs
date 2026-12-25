@@ -87,7 +87,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onApply, onViewDetails })
   };
 
   return (
-    <div className="group relative bg-white rounded-xl border border-[#E5EAF0] hover:border-[#102B4E]/35 p-5 sm:p-6 shadow-[0_1px_2px_rgba(16,43,78,0.03)] hover:shadow-[0_6px_20px_-10px_rgba(16,43,78,0.14)] transition-all duration-200 flex flex-col justify-between">
+    <div className="group relative bg-white rounded-2xl border border-[#E0E8FA] hover:border-[#0B43E6]/35 p-5 sm:p-6 shadow-[0_2px_8px_-3px_rgba(10,42,115,0.06)] hover:shadow-[0_14px_30px_-14px_rgba(11,67,230,0.2)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between">
       {/* Top Header: Logo, Company, Title, Save */}
       <div>
         <div className="flex items-start justify-between gap-3">
@@ -97,24 +97,24 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onApply, onViewDetails })
                 src={job.companyLogo}
                 alt={job.companyName || 'Company'}
                 onError={() => setLogoError(true)}
-                className="w-11 h-11 rounded-lg object-cover border border-[#E5EAF0] shadow-2xs shrink-0"
+                className="w-11 h-11 rounded-xl object-cover border border-[#E0E8FA] shadow-2xs shrink-0"
                 loading="lazy"
               />
             ) : (
-              <div className="w-11 h-11 rounded-lg bg-[#F1F5FA] border border-[#E5EAF0] flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-[#EEF3FF] border border-[#E0E8FA] flex items-center justify-center shrink-0">
                 <EnterpriseMonolithIcon size={22} colorMode="palette" />
               </div>
             )}
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 flex-wrap text-xs text-[#64748B]">
-                <span className="font-semibold text-[#1E293B] truncate max-w-[180px] sm:max-w-[220px]">
+              <div className="flex items-center gap-2 flex-wrap text-xs text-[#5C6E96]">
+                <span className="font-semibold text-[#3F527E] truncate max-w-[180px] sm:max-w-[220px]">
                   {job.companyName || 'Company'}
                 </span>
                 {job.isVerifiedCompany && (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span className="inline-flex items-center gap-1 text-[#102B4E] font-medium">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#F47A24]" />
+                    <span className="inline-flex items-center gap-1 text-[#0B43E6] font-semibold">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#0B43E6]" />
                       Verified Mandate
                     </span>
                   </>
@@ -122,7 +122,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onApply, onViewDetails })
               </div>
               <h3
                 onClick={() => onViewDetails(job.id)}
-                className="font-display text-[17px] sm:text-[18px] font-semibold text-[#102B4E] group-hover:text-[#F47A24] transition-colors mt-1 cursor-pointer leading-snug tracking-[-0.01em] line-clamp-1"
+                className="font-display text-[18px] sm:text-[19px] font-bold text-[#0A2A73] group-hover:text-[#0B43E6] transition-colors mt-0.5 cursor-pointer leading-snug tracking-[-0.015em] line-clamp-1"
                 title={job.title}
               >
                 {job.title}
@@ -137,8 +137,8 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onApply, onViewDetails })
             onClick={() => (isSaved ? unsaveJob(job.id) : saveJob(job.id))}
             className={`relative px-2.5 py-2 rounded-lg transition-all duration-150 cursor-pointer shrink-0 flex items-center gap-1.5 text-xs font-semibold overflow-visible ${
               isSaved
-                ? 'bg-[#FFF4EC] text-[#F47A24] border border-[#F47A24]/35'
-                : 'text-[#64748B] hover:text-[#102B4E] hover:bg-[#F6F8FB] border border-transparent hover:border-[#E5EAF0]'
+                ? 'bg-[#EEF3FF] text-[#0B43E6] border border-[#0B43E6]/35'
+                : 'text-[#64748B] hover:text-[#0B43E6] hover:bg-[#F3F6FF] border border-transparent hover:border-[#DCE6FF]'
             }`}
             title={isSaved ? 'Job Saved — Click to remove' : 'Save Job for later'}
             aria-label={isSaved ? 'Saved Job' : 'Save Job'}
@@ -153,7 +153,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onApply, onViewDetails })
                   animate={{ scale: 1.4, opacity: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.4, ease: EASE_PREMIUM }}
-                  className="pointer-events-none absolute inset-0 rounded-lg border border-[#F47A24]"
+                  className="pointer-events-none absolute inset-0 rounded-lg border border-[#0B43E6]"
                 />
               )}
             </AnimatePresence>
@@ -166,7 +166,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onApply, onViewDetails })
               className="inline-flex items-center"
             >
               {isSaved ? (
-                <BookmarkCheck className="w-4 h-4 text-[#F47A24]" />
+                <BookmarkCheck className="w-4 h-4 text-[#0B43E6]" />
               ) : (
                 <Bookmark className="w-4 h-4" />
               )}
@@ -176,7 +176,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onApply, onViewDetails })
               className="hidden sm:inline-flex text-[11px]"
             >
               {isSaved ? (
-                <span className="font-semibold text-[#F47A24]">Saved</span>
+                <span className="font-semibold text-[#0B43E6]">Saved</span>
               ) : (
                 <span>Save</span>
               )}
@@ -206,7 +206,7 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onApply, onViewDetails })
                 : ''}
             </div>
           )}
-          <div className="flex items-center gap-1 font-semibold text-[#102B4E] tabular-nums">
+          <div className="flex items-center gap-1 font-semibold text-[#0B43E6] tabular-nums">
             <span className="text-[#64748B] font-normal">Salary:</span>
             <span>{formatSalary()}</span>
           </div>
@@ -237,14 +237,14 @@ export const JobCard: React.FC<JobCardProps> = ({ job, onApply, onViewDetails })
       </div>
 
       {/* Card Footer */}
-      <div className="pt-4 mt-5 border-t border-[#E5EAF0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="pt-4 mt-5 border-t border-[#DCE6FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-1.5 text-xs text-[#64748B]">
           <Clock className="w-3.5 h-3.5 shrink-0 text-[#64748B]" />
           <span>Posted {job.postedDate || 'recently'}</span>
           {matchScore && (
             <>
               <span aria-hidden="true">·</span>
-              <span className="font-semibold text-[#102B4E] tabular-nums">{matchScore}% Profile Match</span>
+              <span className="font-semibold text-[#0B43E6] tabular-nums">{matchScore}% Profile Match</span>
             </>
           )}
         </div>

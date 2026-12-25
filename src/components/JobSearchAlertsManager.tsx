@@ -357,7 +357,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
     if (isLoadingAlerts && alerts.length === 0) {
       return (
         <div className="flex items-center gap-2 py-4 text-xs text-slate-500">
-          <Loader2 className="w-4 h-4 animate-spin text-[#102B4E]" />
+          <Loader2 className="w-4 h-4 animate-spin text-[#0B43E6]" />
           <span>Loading your saved search alerts...</span>
         </div>
       );
@@ -385,7 +385,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
             <button
               type="button"
               onClick={() => navigate('/jobs')}
-              className="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold transition-colors cursor-pointer min-h-[44px]"
+              className="mt-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-bold transition-colors cursor-pointer min-h-[44px]"
             >
               <Search className="w-3.5 h-3.5" />
               <span>Browse Jobs & Create Alert</span>
@@ -406,7 +406,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
               key={alert.id}
               className={`p-3.5 rounded-xl border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                 isCurrent
-                  ? 'bg-[#F1F5FA]/80 border-[#102B4E]/30'
+                  ? 'bg-[#EEF3FF]/80 border-[#0B43E6]/30'
                   : 'bg-white border-slate-200 hover:border-slate-300'
               }`}
             >
@@ -425,7 +425,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
                     {alert.enabled ? 'Active' : 'Paused'}
                   </span>
                   {isCurrent && (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#102B4E] text-white">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#0B43E6] text-white">
                       Current Search
                     </span>
                   )}
@@ -447,7 +447,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
                       e.target.value as JobSearchAlertFrequency
                     )
                   }
-                  className="px-2.5 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 focus:outline-hidden focus:border-[#102B4E] min-h-[40px] cursor-pointer disabled:opacity-50"
+                  className="px-2.5 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 focus:outline-hidden focus:border-[#0B43E6] min-h-[40px] cursor-pointer disabled:opacity-50"
                 >
                   {FREQUENCY_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -463,8 +463,8 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
                   aria-label={`Toggle email alerts for ${alert.label}`}
                   disabled={isBusy || !isEmailVerified}
                   onClick={() => handleToggleAlertItem(alert)}
-                  className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border-2 border-transparent transition-colors cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#102B4E]/30 disabled:opacity-50 ${
-                    alert.enabled ? 'bg-[#102B4E]' : 'bg-slate-300'
+                  className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border-2 border-transparent transition-colors cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-[#0B43E6]/30 disabled:opacity-50 ${
+                    alert.enabled ? 'bg-[#0B43E6]' : 'bg-slate-300'
                   }`}
                 >
                   <span
@@ -477,7 +477,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => handleRunSavedSearch(alert)}
-                  className="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[#102B4E] text-xs font-semibold transition-colors cursor-pointer min-h-[40px]"
+                  className="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-[#0B43E6] text-xs font-semibold transition-colors cursor-pointer min-h-[40px]"
                   title="Apply this search query"
                 >
                   <span>{mode === 'jobs-bar' ? 'Apply' : 'View Jobs'}</span>
@@ -515,12 +515,12 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <BellRing className="w-4 h-4 text-[#102B4E] shrink-0" />
+              <BellRing className="w-4 h-4 text-[#0B43E6] shrink-0" />
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                 Saved Search Query Email Alerts
               </h3>
               {alerts.length > 0 && (
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#102B4E] text-white">
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#0B43E6] text-white">
                   {activeAlertsCount} active
                 </span>
               )}
@@ -533,7 +533,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
           <button
             type="button"
             onClick={() => navigate('/jobs')}
-            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#102B4E] text-xs font-bold transition-colors cursor-pointer min-h-[44px] shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#0B43E6] text-xs font-bold transition-colors cursor-pointer min-h-[44px] shrink-0"
           >
             <Search className="w-3.5 h-3.5" />
             <span>New Search Alert</span>
@@ -548,7 +548,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
             <button
               type="button"
               onClick={() => navigate('/login')}
-              className="px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold min-h-[44px] cursor-pointer shrink-0"
+              className="px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-bold min-h-[44px] cursor-pointer shrink-0"
             >
               Sign In
             </button>
@@ -590,8 +590,8 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
           <div
             className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
               isCurrentEnabled
-                ? 'bg-[#102B4E] text-white shadow-2xs'
-                : 'bg-[#F1F5FA] text-[#102B4E]'
+                ? 'bg-[#0B43E6] text-white shadow-2xs'
+                : 'bg-[#EEF3FF] text-[#0B43E6]'
             }`}
           >
             {isCurrentEnabled ? (
@@ -614,7 +614,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
             </div>
             <p className="text-xs text-slate-600 mt-0.5 break-words">
               Query:{' '}
-              <span className="font-semibold text-[#102B4E]">
+              <span className="font-semibold text-[#0B43E6]">
                 {currentQueryLabel}
               </span>
               {isSignedIn && destinationEmail && (
@@ -630,7 +630,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
             <button
               type="button"
               onClick={() => navigate('/login')}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold transition-colors cursor-pointer min-h-[44px] w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-bold transition-colors cursor-pointer min-h-[44px] w-full sm:w-auto"
             >
               <Mail className="w-4 h-4" />
               <span>Sign in to Enable Email Alerts</span>
@@ -644,7 +644,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
                 type="button"
                 disabled={isResendingVerification}
                 onClick={handleResendVerification}
-                className="px-3.5 py-2 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold transition-colors cursor-pointer min-h-[44px] disabled:opacity-60"
+                className="px-3.5 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-bold transition-colors cursor-pointer min-h-[44px] disabled:opacity-60"
               >
                 {isResendingVerification ? 'Sending...' : 'Resend Verification'}
               </button>
@@ -658,7 +658,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
                 onChange={(e) =>
                   handleChangeCurrentFrequency(e.target.value as JobSearchAlertFrequency)
                 }
-                className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-hidden focus:border-[#102B4E] min-h-[44px] cursor-pointer disabled:opacity-50"
+                className="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-hidden focus:border-[#0B43E6] min-h-[44px] cursor-pointer disabled:opacity-50"
               >
                 {FREQUENCY_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -676,8 +676,8 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
                 onClick={handleToggleCurrentQuery}
                 className={`inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer min-h-[44px] disabled:opacity-60 ${
                   isCurrentEnabled
-                    ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs'
-                    : 'bg-white text-slate-800 border-slate-200 hover:border-[#102B4E]/40 hover:bg-slate-50'
+                    ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs'
+                    : 'bg-white text-slate-800 border-slate-200 hover:border-[#0B43E6]/40 hover:bg-slate-50'
                 }`}
               >
                 {isSavingCurrent ? (
@@ -685,7 +685,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
                 ) : (
                   <span
                     className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-                      isCurrentEnabled ? 'bg-[#F47A24]' : 'bg-slate-300'
+                      isCurrentEnabled ? 'bg-[#0B43E6]' : 'bg-slate-300'
                     }`}
                   >
                     <span
@@ -730,7 +730,7 @@ export const JobSearchAlertsManager: React.FC<JobSearchAlertsManagerProps> = ({
             <button
               type="button"
               onClick={() => navigate('/job-seeker/settings')}
-              className="text-xs font-semibold text-[#102B4E] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#0B43E6] hover:underline cursor-pointer"
             >
               Manage in Notification Settings
             </button>

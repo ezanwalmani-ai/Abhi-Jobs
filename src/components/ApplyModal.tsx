@@ -134,13 +134,13 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
             className="bg-white rounded-2xl shadow-2xl max-w-[min(36rem,calc(100vw-2rem))] w-full max-h-[90vh] overflow-y-auto border border-slate-200"
           >
             {/* Header */}
-            <div className="px-6 py-4 border-b border-[#E5EAF0] flex items-center justify-between bg-[#F7F8FA]">
+            <div className="px-6 py-4 border-b border-[#DCE6FF] flex items-center justify-between bg-[#F7F8FA]">
               <div className="flex items-center gap-3">
                 {activeJob.companyLogo ? (
                   <img
                     src={activeJob.companyLogo}
                     alt={activeJob.companyName}
-                    className="w-10 h-10 rounded-xl object-cover border border-[#E5EAF0] shrink-0"
+                    className="w-10 h-10 rounded-xl object-cover border border-[#DCE6FF] shrink-0"
                   />
                 ) : null}
                 <div>
@@ -174,20 +174,20 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
               <CheckCircle2 className="w-9 h-9" />
             </motion.div>
             <div>
-              <h4 className="text-xl font-bold text-[#102B4E]">Application Submitted!</h4>
+              <h4 className="text-xl font-bold text-[#0B43E6]">Application Submitted!</h4>
               <p className="text-sm text-[#778397] max-w-md mx-auto mt-1 leading-relaxed">
                 Your verified ABHI JOBS profile and credentials have been forwarded to {activeJob.companyName}&rsquo;s recruitment consultants.
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] text-left text-xs space-y-2 max-w-md mx-auto">
+            <div className="p-4 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] text-left text-xs space-y-2 max-w-md mx-auto">
               <div className="flex justify-between gap-3">
                 <span className="text-[#778397]">Position:</span>
-                <span className="font-semibold text-[#102B4E] text-right">{activeJob.title}</span>
+                <span className="font-semibold text-[#0B43E6] text-right">{activeJob.title}</span>
               </div>
               <div className="flex justify-between gap-3">
                 <span className="text-[#778397]">Resume Attached:</span>
-                <span className="font-semibold text-[#102B4E] text-right">{selectedResume}</span>
+                <span className="font-semibold text-[#0B43E6] text-right">{selectedResume}</span>
               </div>
               <div className="flex justify-between gap-3">
                 <span className="text-[#778397]">Status:</span>
@@ -199,13 +199,13 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
               <motion.button
                 whileTap={{ scale: 0.98 }}
                 onClick={() => handleNavigateTo('/applications')}
-                className="px-5 py-2.5 min-h-[42px] rounded-xl bg-[#F47A24] text-white text-xs font-bold hover:bg-[#DE6816] transition-colors cursor-pointer shadow-xs"
+                className="px-5 py-2.5 min-h-[42px] rounded-xl bg-[#0B43E6] text-white text-xs font-bold hover:bg-[#0835BA] transition-colors cursor-pointer shadow-xs"
               >
                 View My Applications
               </motion.button>
               <button
                 onClick={handleClose}
-                className="px-4 py-2.5 min-h-[42px] rounded-xl border border-[#E5EAF0] text-[#102B4E] text-xs font-semibold hover:bg-[#F6F8FB] transition-colors cursor-pointer"
+                className="px-4 py-2.5 min-h-[42px] rounded-xl border border-[#DCE6FF] text-[#0B43E6] text-xs font-semibold hover:bg-[#F3F6FF] transition-colors cursor-pointer"
               >
                 Return to Jobs
               </button>
@@ -213,7 +213,7 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
           </motion.div>
         ) : alreadyApplied ? (
           <div className="p-5 sm:p-6 text-center space-y-4">
-            <div className="w-14 h-14 rounded-full bg-[#F1F5FA] text-[#102B4E] border border-[#D4DCE6] mx-auto flex items-center justify-center">
+            <div className="w-14 h-14 rounded-full bg-[#EEF3FF] text-[#0B43E6] border border-[#C2D4FF] mx-auto flex items-center justify-center">
               <Check className="w-7 h-7" />
             </div>
             <div>
@@ -225,13 +225,13 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
             <div className="pt-3 flex items-center justify-center gap-3">
               <button
                 onClick={() => handleNavigateTo('/applications')}
-                className="px-5 py-2.5 rounded-xl bg-[#F47A24] text-white text-xs font-bold hover:bg-[#DE6816] transition-colors cursor-pointer shadow-xs"
+                className="px-5 py-2.5 rounded-xl bg-[#0B43E6] text-white text-xs font-bold hover:bg-[#0835BA] transition-colors cursor-pointer shadow-xs"
               >
                 Go to My Applications
               </button>
               <button
                 onClick={handleClose}
-                className="px-4 py-2.5 rounded-xl border border-[#E5EAF0] text-[#101828] text-xs font-semibold hover:bg-[#F7F8FA] transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl border border-[#DCE6FF] text-[#101828] text-xs font-semibold hover:bg-[#F7F8FA] transition-colors cursor-pointer"
               >
                 Close
               </button>
@@ -250,7 +250,7 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
                   <button
                     type="button"
                     onClick={handleSignOutAndLogin}
-                    className="px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#0d1e3d] text-white font-bold cursor-pointer transition-colors"
+                    className="px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0d1e3d] text-white font-bold cursor-pointer transition-colors"
                   >
                     Sign In with Job Seeker Account
                   </button>
@@ -264,7 +264,7 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
                 </div>
               </div>
             ) : !currentUser ? (
-              <div className="p-5 rounded-2xl bg-[#F7F8FA] border border-[#E5EAF0] text-xs text-[#101828] space-y-3">
+              <div className="p-5 rounded-2xl bg-[#F7F8FA] border border-[#DCE6FF] text-xs text-[#101828] space-y-3">
                 <div className="font-bold text-sm text-[#101828]">Sign In to Apply</div>
                 <p className="leading-relaxed text-[#667085]">
                   You must be registered as a Job Seeker to apply for this opening with your verified credentials and resume.
@@ -273,14 +273,14 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
                   <button
                     type="button"
                     onClick={() => handleNavigateTo('/login')}
-                    className="px-4 py-2 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white font-bold cursor-pointer transition-colors shadow-xs"
+                    className="px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white font-bold cursor-pointer transition-colors shadow-xs"
                   >
                     Sign In
                   </button>
                   <button
                     type="button"
                     onClick={() => handleNavigateTo('/register/job-seeker')}
-                    className="px-4 py-2 rounded-xl bg-white border border-[#E5EAF0] text-[#101828] font-bold hover:bg-[#F7F8FA] cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-white border border-[#DCE6FF] text-[#101828] font-bold hover:bg-[#F7F8FA] cursor-pointer"
                   >
                     Register as Job Seeker
                   </button>
@@ -289,22 +289,22 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
             ) : (
               <>
                 {/* Step 1: Pre-filled Profile Card */}
-                <div className="p-3.5 rounded-xl bg-[#F1F5FA] border border-[#D4DCE6]/70 flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-full bg-[#E5EAF0] text-[#102B4E] flex items-center justify-center font-bold text-sm shrink-0">
+                <div className="p-3.5 rounded-xl bg-[#EEF3FF] border border-[#C2D4FF]/70 flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-full bg-[#DCE6FF] text-[#0B43E6] flex items-center justify-center font-bold text-sm shrink-0">
                     <User className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-[#101828]">{candidateName}</span>
-                      <span className="text-[11px] font-semibold text-[#102B4E] flex items-center gap-1">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#102B4E]" /> Verified Profile
+                      <span className="text-[11px] font-semibold text-[#0B43E6] flex items-center gap-1">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#0B43E6]" /> Verified Profile
                       </span>
                     </div>
                     <p className="text-xs text-[#667085] truncate mt-0.5">{candidateHeadline}</p>
                     {candidateSkills.length > 0 && (
                       <div className="flex flex-wrap gap-1 mt-2">
                         {candidateSkills.slice(0, 5).map((s) => (
-                          <span key={s} className="px-2 py-0.5 rounded-md bg-white border border-[#D4DCE6] text-[10px] text-[#102B4E] font-medium">
+                          <span key={s} className="px-2 py-0.5 rounded-md bg-white border border-[#C2D4FF] text-[10px] text-[#0B43E6] font-medium">
                             {s}
                           </span>
                         ))}
@@ -316,15 +316,15 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
                 {/* Step 2: Resume Selector */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-[#101828]">Resume Selection</label>
-                  <div className="p-3 rounded-xl border border-[#E5EAF0] bg-[#F7F8FA] flex items-center justify-between">
+                  <div className="p-3 rounded-xl border border-[#DCE6FF] bg-[#F7F8FA] flex items-center justify-between">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <FileText className="w-5 h-5 text-[#102B4E] shrink-0" />
+                      <FileText className="w-5 h-5 text-[#0B43E6] shrink-0" />
                       <div className="min-w-0">
                         <div className="text-xs font-semibold text-[#101828] truncate">{selectedResume}</div>
                         <div className="text-[10px] text-[#667085]">ABHI JOBS Profile Resume &bull; Ready to submit</div>
                       </div>
                     </div>
-                    <label className="text-xs font-semibold text-[#102B4E] hover:underline cursor-pointer flex items-center gap-1 shrink-0">
+                    <label className="text-xs font-semibold text-[#0B43E6] hover:underline cursor-pointer flex items-center gap-1 shrink-0">
                       <Upload className="w-3.5 h-3.5" />
                       <span>Change</span>
                       <input
@@ -353,7 +353,7 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
                     placeholder="Briefly state why you are an ideal fit for this role and your availability..."
                     rows={3}
                     maxLength={250}
-                    className="w-full text-xs p-3 rounded-xl border border-[#D4DCE6] bg-white focus:outline-hidden focus:border-[#102B4E]"
+                    className="w-full text-xs p-3 rounded-xl border border-[#C2D4FF] bg-white focus:outline-hidden focus:border-[#0B43E6]"
                   />
                 </div>
 
@@ -372,7 +372,7 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
                         <button
                           type="button"
                           onClick={() => handleOpenLegal('/terms-and-conditions')}
-                          className="text-[#F47A24] font-semibold underline hover:text-[#DE6816] cursor-pointer inline"
+                          className="text-[#0B43E6] font-semibold underline hover:text-[#0835BA] cursor-pointer inline"
                         >
                           Terms &amp; Conditions
                         </button>{' '}
@@ -380,7 +380,7 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
                         <button
                           type="button"
                           onClick={() => handleOpenLegal('/privacy')}
-                          className="text-[#F47A24] font-semibold underline hover:text-[#DE6816] cursor-pointer inline"
+                          className="text-[#0B43E6] font-semibold underline hover:text-[#0835BA] cursor-pointer inline"
                         >
                           Privacy Policy
                         </button>
@@ -400,12 +400,12 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
                       exit={{ opacity: 0, height: 0 }}
                       className="overflow-hidden"
                     >
-                      <div className="w-full h-1.5 rounded-full bg-[#E5EAF0] overflow-hidden">
+                      <div className="w-full h-1.5 rounded-full bg-[#DCE6FF] overflow-hidden">
                         <motion.div
                           initial={{ x: '-100%' }}
                           animate={{ x: '100%' }}
                           transition={{ duration: 1.05, repeat: Infinity, ease: 'easeInOut' }}
-                          className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#102B4E] via-[#F47A24] to-[#FFB400]"
+                          className="h-full w-1/2 rounded-full bg-gradient-to-r from-[#0B43E6] via-[#0B43E6] to-[#0B43E6]"
                         />
                       </div>
                     </motion.div>
@@ -418,7 +418,7 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
                     type="button"
                     onClick={handleClose}
                     disabled={submitting}
-                    className="px-4 py-2.5 min-h-[42px] rounded-xl text-[#778397] hover:bg-[#F6F8FB] text-xs font-semibold cursor-pointer disabled:opacity-50"
+                    className="px-4 py-2.5 min-h-[42px] rounded-xl text-[#778397] hover:bg-[#F3F6FF] text-xs font-semibold cursor-pointer disabled:opacity-50"
                   >
                     Cancel
                   </button>
@@ -428,8 +428,8 @@ export const ApplyModal: React.FC<ApplyModalProps> = ({ job, isOpen, onClose, na
                     disabled={submitting}
                     className={`px-5 py-2.5 min-h-[42px] rounded-xl text-white text-xs font-bold shadow-sm hover:shadow-md transition-all cursor-pointer flex items-center gap-2 disabled:opacity-70 ${
                       agreedToTerms
-                        ? 'bg-[#F47A24] hover:bg-[#DE6816]'
-                        : 'bg-[#102B4E]/80 hover:bg-[#102B4E]'
+                        ? 'bg-[#0B43E6] hover:bg-[#0835BA]'
+                        : 'bg-[#0B43E6]/80 hover:bg-[#0B43E6]'
                     }`}
                   >
                     <AnimatedTextSwap stateKey={submitting ? 'submitting' : 'idle'}>

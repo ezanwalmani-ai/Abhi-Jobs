@@ -397,7 +397,7 @@ export const YouTubeTrackedPlayer: React.FC<YouTubeTrackedPlayerProps> = ({
       {/* Video Header */}
       <div className="px-4 sm:px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#102B4E] mb-1">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#0B43E6] mb-1">
             <span className="inline-flex items-center gap-1.5">
               <Video className="w-3.5 h-3.5 shrink-0" />
               Video Lesson
@@ -409,7 +409,7 @@ export const YouTubeTrackedPlayer: React.FC<YouTubeTrackedPlayerProps> = ({
               </>
             )}
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-[#102B4E] break-words">
+          <h3 className="text-base sm:text-lg font-bold text-[#0B43E6] break-words">
             {video.title}
           </h3>
         </div>
@@ -427,7 +427,7 @@ export const YouTubeTrackedPlayer: React.FC<YouTubeTrackedPlayerProps> = ({
             </span>
           ) : (
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold">
-              <PlayCircle className="w-4 h-4 shrink-0 text-[#102B4E]" />
+              <PlayCircle className="w-4 h-4 shrink-0 text-[#0B43E6]" />
               {maxPercent}% watched (90% required)
             </span>
           )}
@@ -478,7 +478,7 @@ export const YouTubeTrackedPlayer: React.FC<YouTubeTrackedPlayerProps> = ({
             href={watchUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-slate-500 hover:text-[#102B4E] font-medium shrink-0 self-start sm:self-auto"
+            className="inline-flex items-center gap-1 text-slate-500 hover:text-[#0B43E6] font-medium shrink-0 self-start sm:self-auto"
           >
             <span>YouTube source</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -494,7 +494,7 @@ export const YouTubeTrackedPlayer: React.FC<YouTubeTrackedPlayerProps> = ({
                   ? 'bg-emerald-500'
                   : manualCompleted
                   ? 'bg-amber-500'
-                  : 'bg-[#102B4E]'
+                  : 'bg-[#0B43E6]'
               }`}
               style={{
                 width: `${completedViaPlayer ? Math.max(90, maxPercent) : maxPercent}%`,
@@ -502,7 +502,7 @@ export const YouTubeTrackedPlayer: React.FC<YouTubeTrackedPlayerProps> = ({
             />
             {/* 90% threshold marker */}
             <div
-              className="absolute top-0 bottom-0 w-0.5 bg-[#102B4E]/50"
+              className="absolute top-0 bottom-0 w-0.5 bg-[#0B43E6]/50"
               style={{ left: '90%' }}
               title="90% completion threshold"
             />
@@ -523,8 +523,8 @@ export const YouTubeTrackedPlayer: React.FC<YouTubeTrackedPlayerProps> = ({
         {video.sections && video.sections.length > 0 && (
           <div className="pt-3 border-t border-slate-200/80 space-y-2.5">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-              <p className="text-xs font-bold text-[#102B4E] inline-flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#F47A24] shrink-0" />
+              <p className="text-xs font-bold text-[#0B43E6] inline-flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#0B43E6] shrink-0" />
                 <span>Relevant Video Sections</span>
               </p>
               {video.sectionsNote && (
@@ -537,7 +537,7 @@ export const YouTubeTrackedPlayer: React.FC<YouTubeTrackedPlayerProps> = ({
                   key={`${sec.timestamp}-${idx}`}
                   className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-[#253449]"
                 >
-                  <span className="font-mono text-[11px] font-bold text-[#102B4E] bg-slate-100 px-1.5 py-0.5 rounded shrink-0 tabular-nums">
+                  <span className="font-mono text-[11px] font-bold text-[#0B43E6] bg-slate-100 px-1.5 py-0.5 rounded shrink-0 tabular-nums">
                     {sec.timestamp}
                   </span>
                   <span className="truncate font-medium">{sec.label}</span>

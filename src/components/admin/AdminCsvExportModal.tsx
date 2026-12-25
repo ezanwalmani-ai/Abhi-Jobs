@@ -200,16 +200,16 @@ export const AdminCsvExportModal: React.FC<AdminCsvExportModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#081D36]/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#0A2A73]/60 backdrop-blur-[2px] flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-csv-export-title"
     >
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] shadow-xl w-full max-w-[min(640px,calc(100vw-2rem))] max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] shadow-xl w-full max-w-[min(640px,calc(100vw-2rem))] max-h-[90vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-5 sm:px-6 py-4 bg-[#081D36] text-white flex items-center justify-between gap-3 shrink-0">
+        <div className="px-5 sm:px-6 py-4 bg-[#0A2A73] text-white flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[#F47A24]/20 border border-[#F47A24]/40 text-[#F47A24] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#0B43E6]/20 border border-[#0B43E6]/40 text-[#0B43E6] flex items-center justify-center shrink-0">
               <Download className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -235,8 +235,8 @@ export const AdminCsvExportModal: React.FC<AdminCsvExportModalProps> = ({
         <div className="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
           {/* Authorization Status Banner */}
           {checkingAuth ? (
-            <div className="flex items-center gap-3 p-3.5 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] text-sm text-[#566479]">
-              <Loader2 className="w-4 h-4 animate-spin text-[#102B4E] shrink-0" />
+            <div className="flex items-center gap-3 p-3.5 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] text-sm text-[#566479]">
+              <Loader2 className="w-4 h-4 animate-spin text-[#0B43E6] shrink-0" />
               <span>Verifying Super Admin authorization with server...</span>
             </div>
           ) : authStatus?.authorized ? (
@@ -272,7 +272,7 @@ export const AdminCsvExportModal: React.FC<AdminCsvExportModalProps> = ({
                   type="button"
                   disabled={verifyingAuth}
                   onClick={handleGoogleSuperAdminVerify}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#102B4E] hover:bg-[#0B203B] disabled:opacity-60 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0B203B] disabled:opacity-60 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <ShieldCheck className="w-4 h-4" />
                   <span>Verify with Super Admin Google</span>
@@ -291,13 +291,13 @@ export const AdminCsvExportModal: React.FC<AdminCsvExportModalProps> = ({
                         ? 'Set initial Super Admin passcode (min 10 chars)...'
                         : 'Or enter Super Admin passcode...'
                     }
-                    className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-xl bg-white border border-amber-300 text-sm text-[#253449] focus:outline-none focus:border-[#102B4E]"
+                    className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-xl bg-white border border-amber-300 text-sm text-[#253449] focus:outline-none focus:border-[#0B43E6]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={verifyingAuth}
-                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer shrink-0"
+                  className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer shrink-0"
                 >
                   {authStatus?.passcodeMode === 'needs_setup' ? 'Set & Verify' : 'Verify Passcode'}
                 </button>
@@ -328,26 +328,26 @@ export const AdminCsvExportModal: React.FC<AdminCsvExportModalProps> = ({
                     onClick={() => setSelectedDataset(id)}
                     className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-start gap-3 min-h-[68px] ${
                       isSelected
-                        ? 'border-[#102B4E] bg-[#102B4E]/[0.04] ring-1 ring-[#102B4E]'
-                        : 'border-[#E5EAF0] bg-white hover:border-[#102B4E]/40'
+                        ? 'border-[#0B43E6] bg-[#0B43E6]/[0.04] ring-1 ring-[#0B43E6]'
+                        : 'border-[#DCE6FF] bg-white hover:border-[#0B43E6]/40'
                     }`}
                   >
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
                         isSelected
-                          ? 'bg-[#102B4E] text-white'
-                          : 'bg-[#F6F8FB] text-[#566479]'
+                          ? 'bg-[#0B43E6] text-white'
+                          : 'bg-[#F3F6FF] text-[#566479]'
                       }`}
                     >
                       {datasetIcon(id)}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-bold text-[#102B4E] truncate">
+                        <span className="text-sm font-bold text-[#0B43E6] truncate">
                           {def.label}
                         </span>
                         {isSelected && (
-                          <CheckCircle2 className="w-4 h-4 text-[#F47A24] shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-[#0B43E6] shrink-0" />
                         )}
                       </div>
                       <p className="text-xs text-[#778397] mt-0.5">
@@ -361,9 +361,9 @@ export const AdminCsvExportModal: React.FC<AdminCsvExportModalProps> = ({
           </div>
 
           {/* Selected Dataset Column Preview */}
-          <div className="rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] p-4 space-y-2">
+          <div className="rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] p-4 space-y-2">
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className="text-xs font-bold text-[#102B4E]">
+              <span className="text-xs font-bold text-[#0B43E6]">
                 Included Columns ({activeDef.columns.length})
               </span>
               <span className="text-[11px] font-medium text-[#778397]">
@@ -378,11 +378,11 @@ export const AdminCsvExportModal: React.FC<AdminCsvExportModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="px-5 sm:px-6 py-4 bg-[#F6F8FB] border-t border-[#E5EAF0] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 shrink-0">
+        <div className="px-5 sm:px-6 py-4 bg-[#F3F6FF] border-t border-[#DCE6FF] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-4 py-2 rounded-xl bg-white border border-[#E5EAF0] hover:bg-slate-50 text-[#253449] text-sm font-semibold transition-colors cursor-pointer"
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-white border border-[#DCE6FF] hover:bg-slate-50 text-[#253449] text-sm font-semibold transition-colors cursor-pointer"
           >
             Cancel
           </button>
@@ -390,7 +390,7 @@ export const AdminCsvExportModal: React.FC<AdminCsvExportModalProps> = ({
             type="button"
             disabled={!authStatus?.authorized || isExporting || checkingAuth}
             onClick={handleDownloadCsv}
-            className="min-h-[44px] px-5 py-2 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            className="min-h-[44px] px-5 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
             {isExporting ? (
               <>

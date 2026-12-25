@@ -147,7 +147,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#778397] hover:text-[#102B4E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#778397] hover:text-[#0B43E6] cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Starting Options</span>
@@ -174,7 +174,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#778397] hover:text-[#102B4E] cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#778397] hover:text-[#0B43E6] cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Starting Options</span>
@@ -182,12 +182,12 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
       </div>
 
       {/* Intro Banner */}
-      <div className="bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 shadow-2xs space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F47A24]/10 text-[#102B4E] text-xs font-bold">
-          <MessageSquareText className="w-3.5 h-3.5 text-[#F47A24]" />
+      <div className="bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 shadow-2xs space-y-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B43E6]/10 text-[#0B43E6] text-xs font-bold">
+          <MessageSquareText className="w-3.5 h-3.5 text-[#0B43E6]" />
           <span>Guided Copy-Prompt &amp; Paste-Back Workflow</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#102B4E] tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B43E6] tracking-tight">
           Create Your Resume with ChatGPT
         </h2>
         <p className="text-xs sm:text-sm text-[#778397] max-w-2xl leading-relaxed">
@@ -197,13 +197,13 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* STEP A — Prepare Personalized ChatGPT Prompt */}
-        <div className="lg:col-span-6 bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 shadow-2xs space-y-5">
+        <div className="lg:col-span-6 bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 shadow-2xs space-y-5">
           <div className="flex items-center gap-3 pb-3 border-b border-[#F0F3F7]">
-            <span className="w-8 h-8 rounded-xl bg-[#102B4E] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+            <span className="w-8 h-8 rounded-xl bg-[#0B43E6] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
               A
             </span>
             <div>
-              <h3 className="text-base font-extrabold text-[#102B4E]">
+              <h3 className="text-base font-extrabold text-[#0B43E6]">
                 Prepare Your Personalized Prompt
               </h3>
               <p className="text-xs text-[#778397]">
@@ -220,7 +220,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Priya Sharma"
-                className="w-full px-3 py-2.5 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white focus:border-[#102B4E] focus:outline-hidden min-h-[42px]"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white focus:border-[#0B43E6] focus:outline-hidden min-h-[42px]"
               />
             </label>
             <label className="space-y-1">
@@ -230,7 +230,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
                 value={targetRole}
                 onChange={(e) => setTargetRole(e.target.value)}
                 placeholder="e.g. Financial Analyst"
-                className="w-full px-3 py-2.5 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white focus:border-[#102B4E] focus:outline-hidden min-h-[42px]"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white focus:border-[#0B43E6] focus:outline-hidden min-h-[42px]"
               />
             </label>
             <label className="space-y-1">
@@ -240,7 +240,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full px-3 py-2.5 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white focus:border-[#102B4E] focus:outline-hidden min-h-[42px]"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white focus:border-[#0B43E6] focus:outline-hidden min-h-[42px]"
               />
             </label>
             <label className="space-y-1">
@@ -250,7 +250,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="City, State"
-                className="w-full px-3 py-2.5 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white focus:border-[#102B4E] focus:outline-hidden min-h-[42px]"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white focus:border-[#0B43E6] focus:outline-hidden min-h-[42px]"
               />
             </label>
           </div>
@@ -265,7 +265,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
                 value={experienceSummary}
                 onChange={(e) => setExperienceSummary(e.target.value)}
                 placeholder="Briefly list companies, job titles, dates, and what you worked on..."
-                className="w-full p-3 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white focus:border-[#102B4E] focus:outline-hidden"
+                className="w-full p-3 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white focus:border-[#0B43E6] focus:outline-hidden"
               />
             </label>
 
@@ -277,7 +277,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
                   value={educationSummary}
                   onChange={(e) => setEducationSummary(e.target.value)}
                   placeholder="Degree, college, graduation year..."
-                  className="w-full p-3 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white focus:border-[#102B4E] focus:outline-hidden"
+                  className="w-full p-3 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white focus:border-[#0B43E6] focus:outline-hidden"
                 />
               </label>
 
@@ -288,7 +288,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
                   value={skillsList}
                   onChange={(e) => setSkillsList(e.target.value)}
                   placeholder="Comma-separated real skills..."
-                  className="w-full p-3 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white focus:border-[#102B4E] focus:outline-hidden"
+                  className="w-full p-3 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white focus:border-[#0B43E6] focus:outline-hidden"
                 />
               </label>
             </div>
@@ -302,7 +302,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
                 value={additionalNotes}
                 onChange={(e) => setAdditionalNotes(e.target.value)}
                 placeholder="Any notable projects, certifications, or languages..."
-                className="w-full px-3 py-2.5 rounded-xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white focus:border-[#102B4E] focus:outline-hidden min-h-[42px]"
+                className="w-full px-3 py-2.5 rounded-xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white focus:border-[#0B43E6] focus:outline-hidden min-h-[42px]"
               />
             </label>
           </div>
@@ -311,11 +311,11 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#778397] flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-[#F47A24]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#0B43E6]" />
                 <span>Ready-to-Use ChatGPT Prompt</span>
               </span>
             </div>
-            <pre className="p-3.5 rounded-2xl bg-[#081D36] text-slate-100 text-[11px] leading-relaxed whitespace-pre-wrap max-h-48 overflow-y-auto font-mono border border-[#102B4E]">
+            <pre className="p-3.5 rounded-2xl bg-[#0A2A73] text-slate-100 text-[11px] leading-relaxed whitespace-pre-wrap max-h-48 overflow-y-auto font-mono border border-[#0B43E6]">
               {personalizedPrompt}
             </pre>
           </div>
@@ -324,7 +324,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
             <button
               type="button"
               onClick={handleCopyPrompt}
-              className="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               {copiedPrompt ? (
                 <>
@@ -333,7 +333,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4 text-[#F47A24]" />
+                  <Copy className="w-4 h-4 text-[#0B43E6]" />
                   <span>Copy Prompt</span>
                 </>
               )}
@@ -343,7 +343,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
               href="https://chatgpt.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors"
+              className="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors"
             >
               <span>Open ChatGPT</span>
               <ExternalLink className="w-4 h-4" />
@@ -352,13 +352,13 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
         </div>
 
         {/* STEP B — Paste Your Resume Content */}
-        <div className="lg:col-span-6 bg-white rounded-xl border border-[#E5EAF0] p-5 sm:p-6 shadow-2xs space-y-5">
+        <div className="lg:col-span-6 bg-white rounded-xl border border-[#DCE6FF] p-5 sm:p-6 shadow-2xs space-y-5">
           <div className="flex items-center gap-3 pb-3 border-b border-[#F0F3F7]">
-            <span className="w-8 h-8 rounded-xl bg-[#F47A24] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
+            <span className="w-8 h-8 rounded-xl bg-[#0B43E6] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
               B
             </span>
             <div>
-              <h3 className="text-base font-extrabold text-[#102B4E]">
+              <h3 className="text-base font-extrabold text-[#0B43E6]">
                 Paste Your Resume Content
               </h3>
               <p className="text-xs text-[#778397]">
@@ -371,7 +371,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
             <button
               type="button"
               onClick={handlePasteClipboard}
-              className="min-h-[38px] px-3.5 py-2 rounded-xl bg-[#F6F8FB] hover:bg-[#102B4E] hover:text-white border border-[#E5EAF0] text-[#102B4E] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="min-h-[38px] px-3.5 py-2 rounded-xl bg-[#F3F6FF] hover:bg-[#0B43E6] hover:text-white border border-[#DCE6FF] text-[#0B43E6] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <ClipboardPaste className="w-3.5 h-3.5" />
               <span>Paste from Clipboard</span>
@@ -400,7 +400,7 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
               if (pasteError) setPasteError(null);
             }}
             placeholder={`Paste the structured resume content from ChatGPT here...\n\nExample headings recognized automatically:\nPERSONAL INFORMATION\nPROFESSIONAL SUMMARY\nWORK EXPERIENCE\nEDUCATION\nSKILLS\nCERTIFICATIONS\nPROJECTS\nLANGUAGES\nACHIEVEMENTS`}
-            className="w-full p-4 rounded-2xl border border-[#E5EAF0] bg-[#F6F8FB] focus:bg-white focus:border-[#102B4E] focus:outline-hidden text-xs sm:text-sm text-[#253449] leading-relaxed font-mono"
+            className="w-full p-4 rounded-2xl border border-[#DCE6FF] bg-[#F3F6FF] focus:bg-white focus:border-[#0B43E6] focus:outline-hidden text-xs sm:text-sm text-[#253449] leading-relaxed font-mono"
           />
 
           {pasteError && (
@@ -414,10 +414,10 @@ export const ChatGptResumeWorkflow: React.FC<ChatGptResumeWorkflowProps> = ({
             type="button"
             onClick={handleImportContent}
             disabled={!pastedContent.trim()}
-            className="w-full min-h-[48px] px-6 py-3 rounded-xl bg-[#102B4E] hover:bg-[#081D36] disabled:opacity-45 text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
+            className="w-full min-h-[48px] px-6 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] disabled:opacity-45 text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
           >
             <span>Import Content &amp; Organize Sections</span>
-            <ArrowRight className="w-4 h-4 text-[#F47A24]" />
+            <ArrowRight className="w-4 h-4 text-[#0B43E6]" />
           </button>
         </div>
       </div>

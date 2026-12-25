@@ -33,6 +33,9 @@ import { TemplateGallery } from '../../components/resume/studio/TemplateGallery'
 import { ResumePdfPreviewModal } from '../../components/resume/studio/ResumePdfPreviewModal';
 import { EASE_PREMIUM } from '../../lib/motion';
 import { ArrowLeft, RotateCcw, X, Loader2 } from 'lucide-react';
+import { loadCandidateCertificates } from '../../services/certificateService';
+import { VerifiedCertificatesStrip } from '../../components/learning/VerifiedCertificatesStrip';
+import { CourseCertificateRecord } from '../../types/learning';
 
 interface JobSeekerResumePageProps {
   navigate: (route: string) => void;
@@ -69,6 +72,7 @@ export const JobSeekerResumePage: React.FC<JobSeekerResumePageProps> = ({ naviga
 
   // PDF Preview modal
   const [pdfModalResume, setPdfModalResume] = useState<ResumeData | null>(null);
+  const [earnedCertificates, setEarnedCertificates] = useState<CourseCertificateRecord[]>([]);
 
   const autoSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isHydratedRef = useRef<boolean>(false);
@@ -101,10 +105,15 @@ export const JobSeekerResumePage: React.FC<JobSeekerResumePageProps> = ({ naviga
       }
     }
     load();
+    if (currentUser?.id) {
+      loadCandidateCertificates(currentUser.id).then(({ certificates }) => {
+        if (mounted) setEarnedCertificates(certificates);
+      });
+    }
     return () => {
       mounted = false;
     };
-  }, [userId]);
+  }, [userId, currentUser?.id]);
 
   // 2. Unsaved browser close warning
   useEffect(() => {
@@ -215,7 +224,12 @@ export const JobSeekerResumePage: React.FC<JobSeekerResumePageProps> = ({ naviga
   // --- Workflow Transitions ---
   const handleStartStepByStep = (prefillFromProfile: boolean) => {
     const fresh = applyPendingTemplate(
-      buildResumeFromProfile(userId, prefillFromProfile ? currentCandidate : null)
+      buildResumeFromProfile(
+        userId,
+        prefillFromProfile ? currentCandidate : null,
+        undefined,
+        earnedCertificates
+      )
     );
     setPendingTemplate(null);
     setActiveResume(fresh);
@@ -338,10 +352,10 @@ export const JobSeekerResumePage: React.FC<JobSeekerResumePageProps> = ({ naviga
 
   if (isLoading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center bg-[#F6F8FB] p-6">
+      <div className="min-h-[60vh] flex items-center justify-center bg-[#F3F6FF] p-6">
         <div className="text-center space-y-3">
-          <Loader2 className="w-8 h-8 text-[#F47A24] animate-spin mx-auto" />
-          <p className="text-sm font-semibold text-[#102B4E]">
+          <Loader2 className="w-8 h-8 text-[#0B43E6] animate-spin mx-auto" />
+          <p className="text-sm font-semibold text-[#0B43E6]">
             Loading ABHI JOBS Resume Studio...
           </p>
         </div>
@@ -350,7 +364,7 @@ export const JobSeekerResumePage: React.FC<JobSeekerResumePageProps> = ({ naviga
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] py-5 sm:py-7 px-3 sm:px-6 lg:px-8 overflow-x-clip">
+    <div className="min-h-screen bg-[#F3F6FF] py-5 sm:py-7 px-3 sm:px-6 lg:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto space-y-5">
         {/* Draft Recovery Banner */}
         <AnimatePresence>
@@ -363,7 +377,7 @@ export const JobSeekerResumePage: React.FC<JobSeekerResumePageProps> = ({ naviga
               className="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3"
             >
               <div className="flex items-center gap-2.5 text-xs sm:text-sm text-amber-900">
-                <RotateCcw className="w-4 h-4 text-[#F47A24] shrink-0" />
+                <RotateCcw className="w-4 h-4 text-[#0B43E6] shrink-0" />
                 <span>
                   Unsaved draft found for{' '}
                   <strong>{recoverableDraft.resume.title || 'your resume'}</strong>. Would you like
@@ -381,7 +395,7 @@ export const JobSeekerResumePage: React.FC<JobSeekerResumePageProps> = ({ naviga
                     setView('editor');
                     showToast('Draft restored', 'success');
                   }}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#102B4E] text-white text-xs font-bold cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#0B43E6] text-white text-xs font-bold cursor-pointer"
                 >
                   Restore Draft
                 </button>
@@ -403,7 +417,18 @@ export const JobSeekerResumePage: React.FC<JobSeekerResumePageProps> = ({ naviga
 
         {/* VIEW 1: RESUME STUDIO LANDING PAGE */}
         {view === 'landing' && (
-          <ResumeLandingView
+          <div className="space-y-5">
+            {earnedCertificates.some((c) => c.status === 'valid') && (
+              <div className="bg-white rounded-2xl border border-[#DCE6FF] p-4 sm:p-5 shadow-2xs">
+                <VerifiedCertificatesStrip
+                  certificates={earnedCertificates}
+                  compact
+                  title="Verified Certificates Ready for Your Resume"
+                  subtitle="Automatically added when creating a new resume"
+                />
+              </div>
+            )}
+            <ResumeLandingView
             resumes={resumes}
             onCreateMyResume={() => {
               setPendingTemplate(null);
@@ -417,8 +442,9 @@ export const JobSeekerResumePage: React.FC<JobSeekerResumePageProps> = ({ naviga
             onEditResume={handleEditSavedResume}
             onDuplicateResume={handleDuplicateSavedResume}
             onDownloadResumePdf={(resume) => setPdfModalResume(resume)}
-            onDeleteResume={handleDeleteSavedResume}
-          />
+              onDeleteResume={handleDeleteSavedResume}
+            />
+          </div>
         )}
 
         {/* VIEW 2: EXPLORE ALL 12 TEMPLATES GALLERY */}
@@ -427,7 +453,7 @@ export const JobSeekerResumePage: React.FC<JobSeekerResumePageProps> = ({ naviga
             <button
               type="button"
               onClick={() => setView('landing')}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#778397] hover:text-[#102B4E] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#778397] hover:text-[#0B43E6] cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Resume Studio</span>

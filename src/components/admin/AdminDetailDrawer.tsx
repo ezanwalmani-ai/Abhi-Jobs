@@ -38,7 +38,7 @@ function renderFieldValue(val: unknown): React.ReactNode {
     );
   }
   if (typeof val === 'number') {
-    return <span className="font-mono tabular-nums text-[#081D36]">{val.toLocaleString()}</span>;
+    return <span className="font-mono tabular-nums text-[#0A2A73]">{val.toLocaleString()}</span>;
   }
   if (Array.isArray(val)) {
     if (val.length === 0) return <span className="text-slate-400 italic">None</span>;
@@ -47,14 +47,14 @@ function renderFieldValue(val: unknown): React.ReactNode {
       return <span className="text-slate-700 break-words">{val.join(' · ')}</span>;
     }
     return (
-      <pre className="text-[11px] font-mono bg-[#FAFBFD] border border-[#E5EAF0] rounded-lg p-2.5 overflow-x-auto text-slate-700 max-h-48">
+      <pre className="text-[11px] font-mono bg-[#F7F9FF] border border-[#DCE6FF] rounded-lg p-2.5 overflow-x-auto text-slate-700 max-h-48">
         {safeStringify(val)}
       </pre>
     );
   }
   if (typeof val === 'object') {
     return (
-      <pre className="text-[11px] font-mono bg-[#FAFBFD] border border-[#E5EAF0] rounded-lg p-2.5 overflow-x-auto text-slate-700 max-h-48">
+      <pre className="text-[11px] font-mono bg-[#F7F9FF] border border-[#DCE6FF] rounded-lg p-2.5 overflow-x-auto text-slate-700 max-h-48">
         {safeStringify(val)}
       </pre>
     );
@@ -77,13 +77,13 @@ export const AdminDetailDrawer: React.FC<AdminDetailDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#081D36]/50 backdrop-blur-[1px] flex justify-end"
+      className="fixed inset-0 z-50 bg-[#0A2A73]/50 backdrop-blur-[1px] flex justify-end"
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-detail-drawer-title"
     >
-      <div className="bg-white w-full max-w-[min(560px,100vw)] h-full flex flex-col border-l border-[#E5EAF0] shadow-2xl">
-        <div className="px-5 py-4 bg-[#081D36] text-white flex items-start justify-between gap-3 shrink-0">
+      <div className="bg-white w-full max-w-[min(560px,100vw)] h-full flex flex-col border-l border-[#DCE6FF] shadow-2xl">
+        <div className="px-5 py-4 bg-[#0A2A73] text-white flex items-start justify-between gap-3 shrink-0">
           <div className="min-w-0">
             <h3 id="admin-detail-drawer-title" className="text-base font-bold text-white tracking-tight truncate">
               {title}
@@ -102,12 +102,12 @@ export const AdminDetailDrawer: React.FC<AdminDetailDrawerProps> = ({
           </button>
         </div>
 
-        <div className="px-5 py-2.5 bg-[#FAFBFD] border-b border-[#E5EAF0] flex items-center gap-2 text-[11px] text-slate-600 shrink-0">
+        <div className="px-5 py-2.5 bg-[#F7F9FF] border-b border-[#DCE6FF] flex items-center gap-2 text-[11px] text-slate-600 shrink-0">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
           <span>Sanitized view · Passwords, tokens, and secret keys are automatically excluded.</span>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 divide-y divide-[#E5EAF0]">
+        <div className="flex-1 overflow-y-auto p-5 divide-y divide-[#DCE6FF]">
           {entries.map(([key, value]) => (
             <div key={key} className="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-3 text-xs">
               <div className="font-semibold text-slate-500">{formatFieldLabel(key)}</div>
@@ -117,7 +117,7 @@ export const AdminDetailDrawer: React.FC<AdminDetailDrawerProps> = ({
         </div>
 
         {footer && (
-          <div className="px-5 py-3.5 bg-[#FAFBFD] border-t border-[#E5EAF0] shrink-0">
+          <div className="px-5 py-3.5 bg-[#F7F9FF] border-t border-[#DCE6FF] shrink-0">
             {footer}
           </div>
         )}

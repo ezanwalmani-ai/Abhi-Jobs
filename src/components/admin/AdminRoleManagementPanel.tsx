@@ -162,9 +162,9 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
 
   if (!adminSession.permissions?.canManageRoles) {
     return (
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] p-6 text-center space-y-2">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] p-6 text-center space-y-2">
         <Lock className="w-8 h-8 text-[#778397] mx-auto" />
-        <h3 className="text-base font-bold text-[#102B4E]">Super Admin Access Required</h3>
+        <h3 className="text-base font-bold text-[#0B43E6]">Super Admin Access Required</h3>
         <p className="text-xs sm:text-sm text-[#778397]">
           Role management and immutable audit logs are restricted to active Super Admins.
         </p>
@@ -175,10 +175,10 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
   return (
     <div className="space-y-6">
       {/* Header + Refresh */}
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-[#102B4E] flex items-center gap-2">
-            <Shield className="w-5 h-5 text-[#F47A24]" />
+          <h2 className="text-base sm:text-lg font-bold text-[#0B43E6] flex items-center gap-2">
+            <Shield className="w-5 h-5 text-[#0B43E6]" />
             <span>Administrator Roles &amp; Governance (/admin_roles)</span>
           </h2>
           <p className="text-xs text-[#778397] mt-0.5">
@@ -189,7 +189,7 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
           type="button"
           onClick={loadData}
           disabled={loading}
-          className="min-h-[44px] px-4 py-2 rounded-xl bg-white border border-[#E5EAF0] hover:bg-[#F6F8FB] text-[#102B4E] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer shrink-0"
+          className="min-h-[44px] px-4 py-2 rounded-xl bg-white border border-[#DCE6FF] hover:bg-[#F3F6FF] text-[#0B43E6] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer shrink-0"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           <span>Refresh Firestore Roles</span>
@@ -204,14 +204,14 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
       )}
 
       {/* Assign / Update Form */}
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] p-5 space-y-4">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] p-5 space-y-4">
         <div className="flex items-center gap-2">
-          <UserPlus className="w-4 h-4 text-[#F47A24]" />
-          <h3 className="text-sm font-bold text-[#102B4E]">Assign or Update Administrator Role</h3>
+          <UserPlus className="w-4 h-4 text-[#0B43E6]" />
+          <h3 className="text-sm font-bold text-[#0B43E6]">Assign or Update Administrator Role</h3>
         </div>
         <form onSubmit={handleSaveRole} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
           <div>
-            <label className="block text-xs font-semibold text-[#102B4E] mb-1">
+            <label className="block text-xs font-semibold text-[#0B43E6] mb-1">
               Firebase Auth UID *
             </label>
             <input
@@ -220,11 +220,11 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
               value={targetUid}
               onChange={(e) => setTargetUid(e.target.value)}
               placeholder="e.g. XyZ123abc456..."
-              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm text-[#253449] focus:outline-none focus:border-[#102B4E]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm text-[#253449] focus:outline-none focus:border-[#0B43E6]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#102B4E] mb-1">
+            <label className="block text-xs font-semibold text-[#0B43E6] mb-1">
               Verified Email *
             </label>
             <input
@@ -233,11 +233,11 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="staff@abhijobs.careers"
-              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm text-[#253449] focus:outline-none focus:border-[#102B4E]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm text-[#253449] focus:outline-none focus:border-[#0B43E6]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#102B4E] mb-1">
+            <label className="block text-xs font-semibold text-[#0B43E6] mb-1">
               Display Name *
             </label>
             <input
@@ -246,15 +246,15 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder="Full Name"
-              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm text-[#253449] focus:outline-none focus:border-[#102B4E]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm text-[#253449] focus:outline-none focus:border-[#0B43E6]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#102B4E] mb-1">Role *</label>
+            <label className="block text-xs font-semibold text-[#0B43E6] mb-1">Role *</label>
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as AdminRole)}
-              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm bg-white text-[#253449] focus:outline-none focus:border-[#102B4E]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm bg-white text-[#253449] focus:outline-none focus:border-[#0B43E6]"
             >
               {ADMIN_ROLES_ORDER.map((r) => (
                 <option key={r} value={r}>
@@ -264,24 +264,24 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#102B4E] mb-1">Status *</label>
+            <label className="block text-xs font-semibold text-[#0B43E6] mb-1">Status *</label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as AdminRoleStatus)}
-              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm bg-white text-[#253449] focus:outline-none focus:border-[#102B4E]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm bg-white text-[#253449] focus:outline-none focus:border-[#0B43E6]"
             >
               <option value="active">Active</option>
               <option value="revoked">Revoked</option>
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#102B4E] mb-1">Internal Note</label>
+            <label className="block text-xs font-semibold text-[#0B43E6] mb-1">Internal Note</label>
             <input
               type="text"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Optional governance note"
-              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#E5EAF0] text-sm text-[#253449] focus:outline-none focus:border-[#102B4E]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#DCE6FF] text-sm text-[#253449] focus:outline-none focus:border-[#0B43E6]"
             />
           </div>
           <div className="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-end gap-2 pt-1">
@@ -294,7 +294,7 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
                   setDisplayName('');
                   setNotes('');
                 }}
-                className="min-h-[44px] px-4 py-2 rounded-xl border border-[#E5EAF0] text-xs sm:text-sm font-semibold text-[#778397] cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-xl border border-[#DCE6FF] text-xs sm:text-sm font-semibold text-[#778397] cursor-pointer"
               >
                 Clear
               </button>
@@ -302,7 +302,7 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
             <button
               type="submit"
               disabled={saving}
-              className="min-h-[44px] px-5 py-2 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] disabled:opacity-60 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer"
+              className="min-h-[44px] px-5 py-2 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] disabled:opacity-60 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer"
             >
               {saving && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>Save Role Assignment</span>
@@ -312,9 +312,9 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
       </div>
 
       {/* Existing Roles Table */}
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#E5EAF0] bg-[#F6F8FB] flex items-center justify-between">
-          <h3 className="text-sm font-bold text-[#102B4E]">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#DCE6FF] bg-[#F3F6FF] flex items-center justify-between">
+          <h3 className="text-sm font-bold text-[#0B43E6]">
             Active &amp; Revoked Administrators ({roles.length})
           </h3>
           <span className="text-[11px] text-[#778397]">
@@ -324,7 +324,7 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-[#E5EAF0] text-[11px] font-semibold uppercase tracking-wider text-[#778397] bg-white">
+              <tr className="border-b border-[#DCE6FF] text-[11px] font-semibold uppercase tracking-wider text-[#778397] bg-white">
                 <th className="px-4 py-3">Administrator</th>
                 <th className="px-4 py-3">Firebase UID</th>
                 <th className="px-4 py-3">Role</th>
@@ -332,16 +332,16 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5EAF0]">
+            <tbody className="divide-y divide-[#DCE6FF]">
               {roles.map((rec) => {
                 const isSelf = rec.uid === adminSession.uid;
                 return (
-                  <tr key={rec.uid} className="hover:bg-[#F6F8FB]/60">
+                  <tr key={rec.uid} className="hover:bg-[#F3F6FF]/60">
                     <td className="px-4 py-3">
-                      <div className="font-semibold text-[#102B4E]">
+                      <div className="font-semibold text-[#0B43E6]">
                         {rec.displayName}{' '}
                         {isSelf && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-[#102B4E] border border-blue-200 ml-1">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-[#0B43E6] border border-blue-200 ml-1">
                             You
                           </span>
                         )}
@@ -350,7 +350,7 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-[#566479]">{rec.uid}</td>
                     <td className="px-4 py-3">
-                      <span className="px-2.5 py-1 rounded-lg bg-[#F6F8FB] border border-[#E5EAF0] text-xs font-semibold text-[#102B4E]">
+                      <span className="px-2.5 py-1 rounded-lg bg-[#F3F6FF] border border-[#DCE6FF] text-xs font-semibold text-[#0B43E6]">
                         {ADMIN_PERMISSION_MATRIX[rec.role]?.label || rec.role}
                       </span>
                     </td>
@@ -370,7 +370,7 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
                         <button
                           type="button"
                           onClick={() => handleEditExisting(rec)}
-                          className="min-h-[36px] px-3 py-1 rounded-lg border border-[#E5EAF0] hover:bg-[#F6F8FB] text-xs font-semibold text-[#102B4E] cursor-pointer"
+                          className="min-h-[36px] px-3 py-1 rounded-lg border border-[#DCE6FF] hover:bg-[#F3F6FF] text-xs font-semibold text-[#0B43E6] cursor-pointer"
                         >
                           Edit
                         </button>
@@ -404,9 +404,9 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
       </div>
 
       {/* 5-Role Permission Matrix */}
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#E5EAF0] bg-[#F6F8FB]">
-          <h3 className="text-sm font-bold text-[#102B4E]">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#DCE6FF] bg-[#F3F6FF]">
+          <h3 className="text-sm font-bold text-[#0B43E6]">
             Five-Role Least-Privilege Permission Matrix
           </h3>
           <p className="text-xs text-[#778397] mt-0.5">
@@ -416,7 +416,7 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-[#E5EAF0] bg-white text-[#566479]">
+              <tr className="border-b border-[#DCE6FF] bg-white text-[#566479]">
                 <th className="px-4 py-3 font-semibold min-w-[210px]">Capability</th>
                 {ADMIN_ROLES_ORDER.map((r) => (
                   <th key={r} className="px-3 py-3 text-center font-semibold min-w-[110px]">
@@ -425,9 +425,9 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5EAF0]">
+            <tbody className="divide-y divide-[#DCE6FF]">
               {MATRIX_CAPABILITY_ROWS.map((row) => (
-                <tr key={row.key} className="hover:bg-[#F6F8FB]/60">
+                <tr key={row.key} className="hover:bg-[#F3F6FF]/60">
                   <td className="px-4 py-2.5 font-medium text-[#253449]">{row.label}</td>
                   {ADMIN_ROLES_ORDER.map((r) => {
                     const allowed = ADMIN_PERMISSION_MATRIX[r][row.key];
@@ -453,11 +453,11 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
       </div>
 
       {/* Immutable Admin Activity Logs Viewer */}
-      <div className="bg-white rounded-2xl border border-[#E5EAF0] overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#E5EAF0] bg-[#F6F8FB] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div className="bg-white rounded-2xl border border-[#DCE6FF] overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#DCE6FF] bg-[#F3F6FF] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <ScrollText className="w-4 h-4 text-[#F47A24]" />
-            <h3 className="text-sm font-bold text-[#102B4E]">
+            <ScrollText className="w-4 h-4 text-[#0B43E6]" />
+            <h3 className="text-sm font-bold text-[#0B43E6]">
               Admin Activity Audit Logs (/admin_activity_logs — Read-Only)
             </h3>
           </div>
@@ -465,11 +465,11 @@ export const AdminRoleManagementPanel: React.FC<AdminRoleManagementPanelProps> =
             Client writes denied by rules &middot; Automated writes activate on Blaze Cloud Functions
           </span>
         </div>
-        <div className="divide-y divide-[#E5EAF0]">
+        <div className="divide-y divide-[#DCE6FF]">
           {auditLogs.map((log) => (
             <div key={log.id} className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
               <div className="space-y-0.5">
-                <p className="font-semibold text-[#102B4E]">
+                <p className="font-semibold text-[#0B43E6]">
                   {log.action} <span className="text-[#778397] font-normal">on {log.targetCollection}/{log.targetId}</span>
                 </p>
                 <p className="text-[#253449]">{log.summary}</p>

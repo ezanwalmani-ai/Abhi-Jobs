@@ -1295,7 +1295,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           particleCount: 70,
           spread: 65,
           origin: { y: 0.6 },
-          colors: ['#F47A24', '#102B4E', '#081D36'],
+          colors: ['#0B43E6', '#0B43E6', '#0A2A73'],
         });
       } catch {}
 

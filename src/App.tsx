@@ -36,7 +36,6 @@ import { JobSeekerOnboardingPage } from './pages/jobSeeker/JobSeekerOnboardingPa
 import { JobSeekerSettingsPage } from './pages/jobSeeker/JobSeekerSettingsPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RoleSelectionPage } from './pages/auth/RoleSelectionPage';
-import { PasswordCheckerDemoPage } from './pages/PasswordCheckerDemoPage';
 
 // Settings & Common Pages
 import { SettingsPage } from './pages/SettingsPage';
@@ -279,9 +278,6 @@ function AppContent() {
       route === '/terms-and-conditions' ||
       route === '/how-it-works' ||
       route === '/how-abhi-jobs-works' ||
-      route === '/password-checker' ||
-      route === '/password-checker-demo' ||
-      route === '/security/password-checker' ||
       route.startsWith('/admin') ||
       route === '/abhi-control-center' ||
       route.startsWith('/abhi-control-center/')
@@ -348,8 +344,8 @@ function AppContent() {
       }
       if (!isSessionActive && hasValidSession === null) {
         return (
-          <div className="min-h-screen bg-[#F6F8FB] flex items-center justify-center p-6">
-            <div className="w-8 h-8 border-3 border-[#102B4E] border-t-transparent rounded-full animate-spin" />
+          <div className="min-h-screen bg-[#F3F6FF] flex items-center justify-center p-6">
+            <div className="w-8 h-8 border-3 border-[#0B43E6] border-t-transparent rounded-full animate-spin" />
           </div>
         );
       }
@@ -474,11 +470,6 @@ function AppContent() {
       case '/register/job-seeker':
       case '/register':
         return <JobSeekerRegisterPage navigate={navigate} />;
-
-      case '/password-checker':
-      case '/password-checker-demo':
-      case '/security/password-checker':
-        return <PasswordCheckerDemoPage navigate={navigate} />;
 
       case '/job-seeker/onboarding':
         return <JobSeekerOnboardingPage navigate={navigate} />;
@@ -679,7 +670,7 @@ function AppContent() {
     (currentRoute === '/dashboard' && isAdmin);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F8FB] text-[#253449] font-sans selection:bg-[#102B4E] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#F3F6FF] text-[#253449] font-sans selection:bg-[#0B43E6] selection:text-white">
       {/* Full-Screen Cinematic Brand Introduction (Initial Session Entry) */}
       <CinematicBrandIntro
         isOpen={showBrandIntro}

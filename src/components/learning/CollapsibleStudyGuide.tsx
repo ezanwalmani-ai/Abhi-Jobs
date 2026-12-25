@@ -9,8 +9,8 @@ interface CollapsibleStudyGuideProps {
 
 const renderCompactTable = (table: StudyGuideTableExample) => (
   <div className="rounded-lg border border-[#E2E8F0] bg-white overflow-hidden">
-    <div className="px-3.5 py-2.5 bg-[#F8FAFC] border-b border-[#E5EAF0] space-y-0.5">
-      <p className="text-xs font-semibold text-[#102B4E]">{table.title}</p>
+    <div className="px-3.5 py-2.5 bg-[#F8FAFC] border-b border-[#DCE6FF] space-y-0.5">
+      <p className="text-xs font-semibold text-[#0B43E6]">{table.title}</p>
       {table.subtitle && (
         <p className="text-[11px] text-[#566479] leading-relaxed">{table.subtitle}</p>
       )}
@@ -18,11 +18,11 @@ const renderCompactTable = (table: StudyGuideTableExample) => (
     <div className="w-full overflow-x-auto">
       <table className="w-full text-left border-collapse text-xs min-w-[440px]">
         <thead>
-          <tr className="bg-[#FAFBFD] border-b border-[#E5EAF0]">
+          <tr className="bg-[#F7F9FF] border-b border-[#DCE6FF]">
             {table.columns.map((col, cIdx) => (
               <th
                 key={cIdx}
-                className="py-2 px-3 font-semibold text-[#102B4E] border-r last:border-r-0 border-[#E5EAF0] whitespace-nowrap"
+                className="py-2 px-3 font-semibold text-[#0B43E6] border-r last:border-r-0 border-[#DCE6FF] whitespace-nowrap"
               >
                 {col}
               </th>
@@ -31,7 +31,7 @@ const renderCompactTable = (table: StudyGuideTableExample) => (
         </thead>
         <tbody className="divide-y divide-[#EEF2F6]">
           {table.rows.map((row, rIdx) => (
-            <tr key={rIdx} className="hover:bg-[#FAFBFD]">
+            <tr key={rIdx} className="hover:bg-[#F7F9FF]">
               {row.map((cell, cellIdx) => (
                 <td
                   key={cellIdx}
@@ -84,7 +84,7 @@ export const CollapsibleStudyGuide: React.FC<CollapsibleStudyGuideProps> = ({
   return (
     <section
       aria-label="Study Guide"
-      className="bg-white rounded-2xl border border-[#E5EAF0] overflow-hidden"
+      className="bg-white rounded-2xl border border-[#DCE6FF] overflow-hidden"
     >
       {/* Top-level Collapsible Study Guide Header */}
       <button
@@ -92,10 +92,10 @@ export const CollapsibleStudyGuide: React.FC<CollapsibleStudyGuideProps> = ({
         onClick={handleToggleGuide}
         aria-expanded={isOpen}
         aria-controls={guidePanelId}
-        className="w-full min-h-[58px] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#FAFBFD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#102B4E] transition-colors duration-150 cursor-pointer"
+        className="w-full min-h-[58px] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#F7F9FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B43E6] transition-colors duration-150 cursor-pointer"
       >
         <div className="min-w-0 flex flex-col sm:flex-row sm:items-baseline sm:gap-2.5">
-          <h2 className="font-display text-base sm:text-lg font-bold text-[#102B4E] leading-snug">
+          <h2 className="font-display text-base sm:text-lg font-bold text-[#0B43E6] leading-snug">
             Study Guide
           </h2>
           <span className="text-xs text-[#778397] tabular-nums">
@@ -117,14 +117,14 @@ export const CollapsibleStudyGuide: React.FC<CollapsibleStudyGuideProps> = ({
       {isOpen && (
         <div
           id={guidePanelId}
-          className="border-t border-[#E5EAF0] px-4 sm:px-6 py-4 sm:py-5 space-y-4 bg-white"
+          className="border-t border-[#DCE6FF] px-4 sm:px-6 py-4 sm:py-5 space-y-4 bg-white"
         >
           <p className="text-xs sm:text-sm text-[#566479] leading-relaxed max-w-[68ch]">
             {studyGuide.subtitle ||
               'These topics cover the important concepts from this module. Select a topic below to open its explanation.'}
           </p>
 
-          <div className="border border-[#E5EAF0] rounded-xl divide-y divide-[#E5EAF0] overflow-hidden bg-white">
+          <div className="border border-[#DCE6FF] rounded-xl divide-y divide-[#DCE6FF] overflow-hidden bg-white">
             {sections.map((sec, idx) => {
               const isTopicOpen = openTopicIndex === idx;
               const topicNumber = String(idx + 1).padStart(2, '0');
@@ -137,8 +137,8 @@ export const CollapsibleStudyGuide: React.FC<CollapsibleStudyGuideProps> = ({
                     onClick={() => handleToggleTopic(idx)}
                     aria-expanded={isTopicOpen}
                     aria-controls={topicPanelId}
-                    className={`w-full min-h-[54px] px-4 sm:px-5 py-3.5 text-left flex items-start justify-between gap-3 sm:gap-4 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#102B4E] cursor-pointer ${
-                      isTopicOpen ? 'bg-[#F8FAFC]' : 'bg-white hover:bg-[#FAFBFD]'
+                    className={`w-full min-h-[54px] px-4 sm:px-5 py-3.5 text-left flex items-start justify-between gap-3 sm:gap-4 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B43E6] cursor-pointer ${
+                      isTopicOpen ? 'bg-[#F8FAFC]' : 'bg-white hover:bg-[#F7F9FF]'
                     }`}
                   >
                     <div className="flex items-start gap-3 min-w-0 flex-1">
@@ -146,7 +146,7 @@ export const CollapsibleStudyGuide: React.FC<CollapsibleStudyGuideProps> = ({
                         {topicNumber}
                       </span>
                       <div className="min-w-0 flex-1 space-y-0.5">
-                        <h3 className="text-sm sm:text-[15px] font-semibold text-[#102B4E] leading-snug">
+                        <h3 className="text-sm sm:text-[15px] font-semibold text-[#0B43E6] leading-snug">
                           {sec.heading}
                         </h3>
                         {sec.shortDescription && (
@@ -160,7 +160,7 @@ export const CollapsibleStudyGuide: React.FC<CollapsibleStudyGuideProps> = ({
                     <ChevronDown
                       aria-hidden="true"
                       className={`w-4 h-4 text-[#778397] shrink-0 mt-1 transition-transform duration-150 ${
-                        isTopicOpen ? 'rotate-180 text-[#102B4E]' : ''
+                        isTopicOpen ? 'rotate-180 text-[#0B43E6]' : ''
                       }`}
                     />
                   </button>
@@ -168,7 +168,7 @@ export const CollapsibleStudyGuide: React.FC<CollapsibleStudyGuideProps> = ({
                   {isTopicOpen && (
                     <div
                       id={topicPanelId}
-                      className="border-t border-[#E5EAF0] bg-[#FAFBFD] px-4 sm:px-5 py-4 sm:py-5 sm:pl-12 space-y-4"
+                      className="border-t border-[#DCE6FF] bg-[#F7F9FF] px-4 sm:px-5 py-4 sm:py-5 sm:pl-12 space-y-4"
                     >
                       {/* Concise explanation */}
                       <p className="text-[13.5px] sm:text-sm text-[#253449] leading-[1.65] max-w-[68ch]">
@@ -178,11 +178,11 @@ export const CollapsibleStudyGuide: React.FC<CollapsibleStudyGuideProps> = ({
                       {/* Formula / Syntax Block (when relevant) */}
                       {sec.formula && (
                         <div className="space-y-1.5">
-                          <p className="text-xs font-semibold text-[#102B4E]">
+                          <p className="text-xs font-semibold text-[#0B43E6]">
                             Formula / Syntax
                           </p>
-                          <div className="rounded-lg bg-white border border-[#D4DCE6] px-3.5 py-2.5 overflow-x-auto">
-                            <code className="font-mono text-xs sm:text-[13px] text-[#102B4E] whitespace-pre tabular-nums">
+                          <div className="rounded-lg bg-white border border-[#C2D4FF] px-3.5 py-2.5 overflow-x-auto">
+                            <code className="font-mono text-xs sm:text-[13px] text-[#0B43E6] whitespace-pre tabular-nums">
                               {sec.formula}
                             </code>
                           </div>
@@ -192,7 +192,7 @@ export const CollapsibleStudyGuide: React.FC<CollapsibleStudyGuideProps> = ({
                       {/* Key Points */}
                       {sec.bullets && sec.bullets.length > 0 && (
                         <div className="space-y-1.5">
-                          <p className="text-xs font-semibold text-[#102B4E]">Key Points</p>
+                          <p className="text-xs font-semibold text-[#0B43E6]">Key Points</p>
                           <ul className="space-y-1.5">
                             {sec.bullets.map((bullet, bIdx) => (
                               <li
@@ -214,8 +214,8 @@ export const CollapsibleStudyGuide: React.FC<CollapsibleStudyGuideProps> = ({
 
                       {/* Concise Steps (when relevant) */}
                       {sec.steps && sec.steps.length > 0 && (
-                        <div className="rounded-lg bg-white border border-[#E5EAF0] p-3.5 sm:p-4 space-y-2">
-                          <p className="text-xs font-semibold text-[#102B4E]">
+                        <div className="rounded-lg bg-white border border-[#DCE6FF] p-3.5 sm:p-4 space-y-2">
+                          <p className="text-xs font-semibold text-[#0B43E6]">
                             How to Apply It
                           </p>
                           <ol className="space-y-1.5">
@@ -236,8 +236,8 @@ export const CollapsibleStudyGuide: React.FC<CollapsibleStudyGuideProps> = ({
 
                       {/* Worked Example / Practical Workplace Application */}
                       {sec.example && (
-                        <div className="rounded-lg bg-white border border-[#E5EAF0] px-3.5 py-3 space-y-1">
-                          <p className="text-xs font-semibold text-[#102B4E]">
+                        <div className="rounded-lg bg-white border border-[#DCE6FF] px-3.5 py-3 space-y-1">
+                          <p className="text-xs font-semibold text-[#0B43E6]">
                             Workplace Example
                           </p>
                           <p className="text-xs sm:text-[13.5px] text-[#253449] leading-relaxed">
@@ -264,7 +264,7 @@ export const CollapsibleStudyGuide: React.FC<CollapsibleStudyGuideProps> = ({
                       {/* Useful Shortcuts (when present) */}
                       {sec.shortcuts && sec.shortcuts.length > 0 && (
                         <div className="space-y-1.5">
-                          <p className="text-xs font-semibold text-[#102B4E]">
+                          <p className="text-xs font-semibold text-[#0B43E6]">
                             Helpful Shortcuts
                           </p>
                           <div className="flex flex-wrap gap-x-5 gap-y-2">
@@ -273,7 +273,7 @@ export const CollapsibleStudyGuide: React.FC<CollapsibleStudyGuideProps> = ({
                                 key={scIdx}
                                 className="inline-flex items-center gap-2 text-xs text-[#253449]"
                               >
-                                <kbd className="font-mono text-[11px] font-semibold text-[#102B4E] bg-white px-1.5 py-0.5 rounded border border-[#D4DCE6]">
+                                <kbd className="font-mono text-[11px] font-semibold text-[#0B43E6] bg-white px-1.5 py-0.5 rounded border border-[#C2D4FF]">
                                   {sc.keys}
                                 </kbd>
                                 <span>{sc.action}</span>

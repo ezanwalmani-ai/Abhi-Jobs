@@ -578,7 +578,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
                 value={lookupQuery}
                 onChange={(e) => setLookupQuery(e.target.value)}
                 placeholder="Search by name, email, Candidate ID, or UID..."
-                className="w-full min-h-[40px] pl-9 pr-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-[#102B4E]"
+                className="w-full min-h-[40px] pl-9 pr-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-[#0B43E6]"
               />
             </div>
           </div>
@@ -589,15 +589,15 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
                 type="button"
                 onClick={() => setSelectedUserId(u.id)}
                 className={`w-full px-4 py-3 text-left transition-colors cursor-pointer ${
-                  activeUser?.id === u.id ? 'bg-blue-50/70 border-l-2 border-[#102B4E]' : 'hover:bg-slate-50'
+                  activeUser?.id === u.id ? 'bg-blue-50/70 border-l-2 border-[#0B43E6]' : 'hover:bg-slate-50'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="text-xs sm:text-sm font-semibold text-[#081D36] truncate">
+                  <div className="text-xs sm:text-sm font-semibold text-[#0A2A73] truncate">
                     {u.name}
                   </div>
                   {u.candidateCode && (
-                    <span className="text-[10px] font-mono font-bold text-[#102B4E] bg-[#F1F5FA] px-1.5 py-0.5 rounded shrink-0">
+                    <span className="text-[10px] font-mono font-bold text-[#0B43E6] bg-[#EEF3FF] px-1.5 py-0.5 rounded shrink-0">
                       #{u.candidateCode}
                     </span>
                   )}
@@ -622,14 +622,14 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
               <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-base font-bold text-[#081D36]">{activeUser.name}</h3>
+                    <h3 className="text-base font-bold text-[#0A2A73]">{activeUser.name}</h3>
                     <p className="text-xs text-slate-500 mt-0.5">
                       {activeUser.email}
                       {activeUser.candidateCode ? (
                         <>
                           {' '}
                           · {CANDIDATE_ID_LABEL}:{' '}
-                          <span className="font-mono font-bold text-[#102B4E]">
+                          <span className="font-mono font-bold text-[#0B43E6]">
                             {activeUser.candidateCode}
                           </span>
                         </>
@@ -655,7 +655,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-100 text-xs">
                   <div>
                     <div className="text-slate-400">Profile Type</div>
-                    <div className="font-semibold text-[#081D36] mt-0.5">
+                    <div className="font-semibold text-[#0A2A73] mt-0.5">
                       {getUserCategories(activeUser).join(' · ')}
                     </div>
                   </div>
@@ -671,13 +671,13 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
                   </div>
                   <div>
                     <div className="text-slate-400">Created</div>
-                    <div className="font-mono text-[#081D36] mt-0.5">
+                    <div className="font-mono text-[#0A2A73] mt-0.5">
                       {activeUser.createdAt ? activeUser.createdAt.slice(0, 10) : '—'}
                     </div>
                   </div>
                   <div>
                     <div className="text-slate-400">Last Active</div>
-                    <div className="text-[#081D36] mt-0.5">{activeUser.lastActive || '—'}</div>
+                    <div className="text-[#0A2A73] mt-0.5">{activeUser.lastActive || '—'}</div>
                   </div>
                 </div>
               </div>
@@ -685,11 +685,11 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
               {matchedCandidate && (
                 <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h4 className="text-sm font-bold text-[#081D36] flex items-center gap-2">
-                      <UserCheck className="w-4 h-4 text-[#102B4E]" />
+                    <h4 className="text-sm font-bold text-[#0A2A73] flex items-center gap-2">
+                      <UserCheck className="w-4 h-4 text-[#0B43E6]" />
                       <span>Candidate Profile</span>
                       {matchedCandidate.candidateCode && (
-                        <span className="font-mono text-xs text-[#F47A24]">
+                        <span className="font-mono text-xs text-[#0B43E6]">
                           ID: {matchedCandidate.candidateCode}
                         </span>
                       )}
@@ -700,7 +700,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
                         setSelectedCandidateUid(matchedCandidate.uid);
                         onNavigateModule?.('people-candidates');
                       }}
-                      className="text-xs font-semibold text-[#102B4E] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#0B43E6] hover:underline cursor-pointer"
                     >
                       Open Complete Candidate Profile →
                     </button>
@@ -722,8 +722,8 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
               {matchedEmployer && (
                 <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <h4 className="text-sm font-bold text-[#081D36] flex items-center gap-2">
-                      <Building2 className="w-4 h-4 text-[#102B4E]" />
+                    <h4 className="text-sm font-bold text-[#0A2A73] flex items-center gap-2">
+                      <Building2 className="w-4 h-4 text-[#0B43E6]" />
                       <span>Employer Company</span>
                     </h4>
                     <button
@@ -735,7 +735,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
                           matchedEmployer as unknown as Record<string, unknown>
                         )
                       }
-                      className="text-xs font-semibold text-[#102B4E] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#0B43E6] hover:underline cursor-pointer"
                     >
                       Inspect All Fields
                     </button>
@@ -752,13 +752,13 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
 
               {matchedEnrolments.length > 0 && (
                 <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-2">
-                  <h4 className="text-sm font-bold text-[#081D36]">
+                  <h4 className="text-sm font-bold text-[#0A2A73]">
                     Learn with ABHI Enrolments ({matchedEnrolments.length})
                   </h4>
                   <div className="divide-y divide-slate-100 text-xs">
                     {matchedEnrolments.map((en) => (
                       <div key={en.id} className="py-2 flex items-center justify-between gap-2">
-                        <span className="font-medium text-[#081D36] truncate">
+                        <span className="font-medium text-[#0A2A73] truncate">
                           {en.courseTitle || en.courseId}
                         </span>
                         <span className="font-mono tabular-nums text-slate-600 shrink-0">
@@ -826,7 +826,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
           <span
             className={`font-mono tabular-nums text-xs font-bold px-2 py-1 rounded-md border ${
               c.candidateCode
-                ? 'bg-[#F1F5FA] border-[#D4DCE6] text-[#102B4E]'
+                ? 'bg-[#EEF3FF] border-[#C2D4FF] text-[#0B43E6]'
                 : 'bg-amber-50 border-amber-200 text-amber-700'
             }`}
           >
@@ -841,7 +841,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
         sortValue: (c) => c.fullName.toLowerCase(),
         csvValue: (c) => c.fullName,
         render: (c) => (
-          <div className="font-semibold text-[#081D36] whitespace-nowrap">{c.fullName}</div>
+          <div className="font-semibold text-[#0A2A73] whitespace-nowrap">{c.fullName}</div>
         ),
       },
       {
@@ -862,7 +862,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
         sortValue: (c) => c.mobileNumber,
         csvValue: (c) => c.mobileNumber || 'Not provided',
         render: (c) => (
-          <span className="font-mono text-xs text-[#081D36] whitespace-nowrap">
+          <span className="font-mono text-xs text-[#0A2A73] whitespace-nowrap">
             {c.mobileNumber || <span className="text-slate-400 font-sans">—</span>}
           </span>
         ),
@@ -899,7 +899,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
             ? `${c.yearsOfExperience} yrs (${c.experienceLevel})`
             : 'Fresher (0 yrs)',
         render: (c) => (
-          <span className="text-xs text-[#081D36] font-mono tabular-nums whitespace-nowrap">
+          <span className="text-xs text-[#0A2A73] font-mono tabular-nums whitespace-nowrap">
             {c.yearsOfExperience > 0 ? `${c.yearsOfExperience} yrs` : 'Fresher'}
             <span className="text-[#64748B] font-sans"> · {c.experienceLevel}</span>
           </span>
@@ -913,7 +913,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
         csvValue: (c) => `${c.completionPercentage}%`,
         render: (c) => (
           <div className="inline-flex flex-col items-end gap-1 min-w-[74px]">
-            <span className="font-mono tabular-nums text-xs font-bold text-[#081D36]">
+            <span className="font-mono tabular-nums text-xs font-bold text-[#0A2A73]">
               {c.completionPercentage}%
             </span>
             <div className="w-16 h-1.5 rounded-full bg-slate-200 overflow-hidden">
@@ -995,7 +995,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
               e.stopPropagation();
               setSelectedCandidateUid(c.uid);
             }}
-            className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+            className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>View Profile</span>
@@ -1007,19 +1007,19 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
     return (
       <div className="space-y-4">
         {/* Candidate ID Pool Capacity & Backfill Banner */}
-        <div className="bg-white rounded-xl border border-[#E5EAF0] px-4 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="bg-white rounded-xl border border-[#DCE6FF] px-4 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
-            <div className="inline-flex items-center gap-1.5 font-semibold text-[#102B4E]">
-              <Hash className="w-4 h-4 text-[#F47A24]" />
+            <div className="inline-flex items-center gap-1.5 font-semibold text-[#0B43E6]">
+              <Hash className="w-4 h-4 text-[#0B43E6]" />
               <span>{CANDIDATE_ID_LABEL} System (1000–9999)</span>
             </div>
             <span className="text-[#475569] font-mono tabular-nums">
-              Total Candidates: <strong className="text-[#081D36]">{mergedCandidateRows.length}</strong>
+              Total Candidates: <strong className="text-[#0A2A73]">{mergedCandidateRows.length}</strong>
             </span>
             {idCapacity && (
               <span className="text-[#475569] font-mono tabular-nums">
                 ID Pool Used:{' '}
-                <strong className="text-[#081D36]">
+                <strong className="text-[#0A2A73]">
                   {idCapacity.usedCount.toLocaleString()} / {idCapacity.capacity.toLocaleString()}
                 </strong>{' '}
                 ({idCapacity.remainingCount.toLocaleString()} remaining)
@@ -1032,7 +1032,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
               type="button"
               onClick={handleBackfillCandidateIds}
               disabled={backfillingIds}
-              className="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-[#F47A24] hover:bg-[#e06916] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60 shrink-0"
+              className="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-[#0B43E6] hover:bg-[#e06916] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60 shrink-0"
             >
               {backfillingIds ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1068,9 +1068,9 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
         )}
 
         {/* Multi-Filter Bar: Location, Experience, Profile Completion, Account Status */}
-        <div className="bg-white rounded-xl border border-[#E5EAF0] p-3.5 flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#102B4E] mr-1">
-            <Filter className="w-3.5 h-3.5 text-[#F47A24]" />
+        <div className="bg-white rounded-xl border border-[#DCE6FF] p-3.5 flex flex-wrap items-center gap-2.5">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B43E6] mr-1">
+            <Filter className="w-3.5 h-3.5 text-[#0B43E6]" />
             <span>Filters:</span>
           </div>
 
@@ -1078,7 +1078,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
             aria-label="Filter by location"
             value={candLocationFilter}
             onChange={(e) => setCandLocationFilter(e.target.value)}
-            className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-[#D4DCE6] text-xs text-[#081D36] focus:outline-none focus:border-[#102B4E]"
+            className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-[#C2D4FF] text-xs text-[#0A2A73] focus:outline-none focus:border-[#0B43E6]"
           >
             <option value="all">All Locations</option>
             {candidateLocations.map((loc) => (
@@ -1092,7 +1092,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
             aria-label="Filter by experience"
             value={candExperienceFilter}
             onChange={(e) => setCandExperienceFilter(e.target.value)}
-            className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-[#D4DCE6] text-xs text-[#081D36] focus:outline-none focus:border-[#102B4E]"
+            className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-[#C2D4FF] text-xs text-[#0A2A73] focus:outline-none focus:border-[#0B43E6]"
           >
             <option value="all">All Experience</option>
             <option value="fresher">Fresher (0 yrs)</option>
@@ -1105,7 +1105,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
             aria-label="Filter by profile completion"
             value={candCompletionFilter}
             onChange={(e) => setCandCompletionFilter(e.target.value)}
-            className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-[#D4DCE6] text-xs text-[#081D36] focus:outline-none focus:border-[#102B4E]"
+            className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-[#C2D4FF] text-xs text-[#0A2A73] focus:outline-none focus:border-[#0B43E6]"
           >
             <option value="all">All Completion</option>
             <option value="completed">Completed (80%+)</option>
@@ -1117,7 +1117,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
             aria-label="Filter by account status"
             value={candStatusFilter}
             onChange={(e) => setCandStatusFilter(e.target.value)}
-            className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-[#D4DCE6] text-xs text-[#081D36] focus:outline-none focus:border-[#102B4E]"
+            className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-[#C2D4FF] text-xs text-[#0A2A73] focus:outline-none focus:border-[#0B43E6]"
           >
             <option value="all">All Account Statuses</option>
             <option value="active">Active</option>
@@ -1133,7 +1133,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
                 setCandCompletionFilter('all');
                 setCandStatusFilter('all');
               }}
-              className="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-[#D4DCE6] hover:bg-[#F6F8FB] text-xs font-semibold text-[#475569] inline-flex items-center gap-1 cursor-pointer"
+              className="min-h-[38px] px-2.5 py-1.5 rounded-lg border border-[#C2D4FF] hover:bg-[#F3F6FF] text-xs font-semibold text-[#475569] inline-flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Reset</span>
@@ -1176,7 +1176,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
         ],
         render: (e) => (
           <div>
-            <div className="font-semibold text-[#081D36] flex items-center gap-1.5">
+            <div className="font-semibold text-[#0A2A73] flex items-center gap-1.5">
               <span>{e.companyName || 'Unnamed Company'}</span>
               {e.verified && <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
             </div>
@@ -1336,10 +1336,10 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
       ],
       render: (u) => (
         <div>
-          <div className="font-semibold text-[#081D36] flex items-center gap-2">
+          <div className="font-semibold text-[#0A2A73] flex items-center gap-2">
             <span>{u.name || 'Unnamed User'}</span>
             {u.candidateCode && (
-              <span className="text-[10px] font-mono font-bold text-[#102B4E] bg-[#F1F5FA] border border-[#D4DCE6] px-1.5 py-0.5 rounded">
+              <span className="text-[10px] font-mono font-bold text-[#0B43E6] bg-[#EEF3FF] border border-[#C2D4FF] px-1.5 py-0.5 rounded">
                 ID: {u.candidateCode}
               </span>
             )}
@@ -1354,7 +1354,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
       sortValue: (u) => getUserCategories(u).join(', '),
       csvValue: (u) => getUserCategories(u).join(', '),
       render: (u) => (
-        <span className="text-xs font-medium text-[#081D36]">
+        <span className="text-xs font-medium text-[#0A2A73]">
           {getUserCategories(u).join(' · ')}
         </span>
       ),
@@ -1407,7 +1407,7 @@ export const PeopleSection: React.FC<PeopleSectionProps> = ({
                 }
               )
             }
-            className="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-[#102B4E] cursor-pointer"
+            className="min-h-[34px] px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-[#0B43E6] cursor-pointer"
           >
             Inspect
           </button>

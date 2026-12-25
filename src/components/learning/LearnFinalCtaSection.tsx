@@ -17,7 +17,7 @@ export const LearnFinalCtaSection: React.FC<LearnFinalCtaSectionProps> = ({
   return (
     <section
       aria-labelledby="learn-final-cta-heading"
-      className="bg-[#102B4E] text-white py-10 sm:py-14"
+      className="bg-[#0B43E6] text-white py-10 sm:py-14"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -27,7 +27,7 @@ export const LearnFinalCtaSection: React.FC<LearnFinalCtaSectionProps> = ({
           transition={{ duration: 0.42, ease: EASE_PREMIUM }}
           className="max-w-2xl mx-auto text-center space-y-4"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#F47A24]">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0B43E6]">
             Learn with ABHI
           </p>
 
@@ -42,7 +42,7 @@ export const LearnFinalCtaSection: React.FC<LearnFinalCtaSectionProps> = ({
             <button
               type="button"
               onClick={onStartLearning}
-              className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] active:scale-[0.98] text-white text-sm font-semibold transition-all duration-150 inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F47A24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#102B4E]"
+              className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] active:scale-[0.98] text-white text-sm font-semibold transition-all duration-150 inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B43E6]"
             >
               <span>Start Learning</span>
               <ArrowRight className="w-4 h-4 shrink-0" />

@@ -99,14 +99,14 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
   ];
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] py-6 sm:py-8">
+    <div className="min-h-screen bg-[#F3F6FF] py-6 sm:py-8">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Welcome Header */}
-        <div className="bg-[#102B4E] border border-[#1E3A5F] rounded-xl p-5 sm:p-6 text-white shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="bg-[#0B43E6] border border-[#1E3A5F] rounded-xl p-5 sm:p-6 text-white shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-white/10 border border-white/15 text-[11px] font-semibold text-white">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#F47A24]" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0B43E6]" />
                 Verified Employer Portal
               </span>
             </div>
@@ -125,7 +125,7 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
             </button>
             <button
               onClick={() => navigate('/employer/post-job')}
-              className="px-4 py-2.5 min-h-[42px] rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 min-h-[42px] rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Post New Job</span>
@@ -142,12 +142,12 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-500">Active Job Listings</span>
-                <Briefcase className="w-4 h-4 text-[#102B4E]" />
+                <Briefcase className="w-4 h-4 text-[#0B43E6]" />
               </div>
               <div className="text-2xl font-extrabold text-slate-900 mt-2 font-mono">
                 <CountUpNumber target={employerJobs.filter((j) => j.status === 'published').length} duration={800} />
               </div>
-              <div className="text-[11px] text-[#102B4E] mt-1 font-medium">Published &amp; hiring</div>
+              <div className="text-[11px] text-[#0B43E6] mt-1 font-medium">Published &amp; hiring</div>
             </motion.div>
           </StaggerItem>
 
@@ -174,12 +174,12 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-500">Scheduled Interviews</span>
-                <Calendar className="w-4 h-4 text-[#F47A24]" />
+                <Calendar className="w-4 h-4 text-[#0B43E6]" />
               </div>
               <div className="text-2xl font-extrabold text-slate-900 mt-2 font-mono">
                 <CountUpNumber target={employerInterviews.length} duration={800} />
               </div>
-              <div className="text-[11px] text-[#F47A24] mt-1 font-medium">Upcoming interview sessions</div>
+              <div className="text-[11px] text-[#0B43E6] mt-1 font-medium">Upcoming interview sessions</div>
             </motion.div>
           </StaggerItem>
 
@@ -203,13 +203,13 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
         </StaggerGroup>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-2 border-b border-[#E5EAF0] pb-2.5 overflow-x-auto">
+        <div className="flex items-center gap-2 border-b border-[#DCE6FF] pb-2.5 overflow-x-auto">
           <button
             onClick={() => setActiveTab('applicants')}
             className={`px-4 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
               activeTab === 'applicants'
-                ? 'bg-[#102B4E] text-white shadow-xs'
-                : 'text-[#566479] hover:text-[#102B4E] hover:bg-white'
+                ? 'bg-[#0B43E6] text-white shadow-xs'
+                : 'text-[#566479] hover:text-[#0B43E6] hover:bg-white'
             }`}
           >
             Candidate Applications ({employerApplications.length})
@@ -218,8 +218,8 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
             onClick={() => setActiveTab('jobs')}
             className={`px-4 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
               activeTab === 'jobs'
-                ? 'bg-[#102B4E] text-white shadow-xs'
-                : 'text-[#566479] hover:text-[#102B4E] hover:bg-white'
+                ? 'bg-[#0B43E6] text-white shadow-xs'
+                : 'text-[#566479] hover:text-[#0B43E6] hover:bg-white'
             }`}
           >
             My Job Postings ({employerJobs.length})
@@ -228,8 +228,8 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
             onClick={() => setActiveTab('interviews')}
             className={`px-4 py-2 rounded-lg text-xs sm:text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
               activeTab === 'interviews'
-                ? 'bg-[#102B4E] text-white shadow-xs'
-                : 'text-[#566479] hover:text-[#102B4E] hover:bg-white'
+                ? 'bg-[#0B43E6] text-white shadow-xs'
+                : 'text-[#566479] hover:text-[#0B43E6] hover:bg-white'
             }`}
           >
             Interview Calendar ({employerInterviews.length})
@@ -281,7 +281,7 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
 
             {/* Applications List */}
             {filteredApps.length === 0 ? (
-              <div className="p-5 sm:p-6 text-center bg-white rounded-xl border border-[#E5EAF0] text-sm text-[#778397]">
+              <div className="p-5 sm:p-6 text-center bg-white rounded-xl border border-[#DCE6FF] text-sm text-[#778397]">
                 No candidate applications match this criteria.
               </div>
             ) : (
@@ -299,12 +299,12 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
                         <div className="flex items-center gap-3">
                           <h3
                             onClick={() => candidate && setSelectedCandidateForProfile(candidate)}
-                            className="text-base font-bold text-slate-900 hover:text-[#102B4E] transition-colors cursor-pointer"
+                            className="text-base font-bold text-slate-900 hover:text-[#0B43E6] transition-colors cursor-pointer"
                           >
                             {app.candidateName}
                           </h3>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#F1F5FA] text-[#102B4E] text-[11px] font-bold border border-[#D4DCE6]">
-                            <Sparkles className="w-3 h-3 text-[#102B4E]" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EEF3FF] text-[#0B43E6] text-[11px] font-bold border border-[#C2D4FF]">
+                            <Sparkles className="w-3 h-3 text-[#0B43E6]" />
                             {app.matchScore}% Match
                           </span>
                         </div>
@@ -340,9 +340,9 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
 
                         <button
                           onClick={() => setSelectedAppForSchedule(app)}
-                          className="px-3 py-1.5 rounded-lg bg-[#FFF4EC] hover:bg-[#FDE8D7] text-[#102B4E] border border-[#F47A24]/30 text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg bg-[#EEF3FF] hover:bg-[#FDE8D7] text-[#0B43E6] border border-[#0B43E6]/30 text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
                         >
-                          <Video className="w-3.5 h-3.5 text-[#F47A24]" />
+                          <Video className="w-3.5 h-3.5 text-[#0B43E6]" />
                           <span>Schedule Interview</span>
                         </button>
 
@@ -378,14 +378,14 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
                   <div key={job.id} className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
                     <div className="flex items-start justify-between">
                       <div>
-                        <span className="text-xs font-bold text-[#102B4E] uppercase tracking-wider">{job.department}</span>
+                        <span className="text-xs font-bold text-[#0B43E6] uppercase tracking-wider">{job.department}</span>
                         <h3 className="text-base font-bold text-slate-900 mt-1">{job.title}</h3>
                         <p className="text-xs text-slate-500 mt-0.5">{job.location} &bull; {job.workMode}</p>
                       </div>
                       <span
                         className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
                           job.status === 'published'
-                            ? 'bg-[#F1F5FA] text-[#102B4E] border border-[#D4DCE6]'
+                            ? 'bg-[#EEF3FF] text-[#0B43E6] border border-[#C2D4FF]'
                             : 'bg-slate-100 text-slate-600'
                         }`}
                       >
@@ -397,7 +397,7 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
                       <span className="font-semibold text-slate-700">{job.applicantsCount} Applicants</span>
                       <button
                         onClick={() => navigate(`/jobs/${job.id}`)}
-                        className="text-[#102B4E] hover:text-[#F47A24] font-semibold cursor-pointer transition-colors"
+                        className="text-[#0B43E6] hover:text-[#0B43E6] font-semibold cursor-pointer transition-colors"
                       >
                         View Posting
                       </button>
@@ -406,15 +406,15 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
                 ))}
               </div>
             ) : (
-              <div className="bg-white rounded-xl p-5 sm:p-6 text-center border border-[#E5EAF0] text-xs sm:text-sm text-[#778397] space-y-3">
+              <div className="bg-white rounded-xl p-5 sm:p-6 text-center border border-[#DCE6FF] text-xs sm:text-sm text-[#778397] space-y-3">
                 <Briefcase className="w-9 h-9 text-[#9AA6B8] mx-auto" />
-                <h4 className="text-base font-bold text-[#102B4E]">No opportunities posted yet</h4>
+                <h4 className="text-base font-bold text-[#0B43E6]">No opportunities posted yet</h4>
                 <p className="text-[#778397] max-w-sm mx-auto">
                   You haven't posted any job openings. Publish your first opening to attract skill-verified applicants.
                 </p>
                 <button
                   onClick={() => navigate('/employer/post-job')}
-                  className="px-5 py-2.5 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] text-white font-semibold cursor-pointer transition-colors"
+                  className="px-5 py-2.5 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] text-white font-semibold cursor-pointer transition-colors"
                 >
                   + Post New Job
                 </button>
@@ -425,7 +425,7 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
 
         {/* TAB 3: INTERVIEW CALENDAR */}
         {activeTab === 'interviews' && (
-          <div className="bg-white rounded-xl p-5 sm:p-6 border border-[#E5EAF0] shadow-xs space-y-4">
+          <div className="bg-white rounded-xl p-5 sm:p-6 border border-[#DCE6FF] shadow-xs space-y-4">
             <h3 className="text-base font-bold text-slate-900">Upcoming Candidate Interviews</h3>
             {employerInterviews.length === 0 ? (
               <p className="text-xs text-slate-400 py-6 text-center">No interviews currently scheduled.</p>
@@ -439,17 +439,17 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
                   return (
                     <div
                       key={iv.id}
-                      className="p-4 rounded-2xl border border-[#F47A24]/30 bg-[#FFF4EC]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      className="p-4 rounded-2xl border border-[#0B43E6]/30 bg-[#EEF3FF]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                     >
                       <div>
                         <div className="flex items-center gap-2">
                           <h4 className="text-sm font-bold text-slate-900">{iv.candidateName}</h4>
-                          <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-[#FFF4EC] text-[#102B4E]">
+                          <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-[#EEF3FF] text-[#0B43E6]">
                             {iv.type}
                           </span>
                         </div>
                         <div className="text-xs text-slate-600 mt-0.5">{iv.jobTitle}</div>
-                        <div className="text-xs text-[#102B4E] font-semibold mt-1">
+                        <div className="text-xs text-[#0B43E6] font-semibold mt-1">
                           {iv.date || 'Date TBD'} at {iv.time || 'Time TBD'}
                         </div>
                       </div>
@@ -460,7 +460,7 @@ export const EmployerDashboard: React.FC<EmployerDashboardProps> = ({ navigate }
                             href={safeMeetingUrl}
                             target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-2 rounded-lg bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                          className="px-4 py-2 rounded-lg bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors"
                         >
                           <Video className="w-3.5 h-3.5" />
                           <span>Join Meeting</span>

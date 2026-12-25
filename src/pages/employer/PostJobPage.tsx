@@ -157,7 +157,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Lead Frontend Architect, DevOps Engineer..."
-                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden"
                   required
                 />
               </div>
@@ -169,7 +169,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
                   placeholder="e.g. Your Organization Name"
-                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden"
                   required
                 />
               </div>
@@ -182,7 +182,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   type="text"
                   value={department}
                   onChange={(e) => setDepartment(e.target.value)}
-                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden"
                 />
               </div>
 
@@ -192,7 +192,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   type="text"
                   value={industry}
                   onChange={(e) => setIndustry(e.target.value)}
-                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden"
                 />
               </div>
 
@@ -202,7 +202,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   type="text"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden"
                 />
               </div>
 
@@ -211,7 +211,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                 <select
                   value={workMode}
                   onChange={(e) => setWorkMode(e.target.value as any)}
-                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white cursor-pointer"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white cursor-pointer"
                 >
                   <option value="Remote">Remote</option>
                   <option value="Hybrid">Hybrid</option>
@@ -224,7 +224,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                 <select
                   value={employmentType}
                   onChange={(e) => setEmploymentType(e.target.value as any)}
-                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white cursor-pointer"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white cursor-pointer"
                 >
                   <option value="Full-time">Full-time</option>
                   <option value="Part-time">Part-time</option>
@@ -238,7 +238,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                 <select
                   value={experienceLevel}
                   onChange={(e) => setExperienceLevel(e.target.value as any)}
-                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden bg-white cursor-pointer"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden bg-white cursor-pointer"
                 >
                   <option value="Fresher">Fresher</option>
                   <option value="Junior">Junior</option>
@@ -256,7 +256,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   max={30}
                   value={minExpYears}
                   onChange={(e) => setMinExpYears(Number(e.target.value))}
-                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden"
                 />
               </div>
 
@@ -266,7 +266,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                   type="date"
                   value={deadline}
                   onChange={(e) => setDeadline(e.target.value)}
-                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                  className="w-full text-xs p-3 min-h-[44px] rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden"
                 />
               </div>
             </div>
@@ -313,7 +313,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                 onChange={(e) => setOverview(e.target.value)}
                 rows={3}
                 placeholder="Describe the mission, impact, and core charter of this position..."
-                className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#102B4E] focus:outline-hidden"
+                className="w-full text-xs p-3 rounded-xl border border-slate-200 mt-1 focus:border-[#0B43E6] focus:outline-hidden"
                 required
               />
             </div>
@@ -441,7 +441,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
               {skills.map((s) => (
                 <span
                   key={s}
-                  className="px-2.5 py-1 rounded-lg bg-[#F1F5FA] text-[#102B4E] border border-[#D4DCE6] text-xs font-semibold flex items-center gap-1.5"
+                  className="px-2.5 py-1 rounded-lg bg-[#EEF3FF] text-[#0B43E6] border border-[#C2D4FF] text-xs font-semibold flex items-center gap-1.5"
                 >
                   <span>{s}</span>
                   <button
@@ -465,14 +465,14 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                 checked={agreedToTerms}
                 onChange={(e) => setAgreedToTerms(e.target.checked)}
                 required
-                className="mt-0.5 w-4 h-4 rounded border-slate-300 text-[#102B4E] focus:ring-[#102B4E] cursor-pointer accent-[#102B4E] shrink-0"
+                className="mt-0.5 w-4 h-4 rounded border-slate-300 text-[#0B43E6] focus:ring-[#0B43E6] cursor-pointer accent-[#0B43E6] shrink-0"
               />
               <span className="leading-snug">
                 I agree to ABHI JOBS&apos;s{' '}
                 <button
                   type="button"
                   onClick={() => navigate('/terms-and-conditions')}
-                  className="text-[#102B4E] font-semibold underline hover:text-[#102B4E] cursor-pointer inline"
+                  className="text-[#0B43E6] font-semibold underline hover:text-[#0B43E6] cursor-pointer inline"
                 >
                   Terms &amp; Conditions
                 </button>{' '}
@@ -480,7 +480,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
                 <button
                   type="button"
                   onClick={() => navigate('/privacy')}
-                  className="text-[#102B4E] font-semibold underline hover:text-[#102B4E] cursor-pointer inline"
+                  className="text-[#0B43E6] font-semibold underline hover:text-[#0B43E6] cursor-pointer inline"
                 >
                   Privacy Policy
                 </button>
@@ -500,7 +500,7 @@ export const PostJobPage: React.FC<PostJobPageProps> = ({ navigate }) => {
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 min-h-[44px] rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-bold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="px-6 py-2.5 min-h-[44px] rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs font-bold shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Publish Verified Opening</span>

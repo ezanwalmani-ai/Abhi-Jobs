@@ -47,12 +47,12 @@ export const AssessmentIntroView: React.FC<AssessmentIntroViewProps> = ({
     : 0;
 
   return (
-    <div className="min-h-[75vh] bg-[#F6F8FB] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-[75vh] bg-[#F3F6FF] py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-6">
         <button
           type="button"
           onClick={onBackToLearn}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#566479] hover:text-[#102B4E] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#566479] hover:text-[#0B43E6] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Learn with ABHI</span>
@@ -62,17 +62,17 @@ export const AssessmentIntroView: React.FC<AssessmentIntroViewProps> = ({
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: EASE_PREMIUM }}
-          className="bg-white rounded-2xl border border-[#E5EAF0] p-5 sm:p-6 space-y-8"
+          className="bg-white rounded-2xl border border-[#DCE6FF] p-5 sm:p-6 space-y-8"
         >
           {/* Header & Intro Copy */}
           <div className="space-y-4">
             <p className="text-xs sm:text-sm font-medium text-[#778397]">
-              <span className="font-semibold text-[#102B4E]">Learn with ABHI</span>
+              <span className="font-semibold text-[#0B43E6]">Learn with ABHI</span>
               <span aria-hidden="true"> · </span>
-              <span className="text-[#F47A24] font-semibold">Job Seeker Profile Evaluation Test</span>
+              <span className="text-[#0B43E6] font-semibold">Job Seeker Profile Evaluation Test</span>
             </p>
 
-            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#102B4E] tracking-tight leading-tight [text-wrap:balance]">
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0B43E6] tracking-tight leading-tight [text-wrap:balance]">
               Let&apos;s Understand Your Career Profile
             </h1>
 
@@ -82,23 +82,23 @@ export const AssessmentIntroView: React.FC<AssessmentIntroViewProps> = ({
           </div>
 
           {/* Key Metadata Row (Unboxed Editorial Metrics) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-6 border-y border-[#E5EAF0]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-6 border-y border-[#DCE6FF]">
             <div className="space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#778397]">
-                <Clock className="w-3.5 h-3.5 text-[#F47A24]" />
+                <Clock className="w-3.5 h-3.5 text-[#0B43E6]" />
                 <span>Estimated Completion Time</span>
               </div>
-              <p className="font-display text-lg font-bold text-[#102B4E] tabular-nums">
+              <p className="font-display text-lg font-bold text-[#0B43E6] tabular-nums">
                 5–8 minutes
               </p>
             </div>
 
             <div className="space-y-1">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#778397]">
-                <FileCheck2 className="w-3.5 h-3.5 text-[#F47A24]" />
+                <FileCheck2 className="w-3.5 h-3.5 text-[#0B43E6]" />
                 <span>Number of Questions</span>
               </div>
-              <p className="font-display text-lg font-bold text-[#102B4E] tabular-nums">
+              <p className="font-display text-lg font-bold text-[#0B43E6] tabular-nums">
                 {totalQuestions} items · 6 sections
               </p>
             </div>
@@ -106,7 +106,7 @@ export const AssessmentIntroView: React.FC<AssessmentIntroViewProps> = ({
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs font-semibold text-[#778397]">
                 <span>Your Progress</span>
-                <span className="text-[#102B4E] tabular-nums">
+                <span className="text-[#0B43E6] tabular-nums">
                   {activeDraft ? `${draftStepPercent}% saved` : latestSubmitted ? 'Completed' : '0%'}
                 </span>
               </div>
@@ -119,7 +119,7 @@ export const AssessmentIntroView: React.FC<AssessmentIntroViewProps> = ({
                       ? '100%'
                       : '0%',
                   }}
-                  className="h-full rounded-full bg-[#F47A24] transition-all duration-300"
+                  className="h-full rounded-full bg-[#0B43E6] transition-all duration-300"
                 />
               </div>
               <p className="text-[11px] text-[#778397]">
@@ -138,11 +138,11 @@ export const AssessmentIntroView: React.FC<AssessmentIntroViewProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3.5">
               {SECTION_OVERVIEW.map((sec) => (
                 <div key={sec.code} className="flex items-baseline gap-2.5 text-sm">
-                  <span className="font-display text-xs font-bold text-[#F47A24] shrink-0">
+                  <span className="font-display text-xs font-bold text-[#0B43E6] shrink-0">
                     {sec.code}.
                   </span>
                   <div className="min-w-0">
-                    <span className="font-semibold text-[#102B4E]">{sec.label}</span>
+                    <span className="font-semibold text-[#0B43E6]">{sec.label}</span>
                     <span className="text-xs text-[#778397]"> · {sec.count}</span>
                   </div>
                 </div>
@@ -151,26 +151,26 @@ export const AssessmentIntroView: React.FC<AssessmentIntroViewProps> = ({
           </div>
 
           {/* Account & Privacy Assurance */}
-          <div className="p-4 sm:p-5 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] space-y-2">
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#102B4E]">
-              <ShieldCheck className="w-4 h-4 text-[#F47A24] shrink-0" />
+          <div className="p-4 sm:p-5 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] space-y-2">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0B43E6]">
+              <ShieldCheck className="w-4 h-4 text-[#0B43E6] shrink-0" />
               <span>Your Privacy &amp; Fair Evaluation Commitment</span>
             </div>
             <p className="text-xs sm:text-sm text-[#566479] leading-relaxed">
               Your assessment answers are private to your account
               {candidateName ? ` (${candidateName})` : ''} and are never exposed to other candidates. We use your responses to recommend learning content, ask for explicit optional consent before any recruitment review, and{' '}
-              <strong className="text-[#102B4E]">
+              <strong className="text-[#0B43E6]">
                 never automatically reject or rank candidates
               </strong>{' '}
               based on this assessment.
             </p>
             {!isAuthenticated && (
-              <p className="text-xs text-[#102B4E] pt-1">
+              <p className="text-xs text-[#0B43E6] pt-1">
                 Sign in with your existing ABHI JOBS account to sync your draft and save your Career Readiness Report permanently across devices.{' '}
                 <button
                   type="button"
                   onClick={onNavigateLogin}
-                  className="font-bold text-[#F47A24] hover:underline cursor-pointer"
+                  className="font-bold text-[#0B43E6] hover:underline cursor-pointer"
                 >
                   Sign in now
                 </button>
@@ -185,7 +185,7 @@ export const AssessmentIntroView: React.FC<AssessmentIntroViewProps> = ({
                 <button
                   type="button"
                   onClick={onResumeDraft}
-                  className="min-h-[48px] px-7 py-3 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                  className="min-h-[48px] px-7 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
                 >
                   <span>Resume Assessment</span>
                   <ArrowRight className="w-4 h-4" />
@@ -193,7 +193,7 @@ export const AssessmentIntroView: React.FC<AssessmentIntroViewProps> = ({
                 <button
                   type="button"
                   onClick={onStartNew}
-                  className="min-h-[48px] px-6 py-3 rounded-xl border border-[#D4DCE6] hover:border-[#102B4E] text-[#102B4E] text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                  className="min-h-[48px] px-6 py-3 rounded-xl border border-[#C2D4FF] hover:border-[#0B43E6] text-[#0B43E6] text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors"
                 >
                   Start Fresh
                 </button>
@@ -202,7 +202,7 @@ export const AssessmentIntroView: React.FC<AssessmentIntroViewProps> = ({
               <button
                 type="button"
                 onClick={onStartNew}
-                className="min-h-[48px] px-8 py-3 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                className="min-h-[48px] px-8 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
               >
                 <span>Start Assessment</span>
                 <ArrowRight className="w-4 h-4" />
@@ -213,7 +213,7 @@ export const AssessmentIntroView: React.FC<AssessmentIntroViewProps> = ({
               <button
                 type="button"
                 onClick={onViewLastReport}
-                className="min-h-[48px] px-6 py-3 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                className="min-h-[48px] px-6 py-3 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors"
               >
                 View Saved Readiness Report
               </button>

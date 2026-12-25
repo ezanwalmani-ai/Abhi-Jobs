@@ -183,7 +183,7 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-[#102B4E] tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B43E6] tracking-tight">
               {title}
             </h2>
             <p className="text-xs sm:text-sm text-[#778397] max-w-2xl leading-relaxed">
@@ -191,8 +191,8 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
             </p>
           </div>
           {!hasUserContent && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#102B4E]/[0.06] border border-[#102B4E]/15 text-[#102B4E] text-[11px] font-semibold self-start sm:self-auto shrink-0">
-              <Sparkles className="w-3.5 h-3.5 text-[#F47A24]" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B43E6]/[0.06] border border-[#0B43E6]/15 text-[#0B43E6] text-[11px] font-semibold self-start sm:self-auto shrink-0">
+              <Sparkles className="w-3.5 h-3.5 text-[#0B43E6]" />
               <span>Showing sample preview</span>
             </span>
           )}
@@ -210,14 +210,14 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
                 className={`relative min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
                   isActive
                     ? 'text-white'
-                    : 'bg-white border border-[#E5EAF0] text-[#253449] hover:border-[#102B4E]/30 hover:text-[#102B4E]'
+                    : 'bg-white border border-[#DCE6FF] text-[#253449] hover:border-[#0B43E6]/30 hover:text-[#0B43E6]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="template-gallery-cat-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-xl bg-[#102B4E]"
+                    className="absolute inset-0 rounded-xl bg-[#0B43E6]"
                   />
                 )}
                 <span className="relative z-10">{category}</span>
@@ -247,12 +247,12 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
               transition={{ duration: 0.3, delay: Math.min(idx * 0.035, 0.25), ease: EASE_PREMIUM }}
               className={`group bg-white rounded-2xl border overflow-hidden flex flex-col transition-all duration-200 ${
                 isSelected
-                  ? 'border-[#F47A24] ring-2 ring-[#F47A24]/20 shadow-md'
-                  : 'border-[#E5EAF0] hover:border-[#102B4E]/35 hover:shadow-md shadow-2xs'
+                  ? 'border-[#0B43E6] ring-2 ring-[#0B43E6]/20 shadow-md'
+                  : 'border-[#DCE6FF] hover:border-[#0B43E6]/35 hover:shadow-md shadow-2xs'
               }`}
             >
               {/* Scaled Miniature Actual Document Preview */}
-              <div className="relative bg-[#EFF3F8] border-b border-[#E5EAF0] h-[270px] sm:h-[290px] overflow-hidden flex justify-center pt-4">
+              <div className="relative bg-[#EFF3F8] border-b border-[#DCE6FF] h-[270px] sm:h-[290px] overflow-hidden flex justify-center pt-4">
                 <div
                   style={{
                     width: '794px',
@@ -266,18 +266,18 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
 
                 {/* Selected Badge */}
                 {isSelected && (
-                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#F47A24] text-white text-[11px] font-bold shadow-sm inline-flex items-center gap-1">
+                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#0B43E6] text-white text-[11px] font-bold shadow-sm inline-flex items-center gap-1">
                     <Check className="w-3 h-3 stroke-[3]" />
                     <span>Selected</span>
                   </div>
                 )}
 
                 {/* Hover Quick Inspect Overlay */}
-                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#081D36]/80 via-[#081D36]/35 to-transparent flex items-center justify-center gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200">
+                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#0A2A73]/80 via-[#0A2A73]/35 to-transparent flex items-center justify-center gap-2 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200">
                   <button
                     type="button"
                     onClick={() => setInspectTemplate(spec)}
-                    className="min-h-[36px] px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-[#102B4E] text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
+                    className="min-h-[36px] px-3 py-1.5 rounded-xl bg-white/95 hover:bg-white text-[#0B43E6] text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>Preview</span>
@@ -285,7 +285,7 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectTemplate(spec)}
-                    className="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
+                    className="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
                   >
                     <span>Use This Template</span>
                   </button>
@@ -296,10 +296,10 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
               <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm sm:text-base font-bold text-[#102B4E]">
+                    <h3 className="text-sm sm:text-base font-bold text-[#0B43E6]">
                       {spec.name}
                     </h3>
-                    <span className="px-2 py-0.5 rounded-md bg-[#F6F8FB] border border-[#E5EAF0] text-[#778397] text-[10px] font-semibold shrink-0">
+                    <span className="px-2 py-0.5 rounded-md bg-[#F3F6FF] border border-[#DCE6FF] text-[#778397] text-[10px] font-semibold shrink-0">
                       {spec.layoutLabel}
                     </span>
                   </div>
@@ -307,14 +307,14 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
                   <p className="text-xs text-[#778397] leading-relaxed">{spec.description}</p>
 
                   {/* Honest ATS Compatibility Guidance */}
-                  <div className="p-2.5 rounded-xl bg-[#F6F8FB] border border-[#E5EAF0] flex items-start gap-2 text-[11px] text-[#253449]">
+                  <div className="p-2.5 rounded-xl bg-[#F3F6FF] border border-[#DCE6FF] flex items-start gap-2 text-[11px] text-[#253449]">
                     <ShieldCheck
                       className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
                         spec.atsTier === 'high'
                           ? 'text-emerald-600'
                           : spec.atsTier === 'moderate'
-                          ? 'text-[#102B4E]'
-                          : 'text-[#F47A24]'
+                          ? 'text-[#0B43E6]'
+                          : 'text-[#0B43E6]'
                       }`}
                     />
                     <span className="leading-snug">{spec.atsGuidance}</span>
@@ -327,8 +327,8 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
                     onClick={() => onSelectTemplate(spec)}
                     className={`flex-1 min-h-[42px] px-3.5 py-2 rounded-xl text-xs font-bold transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#102B4E] text-white'
-                        : 'bg-[#F6F8FB] hover:bg-[#102B4E] text-[#102B4E] hover:text-white border border-[#E5EAF0]'
+                        ? 'bg-[#0B43E6] text-white'
+                        : 'bg-[#F3F6FF] hover:bg-[#0B43E6] text-[#0B43E6] hover:text-white border border-[#DCE6FF]'
                     }`}
                   >
                     <span>{isSelected ? 'Selected Template' : 'Use This Template'}</span>
@@ -349,7 +349,7 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setInspectTemplate(null)}
-            className="fixed inset-0 z-50 bg-[#081D36]/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 bg-[#0A2A73]/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
           >
             <motion.div
               initial={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -357,9 +357,9 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
               exit={{ opacity: 0, y: 10, scale: 0.98 }}
               transition={{ duration: 0.25, ease: EASE_PREMIUM }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[calc(100vw-1.5rem)] lg:max-w-4xl bg-white rounded-xl border border-[#E5EAF0] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
+              className="w-full max-w-[calc(100vw-1.5rem)] lg:max-w-4xl bg-white rounded-xl border border-[#DCE6FF] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
             >
-              <div className="px-5 py-4 bg-[#102B4E] text-white flex items-center justify-between gap-4 border-b-2 border-[#F47A24] shrink-0">
+              <div className="px-5 py-4 bg-[#0B43E6] text-white flex items-center justify-between gap-4 border-b-2 border-[#0B43E6] shrink-0">
                 <div className="min-w-0">
                   <h3 className="text-base sm:text-lg font-extrabold truncate">
                     {inspectTemplate.name} — {inspectTemplate.layoutLabel}
@@ -385,11 +385,11 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
                 </div>
               </div>
 
-              <div className="px-5 py-4 bg-white border-t border-[#E5EAF0] flex items-center justify-between gap-3 shrink-0">
+              <div className="px-5 py-4 bg-white border-t border-[#DCE6FF] flex items-center justify-between gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => setInspectTemplate(null)}
-                  className="min-h-[44px] px-4 py-2 rounded-xl border border-[#E5EAF0] text-[#253449] text-xs sm:text-sm font-semibold hover:bg-[#F6F8FB] cursor-pointer"
+                  className="min-h-[44px] px-4 py-2 rounded-xl border border-[#DCE6FF] text-[#253449] text-xs sm:text-sm font-semibold hover:bg-[#F3F6FF] cursor-pointer"
                 >
                   Back to Gallery
                 </button>
@@ -399,7 +399,7 @@ export const TemplateGallery: React.FC<TemplateGalleryProps> = ({
                     onSelectTemplate(inspectTemplate);
                     setInspectTemplate(null);
                   }}
-                  className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+                  className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>Use This Template</span>
                   <ArrowRight className="w-4 h-4" />

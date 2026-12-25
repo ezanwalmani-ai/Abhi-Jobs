@@ -491,7 +491,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
         {/* Top Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#102B4E]/10 text-[#102B4E] text-xs font-bold mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0B43E6]/10 text-[#0B43E6] text-xs font-bold mb-2">
               <User className="w-3.5 h-3.5" />
               <span>Job Seeker Settings</span>
             </div>
@@ -533,7 +533,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                     className="w-full p-4 flex items-center justify-between hover:bg-slate-50 active:bg-slate-100 transition-colors text-left cursor-pointer min-h-[56px]"
                   >
                     <div className="flex items-center gap-3.5 min-w-0 pr-2">
-                      <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#102B4E] flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-slate-100 text-[#0B43E6] flex items-center justify-center shrink-0">
                         <Icon className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
@@ -557,7 +557,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                 onClick={() => setMobileViewSection(null)}
                 className="w-full flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-bold shadow-2xs hover:bg-slate-50 cursor-pointer min-h-[44px]"
               >
-                <ArrowLeft className="w-4 h-4 text-[#102B4E]" />
+                <ArrowLeft className="w-4 h-4 text-[#0B43E6]" />
                 <span>Back to Settings List</span>
               </button>
 
@@ -587,7 +587,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                   onClick={() => setActiveSection(section.id)}
                   className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-xs font-bold transition-all text-left cursor-pointer min-h-[44px] ${
                     isActive
-                      ? 'bg-[#102B4E] text-white shadow-2xs'
+                      ? 'bg-[#0B43E6] text-white shadow-2xs'
                       : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
                   }`}
                 >
@@ -619,7 +619,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
           <div className="bg-white rounded-2xl border border-slate-200 max-w-[min(28rem,calc(100vw-2rem))] w-full p-6 space-y-4 shadow-xl">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Mail className="w-5 h-5 text-[#102B4E]" />
+                <Mail className="w-5 h-5 text-[#0B43E6]" />
                 <span>Update Login Email</span>
               </h3>
               <button
@@ -644,7 +644,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsEmailModalOpen(false)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#102B4E] text-white text-xs font-bold min-h-[44px] cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#0B43E6] text-white text-xs font-bold min-h-[44px] cursor-pointer"
                 >
                   Close
                 </button>
@@ -663,7 +663,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                     value={newEmail}
                     onChange={(e) => setNewEmail(e.target.value)}
                     placeholder="Enter new email (e.g. user@example.com)"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#102B4E] bg-slate-50 min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#0B43E6] bg-slate-50 min-h-[44px]"
                   />
                 </div>
                 <div>
@@ -675,14 +675,14 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                     value={emailChangePassword}
                     onChange={(e) => setEmailChangePassword(e.target.value)}
                     placeholder="Enter current password"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#102B4E] bg-slate-50 min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#0B43E6] bg-slate-50 min-h-[44px]"
                   />
                 </div>
                 <button
                   type="button"
                   disabled={isUpdatingEmail}
                   onClick={() => void handleSendEmailChangeLink()}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold transition-all min-h-[44px] cursor-pointer disabled:opacity-60"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-bold transition-all min-h-[44px] cursor-pointer disabled:opacity-60"
                 >
                   {isUpdatingEmail ? 'Sending Link...' : 'Send Verification Link'}
                 </button>
@@ -700,7 +700,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                     setNewEmail('');
                     setEmailChangePassword('');
                   }}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#102B4E] text-white text-xs font-bold min-h-[44px] cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#0B43E6] text-white text-xs font-bold min-h-[44px] cursor-pointer"
                 >
                   Done
                 </button>
@@ -716,7 +716,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
           <div className="bg-white rounded-2xl border border-slate-200 max-w-[min(28rem,calc(100vw-2rem))] w-full p-6 space-y-4 shadow-xl">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <Phone className="w-5 h-5 text-[#102B4E]" />
+                <Phone className="w-5 h-5 text-[#0B43E6]" />
                 <span>Update Contact Phone</span>
               </h3>
               <button
@@ -747,14 +747,14 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                     value={newPhone}
                     onChange={(e) => setNewPhone(e.target.value)}
                     placeholder="9876543210"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#102B4E] bg-slate-50 min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-hidden focus:border-[#0B43E6] bg-slate-50 min-h-[44px]"
                   />
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleSavePhone}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold transition-all min-h-[44px] cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-bold transition-all min-h-[44px] cursor-pointer"
               >
                 Save Phone Number
               </button>
@@ -844,7 +844,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                   deleteCurrentUser();
                   navigate('/');
                 }}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold min-h-[44px] cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold min-h-[44px] cursor-pointer"
               >
                 Delete Permanently
               </button>
@@ -919,7 +919,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsEditingName(true)}
-                    className="text-xs font-bold text-[#102B4E] hover:underline cursor-pointer"
+                    className="text-xs font-bold text-[#0B43E6] hover:underline cursor-pointer"
                   >
                     Edit
                   </button>
@@ -932,12 +932,12 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    className="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-hidden focus:border-[#102B4E] min-h-[44px]"
+                    className="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 focus:outline-hidden focus:border-[#0B43E6] min-h-[44px]"
                   />
                   <button
                     type="button"
                     onClick={handleSaveName}
-                    className="px-4 py-2 rounded-xl bg-[#102B4E] text-white text-xs font-bold min-h-[44px] hover:bg-[#081D36] cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#0B43E6] text-white text-xs font-bold min-h-[44px] hover:bg-[#0A2A73] cursor-pointer"
                   >
                     Save
                   </button>
@@ -1022,7 +1022,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
             <form onSubmit={handleChangePassword} className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
               <div>
                 <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <KeyRound className="w-4 h-4 text-[#102B4E]" />
+                  <KeyRound className="w-4 h-4 text-[#0B43E6]" />
                   <span>Change Password</span>
                 </span>
                 <p className="text-[11px] text-slate-500 mt-0.5">
@@ -1040,7 +1040,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 min-h-[40px] focus:outline-hidden focus:border-[#102B4E]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 min-h-[40px] focus:outline-hidden focus:border-[#0B43E6]"
                   />
                 </div>
                 <div>
@@ -1052,7 +1052,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="New password"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 min-h-[40px] focus:outline-hidden focus:border-[#102B4E]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 min-h-[40px] focus:outline-hidden focus:border-[#0B43E6]"
                   />
                 </div>
                 <div>
@@ -1064,7 +1064,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat password"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 min-h-[40px] focus:outline-hidden focus:border-[#102B4E]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 min-h-[40px] focus:outline-hidden focus:border-[#0B43E6]"
                   />
                 </div>
               </div>
@@ -1083,7 +1083,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                     <button
                       type="button"
                       onClick={() => void handleSendResetLink()}
-                      className="text-[11px] font-semibold text-[#102B4E] hover:underline cursor-pointer"
+                      className="text-[11px] font-semibold text-[#0B43E6] hover:underline cursor-pointer"
                     >
                       Send Reset Email
                     </button>
@@ -1092,7 +1092,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                 <button
                   type="submit"
                   disabled={isUpdatingPassword || !hasPasswordProvider}
-                  className="px-4 py-2 rounded-xl bg-[#102B4E] text-white text-xs font-bold hover:bg-[#081D36] min-h-[40px] cursor-pointer transition-colors disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl bg-[#0B43E6] text-white text-xs font-bold hover:bg-[#0A2A73] min-h-[40px] cursor-pointer transition-colors disabled:opacity-50"
                 >
                   {isUpdatingPassword ? 'Updating...' : 'Update Password'}
                 </button>
@@ -1164,7 +1164,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                   onClick={() => setProfileVisibility('visible')}
                   className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                     profileVisibility === 'visible'
-                      ? 'border-[#102B4E] bg-[#F1F5FA]/40'
+                      ? 'border-[#0B43E6] bg-[#EEF3FF]/40'
                       : 'border-slate-200 bg-slate-50 hover:bg-white'
                   }`}
                 >
@@ -1175,7 +1175,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                       name="profileVisibility"
                       checked={profileVisibility === 'visible'}
                       onChange={() => setProfileVisibility('visible')}
-                      className="text-[#102B4E] focus:ring-[#102B4E]"
+                      className="text-[#0B43E6] focus:ring-[#0B43E6]"
                     />
                   </div>
                   <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">
@@ -1188,7 +1188,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                   onClick={() => setProfileVisibility('hidden')}
                   className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                     profileVisibility === 'hidden'
-                      ? 'border-[#102B4E] bg-[#F1F5FA]/40'
+                      ? 'border-[#0B43E6] bg-[#EEF3FF]/40'
                       : 'border-slate-200 bg-slate-50 hover:bg-white'
                   }`}
                 >
@@ -1199,7 +1199,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                       name="profileVisibility"
                       checked={profileVisibility === 'hidden'}
                       onChange={() => setProfileVisibility('hidden')}
-                      className="text-[#102B4E] focus:ring-[#102B4E]"
+                      className="text-[#0B43E6] focus:ring-[#0B43E6]"
                     />
                   </div>
                   <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">
@@ -1220,7 +1220,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                   onClick={() => setResumeVisibility('viewable')}
                   className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                     resumeVisibility === 'viewable'
-                      ? 'border-[#102B4E] bg-[#F1F5FA]/40'
+                      ? 'border-[#0B43E6] bg-[#EEF3FF]/40'
                       : 'border-slate-200 bg-slate-50 hover:bg-white'
                   }`}
                 >
@@ -1233,7 +1233,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                       name="resumeVisibility"
                       checked={resumeVisibility === 'viewable'}
                       onChange={() => setResumeVisibility('viewable')}
-                      className="text-[#102B4E] focus:ring-[#102B4E]"
+                      className="text-[#0B43E6] focus:ring-[#0B43E6]"
                     />
                   </div>
                   <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">
@@ -1245,7 +1245,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                   onClick={() => setResumeVisibility('private')}
                   className={`p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                     resumeVisibility === 'private'
-                      ? 'border-[#102B4E] bg-[#F1F5FA]/40'
+                      ? 'border-[#0B43E6] bg-[#EEF3FF]/40'
                       : 'border-slate-200 bg-slate-50 hover:bg-white'
                   }`}
                 >
@@ -1258,7 +1258,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                       name="resumeVisibility"
                       checked={resumeVisibility === 'private'}
                       onChange={() => setResumeVisibility('private')}
-                      className="text-[#102B4E] focus:ring-[#102B4E]"
+                      className="text-[#0B43E6] focus:ring-[#0B43E6]"
                     />
                   </div>
                   <p className="text-[11px] text-slate-500 mt-2 leading-relaxed">
@@ -1285,7 +1285,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                   onChange={(e) => setAllowEmployerContact(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-300 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#102B4E]"></div>
+                <div className="w-11 h-6 bg-slate-300 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0B43E6]"></div>
               </label>
             </div>
 
@@ -1293,7 +1293,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
               <button
                 type="button"
                 onClick={handleSavePrivacy}
-                className="px-6 py-2.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer min-h-[44px]"
+                className="px-6 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer min-h-[44px]"
               >
                 Save Privacy Settings
               </button>
@@ -1331,7 +1331,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                       }}
                       className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer min-h-[40px] ${
                         isSelected
-                          ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs'
+                          ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
@@ -1363,7 +1363,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                       }}
                       className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer min-h-[40px] ${
                         isSelected
-                          ? 'bg-[#102B4E] text-white border-[#102B4E] shadow-2xs'
+                          ? 'bg-[#0B43E6] text-white border-[#0B43E6] shadow-2xs'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                       }`}
                     >
@@ -1384,7 +1384,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                   onChange={(e) => setLocationInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddLocation())}
                   placeholder="Type city (e.g. Pune, Hyderabad, Remote) and press Add"
-                  className="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-hidden focus:border-[#102B4E] min-h-[44px]"
+                  className="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-hidden focus:border-[#0B43E6] min-h-[44px]"
                 />
                 <button
                   type="button"
@@ -1399,9 +1399,9 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                 {preferredLocations.map((loc) => (
                   <span
                     key={loc}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F1F5FA] text-[#102B4E] border border-[#D4DCE6] text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EEF3FF] text-[#0B43E6] border border-[#C2D4FF] text-xs font-semibold"
                   >
-                    <MapPin className="w-3 h-3 text-[#102B4E]" />
+                    <MapPin className="w-3 h-3 text-[#0B43E6]" />
                     <span>{loc}</span>
                     <button
                       type="button"
@@ -1425,7 +1425,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                   onChange={(e) => setRoleInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddRole())}
                   placeholder="Type job title (e.g. Data Analyst, UX Designer) and press Add"
-                  className="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-hidden focus:border-[#102B4E] min-h-[44px]"
+                  className="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs focus:outline-hidden focus:border-[#0B43E6] min-h-[44px]"
                 />
                 <button
                   type="button"
@@ -1468,7 +1468,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                     value={expectedSalaryMin}
                     onChange={(e) => setExpectedSalaryMin(e.target.value)}
                     placeholder="e.g. 6"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold min-h-[44px] focus:outline-hidden focus:border-[#102B4E]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold min-h-[44px] focus:outline-hidden focus:border-[#0B43E6]"
                   />
                 </div>
                 <div>
@@ -1478,7 +1478,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                     value={expectedSalaryMax}
                     onChange={(e) => setExpectedSalaryMax(e.target.value)}
                     placeholder="e.g. 18"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold min-h-[44px] focus:outline-hidden focus:border-[#102B4E]"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold min-h-[44px] focus:outline-hidden focus:border-[#0B43E6]"
                   />
                 </div>
               </div>
@@ -1488,7 +1488,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
               <button
                 type="button"
                 onClick={handleSavePreferences}
-                className="px-6 py-2.5 rounded-xl bg-[#102B4E] hover:bg-[#081D36] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer min-h-[44px]"
+                className="px-6 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0A2A73] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer min-h-[44px]"
               >
                 Save Preferences
               </button>
@@ -1544,7 +1544,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                       type="checkbox"
                       checked={notifications[item.key]}
                       onChange={() => handleToggleNotification(item.key)}
-                      className="rounded text-[#102B4E] focus:ring-[#102B4E] w-4 h-4 cursor-pointer"
+                      className="rounded text-[#0B43E6] focus:ring-[#0B43E6] w-4 h-4 cursor-pointer"
                     />
                   </label>
                 ))}
@@ -1599,7 +1599,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                       type="checkbox"
                       checked={notifications[item.key]}
                       onChange={() => handleToggleNotification(item.key)}
-                      className="rounded text-[#102B4E] focus:ring-[#102B4E] w-4 h-4 cursor-pointer"
+                      className="rounded text-[#0B43E6] focus:ring-[#0B43E6] w-4 h-4 cursor-pointer"
                     />
                   </label>
                 ))}
@@ -1636,7 +1636,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                       type="checkbox"
                       checked={notifications[item.key]}
                       onChange={() => handleToggleNotification(item.key)}
-                      className="rounded text-[#102B4E] focus:ring-[#102B4E] w-4 h-4 cursor-pointer"
+                      className="rounded text-[#0B43E6] focus:ring-[#0B43E6] w-4 h-4 cursor-pointer"
                     />
                   </label>
                 ))}
@@ -1673,7 +1673,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                       type="checkbox"
                       checked={notifications[item.key]}
                       onChange={() => handleToggleNotification(item.key)}
-                      className="rounded text-[#102B4E] focus:ring-[#102B4E] w-4 h-4 cursor-pointer"
+                      className="rounded text-[#0B43E6] focus:ring-[#0B43E6] w-4 h-4 cursor-pointer"
                     />
                   </label>
                 ))}
@@ -1709,7 +1709,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                       type="checkbox"
                       checked={notifications[channel.key]}
                       onChange={() => handleToggleNotification(channel.key)}
-                      className="rounded text-[#102B4E] focus:ring-[#102B4E] w-4 h-4 cursor-pointer ml-2"
+                      className="rounded text-[#0B43E6] focus:ring-[#0B43E6] w-4 h-4 cursor-pointer ml-2"
                     />
                   </label>
                 ))}
@@ -1735,7 +1735,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
             <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                  <KeyRound className="w-4 h-4 text-[#102B4E]" />
+                  <KeyRound className="w-4 h-4 text-[#0B43E6]" />
                   <span>Account Password</span>
                 </span>
                 <p className="text-[11px] text-slate-500 mt-0.5">
@@ -1756,10 +1756,10 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                    <Shield className="w-4 h-4 text-[#F47A24]" />
+                    <Shield className="w-4 h-4 text-[#0B43E6]" />
                     <span>Two-Factor Authentication (2FA)</span>
                   </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#FFF4EC] text-[#102B4E] text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-[#EEF3FF] text-[#0B43E6] text-[10px] font-bold">
                     Coming Soon
                   </span>
                 </div>
@@ -1782,7 +1782,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
               <div className="space-y-2">
                 <div className="p-4 rounded-2xl border border-slate-200 bg-white flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#F1F5FA] text-[#102B4E] flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-[#EEF3FF] text-[#0B43E6] flex items-center justify-center">
                       <Laptop className="w-5 h-5" />
                     </div>
                     <div>
@@ -1851,7 +1851,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                   onClick={() => setLanguage('en')}
                   className={`p-3 rounded-xl border text-xs font-bold text-left transition-all cursor-pointer min-h-[44px] flex items-center justify-between ${
                     language === 'en'
-                      ? 'border-[#102B4E] bg-[#F1F5FA] text-[#102B4E]'
+                      ? 'border-[#0B43E6] bg-[#EEF3FF] text-[#0B43E6]'
                       : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-white'
                   }`}
                 >
@@ -1876,8 +1876,8 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
             {/* Appearance */}
             <div className="space-y-2 pt-2">
               <label className="text-xs font-bold text-slate-800 block">Theme Appearance</label>
-              <div className="p-4 rounded-2xl border border-[#102B4E]/20 bg-[#F1F5FA]/50 text-xs text-slate-700 leading-relaxed">
-                <strong className="text-[#102B4E]">Standard Light Theme (Active)</strong> — ABHI JOBS uses a clean, high-contrast light interface designed for readability across resumes, job listings, and certificates.
+              <div className="p-4 rounded-2xl border border-[#0B43E6]/20 bg-[#EEF3FF]/50 text-xs text-slate-700 leading-relaxed">
+                <strong className="text-[#0B43E6]">Standard Light Theme (Active)</strong> — ABHI JOBS uses a clean, high-contrast light interface designed for readability across resumes, job listings, and certificates.
               </div>
             </div>
           </div>
@@ -1903,7 +1903,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
             <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                  <Download className="w-4 h-4 text-[#102B4E]" />
+                  <Download className="w-4 h-4 text-[#0B43E6]" />
                   <span>Download My Data</span>
                 </span>
                 <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
@@ -1915,7 +1915,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                 onClick={handleDownloadData}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 text-xs font-bold shadow-2xs transition-colors cursor-pointer min-h-[44px] shrink-0"
               >
-                <Download className="w-4 h-4 text-[#102B4E]" />
+                <Download className="w-4 h-4 text-[#0B43E6]" />
                 <span>Export JSON</span>
               </button>
             </div>
@@ -1957,7 +1957,7 @@ export const JobSeekerSettingsPage: React.FC<JobSeekerSettingsPageProps> = ({
                   setDeleteConfirmText('');
                   setIsDeleteModalOpen(true);
                 }}
-                className="px-4 py-2.5 rounded-xl bg-[#F47A24] hover:bg-[#DE6816] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer min-h-[44px] shrink-0"
+                className="px-4 py-2.5 rounded-xl bg-[#0B43E6] hover:bg-[#0835BA] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer min-h-[44px] shrink-0"
               >
                 Delete Account
               </button>

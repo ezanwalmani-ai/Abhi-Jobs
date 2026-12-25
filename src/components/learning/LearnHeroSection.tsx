@@ -44,7 +44,7 @@ export const LearnHeroSection: React.FC<LearnHeroSectionProps> = ({
   }, []);
 
   return (
-    <section className="bg-white border-b border-[#E5EAF0]">
+    <section className="bg-white border-b border-[#DCE6FF]">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Editorial Headline, Copy & Primary Actions */}
@@ -55,7 +55,7 @@ export const LearnHeroSection: React.FC<LearnHeroSectionProps> = ({
               transition={{ duration: 0.4, ease: EASE_PREMIUM }}
               className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#778397]"
             >
-              <span className="font-semibold text-[#102B4E]">Learn with ABHI</span>
+              <span className="font-semibold text-[#0B43E6]">Learn with ABHI</span>
               <span aria-hidden="true">·</span>
               <span>Free Career Learning</span>
               {candidateFirstName && (
@@ -70,7 +70,7 @@ export const LearnHeroSection: React.FC<LearnHeroSectionProps> = ({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.05, ease: EASE_PREMIUM }}
-              className="font-display text-[30px] sm:text-[38px] lg:text-[42px] font-bold text-[#102B4E] tracking-[-0.025em] leading-[1.14] [text-wrap:balance] max-w-2xl"
+              className="font-display text-[30px] sm:text-[38px] lg:text-[42px] font-bold text-[#0B43E6] tracking-[-0.025em] leading-[1.14] [text-wrap:balance] max-w-2xl"
             >
               Learn Skills. Build Confidence. Grow Your Career.
             </motion.h1>
@@ -93,7 +93,7 @@ export const LearnHeroSection: React.FC<LearnHeroSectionProps> = ({
               <button
                 type="button"
                 onClick={onExploreCourses}
-                className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#F47A24] hover:bg-[#DE6816] active:scale-[0.98] text-white text-sm font-semibold shadow-2xs transition-all duration-150 inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F47A24] focus-visible:ring-offset-2"
+                className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#0B43E6] hover:bg-[#0835BA] active:scale-[0.98] text-white text-sm font-semibold shadow-2xs transition-all duration-150 inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6] focus-visible:ring-offset-2"
               >
                 <span>Explore Free Courses</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
@@ -102,7 +102,7 @@ export const LearnHeroSection: React.FC<LearnHeroSectionProps> = ({
               <button
                 type="button"
                 onClick={onTakeAssessment}
-                className="min-h-[44px] px-5 py-2.5 rounded-lg bg-white hover:bg-[#F6F8FB] active:scale-[0.98] border border-[#D4DCE6] hover:border-[#102B4E] text-[#102B4E] text-sm font-semibold transition-all duration-150 inline-flex items-center justify-center whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#102B4E] focus-visible:ring-offset-2"
+                className="min-h-[44px] px-5 py-2.5 rounded-lg bg-white hover:bg-[#F3F6FF] active:scale-[0.98] border border-[#C2D4FF] hover:border-[#0B43E6] text-[#0B43E6] text-sm font-semibold transition-all duration-150 inline-flex items-center justify-center whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B43E6] focus-visible:ring-offset-2"
               >
                 Take Your Career Assessment
               </button>
@@ -116,7 +116,7 @@ export const LearnHeroSection: React.FC<LearnHeroSectionProps> = ({
             transition={{ duration: 0.48, delay: 0.08, ease: EASE_PREMIUM }}
             className="lg:col-span-6 flex items-center"
           >
-            <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-[#E5EAF0] bg-[#0b1b33] shadow-[0_8px_24px_-12px_rgba(16,43,78,0.18)]">
+            <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-[#DCE6FF] bg-[#0b1b33] shadow-[0_8px_24px_-12px_rgba(11,67,230,0.18)]">
               {!prefersReducedMotion ? (
                 <iframe
                   src={HERO_ANIMATION_SRC}
@@ -135,11 +135,11 @@ export const LearnHeroSection: React.FC<LearnHeroSectionProps> = ({
                   className="w-full h-full object-cover object-center"
                 />
               ) : (
-                <div className="w-full h-full min-h-[240px] bg-gradient-to-br from-[#F6F8FB] via-white to-[#EDF2F8] flex flex-col items-center justify-center p-6 text-center space-y-2.5">
-                  <div className="w-11 h-11 rounded-xl bg-[#102B4E] text-white flex items-center justify-center">
-                    <BookOpen className="w-5 h-5 text-[#F47A24]" />
+                <div className="w-full h-full min-h-[240px] bg-gradient-to-br from-[#F3F6FF] via-white to-[#EDF2F8] flex flex-col items-center justify-center p-6 text-center space-y-2.5">
+                  <div className="w-11 h-11 rounded-xl bg-[#0B43E6] text-white flex items-center justify-center">
+                    <BookOpen className="w-5 h-5 text-[#0B43E6]" />
                   </div>
-                  <p className="font-display text-base font-bold text-[#102B4E]">
+                  <p className="font-display text-base font-bold text-[#0B43E6]">
                     Structured Career Learning
                   </p>
                   <p className="text-xs text-[#778397] max-w-xs">

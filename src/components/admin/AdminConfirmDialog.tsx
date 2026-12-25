@@ -38,12 +38,12 @@ export const AdminConfirmDialog: React.FC<AdminConfirmDialogProps> = ({
       : tone === 'warning'
       ? {
           iconBg: 'bg-amber-50 text-amber-700 border-amber-200',
-          confirmBtn: 'bg-[#102B4E] hover:bg-[#081D36] text-white',
+          confirmBtn: 'bg-[#0B43E6] hover:bg-[#0A2A73] text-white',
           Icon: AlertTriangle,
         }
       : {
-          iconBg: 'bg-blue-50 text-[#102B4E] border-blue-200',
-          confirmBtn: 'bg-[#102B4E] hover:bg-[#081D36] text-white',
+          iconBg: 'bg-blue-50 text-[#0B43E6] border-blue-200',
+          confirmBtn: 'bg-[#0B43E6] hover:bg-[#0A2A73] text-white',
           Icon: Info,
         };
 
@@ -51,12 +51,12 @@ export const AdminConfirmDialog: React.FC<AdminConfirmDialogProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#081D36]/55 backdrop-blur-[2px] flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#0A2A73]/55 backdrop-blur-[2px] flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-confirm-dialog-title"
     >
-      <div className="bg-white rounded-xl border border-[#E5EAF0] shadow-xl w-full max-w-[min(480px,calc(100vw-2rem))] overflow-hidden">
+      <div className="bg-white rounded-xl border border-[#DCE6FF] shadow-xl w-full max-w-[min(480px,calc(100vw-2rem))] overflow-hidden">
         <div className="p-5 sm:p-6 space-y-4">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3 min-w-0">
@@ -68,7 +68,7 @@ export const AdminConfirmDialog: React.FC<AdminConfirmDialogProps> = ({
               <div className="min-w-0">
                 <h3
                   id="admin-confirm-dialog-title"
-                  className="text-base font-bold text-[#102B4E] leading-snug"
+                  className="text-base font-bold text-[#0B43E6] leading-snug"
                 >
                   {title}
                 </h3>
@@ -82,18 +82,18 @@ export const AdminConfirmDialog: React.FC<AdminConfirmDialogProps> = ({
               onClick={onCancel}
               disabled={busy}
               aria-label="Close confirmation dialog"
-              className="min-w-[36px] min-h-[36px] rounded-lg text-[#64748B] hover:text-[#102B4E] hover:bg-[#F6F8FB] flex items-center justify-center cursor-pointer shrink-0"
+              className="min-w-[36px] min-h-[36px] rounded-lg text-[#64748B] hover:text-[#0B43E6] hover:bg-[#F3F6FF] flex items-center justify-center cursor-pointer shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {details && details.length > 0 && (
-            <div className="rounded-lg bg-[#FAFBFD] border border-[#E5EAF0] divide-y divide-[#E5EAF0] text-xs">
+            <div className="rounded-lg bg-[#F7F9FF] border border-[#DCE6FF] divide-y divide-[#DCE6FF] text-xs">
               {details.map((item) => (
                 <div key={item.label} className="px-3.5 py-2.5 flex items-center justify-between gap-3">
                   <span className="text-[#64748B] font-medium">{item.label}</span>
-                  <span className="text-[#102B4E] font-semibold text-right break-all">
+                  <span className="text-[#0B43E6] font-semibold text-right break-all">
                     {item.value}
                   </span>
                 </div>
@@ -102,12 +102,12 @@ export const AdminConfirmDialog: React.FC<AdminConfirmDialogProps> = ({
           )}
         </div>
 
-        <div className="px-5 sm:px-6 py-3.5 bg-[#FAFBFD] border-t border-[#E5EAF0] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
+        <div className="px-5 sm:px-6 py-3.5 bg-[#F7F9FF] border-t border-[#DCE6FF] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5">
           <button
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className="min-h-[42px] px-4 py-2 rounded-lg bg-white border border-[#D4DCE6] hover:bg-[#F6F8FB] text-[#102B4E] text-sm font-semibold transition-colors cursor-pointer"
+            className="min-h-[42px] px-4 py-2 rounded-lg bg-white border border-[#C2D4FF] hover:bg-[#F3F6FF] text-[#0B43E6] text-sm font-semibold transition-colors cursor-pointer"
           >
             {cancelLabel}
           </button>
